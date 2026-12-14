@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>AR.Generate Seasonal Indices<MadCap:concept term="Pipe" /></h1>
+        <p>This job generates seasonal indices from sales history for seasonal profile groups, years and locations or seasonal profile groups, years and location groups. For details about this job see <a href="../Allocation-and-Replenishment/Create-seasonal-index-schedules.htm">Creating seasonal index schedules</a> in Allocation &amp; Replenishment. </p>
+        <MadCap:snippetBlock src="../Resources/Snippets/NewSnippet1.flsnp" />
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="174px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="447px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.Forecasting.GenerateSeasonalIndicesScheduledProcess.exe</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Nsb.Forecasting.GenerateSeasonalIndicesScheduledProcess.exe.config</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Error messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Message</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cause</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Solution</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">A Seasonal Indices Process is already running, can't run more than one at a time.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The system can run only one generate seasonal indices job at a time and there is already one running. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Try to run the job later.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Following Exception(s) occurred:</p>
+                                <p class="FieldName">Type of Exception: NsbSystem.TechnicalException</p>
+                                <p class="FieldName">Exception Message: An error occurred during authentication: 'Error validating security data: invalid ApplicationID/CompanyID combination.'.</p>
+                                <p class="FieldName">Exception Source: NsbSystem.Security</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The user name and password used to create the job failed validation.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Through Server Manager, check that the user name and password exist in the security table, that they match those associated with the job and that the user has access to the company specified in the job.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">One or more threads could not successfully finish their task, see error logging for details.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">There are many possible reasons for this error, among them, memory full, database connection lost.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Bring to development attention.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Current year has not been defined in the calendar.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The current year is not defined in the table <span class="CharGUI">calendar_year</span> in the Merchandising database.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">In Enterprise Data in Merchandising, set up the calendar year.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Seasonal Indices for one or more Seasonal Profile Groups are already being generated on this application server.</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">More than one Generate Seasonal Indices job is running either online through the GUI or through the Server Manager. </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Wait for the other job to finish and try again.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

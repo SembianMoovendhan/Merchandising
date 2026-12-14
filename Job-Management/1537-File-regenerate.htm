@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>1537 - EDM &amp; PROD to PLU - File Regenerate Only (Store)<MadCap:concept term="Pipe" /></h1>
+        <p>This segment regenerates the PLU files containing the item and pricing information that is sent to POS by Polling. This segment exports data in the format required by Store (ID 6) POS. To regenerate PLU files for Triversity (ID 1) and PC Register (ID 3) POS, see <a href="1536-EDM-PROD-to-PLU.htm">Segment 1536</a>.</p>
+        <p>This segment processes only regenerate requests. Use it only if a regenerate is needed for a specific location and the customer wants to generate only the files for that location without affecting other locations.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Modifiable with Pipeline Admin.</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Enforce Style Code Limit </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Indicates whether PLU will validate style code lengths &gt; 10 when the Item and Style PLU files are generated.</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Set to 1 (True) to have PLU reject style code lengths &gt; 10 and not send them to POS. <br />Set to 0 (False) to have style code lengths &gt; 10 added to the PLU files and sent to POS.</p>
+                                <p>Applicable only to the Store register type and if location has been flagged for either OIM, ES or Tax by Size. Requires Store POS version that has been upgraded to support style code lengths &gt; 10.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Mutually Exclusive Segments</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">To ensure data integrity, prevents segment 1537 from running if any of the listed segments is already running. Note that segments listed must be separated by commas.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1006, 1007, 1038, 1536</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">POS<br />AllowErrors</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Whether records after an error are processed in POS instead of POS rejecting the entire PLU file.</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Sets AllowErrors (in the [runtime] section of the header of the data connect file generated by PLU) to FALSE or TRUE.</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Recommendation is to leave at 0 (False). Should only be set to 1 (True) after discussion with the POS implementation team and the customer. <span class="CharGUI">0 </span>(False); <span class="CharGUI">1</span> (True).</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Send Concatenated Item Description </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Set to 0 (False) to send the item description based on the style's PLU description as defined in Style Maintenance. Set to 1 (True) to send the item description based on a concatenation of the style code + style color short description + size code. Applicable only to the Store register type and if the location has been flagged for Enterprise Selling.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Send formatted phone number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p>If set to <span class="CharGUI">0</span>, the phone and fax numbers will be downloaded unformatted. For example, 5144260822.</p>
+                                <p>If set to <span class="CharGUI">1</span>, the phone and fax numbers will be sent exactly as entered by the user. For example, (514) 426-0822</p>
+                                <p>This parameter applies to the phone and fax numbers included in the store, vendor and facility PLU files.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Before you run this segment, set segment 1007 parameter <span class="CharGUI">DisableFileRegenerate</span> to <span class="CharGUI">1</span>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>See scheduling requirements for segment 1007.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PLU parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>See segment 1007.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>See segment 1007.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>See segment 1007.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

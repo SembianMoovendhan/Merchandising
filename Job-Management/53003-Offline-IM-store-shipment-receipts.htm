@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>53003 - Offline IM to IM, Store Shipment Receipts<MadCap:concept term="Pipe" /></h1>
+        <p>This segment finds a Store Shipment in IM and receives it using the receipt information coming from Offline IM Sales Audit.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">ReportSysErrsToPub</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Report System Errors To Sales Audit</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p>1: report system errors to Sales Audit.</p>
+                                <p>0: report system errors in Pipeline.</p>
+                                <p>We recommend that system errors be reported to Sales Audit to ensure that Sales Audit does not accept (freeze) a store/register/date while there are any outstanding errors for the store/register/date. This is  important as it is not possible to modify transactions for a store/register/date in Sales Audit after they are accepted.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Before the segment runs, Store Shipment Receipts must have been sent to Sales Audit from POS.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If the segment parameter ‘ReportSysErrsToPub’ is set to 1, errors are sent to if_error table in Offline IM (Sales Audit). Errors will not be found in the Pipeline error queue.</p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Column1-Header1" colspan="3">Document actions sent from Offline IM to IM</th>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Entity</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Action</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Store Shipment Receipts (140)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Insert (I)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p>The segment uses the data in the Offline IM Store Shipment Receipt tables in Sales Audit to find and receive a Store Shipment document in IM. </p>
+                                <p>When receiving a Store Shipment if receive date is not provided by Offline IM, Pipeline uses the system date as the default value. </p>When sending a Store Shipment Receipt to IM, if the Store Shipment is already of status Received, then if the store_ship_dupl_doc_action parameter is set to reject, the new receipt will be rejected; if the parameter is set to replace, the received units on the Store Shipment will be replaced by the units provided in the new receipt; and if the parameter is set to increment, the received units on the Store Shipment will be incremented by the units provided in the new receipt. <p>When a Transfer Receipt is sent to IM containing a SKU or SKU/carton that doesn’t exist in the Transfer document, the Transfer Receipt will be rejected if transfer_force_substit_flag parameter is set to false and the force flag on that detail line is set to false; the line will be added to the Transfer with 0 Sent Units if the transfer_force_substit_flag is set to true. </p><p>If weight has been provided by Offline IM, Pipeline increments or replaces the existing weight in the IM Store Shipment with the weight provided by Offline IM, based on the value of store_ship_dupl_doc_action parameter in IM. </p></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>No troubleshooting information is available for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

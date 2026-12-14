@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Creating categories<MadCap:concept term="PBI" /></h1>
+        <p>You create categories to provide default values for some types of price changes.</p>
+        <ol>
+            <li>On the <b>Main</b> menu select <b>Table Maintenance</b> &gt; <b>Categories</b>.</li>
+            <li>In the <b>Code</b> field enter the code you want to apply to this category.</li>
+            <li>In the <b>Description</b> field enter a description for the category.</li>
+            <li>From the <b>Type</b> list choose the type of category to create.</li>
+            <li>In the <b>Resulting Price Status</b> field click the down arrow and choose the price status you want for this category.</li>
+            <li>Select or clear the <b>Allow Price Status Override</b> and <b>Override Price Exceptions</b> check boxes. </li>
+            <li>Select <b>Active</b> if you want to be able to apply the category to a price change. Only Active categories can be attached to price changes.</li>
+            <li>Click <b>Save</b> and wait for the <span class="italics" style="font-weight: bold;">Save was successful message</span> before continuing.</li>
+        </ol>
+        <p>
+            <img src="Images/PricingCategories.png" style="width: 475.5187px;height: 217.5994px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000092px;margin-bottom: 1.000076px;mc-thumbnail: inherit;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="115px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="437px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required, user-defined code to identifiy the price change category. Maximum 20 alphanumeric characters.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Brief description for the price change category. Max. 60 alphanumeric characters.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Required. Resulting price change type for the change. </p>
+                        <p>Markdown: MD, price decrease</p>
+                        <p>Markup:&#160;MU, price increase</p>
+                        <p>Markdown Cancellation:&#160;MDC, price increase</p>
+                        <p>Markup Cancellation: MUC, price decrease.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Resulting Price Status</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Resulting price status for styles on the price change document. Price status is used to track sales and inventory statistics for analysis purposes and helps you analyze styles by price status. </p>
+                        <p>Examples of price statuses are regular, markdown, promotional and clearance. You define them in <a href="../EDM-Tables/Price-status.htm">Price Status</a> in Enterprise Data Management.</p>
+                        <p>A style can only have one price status at any level at a time. You can define price statuses at the style, style/color, SKU, style/location, or SKU/location level.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Allow Price Status Override</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether the Resulting Price Status of a price change document based on this category can be changed when creating a price change instruction (style, style/color, SKU, style/location, style/color/location or SKU/location). If  selected the price status can be overridden for each pricing instruction line entered.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Override Price Exceptions</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Whether any lower level (that is, higher priority) price exceptions (style/color, SKU, style/location, style/color/location, or SKU/location) can be ended to bring the prices of these  styles back to the higher pricing level prices if this price change becomes effective. </p>
+                        <p>For example, a style's price is changed from $10.00 to $5.00 at the chain level. Store number 12 has an exception and is selling the style at $8.00. Should the $5.00 price override the $8.00 price? </p>
+                        <p>If Override Price Exceptions is selected, the price change  overrides previously set price exceptions when the price change document becomes effective. This is true if: </p>
+                        <ul style="list-style-type: square;">
+                            <li>the new price ($5.00) is lower than the exception price ($8.00) for an MD or MUC type price change</li>
+                            <li>the new price is higher than the exception price for an MDC or MU type price change.</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Active</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Select this to make a price change category able to be used for price changes. Default: selected.</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

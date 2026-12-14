@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="A&amp;R displays the grade’s ideal need by SKU (SQ) and the result after any rounding or insufficient stock calculations are applied (DQ)." />
+    </head>
+    <body>
+        <h1>Setting SKU/grade quantity parameters<MadCap:concept term="A&amp;R" /></h1>
+        <p><MadCap:variable name="AR.A&amp;R short" /> displays the grade’s ideal need by SKU (SQ) and the result after any rounding or insufficient stock calculations are applied (DQ).</p>
+        <ol>
+            <li>1. In A&amp;R click <b>Table</b> &gt; <b>Scales</b>.</li>
+            <li>Set these parameters to control how to calculate SKU/grade quantities.</li>
+        </ol>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="150px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="402px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Field</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Description</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Allow size substitution</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Because A&amp;R aims to maintain ideal size ratios in the stores, the total quantities distributed by SKU might not match the total quantities available to distribute by SKU. You can choose to balance back to the available quantity and to reduce the quantity for each overallocated grade/SKU by substituting for each a SKU with quantity available to distribute to maintain the location’s original instruction quantity. This is applicable only if available quantities are defined by SKU.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Remove units from over-allocated size starting with the lowest or highest SQ</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Because A&amp;R aims to maintain ideal size ratios in the stores, the total resulting quantities distributed by SKU may not match the total quantities available to distribute by SKU. As a result a SKU can be overallocated. If there is not enough available inventory to cover the ideal need, A&amp;R needs to reduce the distributed quantity for any individual SKU/grade that has been over allocated. </p>
+                        <p class="TableText">If size substitution is not applied, as a result of the reduction process, the location’s original instruction quantity is not achieved. If size substitution is applied for each SKU where A&amp;R needs to reduce the distributed quantity, it substitutes this reduction for each location with a SKU that has a quantity available to distribute, maintaining the location’s original instruction quantity.</p>
+                        <p class="TableText">A&amp;R balances back to available by determining the achieved % need for each grade of the over allocated SKU. You can subtract units from the location starting with the lowest SQ or highest SQ.</p>
+                        <p class="TableText">This is  applicable only if available quantities are defined by SKU.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Add size unit for short-shipped locations when size substitution is applied</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Controls whether units are added to the location with the lowest or highest SQ when size substitution is applied.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                        <p class="FieldName">Scale</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p class="TableText">Choose how to break quantities down to SKU.<br /></p><b>Proportion Available</b>: Applicable if allocating against known quantities. A&amp;R determines a color/size scale based on the proportion of units available for the entire distribution. As a result, all grade or style/color/grade quantities will be broken down to SKU based on the same scale.<p class="TableText"><b>Predefined chain level size scale</b>: Determines the lowest level chain size scale for each style/color. A&amp;R first checks color/size, then style, then merchandise group. If merchandise group is the lowest level defined, it must be linked to the same size category that the style/color is assigned to. If there is no chain level size scale defined at any level for the style color, A&amp;R breaks the sizes equally. If the distribution document includes a style/color belonging to a comparable set, the lowest level scale for the primary style/color is always applied.</p><p class="TableText"><b>Manually entered</b>: You can manually enter a size scale for the purpose of the current distribution. In this case, every location receives the same size breakdown. You specify ratio or percent before you enter the scale value. You  enter a scale ratio per size for each style/color defined in the line items. Default is pre-defined scales.</p></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

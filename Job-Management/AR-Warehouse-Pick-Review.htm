@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>AR.Warehouse Pick Review<MadCap:concept term="Pipe" /></h1>
+        <p>This job generates pick slips for the warehouse, based on SKU/location inventory that does not meet ideal inventory requirements. For how to schedule and set the job parameters see <a href="../Allocation-and-Replenishment/Create-warehouse-pick-schedules.htm">Creating warehouse pick schedules</a> in Allocation &amp; Replenishment.</p>
+        <MadCap:snippetBlock src="../Resources/Snippets/NewSnippet1.flsnp" />
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="396px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.AllocationReplenishment.Review.PickReviewProcess.exe</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Nsb.AllocationReplenishment.Review.PickReviewProcess.exe.config</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Error messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>These errors are specific to the Pick Review job. For a list of other errors, see <MadCap:xref href="Troubleshoot-scheduled-jobs.htm">Troubleshooting Scheduled Jobs</MadCap:xref>.</p>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Message</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cause</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Solution</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">“A Pick Review Process is already running, can't run more than one Pick Review at the same time.”</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The system can run one warehouse pick review job at a time and there is already one running. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Try to run the job later.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">“Nothing due, ending Pick Review process...”</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Pick review job does not match the server date/time and/or server name where the job is running. OR The criteria for some business rules have not been satisfied. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Check that the values of <span class="CharGUI">Next Run Date</span> and <span class="CharGUI">Application Server Name </span>in <span class="CharGUI">A&amp;R/Schedules/Size Scale</span> are correct. </p>
+                                <p>Verify the business rule criteria: The style must be replenishable, and <span class="CharGUI">ResultingPOPredistribType</span><span class="CharGUI"></span>must be = 1 (Bulk)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">"Could not find Parameter"</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The Warehouse Pick Review parameter for this style ID/location ID/warehouse ID can't be found.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Requires development attention.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">“Error saving document”</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Error results from one of the conditions described in <span class="_Override" style="font-style: italic;">Troubleshooting Scheduled Jobs</span> on <MadCap:xref href="Troubleshoot-scheduled-jobs.htm">Troubleshooting Scheduled Jobs</MadCap:xref> or the violation of a business rule. </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">If the information in <span class="_Override" style="font-style: italic;">Troubleshooting Scheduled Jobs</span> or the trace file is insufficient to help resolve the problem, bring to the attention of development.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

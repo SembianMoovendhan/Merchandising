@@ -1,0 +1,183 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>About job configuration files<MadCap:concept term="Pipe" /></h1>
+        <p>The jobs have a configuration file <i>.config</i> that is stored in the same folder as the jobs, typically Aptos\Services\<span class="_Override" style="font-style: italic;">version</span>). To modify a configuration file, use a text editor such as NotePad. </p>
+        <p><span class="note">Important</span>: If you make changes to a configuration file, modify only the value of an entry, never the key or the name.</p>
+        <h2>Part of a configuration file</h2>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>appSettings</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This section of the configuration file contains the application information required by a job. The <span class="CharGUI">EnableErrorLogging</span> key is found in this section; All other keys should <span class="_Override" style="font-weight: bold;">not</span> be modified unless directed to do so in the detailed job description, included later in this section.</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 555px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="136px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="419px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">EnableErrorLogging</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p>Whether to log catastrophic errors to the Windows Event Viewer. Values:</p>
+                                <p>True: Errors are logged.</p>
+                                <p>False: Errors are not logged.</p>
+                                <p>Filename: The fully-qualified filename where the error will be written. Will also log to the Windows Event Viewer.</p>
+                                <p>Default: True</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>system.diagnostics</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This section of the configuration file contains the <span class="CharGUI">SharedTraceListener</span> key which specifies the location and name of the trace file. Also in this section are the trace switches which may be enabled for troubleshooting purposes; Note that available switches vary by job. In cases where the switches are specific to a job, the information is included in the job details. Note that enabling switches may impact system performance.</p>
+                <p>To enable a switch, set is value to <span class="CharGUI">1</span> and then save the file.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="435px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Column1-Header1" colspan="2">Commonly used switches</th>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Switch</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Purpose of Switch </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ARErrors</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When enabled, errors encountered are written to the trace file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ARMessages</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>If this switch is enabled, a detailed entry is added to the trace file for frequent checkpoints in the application.</p>
+                                <p>Can help determine the approximate location of the error within a method, which will generally be indicated by the last message entry. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ARMethods</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>If this switch is enabled, an entry is added to the trace output file each time an internal method begins and ends.</p>
+                                <p>Can help pinpoint the method that caused the error, which will be the last method that started.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ARPerformance</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>If this switch is enabled, an entry is added for points in the application where the system expects a process to take a significant amount of time to run.</p>
+                                <p>If the system tends to hang at a certain point, enabling this switch may provide more details as to what process is failing.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Errors</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>If this switch is enabled, errors encountered are written to the trace file.</p>
+                                <p>Can help determine the approximate location of the error within a method, which will generally be indicated by the last message entry.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Export</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>If this switch is enabled, entries will be added to the trace file throughout the export process.</p>
+                                <p>Useful in determining where an error occurs while exporting</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ImportBp</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>If this switch is enabled, when the system is processing the XML blueprint file, detailed entries are added at every step.</p>
+                                <p>Useful if the blueprint file is either improperly formatted or incomplete.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ImportLoad</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>If this switch is enabled, entries will be added to the trace file throughout the import process.</p>
+                                <p>Useful in determining where an error occurs while importing orders.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">OrderMessages</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>If this switch is enabled, a detailed entry is added to the trace file for frequent checkpoints in the application.</p>
+                                <p>Can help determine the approximate location of the error within a method, which will be indicated by the last message entry.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">OrderMethods</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>If this switch is enabled, an entry is added to the trace output file each time an internal method begins and ends.</p>
+                                <p>Can help pinpoint the method that caused the error, which will be the last method that started.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">OrderPerformance</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p>If this switch is enabled, an entry is added for points in the application where the system expects a process to take a significant amount of time to run.</p>
+                                <p>If the system tends to hang at a certain point, enabling this switch may provide more details as to what process is failing.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Sample configuration file</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <div class="code">&lt;?xml version="1.0" encoding="utf-8"?&gt;</div>
+                    <div class="code">&lt;configuration&gt;</div>
+                    <div class="code" style="text-indent: 0.5in;">	&lt;appSettings&gt;</div>
+                    <div class="code" style="text-indent: 1in;">		&lt;add key="ApplicationName" value="Purchasing Order Export"/&gt;</div>
+                    <div class="code" style="text-indent: 1in;">		&lt;add key="EnableErrorLogging" value="true"/&gt;</div>
+                    <div class="code" style="text-indent: 1in;">		&lt;add key="BOConfigFile" value="MyObjectFactory.config"/&gt;</div>
+                    <div class="code" style="text-indent: 1in;">		&lt;add key="FoundationConfigFile" value="foundation.config"/&gt;</div>
+                    <div class="code" style="text-indent: 1in;">		&lt;add key="DefaultAuthentication" value="WindowsUser"/&gt;</div>
+                    <div class="code" style="text-indent: 1in;">		&lt;add key="IncludeStackInTrace" value="true"/&gt;</div>
+                    <div class="code" style="text-indent: 1in;">		&lt;add key="DebugMode" value="false"/&gt;</div>
+                    <div class="code" style="text-indent: 1in;">		&lt;add key="ExportFolder" value="E:\Epicor\Merchandising\POExport\"&gt;</div>
+                    <div class="code" style="text-indent: 1in;">&lt;/add&gt;<br /></div>
+                    <div class="code" style="text-indent: 0.5in;">	&lt;/appSettings&gt;</div>
+                    <div class="code" style="text-indent: 0.5in;">	&lt;system.diagnostics&gt;</div>
+                    <div class="code" style="text-indent: 1in;">		&lt;trace autoflush="true" indentsize="3"&gt;</div>
+                    <div class="code" style="text-indent: 1in;">			&lt;listeners&gt;</div>
+                    <div class="code" style="text-indent: 1.5in;">            &lt;add name="SharedTraceListener" </div>
+                    <div class="code" style="text-indent: 2in;">	type="NsbSystem.Diagnostics.SharedTraceListener,..." initializeData=</div>
+                    <div class="code" style="text-indent: 2in;">	"E:\Epicor\Merchandising\Server\Logs\Purchasing.OrderExport.log"/&gt;</div>
+                    <div class="code" style="text-indent: 1in;">         &lt;/listeners&gt;</div>
+                    <div class="code" style="text-indent: 1in;">      &lt;/trace&gt;</div>
+                    <div class="code" style="text-indent: 1in;">		&lt;switches&gt;</div>
+                    <div class="code" style="text-indent: 1.5in;">			&lt;add name="Base" value="0"/&gt; </div>
+                    <div class="code" style="text-indent: 1.5in;">			&lt;add name="Error" value="0"/&gt; </div>
+                    <div class="code" style="text-indent: 1.5in;">			&lt;add name="Db" value="0"/&gt; </div>
+                    <div class="code" style="text-indent: 1.5in;">			&lt;add name="WebBase" value="0"/&gt; </div>
+                    <div class="code" style="text-indent: 1.5in;">			&lt;add name="OrderMethods" value="0"/&gt;</div>
+                    <div class="code" style="text-indent: 1.5in;">			&lt;add name="OrderMessages" value="0"/&gt;</div>
+                    <div class="code" style="text-indent: 1.5in;">			&lt;add name="OrderPerformance" value="0"/&gt;</div>
+                    <div class="code" style="text-indent: 1.5in;">			&lt;add name="Export" value="0"/&gt;</div>
+                    <div class="code" style="text-indent: 1in;">		&lt;/switches&gt;</div>
+                    <div class="code" style="text-indent: 0.5in;">	&lt;/system.diagnostics&gt;</div>
+                    <div class="code">&lt;/configuration&gt;</div>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

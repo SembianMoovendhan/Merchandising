@@ -1,0 +1,2087 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Triversity PLU file layouts<MadCap:concept term="PLU" /></h1>
+        <h2>File formats</h2>
+        <p>All fields are separated by a comma and each record is terminated with a carriage return/line feed.</p>
+        <p>If the Update Type is set to 99 in any transaction type files, this deletes the corresponding file at the POS and builds a new file. Update Type 2, Insert and Modify respectively, can be used interchangeably. With Type ”, if the record does not exist  it is added to the database.</p>
+        <p>The PLU field from the XREFTXN.ASC is the key that makes the link between this file, PLUTXN.ASC (PLU field) file and the PROMOTXN.ASC file (PLU field).</p>
+        <p>The Department field from PLUTXN.ASC makes the link between this file and DEPTTXN.ASC file (Department/Class field).</p>
+        <p>The Activation Date field from PLUTXN.ASC file is used only with these fields: Update Type, PLU, Retail Price and Retail Price Status to add a permanent price that is effective from the date in the field.</p>
+        <p>Only fields with Yes will are modified by PLU for Insert, Modify and Delete.</p>
+        <p>Only fields with Yes(*) in PLUTXN.ASC action Modify are mandatory when an update is sent to the register.</p>
+        <p>When Update Type is 99, all other fields in a record will be empty, for example, XREFTXN.ASC 99.</p>
+        <h2>PLU cross reference</h2>
+        <p>FILE: Xreftxn.asc </p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">* : required field, $ : future field</p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 886px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="240px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="192px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field Name</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Type</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Values</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Insert/Modify</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Delete</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Field from Merchandising</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Update Type *</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>2: modify</p>
+                        <p>3: delete</p>
+                        <p>99: delete file</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PLU *</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">18 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">number referenced back to PLU</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Style code or Style_color_ID, depending on  PLU Key parameter</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Cross Reference PLU *</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">18 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">number for item, used at POS</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">UPC</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Capture PLU Only</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows"> whether to print PLU information</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">N/Y or 0/1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                </tr>
+            </tbody>
+        </table>
+        <h2>PLU File Update Records</h2>
+        <p>File: Plutxn.asc</p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 889px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="240px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="195px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field Name</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Type</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Values</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Insert</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Modify</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Delete</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Field from Merchandising</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1. Update Type *</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>2: modify</p>
+                        <p>3: delete</p>
+                        <p>99 delete PLU file &amp; rebuild from transactions</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes(*)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2. PLU *</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">18 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Style code or style/color reference, depending on PLU key parameter</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes(*)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Style code or style/color reference, depending on PLU key parameter</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">3. Old PLU</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">18 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">When changing PLU number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">4. Department</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">5. PLU Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">40 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Style PLU description</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">6. Retail Price</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9999.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Location’s selling retail, see <MadCap:xref href="PLU-Thin-Store-POS.htm">PLU and Thin Store POS</MadCap:xref> for information</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">7. Mix Match ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Up to 250 IDs</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Style or style/color’s mix match rule 1</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">8. Tax Table 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking whether or not GST  is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">9. Tax Table 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking whether or not PST/state is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10. Link Item</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">11. Discountable</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0 Default Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking whether or not Allow discounts is enabled</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">12. Commission ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Future</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">13. Vendor ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Vendor_id from Merchandising database that PLU is for</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">14. User field 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, value from user-defined flag 1</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">15. Prompt ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Up to 250 IDs</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, value from Prompt ID field</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">16. Family Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">17. Frequent Buyer Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, value form Tax Group Code field</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">18. Use Department</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0  (See below)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">19. Scale Item</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">20. Returnable</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0 Default YES</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Allow Returns is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">21. Coupon Item</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">22. Tax Table 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking (whether or not the Threshold 1 option if selected)</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">23. Tax Table 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not  Threshold 2 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">24. Itemizer 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">25. Itemizer Tax 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">26. Itemizer Tax 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">27. Itemizer Tax 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">28. Itemizer Tax 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">29. Activation Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">8 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">yy/mm/dd</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Effective date of permanent price change for item</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">30. Tare Weight</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">31. Has Cross Ref. PLU</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">32. Has Quantity Price</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">33. Has Level Price</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">34. Mix/Match 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Style or Style/Color’s Mix Match Rule 2</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">35. Mix/Match 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Style or Style/Color’s Mix Match Rule 3</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">36. Mix/Match 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Style or Style/Color’s Mix Match Rule 4</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">37. Itemizer 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">38. Itemizer 2 Tax 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">39. Itemizer 2 Tax 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">40. Itemizer 2 Tax 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">41. Itemizer 2 Tax 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">42. Itemizer 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">43. Itemizer 3 Tax 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">44. Itemizer 3 Tax 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">45. Itemizer 3 Tax 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">46. Itemizer 3 Tax 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">47. Itemizer 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">48. Itemizer 4 Tax 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">49. Itemizer 4 Tax 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">50. Itemizer 4 Tax 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">51. Itemizer 4 Tax 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Validate is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">52. Verify Price when sold</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">53. Quantity Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">54. Limited Quantity</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, quantity from Limited quantity field</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">55. Item Size</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9.999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">56. Employee Disc. Allowed</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Allow Employee Discounts is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">57. Suggested Retail (SRP)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9999.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Style’s Compare at retail, see <MadCap:xref href="PLU-Thin-Store-POS.htm">PLU and Thin Store POS</MadCap:xref> for information</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">58. User field 2 $</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, value from User-Defined 2 field</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">59. User field 3 $</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, value from User-Defined 3 field</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">60. User field 4 $</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, value from User-Defined 4 field</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">61. User field 5 $</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">62. User field 6 $</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">63. Generate Coupon ID#</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, value from Generate Coupon ID field</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">64. Auto Disc. ID#</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">65. Filler $</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">66. Filler $</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">67. Filler $</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">68. Quantity Required</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, value from Quantity Required field</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">69. Selling Quantity</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">70. Allow on Layaways</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, value from User-Defined 2 field</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">71. Match MFG Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">72. Tax Table 5</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Table 5 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">73. Tax Table 6</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Table 6 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">74. Tax Table 7</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Table 7 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">75. Tax Table 8</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Table 8 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">76. Tax Table 9</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Table 9 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">77. Tax Table 10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Table 10 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">78. Tax Table 11</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Table 11 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">79. Tax Table 12</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Table 12 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">80. Tax Table 13</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Table 13 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">81. Tax Table 14</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Table 14 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">82. Tax Table 15</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Table 15 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">83. Tax Table 16</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Table 16 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">84. Cost</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9999.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">85. Competitive Price 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9999.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">86. Competitive Price 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9999.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">87. Alternate Vendor 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">88. Alternate Vendor 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">89. Price Label Format ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">90. Shelf Label Format ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">91. Inventory Group ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">18 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">92. Supplemental Length</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1-20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">93. Loyalty Program ID 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1-20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">94. Loyalty Program ID 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1-20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">95. Loyalty Program ID 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1-20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">96. Loyalty Program ID 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">1-20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                </tr>
+            </tbody>
+        </table>
+        <h2>Department File – update records</h2>
+        <p>File: Depttxn.asc</p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 888px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="240px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="146px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field Name</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Type</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Values</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Insert</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Modify</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Delete</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Field from Merchandising</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1. Update Type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>2: modify</p>
+                        <p>3: delete </p>
+                        <p>99 - delete existing dept file before applying new txns</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Add, modify: 2</p>
+                        <p>Regenerate: 9</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2. Department/Class</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">POS Dept Group code</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">3. Department Group</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">4. Description *</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">POS Dept Description</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">5. Deposit</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">6. Allow Quantity</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0 </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile Linking, whether or not Quantity Key Allowed  is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">7.Force Preset</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">8. Positive Department</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">9. Tax Table 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not GST is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10. Tax Table 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not PST/state is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">11. Quantity Required</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Quantity required is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">12. Allow Decimal Quantity</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">13. Future</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">14. Future</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">15. Cost Prompt Required</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">(C)ode or (D)ollar</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">16. Quantity Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">5 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">17. Preset Department Amt.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">18. Allow Returns</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Allow Returns  is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">19. Allow Discounts</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not  allow Discounts is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">20. Deposit Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">12 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">A space will be put in this field</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">21. Tax Table 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Threshold 1 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">22. Tax Table 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Threshold 2 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">23. Scale Item</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">24. Future</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">25. Future</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">3 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">26. Future</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">27. Allow Zero Price</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Allow Zero Price is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">28.Authority Level</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">29. Maximum Unit Price</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">30. Print Slip</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">31. Slip Advance</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">32. Slip Lines</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">33. Validate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Validate is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">34. Tare Weight</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">35. Menu Number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">36. Profile ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Up to 250 IDs</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">37. Mix/Match Number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Up to 250 IDs</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">38. Min/Max 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Up to 250 IDs</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">39. Mix/Match 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Up to 250 IDs</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">40. Mix/Match 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Up to 250 IDs</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">41. Itemizer 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">42. Itemizer 1 Tax 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">43. Itemizer 1 Tax 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">44. Itemizer 1 Tax 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">45. Itemizer 1 Tax 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">46. Itemizer 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">47. Itemizer 2 Tax 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">48. Itemizer 2 Tax 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">49. Itemizer 2 Tax 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">50. Itemizer 2 Tax 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">51. Itemizer 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">52. Itemizer 3 Tax 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">53. Itemizer 3 Tax 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">54. Itemizer 3, Tax 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">55. Itemizer 3 Tax 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">56. Itemizer 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">57. Itemizer 4 Tax 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">58. Itemizer 4 Tax 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">59. Itemizer 4 Tax 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">60. Itemizer 4 Tax 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">61. Allow Employee Disc.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Allow Employee Discount is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">62. Generate Coupon</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">63. Auto Discount ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Up to 250</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">64. Future</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">65. Minimum Price</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">66. PLU Required</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">67. Allow in Layaway</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Allow Layaways is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">68. Print Regular Price</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Print Retail Price is selected </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">69. Print Suggested Retail</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Print Suggested Retail Price is selected. See <MadCap:xref href="PLU-Thin-Store-POS.htm">PLU and Thin Store POS</MadCap:xref> for information.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">70. Tax Table 5</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">71. Tax Table 6</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Table 6 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">72. Tax Table 7</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Table 7 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">73. Tax Table 8</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Table 8 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">74. Tax Table 9</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Table 9 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">75. Tax Table 10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Table 10 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">76. Tax Table 11</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Table 11 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">77. Tax Tabld 12</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking (whether or not the Table 12 option is selected)</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">78. Tax Table 13</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Table 13 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">79. Tax Table 14</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Table 14 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">80. Tax Tble 15</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking, whether or not Table 15 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">81. Tax Table 16</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking, whether or not Table 16 is selected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">82. Remote Printer Number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Remote printer # (0-99)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">83. Remote Print Control</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Y/1 if print entire transaction</p>
+                        <p>N/0 if print item only</p>
+                        <p>Default N</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">84. Employee Disc</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Percentage discount rate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">85. Loyalty Program ID 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1-20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">86. Loyalty Program ID 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1-20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">87. Loyalty Program ID 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1-20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">88. Loyalty Program ID 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">1-20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                </tr>
+            </tbody>
+        </table>
+        <h2>Promotions - update records</h2>
+        <p>File: Promotxn.asc</p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 886px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="192px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="192px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field Name</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Type</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Values</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Insert/Modify</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Delete</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Field from Merchandising</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1. Update Type *</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>2: modify</p>
+                        <p>3: delete</p>
+                        <p>99: delete profile file and rebuild from transactions</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Add or modify: 2</p>
+                        <p>cancel: 3</p>
+                        <p>regenerate: 99</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2. Start Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">8 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">yy/mm/dd</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">date to start  promotion</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Price change effective date</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">3. Stop Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">8 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">yy/mm/dd</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">date to end promotion</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Price change end date</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">4. Start Time</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">5 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">hh:mm</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">time to start promotion</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">5. Stop Time</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">5 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">hh:mm</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">time to end promotion</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">6. PLU</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">18 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">product to be affected by the promotion.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Style code or style/color reference, depending on PLU key parameter</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">7. Filler</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">18 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">8. User field 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">user value for promotion</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">9. User field 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10. DEPT</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows"> department for promotion</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">11. Filler</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">12. Group</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">group for promotion</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">13. VENDOR</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">vendor for promotion</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">14. From PRICE POINT</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">lowest price, if  promotion is from group of items in the same price group</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">15. To PRICE POINT</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">lowest highest price, if  promotion is from group of items in the same price group</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">16. Percent Off</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">whether markdown is by percentage</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">17. Markdown</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Future</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">18. New Price</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9999.99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">whether  markdown is by new price</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">New price</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">19. Promotion Number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Price change document number</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">20. Category</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">group to be used in  promotion</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">21. Accumulate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">whether item can qualify for more than one promotion</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">22. Exception</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">select if a promotion for an exception item is created</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">23. Exception Number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows"> number for  exception item</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">24. Filler</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">25. Filler</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9999</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">26. Filler</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">27. Filler</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">28. Filler</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Y/N or 1/0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                </tr>
+            </tbody>
+        </table>
+        <p> </p>
+    </body>
+</html>

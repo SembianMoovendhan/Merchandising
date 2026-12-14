@@ -1,0 +1,879 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="These examples show situations that can trigger a suggested quantity. In these examples, a suggested quantity is calculated when the presentation stock or min/max profiles are defined." />
+    </head>
+    <body>
+        <h1>Suggested quantities<MadCap:concept term="A&amp;R" /></h1>
+        <p>These examples show situations that can trigger a suggested quantity. In these examples, a suggested quantity is calculated when the presentation stock or min/max profiles are defined. SKU status is set to <span class="italics">Undefined min/max profiles</span> only when both presentation stock and min/max profiles are not defined. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Example 1</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p>If Order Point = Min and Include Presentation Stock with Order Point = No. </p>
+                    <p><MadCap:variable name="AR.Merchandising" /> verifies if the SKU/Location’s effective inventory is <span class="_Override" style="font-weight: bold;">below (or equal to) the Min or Presentation Stock (whichever profile is greater)</span>. If it is, then the suggested quantity is calculated using the greater of maximum or presentation stock as the order-up-to quantity. If the capacity is less than or equal to the effective inventory, the suggested quantity is not calculated. If the capacity profile is Null then capacity is not used to determine suggested quantity.</p>
+                    <p>Let X = max or presentation (whichever is greater)</p>
+                    <p>Let Y = X or capacity (whichever is less)</p>
+                    <p>Let SQ = Y – effective inventory</p>
+                    <p>If SQ &lt; 0 then let SQ = 0</p>
+                    <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                        <col width="66px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="50px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="46px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="88px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="79px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="104px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                    <p class="TableHeading">Eff. Inv.</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Min</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Max</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Pres. Stock</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Capacity</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Need Required</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Calculation</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                    <p class="TableHeading">SQ</p>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="TableText">5</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">15</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">No</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">None</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">0</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                    <p class="TableText">3</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">15</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">10 - 3</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p class="TableText">7</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="TableText">3</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">2</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">15</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">10 - 3</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">7</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                    <p class="TableText">3</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">5</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">8</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">6 - 3</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p class="TableText">3</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="TableText">3</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">7</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">2</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">None - capacity constraint</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">0</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                    <p class="TableText">3</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">7</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">null</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">No</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">7-3</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Example 2</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p>If Order Point = Min and Include Presentation Stock with Order Point = Yes. <br /><MadCap:variable name="AR.A&amp;R short" /> verifies if the SKU/Location’s effective inventory is <span class="_Override" style="font-weight: bold;">below (or equal to) the sum of Min + Presentation Stock</span>. If it is, <MadCap:variable name="AR.A&amp;R short" /> calculates the suggested quantity using the sum of the maximum and presentation stock as the order-up-to quantity. If the capacity is less than or equal to the effective inventory, the suggested quantity is not calculated. If the capacity profile is Null, capacity is not used to determine suggested quantity.</p>
+                    <p>Let X = max + presentation </p>
+                    <p>Let Y = X or capacity (whichever is less)</p>
+                    <p>Let SQ = Y – effective inventory</p>
+                    <p>If SQ &lt; 0 then let SQ = 0</p>
+                    <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                        <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="94px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="76px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="84px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="42px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                    <p class="TableHeading">Eff. Inv.</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Min</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Max</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Pres. Stock</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Capacity</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Need Required</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Calculation</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                    <p class="TableHeading">SQ</p>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="TableText">13</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">20</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">No</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">None</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">0</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                    <p class="TableText">9</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">20</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">(10+6) – 9</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p class="TableText">7</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="TableText">9</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">8</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">20</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">(8+10)-9</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">9</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">15</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">15-6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p class="TableText">9</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">0</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">No</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">None</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">0</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">Null</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">(10+6)-6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Example 3</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p>If Order Point = Max and Include Presentation Stock with Order Point = No. <br /><MadCap:variable name="AR.Merchandising" /> verifies if the SKU/Location’s effective inventory is below the Max or presentation stock (whichever is greater). If it is, the  suggested quantity is calculated using the maximum or presentation stock (whichever is the greater) as the order-up-to quantity. If the capacity is less than or equal to the effective inventory,  the suggested quantity is not  calculated. If the capacity profile is Null, capacity is not used to determine suggested quantity.</p>
+                    <p>Let X = max or presentation (whichever is greater)</p>
+                    <p>Let Y = X or capacity (whichever is less)</p>
+                    <p>Let SQ = Y – effective inventory</p>
+                    <p>If SQ &lt; 0 then let SQ = 0</p>
+                    <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                        <col width="60px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="84px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="84px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                    <p class="TableHeading">Eff. Inv.</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Min</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Max</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Pres. Stock</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Capacity</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Need Required</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Calculation</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                    <p class="TableHeading">SQ</p>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="TableText">15</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">12</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">15</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">No</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">None</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">0</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                    <p class="TableText">11</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">11</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">12</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">20</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">12 –11</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p class="TableText">1</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">20</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">10 - 6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">8</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">12</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">20</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">12 – 10 </p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p class="TableText">2</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">8</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">8 - 6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">2</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">0</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">No</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">None - capacity constraint</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p class="TableText">0</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                    <p class="TableText">Null</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                    <p class="TableText">10 – 6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Example 4</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p>If Order Point = Max and Include Presentation Stock with Order Point = Yes.</p>
+                    <p><MadCap:variable name="AR.Merchandising" /> verifies if the SKU/Location’s effective inventory is <span class="_Override" style="font-weight: bold;">below the additive of the (Max + Presentation Stock)</span>. If it is,  the suggested quantity is calculated using the additive of the maximum and presentation stock as the order-up-to quantity. If the capacity is less than or equal to the effective inventory, the suggested quantity is not calculated. If the capacity profile is Null, capacity is not used to determine suggested quantity.</p>
+                    <p>Let X = max + presentation </p>
+                    <p>Let Y = X or capacity (whichever is less)</p>
+                    <p>Let SQ = Y – effective inventory</p>
+                    <p>If SQ &lt; 0 then let SQ = 0</p>
+                    <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                        <col width="62px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="94px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="76px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="77px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="51px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                    <p class="TableHeading">Eff. Inv.</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Min</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Max</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Pres. Stock</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Capacity</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Need Required</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">Calculation</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                    <p class="TableHeading">SQ</p>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="TableText">17</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">25</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">No</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">None</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">0</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">20</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">(10+6) - 6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">8</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">20</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">(8+10) - 6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">12</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">12</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                    <p class="TableText">12 - 6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">0</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">No</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">None</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">0</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">4</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">Null</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">Yes</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">(10+6) –6</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                    <p class="TableText">10</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

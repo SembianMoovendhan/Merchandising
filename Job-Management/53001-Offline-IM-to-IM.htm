@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>53001 - Offline IM to IM<MadCap:concept term="Pipe" /></h1>
+        <p>This segment sends RTVs and Inbound Transfers from Offline IM Sales Audit to IM.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 188px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 245px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Modifiable with Pipeline Admin.</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ReportSysErrsToPub</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Report System Errors to Sales Audit</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>1: report system errors to Sales Audit.</p>
+                                <p>0: report system errors in Pipeline.</p>
+                                <p>We recommend that system errors are reported to Sales Audit to ensure that Sales Audit does not accept (freeze) a store/register/date while there are any outstanding errors for the store/register/date. This is very important as it will not be possible to modify the transactions for a store/register/date in Sales Audit once they have been accepted.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ReqdTransactionReasonCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">ReqdTransactionReasonCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">TR</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">RTVPrintedStatus</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">RTV Printed Status</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p>1: create RTVs  with a print status of Printed.</p>
+                                <p>0: create RTVs with a print status of Not printed.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Before the segment runs, RTVs and Inbound Transfers must have been sent to Sales Audit from POS.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">These pipeline components must be installed:</p>
+                <ul>
+                    <li MadCap:conditions="JobManagement.Internal">STSPLOIMToIM.dll</li>
+                </ul>
+                <p>If the segment parameter ‘ReportSysErrsToPub’ is set to 1, errors are sent to if_error table in Offline IM (Sales Audit). Errors will not be found in the Pipeline error queue.</p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Column1-Header1" colspan="3">Document actions sent from Offline IM to IM</th>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Entity</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Action</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">RTV (60)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Insert (I)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>The segment uses the data in the Offline IM RTV tables in Sales Audit to create and return an RTV document in IM. When creating an RTV: </p>
+                                <ul>
+                                    <li>If the terms code is not provided, the segment uses the terms of the PO referenced by the RTV. If no PO is provided, the segment uses the terms of the vendor of the RTV.</li>
+                                    <li>If an IMRD No. is provided (i.e., the RTV is initiated by host), the segment uses the transaction reason of the IMRD document as the transaction reason of the RTV.</li>
+                                    <li>If an IMRD No. isn’t provided (i.e., the RTV is initiated by POS), and if no transaction reason has been provided for the RTV, the segment uses the default reason “EXTRV” (POS Initiated RTV Reason). </li>
+                                    <li>If a detail line has no Unit Cost, the default cost of the SKU will be applied (the SKU default cost is retrieved by a IB function that checks the value of the IM parameter ‘cost default’). </li>
+                                    <li>If a detail line has no From Stock Status Code, it defaults to “001” (available inventory). </li>
+                                    <li>If no detail line with Units Sent &gt; 0 has been found, the Offline IM RTV will be ignored (i.e., it won’t be posted to IM). </li>
+                                    <li>If the same SKU, carton and From Stock Status has been provided in more than 1 detail line in an RTV, they are summarized into 1 line (the average cost is calculated and applied as the unit cost). </li>
+                                    <li>The RTV is Returned and Posted To IMAT.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Inbound Transfer (130)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Insert (I)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>The segment uses the data in the Offline IM Inbound Transfer tables in Sales Audit to find and receive a Transfer document in IM. When receiving a Transfer, a parameter transfer_dupl_doc_action is added in the IM parameters. When sending a Transfer Receipt to IM, if the Transfer is already of status Received, then if the parameter is set to reject, the new receipt will be rejected; if the parameter is set to replace, the received units on the Transfer will be replaced by the units provided in the new receipt; and if the parameter is set to increment, the received units on the Transfer will be incremented by the units provided in the new receipt. </p>
+                                <p>The parameter transfer_force_substit_flag has been added to the IM parameters. When a Transfer Receipt is sent to IM containing a SKU or SKU/carton that doesn’t exist in the Transfer document, the Transfer Receipt will be rejected if the transfer_force_substit_flag is set to false and the force flag on that detail line is set to false; the line will be added to the transfer with 0 Sent Units if transfer_force_substit_flag is set to true.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">User Defined Adjustment (160)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Insert (I)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Publishes user-defined adjustment documents from Sales Audit to Inventory Management when a user-defined adjustment is inserted into the Offline IM UDA tables in Sales Audit.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>No troubleshooting information is available for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

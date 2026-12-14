@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Purchasing.PO Import<MadCap:concept term="Pipe" /></h1>
+        <p>This job imports purchase orders from an XML file. For detailed information on PO Import file layouts, see <a href="../Data-Load-Reference/Import-POs.htm">Importing POs</a> in the Data Load Reference.</p>
+        <p>When you cancel or delete, only the documents indicated in the XML file are canceled/deleted. Those documents are checked against the business rules and they are canceled or deleteed. This is similar to canceling or deleting a document POM.</p>
+        <p>The PO Cancellation and PO Deletion scheduled jobs are different. They check the entire database and generate a list of candidates that should be canceled/deleted based on the system parameters; the process then cancels/deletes the purchase orders one by one.</p>
+        <p>For troubleshooting information see <a href="Troubleshoot-scheduled-jobs.htm">troubleshooting scheduled jobs</a>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="178px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="397px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.Purchasing.OrderImport.exe</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Nsb.Purchasing.OrderImport.exe.config</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Configuration file keys</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="148px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="404px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ImportFolder</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Fully qualified path to the folder containing the import file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">ImportBluePrint</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Fully qualified path to the folder and file containing the blueprint mappings of the import file.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>After the import job runs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>If there are no errors, the input file is moved to the Completed folder, for example, D:\Aptos\Merchandising\POImport\Completed. </li>
+                    <li>If there are errors, the file is moved to the Error folder, for example, D:\Aptos\Merchandising\POImport\Error, and errors are reported in Services Admin in the job's Execution History window.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Error messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cause</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Solution</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Could not find a part of the path "C:\MyImportFolder\"</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The import folder specified in the .config file doesn't exist.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Ensure that the configuration file contains a valid import folder name.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">No import data file can be found in “C:\MyImportFolder\”</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The import folder doesn't contain any valid XML PO documents.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Ensure that valid XML PO documents are located in the specified import folder.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Could not find file "C\POMImportBlueprint.xml"</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">The blueprint file can't be found.</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Ensure the blueprint file exists in the folder specified in the .config file.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting failed imports</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If an import fails, after you correct the error you can edit the original files and run the process again.</p>
+                <p>Multiple POs can exist in one XML file. If one PO fails, the Importer logs the errors, and proceeds with the rest of the POs in the file. To facilitate the recognition process for files with multiple POs, add an <i>ID</i> attribute to the PO node for each PO in the file, and assign a unique ID to each PO. If the importer finds an ID tag and a PO fails, you can easily identify which PO failed, and make any necessary adjustments. You can, for example, use the PO Number as the ID field for each PO.</p>
+                <p>As POs are processed, if at least one PO succeeds, a <i>Completed</i> folder is created below the folder containing the XML document and the entire XML file is added to this folder. If at least one PO fails, an <i>Error</i> folder is created below the folder containing the XML document and the entire XML file is added to this folder. Correct and reprocess the files in the Error folder. After you make any corrections, save the corrected file to the original folder using the same file name that was used for the original process. The path for this folder is defined in the .config file. For example, <br /><i>&lt;add key="ImportFolder" value="C:\POM\POMImport"/&gt;</i>. In this case, the error folder is: C:\POM\POMImport\Error, and the completed folder is: C:\POM\POMImport\Completed.</p>
+                <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">
+                    <p><span class="note">Important</span>
+                    </p>
+                    <p>Make sure that all POs are still included in the corrected file, even the ones that completed, because the Import process flags each PO in the file, and attaches a sequence number to each PO. For example, if there are five POs in the file, and the fourth one fails but the rest succeed, when the file is reprocessed, the Importer will look for the fourth PO in the file, and reprocess it. The XML file name must also remain the same to ensure that only the failed POs are reprocessed.</p>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

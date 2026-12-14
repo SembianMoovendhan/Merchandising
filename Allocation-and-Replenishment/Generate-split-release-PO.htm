@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="You can generate a split release for a Release PO whose total store need is less than the maximum available to order." />
+    </head>
+    <body>
+        <h1>Generating split release POs<MadCap:concept term="A&amp;R" /></h1>
+        <p>You can generate a split release for a Release PO whose total store need is less than the maximum available to order and that has <a href="Updating-order-quantities-from-total-distributed.htm" style="font-style: italic;">Update order quantity based on total distributed</a> selected if the Release PO is not in Open status and the PO source is Bulk, Crossdock or Dropship PO. </p>
+        <p>If you choose this option, <MadCap:variable name="AR.A&amp;R short" /> automatically creates another Release PO for the balance of units not immediately needed, that is, reserve quantities on the distribution, and adds the new Release PO to the To Do Worklist.</p>
+        <p>Each Release PO (original or new split release PO) can again be split, if there are quantities in reserve on the distribution. This means that you can create multiple split release POs from the original PO. </p>
+        <h3>You can create a split release PO if</h3>
+        <ul style="list-style-type: circle;">
+            <li style="margin-bottom: 1pt;">distribution source is a Bulk, Crossdock or Dropship PO</li>
+            <li style="margin-top: 1pt;margin-bottom: 1pt;">PO type is Release</li>
+            <li style="margin-top: 1pt;margin-bottom: 1pt;">PO status is not Open or Cancelled</li>
+            <li style="margin-top: 1pt;">you select <i><a href="Updating-order-quantities-from-total-distributed.htm">Update order quantities from total distributed</a></i> on the distribution header.</li>
+        </ul>
+        <h3>To create a split release PO</h3>
+        <ol>
+            <li>On the Distribution Worklist, open the distribution document whose quantities you want to release. </li>
+            <li>Select <b>Table</b> &gt; <b>Actions</b> &gt; <b>Release Quantities to POM and Create Split Release PO</b>.</li>
+        </ol>
+        <h3>Examples of splitting POs</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Splitting an original PO</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You create preliminary Release PO # 1 for 500 units. A&amp;R determines store need to be 400 units so you create a split release PO for remaining units.</p>
+                <ul>
+                    <li style="margin-bottom: 1pt;">Release PO #1 is adjusted to 400 units</li>
+                    <li style="margin-top: 1pt;">Split release PO #2 is created for 100 units.</li>
+                </ul>
+                <p>You then navigate to the distribution for PO#1 that is still preliminary and rework it so that the store need is now 350. This leaves 50 units in reserve for PO #1. </p>
+                <p>If you select <i>Create split release PO</i> again, you create another split release PO from the PO #1.</p>
+                <ul>
+                    <li style="margin-bottom: 1pt;">Release PO #1 is re-adjusted to 350 units</li>
+                    <li style="margin-bottom: 1pt;">Split release PO #2 still exists for 100 units</li>
+                    <li>Split release PO #3 is created for 50 units.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Splitting a new release PO</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You create preliminary Release PO #1 for 500 units. A&amp;R determines store need to be 400 units so you create a split release PO for the remaining units.</p>
+                <ul>
+                    <li style="margin-bottom: 1pt;">Release PO #1 is adjusted to 400 units</li>
+                    <li>Split release PO #2 is created for 100 units.</li>
+                </ul>
+                <p>You then create a distribution for PO #2. A&amp;R determines the store need to be 50 units leaving 50 units in reserve for PO #2.</p>
+                <p>If you select <i>Create split release PO</i> again, then you create a split release PO from PO #2.</p>
+                <ul>
+                    <li style="margin-bottom: 1pt;">Release PO #1 is for 400 units</li>
+                    <li style="margin-bottom: 1pt;">Split release PO #2 is updated to 50 units</li>
+                    <li>Split release PO #3 is created for 50 units.</li>
+                </ul>
+                <p>A split release PO is generated with a new PO number and this information is set for the PO:</p>
+                <ul>
+                    <li>Create date to current system date</li>
+                    <li>Order date to current system date</li>
+                    <li>Expected receipt date to the Order date plus the number of days defined in the PO parameter Default Expected receipt date days.</li>
+                    <li>Cancel date to the same cancel date as the blanket PO</li>
+                    <li>Status to Preliminary</li>
+                    <li>Source to Allocation &amp; Replenishment</li>
+                    <li>Approval status to None</li>
+                    <li>Printed status to None</li>
+                    <li>PO document header flag for Split release PO to selected. </li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If a split release PO is created, and a PO line is for a pseudo style, the total cost and total retail on the new split release PO is set to 0. You manually enter the total cost and retail. The total cost and retail on the original PO  remains as is and you manually edit them based on the new unit amount.</p>
+    </body>
+</html>

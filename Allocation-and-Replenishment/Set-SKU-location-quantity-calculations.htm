@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Set SKU/location quantity calculations including whether to consider effective inventory by size or allow size substitution." />
+    </head>
+    <body>
+        <h1>Setting SKU/location quantity calculations<MadCap:concept term="A&amp;R" /></h1>
+        <ul>
+            <li>Select <b>Table</b> &gt; <b>Scales</b>.</li>
+        </ul>
+        <p>
+            <img src="Images/Scales.png" style="width: 471.0394px;height: 282.2391px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 0.9993591px;mc-thumbnail: inherit;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="130px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="422px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Field</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Description</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName"><a name="Consider_effective_inventory_by_size"></a>Consider effective inventory by size</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Whether to consider a location’s current effective inventory by size when breaking down a distribution to SKU/location level. If used, the resulting distribution tends to maintain the size scale breakdown in the store’s resulting effective inventory. For example, you want to distribute to Max, which is defined as 50, so original SQ is 50. However, effective inventory is 20. Therefore, resulting SQ is 30 when effective inventory is taken into account. </p>
+                        <p class="TableText">The value of this parameter is set in <b>EDM</b> &gt; <b>Parameters</b> &gt; <b>Allocation and Replenishment</b> &gt; <b>General</b> &gt; <b><a href="../EDM-Parameters/General-AR-parameters.htm">Consider effective inventory by size</a></b> but you can override it for this document.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Allow size substitution</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">A&amp;R tries to maintain ideal size ratios in the stores, so the total resulting quantities distributed by SKU may not match the total quantities available to distribute by SKU, and as a result a SKU can be over-allocated. A&amp;R balances each SKU back to what is available to distribute. If there is not enough available inventory to cover all the locations' ideal needs, A&amp;R reduces the distributed quantity for any individual SKU that is over allocated.</p>
+                        <p class="TableText">If size substitution is not applied, as a result of the reduction process the location’s original instruction quantity may not be achieved. However if size substitution is applied, for each individual SKU/location where A&amp;R reduces the distributed quantity, it substitutes a SKU that has a quantity still available to distribute, thus maintaining the location’s original instruction quantity.</p>
+                        <p class="TableText">Applicable only if available quantities are defined by SKU.</p>
+                        <p class="TableText">Set in <b>EDM</b> &gt; <b>Parameters</b> &gt; <b>Allocation and Replenishment</b> &gt; <b>General</b> &gt; <a href="../EDM-Parameters/General-AR-parameters.htm" style="font-weight: bold;">Allow size substitution</a>, but you can override it for this document.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Remove units from over-allocated size starting with the lowest or highest SQ</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">A&amp;R tries to maintain ideal size ratios in the stores, so the total resulting quantities distributed by SKU may not match the total quantities available to distribute by SKU, and as a result a SKU can be over-allocated. A&amp;R balances each SKU back to what is available to distribute. If there is not enough available inventory to cover all the locations' ideal needs, A&amp;R reduces the distributed quantity for any individual SKU that is over allocated.</p>
+                        <p class="TableText">A&amp;R balances back to available by determining Achieved % Need for each location of the over-allocated SKU. A&amp;R removes units one a time starting with the location with the Highest Achieved % until the SKU is in balance. If there is a tie with the Achieved % Need, which would always be the case if inventory is not being considered, you have the option to subtract the units from the location starting with the lowest SQ or highest SQ.</p>
+                        <p class="TableText">Applicable only if available quantities are defined by SKU.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Add size unit for short-shipped locations when size substitution is applied</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Controls whether units are added back to the location with the lowest or highest SQ if size substitution is applied.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Scale</p>
+                    </td>
+                    <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">How A&amp;R breaks quantities down to SKU. </p>
+                        <p class="TableText"><b>Proportion available</b>: Applicable if you allocate against known quantities. A&amp;R determines a color/size scale based on the proportion of the units available for the entire distribution. As a result, all location or style/color/location quantities are broken down to SKU quantities based on the same scale.</p>
+                        <p class="TableText"><b>Predefined scales</b>: Use pre-defined size scales that are manually maintained or generated from history. A&amp;R applies the lowest level size scale that exists for merchandise/locations being allocated. In this case each location can have its own scale applied.</p>
+                        <p class="TableText"><b>Manually entered</b>: Manually enter a size scale for the purpose of the current distribution. In this case, every location receives the same size breakdown. Specify the scale entry indicator (ratio or percent) before you enter the scale value. You enter a scale ratio per size for each style/color defined in the line items.</p>
+                        <p class="TableText">Defaults to values set in <b>EDM</b> &gt; <b>Parameters</b> &gt; <b>A&amp;R</b> &gt; <b>General</b> &gt; <a href="../EDM-Parameters/General-AR-parameters.htm" style="font-weight: bold;">Size scale type</a>.</p>
+                        <p class="TableText">If the EDM parameter is set to <i>Proportion available</i> and the quantities to distribute are not known by size, defaults to <i>Predefined scales</i> for this document.</p>
+                        <p class="TableText">If the EDM&#160;parameter is set to <i>Proportion available</i> and the quantities to distribute are not known by size, and the distribution method is Store Pack, defaults to <i>Predefined chain scales</i> for this document.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows" />
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

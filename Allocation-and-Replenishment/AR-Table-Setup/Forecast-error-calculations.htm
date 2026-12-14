@@ -1,0 +1,539 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Sales forecasting calculates forecast error to determine the best model to use for forecasting and to calculate safety stock." />
+    </head>
+    <body>
+        <h1>Forecast error<MadCap:concept term="A&amp;R" /></h1>
+        <p>When a forecast model is applied to a forecast (item/location), it results in a forecast error. This error is the number of units the forecast may be off by. Forecast error is determined by comparing past forecasts to actual results over time. Sales forecasting calculates forecast error to determine the best model to use for forecasting and to calculate safety stock.</p>
+        <h3>Calculation of forecast error</h3>
+        <p>Since you can set some models to use seasonality and some to ignore it, forecast error can be inconsistently calculated. For example:</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 634px;mc-table-style: url('../../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="499px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="417px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" style="text-align: center;">
+                        <p class="TableHeading">Scenario</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">Forecast Error Represents</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">A. Week Forecast, accounting for seasonality</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Deseasonalized (annualized) value </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">B. Week Forecast, ignoring seasonality</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Weekly value</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">C. Period Forecast, accounting for seasonality</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Deseasonalized (annualized) value</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                        <p class="FieldName">D. Period Forecast, ignoring seasonality</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p class="TableText">Daily value</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>To make a meaningful comparison, the raw sales are annualized as:<br />Annualized Sales<span class="_Override" style="font-size: 80%;vertical-align: sub;"> </span><span class="_Override" style="font-family: 'Times New Roman';font-variant: small-caps;">a</span> = Deseasonalized sales<br />Annualized Sales<span class="_Override" style="font-size: 80%;vertical-align: sub;"> </span><span class="_Override" style="font-family: 'Times New Roman';font-variant: small-caps;">b</span> = Weekly raw sales * 52<br />Annualized Sales<span class="_Override" style="font-size: 80%;vertical-align: sub;"> </span><span class="_Override" style="font-family: 'Times New Roman';font-variant: small-caps;">c</span> = Deseasonalized sales<br />Annualized Sales<span class="_Override" style="font-size: 80%;vertical-align: sub;"> </span><span class="_Override" style="font-family: 'Times New Roman';font-variant: small-caps;">d</span> = Daily raw sales * 364</p>
+        <p>When A&amp;R calculates forecast error, it performs Y simulations comparing forecast sales for X observations up to the current week or period.</p>
+        <ol>
+            <li>Calculate forecast sales on past observations using the forecast algorithm assigned to the specified model.</li>
+            <li>For each observation, calculate the difference between the annualized forecast and the annualized raw units and square it.<br /><span class="_Override" style="font-style: italic;">B = (C</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;"> </span><span class="_Override" style="font-style: italic;">– A)</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: super;">2</span><span class="_Override" style="font-size: 80%;vertical-align: super;"> </span></li>
+            <li>Total the squared differences for all observations for all iterations and divide by the total number of observations.<br /><MadCap:equation xmlns:dsi="http://www.w3.org/1998/Math/MathML"><math><mstyle mathsize="small"><mrow><mi>D</mi><mspace width=".2em" /><mi>=</mi><mspace width=".2em" /><mi>Σ</mi><mi>B/(X</mi><mspace width=".2em" /><mi>*</mi><mspace width=".2em" /><mi>Y)</mi></mrow></mstyle></math></MadCap:equation></li>
+            <li>Calculate the square root of the result of step 3. </li>
+        </ol>
+        <p style="font-family: 'Franklin Gothic Book';font-weight: normal;font-style: italic;letter-spacing: 0em;color: #000000;text-decoration: none;">
+            <MadCap:equation xmlns:dsi="http://www.w3.org/1998/Math/MathML">
+                <math>
+                    <mstyle mathsize="small">
+                        <mrow>
+                            <mi>E=</mi>
+                            <msqrt>
+                                <mrow>
+                                    <mi>D</mi>
+                                </mrow>
+                            </msqrt>
+                        </mrow>
+                    </mstyle>
+                </math>
+            </MadCap:equation>
+        </p>
+        <p>where:</p>
+        <p><span class="_Override" style="font-style: italic;">X</span> is the number of past observations to forecast as defined by forecast rule parameter</p>
+        <p><span class="_Override" style="font-style: italic;">Y</span> is the number of past forecast simulations to execute as defined by forecast rule parameter</p>
+        <p><span class="_Override" style="font-style: italic;">A</span> is the annualized forecasted sales for the past observation as calculated in step 1.</p>
+        <p><span class="_Override" style="font-style: italic;">C</span> is the annualized raw unit sale for past observation</p>
+        <p>If <span class="CharGUI">Apply seasonality</span> is <span class="CharGUI">No</span> and <span class="CharGUI">Forecast time period</span> is <span class="CharGUI">Week</span>, then C will be <span class="_Override" style="font-style: italic;">raw unit sale * 52</span> (annualized raw unit sale).</p>
+        <p>If <span class="CharGUI">Apply seasonality</span> is <span class="CharGUI">No</span> and <span class="CharGUI">Forecast time period</span> is <span class="CharGUI">Period</span>, then C will be <span class="_Override" style="font-style: italic;">raw unit sale * 364</span> (annualized raw unit sale).</p>
+        <p><span class="_Override" style="font-style: italic;">E</span> is the annualized forecast error.</p>
+        <p>The model that generates the forecast with the lowest forecast error is the best model.</p>
+        <ol MadCap:continue="true">
+            <li>Reseasonalize the forecast error from the best model</li>
+        </ol>
+        <p>Scenario A = Annualized Forecast Error * Seasonal Index</p>
+        <p>Scenario B = Annualized Forecast Error / 52</p>
+        <p>Scenario C = Annualized Forecast Error * Seasonal Index</p>
+        <p>Scenario D = Annualized Forecast Error / 364 * Days-in-Period </p>
+        <h3>Forecast error example</h3>
+        <p>number of iterations = 2 </p>
+        <p>number of observations per iteration = 4 </p>
+        <p>current week = 12 </p>
+        <p>forecast model = SMA using 3wks </p>
+        <p>Calculate forecasted sales on past observations.</p>
+        <p>Perform 2 iterations and calculate an annualized forecast sale for each of the past 4 observations up until the current week or period (12).</p>
+        <p>The first iteration calculates a simulated sales forecast for each of the 4 weeks prior to the current period (weeks 8, 9, 10 and 11) using raw unit sales from weeks 5, 6, and 7.</p>
+        <table style="width: 634px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td colspan="3" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading" style="text-align: center;">Prior period first forecast iteration</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">&#160;</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="3" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Annualized raw sales</p>
+                    </td>
+                    <td colspan="4" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="FieldName">Annualized past forecasted sales</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 5</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 9</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 11</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">8</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>The second iteration calculates a simulated sales forecast for each of 4 weeks prior to the current period minus 1 (weeks 7, 8, 9 and 10) using raw unit sales from weeks 4, 5 and 6. </p>
+        <table style="width: 634px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td colspan="4" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading" style="text-align: center;">Prior period second forecast iteration</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">&#160;</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="3" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Annualized raw sales</p>
+                    </td>
+                    <td colspan="4" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="FieldName">Annualized past forecasted sales</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 5</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 9</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Wk 10</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">7</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Subtract the annualized forecasted sale from the annualized raw unit sale and square the difference.</p>
+        <table style="width: 622px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" style="text-align: center;">
+                        <p class="TableHeading">First iteration</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="CellHeading" style="margin-top: 0pt;margin-bottom: 0pt;font-family: Tahoma;font-weight: bold;font-style: normal;letter-spacing: 0em;color: #000000;text-decoration: none;">&#160;</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">Observation</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableHeading">Week 8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableHeading">Week 9</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableHeading">Week 10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableHeading">Week 11</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                        <p class="TableHeading">Total squared difference for first iteration</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Annualized forecasted sales</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">Annualized raw sales</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">12</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">12</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">15</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Difference</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">Squared difference</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">16</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">16</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">49</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">85</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+        <table style="width: 617px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="115px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td colspan="3" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Second iteration</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                        <p class="TableHeading">Observation</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableHeading">Week 7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableHeading">Week 8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableHeading">Week 9</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableHeading">Week 10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                        <p class="TableHeading">Total squared difference for second iteration</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Annualized forecasted sales</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">Annualized raw sales</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">12</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">12</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">15</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Difference</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">5</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">Squared difference</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">9</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">25</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">66</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">99</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Sum the squared differences from all observations (and iterations) and divide by the total number of observations calculated.</p>
+        <p><span class="_Override" style="font-style: italic;">D = (85 + 99) / 8 = 23</span>
+        </p>
+        <p>Set the forecast error to the square root of D.</p>
+        <p><span class="_Override" style="font-style: italic;">E=  = 4.7</span>
+            <MadCap:equation xmlns:dsi="http://www.w3.org/1998/Math/MathML">
+                <math>
+                    <mstyle mathsize="small">
+                        <mrow>
+                            <msqrt>
+                                <mrow>
+                                    <mi>23</mi>
+                                </mrow>
+                            </msqrt>
+                        </mrow>
+                    </mstyle>
+                </math>
+            </MadCap:equation>
+        </p>
+        <p>The model that generated the forecast with the lowest forecast error is the best model.</p>
+        <p>&#160;</p>
+        <p>&#160;</p>
+        <p>&#160;</p>
+        <p>&#160;</p>
+    </body>
+</html>

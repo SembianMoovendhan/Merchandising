@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>Cancelled POs<MadCap:concept term="Sref" /></h1>
+        <h3>Open POs with no receipts</h3>
+        <p>When a PO whose status is Open but against which there are no receipts is canceled in Merchandising: </p>
+        <ul>
+            <li>manually</li>
+            <li>by <MadCap:variable name="AR.Merchandising" /> using Percent Complete or Days late</li>
+            <li>using PO Import</li>
+        </ul>
+        <p>its status is changed from Open to Canceled. When the cancelation is sent to Sourcing, its status in Sourcing is updated to Canceled.</p>
+        <h3>Open POs with receipts</h3>
+        <p>When a PO whose status is Open and against which there is receipt activity is canceled in Merchandising:</p>
+        <ul>
+            <li>manually</li>
+            <li>by <MadCap:variable name="AR.Merchandising" /> using Percent Complete or Days late</li>
+            <li>using PO Import</li>
+        </ul>
+        <p>its status is changed from Open to Canceled. When the cancellation is sent to Sourcing, its status is Sourcing is updated to Completed.</p>
+        <p>	POs cannot be cancelled in Sourcing.</p>
+        <p>Whether you can send POs that are complete or canceled to Sourcing depends on the version of Sourcing you use. </p>
+        <p>There is also an option that determines how PO receipts are to be handled when interfacing to an invoice matching system that affects when a PO can be canceled. If this option is selected and:</p>
+        <ul>
+            <li>if you use Aptos Invoice Matching, when a PO receipt is Received its receipt matched status is set to Unmatched and automatically sent to IMAT</li>
+            <li>if you don't use Aptos Invoice Matching, when a PO receipt is Received its receipt matched status remains Preliminary because it has not yet been sent to Invoice Matching. When a PO receipt is Released to invoice matching its PO receipt matched status is set to Unmatched. This prevents POs from being canceled if a Received PO receipt is on file with a status of Preliminary because it has not yet been sent to invoice matching.</li>
+        </ul>
+        <p>Therefore, if the option is selected, a PO can be canceled if all PO receipts linked to it have an IMAT status of Unmatched, Partially Matched, Over Matched or Fully Matched.</p>
+        <p>&#160;</p>
+    </body>
+</html>

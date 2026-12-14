@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>16031 - Text File to IM Import Tables - Import ASNs<MadCap:concept term="Pipe" /></h1>
+        <p>This segment loads ASNs from input text files (see Mapping Document for this segment for file layout) and imports them into the Import ASN tables in IM. </p>
+        <p>See <a href="../Data-Load-Reference/Import-ASN.htm">Importing ASNs</a> in the Data Load Reference for the import file layout.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">EDI transaction set 856 must be defined for the vendor in EDM &gt; Vendor &gt; Vendor Maintenance &gt; EDI Transaction Sets.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Specifies the path to the input text file; also specifies the path to the backup, error and reprocess files.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">C:\NSB Interface\Text File to IM Import tables - Import ASNs</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Run this segment before segment 19010 IM Import Tables to IM - ASN Import. Refer to the segment descriptions for details.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment loads ASNs from input text files<MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"> (see <span class="_Override" style="font-style: italic;">Mapping Document</span> for this segment for file layout)</MadCap:conditionalText> found in the location specified by the segment parameter <span class="CharGUI">Path</span> and imports them into the Import ASN tables in IM.</p>
+                <p>The input file must be named STSIMASN.<span class="_Override" style="font-style: italic;">timestamp</span>.GO. Where timestamp is in the format: yyyymmddhhmmss.</p>
+                <p>After this segment runs successfully, segment 19010 moves the ASN data from the import tables into the live EDM &amp; PROD tables to create the ASNs in IM.</p>
+                <p>After the segment runs the input file is renamed to STSIMASN.<span class="_Override" style="font-style: italic;">timestamp</span>.BAK in the directory specified by segment parameter <span class="CharGUI">Path</span>.</p>
+                <p>If any errors are found in the .GO file, a .ERR file and a .REP file (containing records to be reprocessed) are generated.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If no input file is found, the segment fails and the error <i>The task reported failure on execution.</i> is displayed. An error file is generated if the segment encounters errors.</p>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <th class="TableStyle-PatternedRows-HeadD-Regular-Header1" colspan="2">Possible errors</th>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">
+                                <p>Error</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">
+                                <p>Reason</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Invalid record type/action. </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>The only valid record type/action is ‘H’eader/’A’dd and ‘D’etail/’A’dd</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Invalid number of fields found in header record. </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>A header record expects 16 fields.</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Either vendor code or both vendor interchange ID qualifier and vendor interchange ID code must be provided.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Invalid expected receipt date. </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>A date must be provided in MM/DD/YYYY format.</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Weight must be a positive numeric value.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Unit weight code mandatory when weight provided and vice versa.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">No. of containers must be a positive numeric value.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Container type code mandatory when no. of containers provided and vice versa.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Invalid ship date. </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>A date must be provided in MM/DD/YYYY format.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Invalid number of fields found in detail record. </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>A detail record is expecting 20 fields.</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Blanket release no. must be numeric.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Either purchase order no. or both blanket purchase order no. and release no. must be provided.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Either UPC, style code or vendor style code must be provided.	</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                                <p class="FieldName">Units shipped must be a positive numeric value.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

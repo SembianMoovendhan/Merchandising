@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>AR.Size Scale Import<MadCap:concept term="Pipe" /></h1>
+        <p>This job imports size scale information from a external source in a tab or comma-delimited text file. This import supports three types of scales: Merchandise Group, Style or Color/Size. For information about size scales see <a href="../Allocation-and-Replenishment/Size-scales.htm">About size scales</a> in Allocation &amp; Replenishment.</p>
+        <MadCap:snippetBlock src="../Resources/Snippets/NewSnippet1.flsnp" />
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="174px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="412px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.AllocationReplenishment.SizeScaleImportProcess.exe</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Nsb.AllocationReplenishment.SizeScaleImportProcess.exe.config</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Configuration file keys</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="148px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="404px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">ImportFolder</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Fully qualified path to the folder containing the import file.<br />The input file must have an extension of txt (for a tab-delimited file) or csv (for a comma-delimited file).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>After running the import job</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>If there are no errors, the input file is renamed &lt;originalfilename&gt;.&lt;<span class="_Override" style="font-style: italic;">timetamp</span>&gt;.succeeded. For example, if the input file is named SizeScaleImport.txt, it is be renamed to: SizeScaleImport.20120327T124741.succeeded</li>
+                    <li>If there are errors the input file is renamed &lt;originalfilename&gt;.&lt;<span class="_Override" style="font-style: italic;">timestamp</span>&gt;.failed.</li>
+                    <li>An error file that describes the failures is also created, named &lt;originalfilename&gt;.&lt;<span class="_Override" style="font-style: italic;">timestamp</span>&gt;.errordesc. </li>
+                </ul>
+                <p>	The failed file is the complete input file. It contains records that failed as well as those that succeeded. You can choose to correct the bad records in the failed file, rename it with a txt or csv extension and then re-import that same entire file. This re-imports the entire file but logic exists for a row to be overwritten if it already exists. Alternatively, you can choose to create a new input file and only include and re-import the records that failed. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

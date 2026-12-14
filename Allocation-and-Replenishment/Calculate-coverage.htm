@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="Examples of calculating coverage for WOS, store and warehouse." />
+    </head>
+    <body>
+        <h1>Calculating coverage<MadCap:concept term="A&amp;R" /></h1>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Calculate coverage weeks (coverage method = WOS)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Minimum coverage weeks = setting of Minimum weeks of supply parameter at the lowest level in the merchandising hierarchy.</li>
+                    <li>Maximum coverage weeks = setting of Maximum weeks of supply parameter at the lowest level in the merchandising hierarchy.</li>
+                    <li><MadCap:variable name="AR.A&amp;R short" /> retrieves the values of these parameters starting at the style/location level and moving up the hierarchy until a value is found. Min/max profiles are not generated for SKU/locations for which a parameter value is not found.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Calculate coverage weeks - Store (coverage method = lead time)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>(Inhouse review time + vendor lead-time + bulk warehouse time + crossdock warehouse time + location lead-time + location staging time + extra coverage time from vendor + extra coverage time from warehouse + warehouse pick cycle days + vendor order cycle days) ÷ 7 </p>
+                <h4>When generating a min profile</h4>
+                <ul>
+                    <li>If SKU’s PO distribution type is Dropship, include only the lead times for Dropship Min.</li>
+                    <li>If SKU’s PO distribution type is Crossdock,include only the lead times flagged for Crossdock Min.</li>
+                    <li>If SKU’s PO distribution type is Bulk, include only the lead times flagged for Bulk Store Min.</li>
+                </ul>
+                <h4>When generating a max profile</h4>
+                <ul>
+                    <li>If SKU’s PO distribution type is Dropship, include only the lead times for Dropship Max.</li>
+                    <li>If SKU’s PO distribution type is Crossdock, include only the lead times flagged for Crossdock Max.</li>
+                    <li>If SKU’s PO distribution type is Bulk, include only the lead times flagged for Bulk Store Max.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Calculate coverage weeks - Warehouse (coverage method = lead time)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>(Inhouse review time + vendor lead-time + location staging time + extra coverage time from vendor + vendor order cycle days + bulk warehouse time + crossdock warehouse time + location lead-time + extra coverage time from warehouse + warehouse pick cycle days) ÷ 7 </li>
+                    <li>
+                        <h4>where:</h4>
+                    </li>
+                    <li>Inhouse review time, vendor lead time, location staging time, extra coverage time from vendor, and vendor order cycle days are the user defined times for the <span class="_Override" style="font-weight: bold;">warehouse</span> location.</li>
+                    <li>Bulk warehouse time, crossdock warehouse time, location lead time, extra coverage time from warehouse, and warehouse pick cycle days are the user defined times for the <span class="_Override" style="font-weight: bold;">store</span> that is replenished from the warehouse.</li>
+                    <li>If generating a min profile, include only the lead times flagged for Bulk Warehouse Min.</li>
+                    <li>If generating a max profile, include only the lead times flagged for Bulk Warehouse Max.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+        <p>&#160;</p>
+    </body>
+</html>

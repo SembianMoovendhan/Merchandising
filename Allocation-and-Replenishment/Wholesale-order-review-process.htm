@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="Steps in the wholesale order review process." />
+    </head>
+    <body>
+        <h1>Wholesale order review process<MadCap:concept term="A&amp;R" /></h1>
+        <ol>
+            <li>You create wholesale order schedules. </li>
+            <li>For each schedule, you set the pack tolerance parameters used to calculate pack/location quantities. For information  see <a href="System-calculated-pack-location.htm">Setting Pack Tolerance Parameters</a> .</li>
+            <li>After the wholesale review is initiated, <MadCap:variable name="AR.A&amp;R short" /> selects wholesale order review schedules whose next run date is the current system date. It generates an SQ for each SKU that belongs to the merchandise code defined in the schedule:</li>
+            <ul>
+                <li>if the SKU/location is active and eligible</li>
+                <li>
+                    <p>if the SKU is  re-orderable, as defined in style maintenance at the style/color/size level.</p>
+                </li>
+                <li>if the SKU/location’s Suspend Re-Order flag is selected, the current system date does not fall within the effective suspension date range.</li>
+                <li>if there are min/max profiles for the SKU/location.</li>
+                <li>if the SKU's available inventory in the wholesale warehouse is &gt;0.</li>
+            </ul>
+            <li><MadCap:variable name="AR.A&amp;R short" /> calculates how much quantity to ship to each SKU/location using SKU min/max as the distribution method, while adhering to the inventory that the wholesale warehouse has available for the retail business.</li>
+            <li>After the individual SKU Location quantities are calculated, if the SKUs are maintained in active packs whose wholesale available OH &gt; 0, the EDM, A&amp;R Parameter <a href="../EDM-Parameters/AR-pack-allocation.htm#Scheduled_Vendor_Orders">Scheduled Vendor Orders</a> controls if the Wholesale Order process generates wholesale orders for packs</li>
+        </ol>
+        <ul>
+            <li><b>Packs Only</b>: calculates the Pack Location Quantities to fill individual SKU Location quantities using the best available pack. In this case, the SKU can be filled only from the packs, which means that loose units for that specific SKU cannot be ordered.</li>
+            <li><b>Style/Color and Packs</b>: calculates the Pack Location Quantities to fill individual SKU Location quantities using the best available packs. If the packs cannot fill all the units for that SKU, order the remaining need as loose units for the SKU.</li>
+            <li><b>Style/Colors Only</b>: does not calculate the Pack Location Quantities. In this case, the SKU can be ordered only in loose units.</li>
+            <li>If a SKU belongs to a comparable set and not a pack code: <ul><li>The combined effective inventory of the comparable set is compared to the min/max profile of the primary SKU. </li><li>The min/max profile of the primary SKU represents the profile for the comparable set. The min/max profiles of the secondary SKUs are ignored.</li><li>The picking order determines how to distribute the need among the SKUs of the comparable set.</li></ul></li>
+            <li>If a SKU belongs both to an active pack whose wholesale available OH &gt; 0 and a comparable set, pack logic takes precedence over comparable set logic. </li>
+            <li>If the <a href="../EDM-Parameters/AR-pack-allocation.htm#Scheduled_Vendor_Orders">Schedule Vendor Orders</a> parameter is set to <i>Style Color Only</i>, comparable set logic applies because in this case packs cannot be ordered.</li>
+            <li>If the SKU belongs to a pack that is not active or there is no inventory for that pack, comparable set logic applies because in this case you cannot order from an inactive pack or a pack with no wholesale inventory.</li>
+            <li>If the SKU/location combination does not have min/max profiles defined for it, its SKU/location ordered quantities are set to 0. </li>
+            <li>If the SKU was not ordered as a pack, <MadCap:variable name="AR.A&amp;R short" /> rounds the SKU/location quantity to the order multiple, if the SKU has one defined. Because this distribution is being used to generate a PO, the quantities round to the order multiple rather than the distribution multiple.</li>
+            <li>If the sum of the suggested quantity (SQ) across all locations for a SKU exceeds the available for that SKU, <MadCap:variable name="AR.A&amp;R short" /> applies location protection and insufficient stock balancing rules to balance the SKU back to available. </li>
+        </ul>
+        <p>A distribution for each schedule referencing a unique vendor/merch combination is generated. If the same vendor/merchandise combination is defined across multiple schedules, these schedules are merged to create one distribution document. <br />The EDM, A&amp;R Parameter <a href="../EDM-Parameters/General-AR-parameters.htm#Include_SKU/location_with_zero_suggested_quantities">Include SKU/Location with zero suggested quantities</a> controls the distribution lines to include in the document:</p>
+        <ul style="list-style-type: circle;">
+            <li>If selected, adds a distribution line for each style/color or style/pack analyzed for the wholesale vendor. </li>
+            <li>If not selected, does not include a distribution line for each style/color or style/pack analyzed where the SQ across all locations is = 0. <br />If the SQ across all style/colors and style/packs = 0 (which means that the entire distribution is 0), a distribution document isn't created. <br />For a comparable set, only adds the secondary style/color if the SQ across all locations &gt; 0 for that secondary style/color. </li>
+        </ul>
+        <p>For each wholesale vendor reviewed, <MadCap:variable name="AR.A&amp;R short" /> generates one Dropship PO and includes the style/colors or style/packs analyzed for the vendor.</p>
+        <p>&#160;</p>
+    </body>
+</html>

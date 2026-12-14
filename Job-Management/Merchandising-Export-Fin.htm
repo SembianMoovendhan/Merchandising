@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h2>Merchandising.Export Financials to E9<MadCap:concept term="Pipe" /></h2>
+        <p>This job processes the GL export text files created from Stock Ledger by segment 28000 and the Invoice export text files created from Invoice Matching (via segment 7000) and converts them to new XML files that adheres to E9 Financials import formats. Separate XML files for the GL export and Invoice exports are created. Additionally, the user has the option as defined in the EXE config file to further segregate the GL export XML files and the Invoice export XML files by GL company.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Important: The job can not run more than 4 times an hour, 24 hours a day, so can be regularly scheduled to run every 15 minutes or at greater intervals. It CANNOT run more frequently.</p>
+        <MadCap:snippetBlock src="../Resources/Snippets/NewSnippet1.flsnp" />
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="178px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="375px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.Merchandising.Financials.exe</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Nsb.Merchandising.Financials.exe.config</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Configuration file keys</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="175px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="378px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><span class="CharGUI">FilePathIMAT</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The path to the invoice text file created by IMAT.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><span class="CharGUI">FilePathGLFixed</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The path to the GL Posting file created by Stock Ledger.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><span class="CharGUI">FilePathGLComma</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The path to the GL Posting file created by Sales Audit.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><span class="CharGUI">FilePathIMATOutput</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The path to the XML file generated by this job for IMAT.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><span class="CharGUI">FilePathIMATOutputGLn</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The path to the XML file generated by this job per GL company for IMAT. The <span class="_Override" style="font-style: italic;">n</span> specifies the company number. One XML will be created per company in the designated folder. See Notes.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><span class="CharGUI">FilePathGLFixedOutput</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The path to the XML file generated by this job for the GL Posting file from Stock Ledger. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><span class="CharGUI">FilePathGLFixedOutputGLn</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The path to the Stock Ledger files generated by this job per GL company. The <span class="_Override" style="font-style: italic;">n</span> specifies the company number. A path must be created for every company listed in the <span class="CharGUI">GLCompanies</span> key, the path must be unique and it must not be shared with Sales Audit. One XML will be created per company in the designated folder. See Notes.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><span class="CharGUI">FilePathGLCommaOutput</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The path to the XML file generated by this job for the GL Posting file from Sales Audit.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><span class="CharGUI">FilePathGLCommaOutputGLn</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The path to the Sales Audit files generated by this job per GL company. The <span class="_Override" style="font-style: italic;">n</span> specifies the company number. A path must be created for every company listed in the <span class="CharGUI">GLCompanies</span> key, the path must be unique and it must not be shared with Stock Ledger. One XML will be created per company in the designated folder. See Notes.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">GLCompanies</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Lists all the GL company numbers. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><span class="CharGUI">MerchGLAccountLength</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The length of the Merch GL Account number. Defaults to 20, the max length of a Merch account.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><span class="CharGUI">SourceQueue</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The queue where E9 puts vendor information for Merchandising.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows"><span class="CharGUI">DestinationQueue</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">The queue from which Merch picks up vendor information. </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3> Notes</h3>
+        <ul>
+            <li>If E9 does not require that XML files be split by GL company, the GLCompanies key must be included in the config file with an empty string: &amp;lt;add key="GLCompanies" value="" /&amp;gt;</li>
+            <li>If E9 does require that XML files be split by GL company, then the GLCompanies key must list all companies. Then, all the output paths must be defined for the generated XML files. In this example, Merchandising is defined with two GL companies where the GL company numbers are 1 and 2:<p>&lt;add key="GLCompanies" value="1,2"/&gt;</p><p>&lt;add key="FilePathGLFixedOutputGL1" value="C:\temp\GLFixedOutputGL1\" /&gt;</p><p>&lt;add key="FilePathGLFixedOutputGL2" value="C:\temp\GLFixedOutputGL2\" /&gt;</p><p>&lt;add key="FilePathGLCommaOutputGL1" value="C:\temp\GLCommaOutputGL1\" /&gt;</p><p>&lt;add key="FilePathGLCommaOutputGL2" value="C:\temp\GLCommaOutputGL2\" /&gt;</p><p>&lt;add key="FilePathIMATOutputGL1" value="C:\temp\IMATOutputGL1\" /&gt;</p><p>&lt;add key="FilePathIMATOutputGL2" value="C:\temp\IMATOutputGL2\" /&gt;</p></li>
+            <li>For IMAT invoice XML files to be split by GL company, the EDM, Export GL Company Invoice Matching parameter must be selected.</li>
+        </ul>
+        <p>&#160;</p>
+    </body>
+</html>

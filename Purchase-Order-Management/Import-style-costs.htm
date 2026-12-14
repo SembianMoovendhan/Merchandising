@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing style costs<MadCap:concept term="POM" /></h1>
+        <p>You can update your style costs  by importing a file with new information. Costs are updated on the style master and POs the style appears on. This changes the order cost in <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>The Aptos transactional database, a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> for the balance on order of the style. Importing style costs is useful if you have wholesale divisions, because while a style is being manufactured the wholesaler can update any costs that change after the style is imported or created.</p>
+        <h3>Import file structure</h3>
+        <p>Create a tab-delimited .GO file and save it in the server’s <i>Import Cost Updates</i> folder in the Nsb.Purchasing.POCostModsProcess.exe.config file. This table shows how to format each record in the.GO file.</p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="123px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="430px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Format</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Vendor code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">4 numerics. Required if vendor style is provided.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Vendor style</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Up to 40 alphanumerics. Required if style code is not provided</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Style code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if vendor code and vendor style are not provided</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">New cost</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Float (14,2). Required</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Fields for which values are not included must have a null value in the import file. Any errors when the import cost updates job is run are reported in the error log/trace file. A description of the error appears for each style whose PO and style master costs cannot be updated.</p>
+        <p>You can run the import on demand or schedule it through the Foundation job scheduler.</p>
+        <h3>For each style with an imported cost</h3>
+        <ul>
+            <li>The style’s current cost is updated to the new cost, except for pseudo styles.</li>
+            <li>The first cost for the style on POs updates to the new cost. For pseudo styles, the total ordered pseudo cost is updated.</li>
+            <li>Associated PO costs in PO documents are updated, such as net costs and domestic costs.</li>
+            <li>Cost factor estimates are reapplied.</li>
+            <li>The last net PO cost and last net final PO cost in the Style Detail table are updated.</li>
+            <li>The IB on-order cost is updated if there is a balance on-order.</li>
+            <li>The approval status for POs containing styles whose cost has been updated does not change.</li>
+            <li>POs with a status of cancelled are ignored. A style’s current cost is modified but none of the PO costs are modified. If you want to reinstate a PO with a style whose cost was updated by cost importing, either manually update the cost or re-import the cost update for the reinstated style.</li>
+            <li>An entry is made on the Audit Trail Modification Log for each style and each PO where a style’s current cost is updated.</li>
+        </ul>
+        <p>&#160;</p>
+    </body>
+</html>

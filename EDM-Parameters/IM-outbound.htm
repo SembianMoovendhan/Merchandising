@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>IM&#160;outbound parameters<MadCap:concept term="EDM" /></h1>
+        <p>These parameters control the range of numbers, retention periods and cleanup schedule for outbound documents. Outbound documents include returns to vendor (RTVs), transfers, and inventory movement request documents (IMRDs).</p>
+        <p>
+            <img src="Images/IM_OutboundTab.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="127px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="425px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">RTVs</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Mask</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Can be modified. Required. Mask for automatically assigned RTV numbers. Up to 20 alphanumeric characters. Numeric mask character is <span class="CharGUI">9</span> and alphabetic mask character is C. Default: 999999.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Begin range</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Can be modified. Required. First number to be automatically assigned. If modified, must conform to mask. Default: 100000.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">No. of weeks for cleanup</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified. Required. Number of weeks after the RTV has been generated that the transaction will be cleaned up. Numeric. </p>
+                        <p class="TableText">Default: 0.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Last generated</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Last number that was generated. Default: Null when RTV range parameters are first defined.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">End range</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Can be modified. Required. Last number to be automatically assigned. If modified, must conform to mask. Default: 999999.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><a name="Vendor_return_address_type"></a>Vendor return address type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Can be modified. Default address to use for RTVs if there is no RTV return address type defined for the vendor. Can be deleted by modifying the attribute to Null. Must be a valid address type from the address type table. Default: Home.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="RTV_flag_default"></a>RTV flag default</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Optional. Can be modified. Controls whether RTVs are permitted and the location from where merchandise can be returned. This is the default value used when setting up a vendor and specifying the RTV policy of your organization. </p>
+                        <p>Not permitted</p>
+                        <p>From any store</p>
+                        <p>From W/H only.</p>
+                        <p class="TableText">Default: From any store.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><a name="Vendor_acknowledgment"></a>Vendor acknowledgment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Required if RTVs are permitted. Select if the vendor must be notified before an RTV is sent. If selected vendor acknowledgment must be provided before merchandise can be returned. </p>
+                        <p class="TableText">Works with a flag setting in the vendor maintenance table. Default: Selected.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Unit cost type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The default currency (<b>Vendor currency</b> or <b>Home currency</b>) when entering unit costs for RTVs. If set to Vendor currency, amounts are converted to home currency for Infobase automatically.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">IMRDs</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Mask</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Can be modified. Required. Mask for automatically assigned IMRD numbers. Up to 20 alphanumeric characters. Numeric mask character is 9 and alphabetic mask character is C. Default: 999999.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Begin range</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Can be modified. Required. First number to be automatically assigned. If modified, must conform to mask. Default: 100000.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">No. of weeks for cleanup</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified. Required. Number of weeks after an IMRD is been generated that the transaction is cleaned up. Numeric. </p>
+                        <p class="TableText">Default: Null.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Last generated</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Last number that was generated.  Default: Null when IMRD range parameters are first defined.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">End range</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Can be modified. Required. Last number to be automatically assigned. If modified, must conform to mask. Default: 999999.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">Transfers</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Mask</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Can be modified. Required. Mask for automatically assigned transfer numbers. Up to 20 alphanumeric characters. Numeric mask character is 9 and alphabetic mask character is C. Default: 999999.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Begin range</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Can be modified. Required. First number to be automatically assigned. If modified, must conform to mask. Default: 100000.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">No. of weeks for cleanup</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified. Required. Number of weeks after a transfer is been received to clean up a transfer transaction. Numeric. </p>
+                        <p class="TableText">Default: 0.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Last generated</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Last number that was generated. Default: Null when Transfer range parameters are first defined.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">End range</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Can be modified. Required. Last number to be automatically assigned. If modified, must conform to mask. Default: 999999.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">No. of days to complete sent transfers</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Can be modified. Required. Number of days after the transfer ship date to automatically complete the transfer for the receiving location. Numeric. Default: 365.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Default transfer address type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Optional. Can be modified. Default transfer address type to display and print on a transfer document. Choose an address type from the list. This can be overridden at any time. Default: Main.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Default routed through warehouse flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Controls the default setting for the <MadCap:xref href="../Inventory-Management/Creating-outbound-transfers.htm#Routed_through_Warehouse">Routed through Warehouse</MadCap:xref> option when creating a new outbound transfer.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

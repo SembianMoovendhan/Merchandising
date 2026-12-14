@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Requirements for data mapping SKU Refresh files between Enterprise Selling and Merchandising." />
+    </head>
+    <body>
+        <h1>SKU Refresh file<MadCap:concept term="ES" /></h1>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td colspan="4" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Enterprise Selling</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Required</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Retailer_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Company ID</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Sku_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Varchar 24</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">SKU number, must match POS number used for inventory searches</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">SKU ID</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Sku_price</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Char 20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Unit price for SKU</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">ES retrieves this info from POS</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Product_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Char 20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Product ID or style ID for the SKU. If using, map to a product_id in the product table.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Style code linked to SKU ID</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Inv_ver_req_cd</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Varchar 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y or N. If N, this SKU  returns results that the inventory is available at every store. Used for items like gift certificates that have unlimited inventory</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Y</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Barcode</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Varchar 50</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Leave blank</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Blank</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Upc</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Varchar 50</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">UPC Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Latest UPC Code assigned to SKU. Based on the activity date for each UPC</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Pick_desc</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Varchar 80</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">SKU description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Style Short Description + Style Color Description + Size Code Description</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Sku_avail_date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Datetime</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Date when the SKU is available for catalog searches in YYYY-MM-DD HH:MM:SS format. Not used by inventory verification. </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Blank</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Sku_unavail_date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Datetime</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Date when the SKU is unavailable for catalog searches in YYYY-MM-DD HH:MM:SS format. Not used by inventory verification.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Blank</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Search_allowed_cd</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Char 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y or N. If N, the SKU is excluded from catalog searches. Not used by inventory verification.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Y if <a href="ES-locations.htm#Allow">Allow ES customer order</a> for the style the SKU belongs to is enabled, otherwise set to N. If ES is installed and <a href="ES-locations.htm#Allow">Allow ES customer order</a> is not set for a style, meaning that it is null in the database, Merchandising uses the value for its parent hierarchy group. If the parameter is not set for any of the style parents, the parameter is N.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Rec_update_date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Datetime</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Date YYYY-MM-DD HH:MM:SS</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Today's date and time</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Rec_create_date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Datetime</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Date YYYY-MM-DD HH:MM:SS</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Today's date and time</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Rec_update_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Any integer value (0)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">1</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

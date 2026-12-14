@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Pipeline terminology<MadCap:concept term="Pipe" /></h1>
+        <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Source and destination</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>A source is any node that provides data to other nodes. A destination is a node that receives such information. A source publishes data, and a destination retrieves the data that it requires. </p>
+                        <p>A destination can be a source if it publishes data to another destination, and a source can be a destination if it retrieves data from another source. </p>
+                        <p>Each destination creates a set of mapping rules that define the data that it requires from the source and what affect it has in the destination. The source publishes only changes in the data, and is not affected by the destination's data requirements.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Process</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>A process is the movement of a set of data from a source to a destination. Only one process can run on a segment at one time. A new process is created each time Pipeline starts and determines that it has data to post. A process ID is assigned to each process to simplify reporting.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Publish and subscribe</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>A mechanism where each source lists all data that is available and each destination is responsible for picking up the data it requires. </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Entity</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>The data type being acted upon for a transaction.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Action</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>The activity being performed on an entity.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Queue segment</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Pipeline moves data from a source to a destination by carrying information from one application to another, or from one place to another within an  application. The source publishes the information that can be applicable to a destination. Pipeline lets each destination define what data it processes. </p>
+                        <p>A queue segment maps the entities and actions between a source and a destination and processes the queue items identified by those entities and actions. A queue segment is unidirectional, from source to destination. If a destination node must return data to its original source, it does so along a separate segment. The original destination is the source for this segment, and the original source is the destination. Likewise, a single source can be linked to several destinations but each source/destination combination is a different segment. </p>
+                        <p>A queue segment is normally scheduled to run periodically throughout the day to keep data in the different Aptos applications in synch. Segments can be started, stopped, scheduled and checked for errors and statistics.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Queue items</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>A queue is a table in a source database. It contains any information in which a destination could have an interest. The queue table is updated whenever an entity that is to be logged is affected. </p>
+                        <p>A queue item is a row in the queue table. A sequence ID for each queue item defines the order in which the queue items are processed by the destination. Each queue item contains data (Style, PO Line, Color), which in turn defines what can be affected in the destination. </p>
+                        <p>When a queue segment is run, the segment verifies to see if there are any new queue items in the source queue that is mapped for the destination. If there are queue items, the segment sends them to the destination. Each queue item is processed only once. Either it is updated in the destination or, if the transaction fails, posted as an error. Error queues are posted to an error table in the Pipeline repository database. The next time Pipeline is run, the errors will be resubmitted to the destination unless otherwise specified by the administrator.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                        <p class="FieldName">Non-queue segments</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p>Non-queue segmenets are used for batch processing, importing text files and scheduled tasks. Unlike queue segments that process queue items and are normally scheduled to run regularly throughout the day, non-queue segments are often scheduled to run at specific times (for example, overnight, weekly, once per season etc.) or they may not be scheduled at all and may be run manually only when needed (for example, when there are files to import). Non-queue segments can exist outside of Pipeline.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p> </p>
+    </body>
+</html>

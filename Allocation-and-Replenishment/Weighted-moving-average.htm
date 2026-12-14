@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Weighted moving average multiplies a specified number of periods' unit sales by a weighting factor, totals the weighted unit sales for the number of periods and divides the sum by the sum of the weights." />
+    </head>
+    <body>
+        <h1>Weighted moving average<MadCap:concept term="A&amp;R" /></h1>
+        <p>Weighted moving average multiplies a specified number of periods' unit sales by a weighting factor, totals the weighted unit sales for the number of periods and divides the sum by the sum of the weights. The effect of this formula is to give greater weight to some weeks, generally the more recent ones.</p>
+        <p>The higher the weights for the most recent periods and the fewer the number of periods you use, the more reactive this formula is to change.</p>
+        <p>To use this method, you must hold history by period.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If there are fewer prior periods available for use than are specified in the model, <MadCap:variable name="AR.A&amp;R short" /> uses the number of periods available.</p>
+        <p>
+            <img src="Images/11_12.png" />
+        </p>
+        <p>where:</p>
+        <ul>
+            <li><span class="_Override" style="font-style: italic;">WMA </span>is the unit projection using weighted moving average.</li>
+            <li><span class="_Override" style="font-style: italic;">X </span>is the sales units</li>
+            <li><span class="_Override" style="font-style: italic;">Y </span>is the weight</li>
+            <li><span class="_Override" style="font-style: italic;">t </span>is the current period so t-1 is the period prior, t-2 is 2 periods prior, and so on</li>
+            <li><span class="_Override" style="font-style: italic;">n </span>is the number of periods to process.</li>
+        </ul>
+        <h4>Example</h4>
+        <table style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col width="106px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="116px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Sales units 4 weeks ago * weight</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Sales units 3 weeks ago * weight</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Sales units 2 weeks ago * weight</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Sales units last week * weight</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Sum of weighted sales units / total weights</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Forecast</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">10 <span class="_Override" style="font-family: Symbol;font-weight: normal;">´</span> 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">12 <span class="_Override" style="font-family: Symbol;">´</span> 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">14 <span class="_Override" style="font-family: Symbol;">´</span> 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">16 <span class="_Override" style="font-family: Symbol;">´</span> 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">52 <span class="_Override" style="font-family: Symbol;">¸</span> 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">13</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10 <span class="_Override" style="font-family: Symbol;font-weight: normal;">´</span> 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">12 <span class="_Override" style="font-family: Symbol;">´</span> 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">14 <span class="_Override" style="font-family: Symbol;">´</span> 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">16 <span class="_Override" style="font-family: Symbol;">´</span> 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">68 <span class="_Override" style="font-family: Symbol;">¸</span> 5</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">13.6</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">10 <span class="_Override" style="font-family: Symbol;font-weight: normal;">´</span> 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">12 <span class="_Override" style="font-family: Symbol;">´</span> 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">14 <span class="_Override" style="font-family: Symbol;">´</span> 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">16 <span class="_Override" style="font-family: Symbol;">´</span> 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">82 <span class="_Override" style="font-family: Symbol;">¸ </span> 6</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">13.67</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">10 <span class="_Override" style="font-family: Symbol;font-weight: normal;">´</span> 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">12 <span class="_Override" style="font-family: Symbol;">´</span> 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">14 <span class="_Override" style="font-family: Symbol;">´</span> 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">16 <span class="_Override" style="font-family: Symbol;">´</span> 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">140 <span class="_Override" style="font-family: Symbol;">¸ </span>10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">14</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>The value of parameter <i>Exclude OH history prior to 1st sales date</i> affects the number of observations. If it is selected, <MadCap:variable name="AR.A&amp;R short" /> excludes any history created prior to the week or period where the first sales occurred. </p>
+        <p>Example</p>
+        <p>Style ABC is created and is first received in week 7, however it had its first sale in week 9; we are currently in week 11. Style ABC is assigned to model WMA using 4 weeks.</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="94px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="74px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="75px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="77px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="80px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="81px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Week</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">6</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">7</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">8</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">9</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">10</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">OH</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">-</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Yes</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Sales</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">-</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">4</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Weight</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">3</td>
+                </tr>
+            </tbody>
+        </table>
+        <ul>
+            <li>If <span class="CharGUI">Exclude OH history prior to 1st sales date</span> is not selected, <MadCap:variable name="AR.A&amp;R short" /> divides the sum of the weighted sales for the last 4 weeks by the sum of the weights: <span class="_Override" style="font-style: italic;">Forecast = (0*1) + (0*2) + (2*3) + (4*3) </span><span class="_Override" style="font-family: Symbol;font-style: italic;">¸</span><span class="_Override" style="font-style: italic;"> (1+2+3+3) = 2</span></li>
+            <li>If <i>Exclude OH history prior to 1st sales date</i> is selected, <MadCap:variable name="AR.A&amp;R short" /> divides the sum of the weighted sales for the last 2 weeks by the sum of the weights for those 2 weeks. <span class="_Override" style="font-style: italic;">Forecast = (2*3) + (4*3) </span><span class="_Override" style="font-family: Symbol;font-style: italic;">¸</span><span class="_Override" style="font-style: italic;"> (3+3) = 3</span></li>
+        </ul>
+    </body>
+</html>

@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>Regenerating PLU files<MadCap:concept term="PLU" /></h1>
+        <p>You can regenerate PLU files in the event of a POS system failure or a change in process such as changing register types. PLU files are also regenerated at start-up time.</p>
+        <p>A regenerate request can be made manually, see or triggered automatically by some actions. The data and files included, and the triggers vary on whether the regenerate is for a location, a Thin POS Server, or a location linked to a Thin POS Server. </p>
+        <p>For segment 1007, if a regenerate exists, regardless on how it is triggered, any changes since the last PLU download are ignored by PLU, because the regenerate will include the same information.</p>
+        <h3>Regenerate locations</h3>
+        <p>For segment 1006, this regenerate includes all changes since the last time the segment was run, as well a full set of PLU files for the locations.</p>
+        <p>For segment 1007, this regenerate includes all data required by the location, and not just the changes since last PLU download. It also generates the full set of PLU files for the location. Files cannot be regenerated separately.</p>
+        <h3>Merchandising actions that trigger a regenerate for locations</h3>
+        <ul>
+            <li>requesting a regenerate
+            </li>
+            <li>generate PLU is enabled for a location</li>
+            <li>Offline Inventory Management is enabled for a location</li>
+            <li>a location's register type was changed from one register type to another. For example, a location was running PC Register and upgraded to Store.</li>
+            <li>a location's language is changed</li>
+            <li>Allow Customers Order is enabled. <span class="note">Note</span>: if the Offline Inventory Management is enabled for a location, a regenerate is not run because that store's PLU files are already downloaded at the SKU level</li>
+            <li>a location's ownership attribute set is modified</li>
+            <li>a location's PLU profile attribute set is modified</li>
+        </ul>
+        <h3>Merchandising actions that trigger a regenerate for Thin POS Servers</h3>
+        <p>This request generates a full set of PLU files for the Thin POS Server. </p>
+        <ul>
+            <li>requesting a regenerate
+            </li>
+            <li>a new Thin POS Server is created with least one location linked to it</li>
+            <li>the PLU shared attribute linked to the Thin POS Server is modified </li>
+            <li>the PLU profile location attribute linked to the Thin POS Server is modified</li>
+            <li>the <i>Enterprise Selling</i> parameter for the Thin POS Server is modified</li>
+            <li>the PLU parameter for <i>Override PLU key to SKU</i> is modified</li>
+        </ul>
+        <h3>Merchandising actions that trigger a regenerate for locations linked to Thin POS Servers</h3>
+        <p>This regenerate request generates only the Department, STORE ITEM and PROMO files, because these are the only PLU files that contain store data. This allows the data, for example, price exceptions, specific to locations to be regenerated without regenerating all the data managed by a Thin POS Server.</p>
+        <ul>
+            <li>requesting a regenerate
+            </li>
+            <li>the Location parameter for <i>Generate Thin PLU</i> is modified</li>
+            <li>the location for Thin PLU is changed from one Thin POS Server to another</li>
+        </ul>
+        <h3>To request a regenerate</h3>
+        <ol>
+            <li>In <b>Enterprise Data Management</b> on the <b>Navigation Bar</b> select <b>General</b> &gt;&#160;<b>PLU</b>&#160;&gt; <b>Regenerate PLU&#160;Files</b>.<br /><img src="Images/RegeneratePLUFile.png" style="width: 362.0563px;height: 65.27904px;margin-left: 18px;margin-top: 1.00008px;margin-right: 112.2509px;margin-bottom: 1.00008px;mc-thumbnail: hover;" /></li>
+            <li>Click in the first empty <b>Merchandise Group Code</b> field and click <b>Lookup</b>to display merchandise groups.</li>
+            <li>Select the merchandise group you want to regenerate PLU files for. If you choose the enterprise level, a complete set of PLU files will be generated, overwriting the files for the location. If you select another level, PLU files will be updated with the information for the styles for the merchandise groups you select.</li>
+            <li>Select the Regenerate Type, either Location or Thin POS Server.</li>
+            <li>Click in the <b>Location Code</b> field and click <b>Lookup</b> to display location codes.</li>
+            <li>Select the location you want to generate PLU files for and click <b>OK</b>.</li>
+        </ol>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">After PLU files are generated during the scheduled Pipeline processes, the entries are deleted from this table.</p>
+    </body>
+</html>

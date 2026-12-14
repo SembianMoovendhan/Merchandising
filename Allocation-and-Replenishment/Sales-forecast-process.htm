@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Sales forecasting applies statistical models against historical sales data, predicts future sales, predicts forecast error, and predicts safety stock." />
+    </head>
+    <body>
+        <h1>Sales forecast process<MadCap:concept term="A&amp;R" /></h1>
+        <p>Sales forecasting</p>
+        <ul>
+            <li>applies statistical models against historical sales data</li>
+            <li>predicts future sales</li>
+            <li>predicts forecast error</li>
+            <li>predicts safety stock.</li>
+        </ul>
+        <h3>How forecasts are generated</h3>
+        <ol>
+            <li>Forecasts are generated for eligible item/locations that belong to each forecast schedule whose next run date is the current system date if the <a href="../EDM-Parameters/AR-forecasting.htm#Trigger_Forecast">Trigger Forecast</a> parameter is not selected.</li>
+            <li>Forecasts are generated for eligible item/locations whose first sales date + x days is earlier than or the same as the current date if the <a href="../EDM-Parameters/AR-forecasting.htm#Trigger_Forecast">Trigger Forecast</a> parameter  is selected. <MadCap:variable name="AR.A&amp;R short" /> reviews item/locations only <i>x</i> days after the first sales date, based on the parameter setting. The item/location's first sales date + 'x' days must be less or equal to current date. For example,</li>
+        </ol>
+        <table class="TableStyle-PatternedRowsBold" style="width: 475px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="110px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="195px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="91px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="79px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Sales date</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">+ 'x' days parameter (‘5’)</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Current Date</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Generate forecast?</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">April 15</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">April 20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">April 24</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Yes</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">April 19</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">April 24</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">April 24</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Yes</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">April 20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">April 25</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">April 24</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">No</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                        <p class="FieldName">April 24</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">April 29</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">April 24</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p class="TableText">No</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <ol MadCap:continue="true">
+            <li><MadCap:variable name="AR.A&amp;R short" /> uses the <i>ib_activity_date</i> table in MA, which records the date that any style/color first sold.</li>
+        </ol>
+        <p style="margin-left: 0.75in;text-indent: -24px;">If a style/color sales transaction is loaded prior to going live, the first day of the earliest week/year that a sales transaction exists for is used.</p>
+        <p style="margin-left: 0.75in;text-indent: -24px;">If the forecast level is style, the earliest sales date of the first color that sold for the style is used. </p>
+        <p style="margin-left: 0.75in;text-indent: -24px;">If the forecast level is style/color, the earliest sales date of the style/color is used.</p>
+        <p style="margin-left: 0.75in;text-indent: -24px;">If the forecast level is SKU, the earliest sales date of the style/color that the SKU belongs to is used. This means that all SKUs of a style/color are forecast. </p>
+        <p style="margin-left: 0.75in;text-indent: -24px;">If the style/color or SKU is part of a comparable set and defined as primary, the first sales date is the earliest sales date recorded for any of the colors in the comparable set.</p>
+        <p style="margin-left: 0.75in; text-indent: -24px;">If the style color or SKU belongs to a comparable set, sales forecasting uses the sales history of the primary and secondary style colors or SKUs of the comparable set but generates a sales forecast only for the primary style color or primary SKU. See <a href="Scheduled-sales-forecasts.htm#Sales">Sales forecasting for comparable sets</a>.</p>
+        <p style="margin-left: 0.75in; text-indent: -24px;">Because style/color history maintains transactions by week/year only, <MadCap:variable name="AR.A&amp;R short" /> uses the first calendar day of the earliest week/year sales transaction as the first sales date.</p>
+        <ol MadCap:continue="true">
+            <li>If there is no first sales activity date in the <i>ib_activity_date</i> table for a style/color, <MadCap:variable name="AR.A&amp;R short" /> checks the style/color history table to find whether the style/color has a sales transaction. This can happen, for example, when a merchant goes live. Prior to the go live date, the merchant transfers the sales history accumulated on their old merchandising system to the MA database. The ib_activity_date table is not updated as part of the pre-live history load. Only new transactions, including new sales transactions, occurring on or after the go live date post to the <MadCap:popup><MadCap:popupHead>infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> tables. If a style/color sales transaction is loaded prior to live, <MadCap:variable name="AR.A&amp;R short" /> uses the first day of the earliest week/year that a sales transaction exists for. If neither the infobase activity table or the history table has a sales date for the item/location, <MadCap:variable name="AR.A&amp;R short" /> assumes that the item/location has not sold in Merchandising and that no history data has been loaded. In this case, the forecast is not generated for the applicable item/location.</li>
+            <li>Sales Forecasting retrieves these forecast parameters: forecast merchandise level, forecast time period level, number of future periods or weeks to forecast, forecast models, service level, forecast adjustment factor, forecast error rules, forecast date exceptions, seasonal profile, seasonal indices for seasonal profile/location/years or seasonal profile/location group/year, size scales and alternate item/location. <MadCap:variable name="AR.A&amp;R short" /> uses the seasonal index generated based on the location’s data for the seasonal profile group. If the location belonged to a location group when seasonal indices were generated, the seasonal index for the location group is used; if it did not, the location’s own seasonal index is used. </li>
+            <li>Sales Forecasting extracts past sales at the merchandise level you are forecasting to calculate future sales. For each item, A&amp;R:<ol style="list-style-type: lower-alpha;"><li>verifies the forecast time period and extract sales at that level. You can exclude on-hand history that was created prior to the first sales date by selecting parameter <span class="CharGUI">Exclude OH History Prior to 1st Sales Date</span>. If this parameter is selected, <MadCap:variable name="AR.A&amp;R short" /> ignores on-hand history in its forecast algorithms. <br />For example, a new style is received in week 7, and its first sale is in week 9. If this parameter is selected, A&amp;R ignores weeks 7 and 8 in its calculations, even though the forecast model assigned to the style is defined to look back 4 weeks.<br />We are in week 11. Style ABC - is assigned to SMA, 4 weeks.<br /></li><table class="TableStyle-PatternedRowsBold" style="width: 372px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0"><col width="72px" class="TableStyle-PatternedRowsBold-Column-Column1" /><col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" /><col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" /><col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" /><col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" /><col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" /><thead><tr class="TableStyle-PatternedRowsBold-Head-Header1"><td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1"><p class="TableHeading">Week</p></td><td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><p class="TableHeading">6</p></td><td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><p class="TableHeading">7</p></td><td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><p class="TableHeading">8</p></td><td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><p class="TableHeading">9</p></td><td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1"><p class="TableHeading">10</p></td></tr></thead><tbody><tr class="TableStyle-PatternedRowsBold-Body-LightRows"><td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><p class="FieldName">&#160;</p></td><td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows"><p class="TableText">-</p></td><td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows"><p class="TableText">10</p></td><td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows"><p class="TableText">10</p></td><td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows"><p class="TableText">8</p></td><td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows"><p class="TableText">4</p></td></tr><tr class="TableStyle-PatternedRowsBold-Body-DarkRows"><td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows"><p class="FieldName">&#160;</p></td><td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows"><p class="TableText">-</p></td><td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows"><p class="TableText">0</p></td><td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows"><p class="TableText">0</p></td><td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows"><p class="TableText">2</p></td><td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows"><p class="TableText">4</p></td></tr></tbody></table><li>If this parameter is not selected, the calculation is:<br />Forecast = (0 + 0 + 2 + 4) ÷ 4 weeks = 1.5 (rounded to 2)<br />If this parameter is selected, the calculation is:<br />(2 + 4) ÷ 2 = 3.</li><li>Verify if out-of-stock influences are to be eliminated from history. If not, lost sales are not used.</li><li>Verify if promotional influences are to be eliminated from history. If not, extra sales are not used.</li><li>Verify the number of weeks or periods to extract for each forecast model, and extract enough data to accommodate all models assigned to the item/location.</li><li>Verify if an alternate is defined for the item/location and extract the alternate’s sales history instead of the item/location’s history if the system date is less than the alternate end date. Alternate history logic is not used when forecasting a style color or SKU that belongs to a comparable set if it or its comparable items are defined with alternate history.</li><li>If an alternate’s history is extracted, multiply the alternate’s history by the alternate’s adjustment factor if there is one.</li><li>Verify if the item/location is a seasonal basic and extract the sales history from the seasonal start and end week.</li><li>If the forecast model is TYLY Season, TYLY Trend or Base Factor, extract LY sales history for each corresponding week or period being forecast.</li><li>If the forecast model is TYLY Season, TYLY Trend or Base Factor, verify the calendar shift and extract sales from the LY week that is mapped to TY week.</li><li>If the forecast model uses TYLY Season as its algorithm, extract sales history for items that belong to the same seasonal profile as the item being forecast.</li></ol></li>
+            <li>Apply seasonality (if applicable, as defined in Forecast Models) by eliminating the impact of seasonal influences from history sales and reapplying it back to the future forecast. For each forecast model assigned to the item/location that has been defined to apply seasonality, <MadCap:variable name="AR.A&amp;R short" />:<ol MadCap:continue="true"><li>verifies the seasonal profile assigned to the item and extract seasonal indices for the seasonal profile/location/year or seasonal profile/location group/year.</li><li>divides each observation’s sales by its seasonal index to get deseasonalized sales. The forecast is then calculated using deseasonalized sales.</li><li>multiplies each future period’s forecasted sales, error and safety stock by the seasonal index to get a reseasonalized forecast. </li><li>If Apply seasonality is selected and there are no seasonal indices for the seasonal profile at the location or location group level, seasonality is not applied to past or future sales. </li></ol></li>
+            <li>If the item/location is being forecast at the period level and seasonal influences are not to be eliminated, the impact of differing number of days in a period is eliminated. To eliminate the impact of differing days, <MadCap:variable name="AR.A&amp;R short" />:<ol MadCap:continue="true"><li>divides each observation period’s sales by the number of days in that period to determine daily sales.</li><li>after the forecast is calculated, multiplies the forecasted sale, error and safety stock by the number of days in the forecast period to get the forecast data back at the period level.</li></ol></li>
+            <li>If outliers are to be eliminated (as defined in Forecast Models), <MadCap:variable name="AR.A&amp;R short" /> checks each past observation for outliers and performs smoothing to be consistent with the other observations, which results in a deseasonalized normalized sale. For each observation point, <MadCap:variable name="AR.A&amp;R short" />:<ol MadCap:continue="true"><li>verifies the number of observations to look backward and forward from the observation point.</li><li>looks backward <i style="font-weight: bold;">x</i> number of observations and calculates its average sales to determine the before trend.</li><li>looks forward <i style="font-weight: bold;">x</i> number of observations and calculates its average sales to determine the after trend.</li><li>calculates the trend before the observation point and after the observation point. Each trend has a top and bottom range.</li><li>If sales from observation point is within either trending ranges, an outlier adjustment is not required.</li><li>If sales from the observation point is greater than both the top ranges, its sales are adjusted to the top range from the before trend (high outlier is detected).</li><li>If sales from the observation point is less than both bottom ranges, its sales is adjusted to the bottom range from the before trend (low outlier is detected).</li><li>If there is not enough forward observations to determine trend, only the before trend is used to determine outliers.</li><li>Statistical models are then applied against deseasonalized normalized sales so as to not overestimate or underestimate its forecast.</li></ol></li>
+            <li>Calculate a forecast error value for each forecast model assigned to the item/location. <MadCap:variable name="AR.A&amp;R short" />:<ol MadCap:continue="true"><li>verifies the forecast error rules to determine the number of past observations and iterations to use for the forecast simulations.</li><li>for each simulation calculates a forecast value for each past observation using the forecast model assigned to the item/location.</li><li>applies a statistical technique known as <i>squared deviation</i> to the differences between past forecast and deseasonalized normalized sales data from each simulation to get a forecast error.</li><li>uses the forecast error to calculate the safety stock requirement.</li></ol></li>
+            <li>Determine which forecast model generated the least number of forecast errors. This forecast model is the best model that will be used to generate the final sales forecast. The results from the best forecast are used to update the SKU/locations min/max profiles.</li>
+            <li>For each item/location based on the best forecast model, <MadCap:variable name="AR.A&amp;R short" /> calculates forecasted sales by applying the statistical algorithm against the past observation’s sales and forecasts a sale value for each future week or period requested to be forecasted, starting with the current week or period. For each item/location, <MadCap:variable name="AR.A&amp;R short" />:<ol><li>verifies the total number of future weeks or periods to forecast.</li><li>verifies the forecast level to determine if forecasting a future week or period.</li><li>verifies if a start date exception is defined and forecasts a sales value for weeks or periods after the start date. Forecast values for all weeks/periods prior to the start date are not forecast.</li><li>verifies if a suspend date exception is defined and forecasts a sales forecast value for weeks or periods before the suspend date. Forecast values for all weeks after the suspend date are not forecast.</li><li>verifies if a seasonal basic period is defined and forecasts a sales value for weeks of periods in the seasonal period. Forecast values for weeks or periods outside the seasonal period are not forecast.</li><li>runs a statistical algorithm defined in forecast models against the observation’s raw sales and forecast a sales value for the applicable weeks or periods. Raw sales is equal to net sales plus these sales influences:<ol><li>Alternate history factor</li><li>Calendar shift adjustment</li><li>Lost sales</li><li>Extra sales</li><li>Seasonality</li><li>Differing days in a period</li><li>Outlier </li></ol></li></ol></li>
+            <li>Calculate safety stock value for each forecast sale value. Safety stock plus forecast sales is used to determine the max profile for a SKU/location. <MadCap:variable name="AR.A&amp;R short" />:<ol MadCap:continue="true"><li>forecasts a safety stock value for every forecast sale and error value calculated from the best model.</li><li>sets the safety stock to the forecast error multiplied by the bell curve factor associated with the service level defined for the item/location.</li></ol></li>
+            <li>Break each period’s forecasted sales, forecast error and safety stock to week if the sales forecast is at the period level. <MadCap:variable name="AR.A&amp;R short" />:<ol MadCap:continue="true"><li>uses seasonal indices from the seasonal profile that is assigned to the item/location or item/location group and determines the weekly percentage breakdown for each period. Seasonal Indices are used as a week's seasonal index and also represent a week's sales contribution to the year.</li><li>applies the weekly percentage contribution derived from the seasonal indices to the period's forecast sales, forecast error and safety stock.</li><li>breaks each period’s forecast sale, forecast error and safety stock down using equal proportion if the sum of the seasonal indices for the period = 0.</li></ol></li>
+            <li>Apply forecast adjustment factors. <MadCap:variable name="AR.A&amp;R short" />:<ol MadCap:continue="true"><li>verifies if an adjustment factor is in effect for the periods or weeks that were forecast.</li><li>multiplies the forecast sales, forecast error and safety stock by the factor for each forecast week or period that the factor is in effect for.</li></ol></li>
+            <li>If forecasting is set up to update the dynamic SKU min/max profiles in EDM <span class="CharGUI" style="font-weight: bold;">Allocation and Replenishment Parameters</span> &gt; <span class="CharGUI" style="font-weight: bold;">Forecast</span> &gt; <span class="CharGUI" style="font-weight: bold;">Auto-update min/max profiles from forecasts</span>, update the dynamic min/max profile for SKU/store locations that belong to the forecasted item/location. Min/max profiles for a comparable set are generated for the primary style color or SKU using comparable set logic and the combined sales of the set.</li>
+            <li>Set the last run date to the date when the schedule is initiated.</li>
+            <li>Set the next run date.</li>
+            <li>Update the Process Error Log.</li>
+            <li>Delete forecasts with a run date earlier than the number of days defined in EDM  <span class="CharGUI" style="font-weight: bold;">Allocation &amp; Replenishment Parameters</span>, <span class="CharGUI" style="font-weight: bold;">Forecast tab</span>, <span class="CharGUI" style="font-weight: bold;">Auto-Delete Rules</span>, <span class="CharGUI" style="font-weight: bold;">No. of weeks to keep forecasts</span>.</li>
+        </ol>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>12100 - Sales Audit Internal - Purge mew_sales_export<MadCap:concept term="Pipe" /></h1>
+        <p>This segment purges sales transactions from the Sales Audit, mew_sales_export table, if they are older than the number of days specified. Applies to Sales Audit <MadCap:popup><MadCap:popupHead>4.1</MadCap:popupHead><MadCap:popupBody>4.1.001.200 or later</MadCap:popupBody></MadCap:popup>  and <MadCap:popup><MadCap:popupHead>5.0</MadCap:popupHead><MadCap:popupBody>5.0.002.300 or later</MadCap:popupBody></MadCap:popup>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Modifiable with Pipeline Admin.</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">nbDaysKeepingTrans</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Number of days to keep Sale transactions</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Number of days to keep Sale transactions in mew_sales_export</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">30</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Schedule it to run once a day.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>NA.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The DTS package associated with this segment creates a database connection to a Sales Audit database and then sends an execute command for the mew_purge_export_$sp procedure, passing the value of the segment parameter. If the procedure fails, it will return an error message which may be viewed in the Pipeline Manager log.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If the segment fails, re-run it.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

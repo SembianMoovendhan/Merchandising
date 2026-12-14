@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Wholesale/Vendor Inventory<MadCap:concept term="QD" /></h1>
+        <p>This folder and its subfolders contain information about SKU wholesale inventory.</p>
+        <p>The wholesale available on-hand displayed in Query Designer is controlled by <a href="../EDM-Parameters/General-AR-parameters.htm#Decrement_wholesale_inventory_based_on">decrement wholesale inventory based on</a>. This parameter controls whether wholesale orders generated since the last time the wholesale inventory on-hand was refreshed or those that have not yet been sent to Wholesale will be decremented from the wholesale available on-hand calculations.</p>
+        <p>If a query is run on a wholesale vendor/item and that SKU does not exist in the wholesale inventory table, then the view will display a row with 0 as the wholesale on-hand.</p>
+        <p>As a best practice, add the Vendor to any view where wholesale inventory is added (especially for styles that are assigned to multiple vendors).</p>
+        <p>Wholesale inventory data can be combined with the history data fields in the All Facts Field Period folder except for the fields in the Plans and Daily Sales folders. It cannot be combined with Forecast/Seasonal Indices data.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Wholesale/Vendor - SKU inventory</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');width: 680px;" cellspacing="0">
+                    <col width="147px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="406px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Color Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Color code in master color table</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Size Label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Primary/secondary size label assigned in a size category</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style code entered or automatically assigned</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style Color Long Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Style color long description</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Color Short Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style color short description</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style Long Desc</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Long style description</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Short Desc</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Short style description</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">UPC Number - In House</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">In-house UPC number automatically assigned</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">UPC Number - Vendor (Latest UPC only)</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">UPC number assigned by vendor. Use this field to display vendor UPC with the latest activity date.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">UPC Number - Vendor </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">UPC number assigned by vendor. Use this field to retrieve vendor UPC that is not the UPC with the latest activity date.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Code of primary vendor</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor Name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Name of vendor</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Wholesale available OH</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>If the <a href="../EDM-Parameters/General-AR-parameters.htm#Decrement_wholesale_inventory_based_on">decrement wholesale inventory based on</a> parameter is set to:</p>
+                                <p><b>None</b>: returns available on-hand to the wholesale SKU on-hand that was either imported or retrieved from the wholesale system. Wholesale inventory is not decremented.</p>
+                                <p><b>Wholesale distribution created</b>: returns available on-hand to the wholesale SKU on-hand that was last imported or retrieved from the wholesale system minus sum of SKU distributed quantities across all wholesale distributions for the same SKU.</p>
+                                <p><b>Wholesale PO created</b>: returns available on-hand to the wholesale SKU on-hand that was last imported or retrieved from the wholesale system minus the sum of the SKU ordered quantities across all wholesale POs that are for the same SKU. POs in submitted or open status are decremented from the wholesale available SKU on-hand. Cancelled POs are ignored.</p>
+                                <p><b>Wholesale PO becomes open</b>: returns available on hand to wholesale SKU on-hand last imported or retrieved from the wholesale system minus sum of the SKU ordered quantities across all wholesale POs in open status that are for the same SKU. Submitted and cancelled POs are ignored.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Wholesale original OH</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Wholesale SKU OH imported or retrieved the wholesale system. Wholesale inventory is not decremented by any previously created wholesale orders.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Wholesale/Vendor - Style/Color inventory</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');width: 680px;" cellspacing="0">
+                    <col width="147px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="406px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Color Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Color code in the master color table</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Style code entered or automatically assigned</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Color Long Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style color long description</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style Color Short Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Style color short description</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Long Desc</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Long style description</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style Short Desc</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Short style description</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style/Color Wholesale available OH</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Sum of wholesale SKU available OH for SKUs that belong to the style/color</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style/Color Wholesale original OH</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Sum of wholesale SKU original OH for SKUs that belong to the style/color</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Code of primary vendor</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Vendor Name</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Name of vendor</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Wholesale/Vendor - Style inventory</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');width: 680px;" cellspacing="0">
+                    <col width="147px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="406px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style code entered or automatically assigned</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style Long Desc</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Long style description</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Short Desc</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Short style description</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style Wholesale available OH</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Sum of wholesale SKU available OH for all SKUs that belong to the style</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Wholesale original OH</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Sum of wholesale SKU original OH for all SKUs that belong to the style</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Code of primary vendor</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Vendor Name</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Name of vendor</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

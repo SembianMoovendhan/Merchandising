@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="In environments that support second level distributions, after you finish work on a distribution and have units that are not distributed, add them back to the To Do Worklist and distribute the units on a separate document called a second level distribution." />
+    </head>
+    <body>
+        <h1>About second level distributions<MadCap:concept term="A&amp;R" /></h1>
+        <p>In environments that support second level distributions, after  you finish working on a distribution and have units left that are not distributed, you can add the units back to the Rework entries of the To Do Worklist rather than leaving them in reserve. From the To Do Worklist you can distribute the units on a separate document, called a <i>second level distribution</i>.</p>
+        <p>You can use second level distributions only with third party WMS systems that support multiple distributions for the same PO line/shipment date. In that environment, they are available only for documents whose source is ASN or Bulk PO. Aptos WMS does not support second level distributions. <MadCap:popup><MadCap:popupHead>Distributions without WMS</MadCap:popupHead><MadCap:popupBody>This parameter is set during installation</MadCap:popupBody></MadCap:popup> does not support second level distributions. Drop shipments are not supported by second level distributions. </p>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>Bulk PO 123 exists for 1000 units. An ASN is received for this order, also for 1000 units.</p>
+            <p>You create distribution 00001 and distribute 100 units, leaving a balance of 900 unit unallocated, and add the 900 units to the To Do Worklist for subsequent distribution. The second level distribution you create references the same Bulk PO or ASN that the root distribution was created for, if it was created from ASN quantities.</p>
+            <p>If you don’t distribute the total remaining quantity on the second level distribution, you can add the remaining quantities from the second level distribution back to the To Do Worklist. This means that you can create multiple second level distributions from a one distribution.</p>
+        </div>
+        <h4>Distribution document header fields for second level distributions</h4>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="150px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="402px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Field</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Description</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Totals: Second Level</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Total units available to second level distributions.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Second level distribution</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Whether this distribution is a second level distribution, which is one created using the balance of units from another distribution. Cannot be edited.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">Parent distribution number</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">Document number of the distribution that the units to be distributed originated from. Cannot be edited.</p>
+                        <p class="TableText">A parent distribution is a distribution that has a second level distribution, called a child, attached to it. A child distribution is a second level distribution that has a parent but it can also be a parent of its own child distribution.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Before you can put a balance of units on the To Do Worklist</h3>
+        <ul>
+            <li>The distribution document Source must be PO, ASN or Second Level Distribution.</li>
+            <li>Reserve quantities must be greater than zero.</li>
+        </ul>
+        <h3>When you put a balance of units back on the To Do Worklist:</h3>
+        <ul>
+            <li>Reserve quantities are set to zero.</li>
+            <li>Quantities are flagged as Sent to Second Level Distribution.</li>
+            <li>An entry is added to the To Do Worklist for each style color.</li>
+            <li>Request type is set to Location breakdown required.</li>
+        </ul>
+        <h3>When you create a second level distribution from the To Do Worklist</h3>
+        <ul style="list-style-type: circle;">
+            <li>The distribution document is called a <i>second level distribution</i>.</li>
+            <li>A reference is made to the initial (root) and immediate parent distribution.</li>
+            <li>The PO Number and/or ASN Number is referenced.</li>
+            <li>Expected receipt date and receiving location is set to the same values as those on the parent distribution document.</li>
+            <li>Parent distribution number is set to source distribution number from which the second level distribution was requested.</li>
+            <li>If source distribution is also a second level distribution, then root distribution number is set to the original source distribution.</li>
+            <li>Quantity available is set to remaining undistributed units (reserve units).</li>
+            <li>All reserve quantities on the parent distribution are set to 0.</li>
+            <li>Quantities available by size and by style/color are set to the distributed quantities on the parent distribution. This is because the balance available to distribute Is moved to the second level distribution and the undistributed units can no longer be distributed on the parent distribution.</li>
+        </ul>
+        <p>For more information see <MadCap:xref href="Create-dist-from-To-Do.htm#allocationandreplenishment_thedistributiondocument_3923594499_1030794" style="font-weight: normal;">Creating a distribution from the To Do Worklist</MadCap:xref>.</p>
+        <p>&#160;</p>
+    </body>
+</html>

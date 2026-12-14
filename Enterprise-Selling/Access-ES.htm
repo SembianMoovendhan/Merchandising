@@ -1,0 +1,248 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Where to access ES in Merchandising. Merchandising interfaces with Enterprise Selling, which is enabled during installation." />
+    </head>
+    <body>
+        <h1>Accessing Enterprise Selling<MadCap:concept term="ES" /></h1>
+        <p>Merchandising interfaces with Enterprise Selling, which is enabled during installation.</p>
+        <h3>Where to access Enterprise Selling in Merchandising</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Enterprise Data Management</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p><b>Enterprise Data</b> &gt; <b>System Parameters</b> &gt; <b>General</b> &gt; <a href="../EDM-Parameters/Enterprise-Selling-Parameters.htm">Enterprise Selling</a></p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="159px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="393px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">ES Refresh File</span>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ES location group level identifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Required if Enterprise Selling is enabled. Default is Null. </p>
+                                <p class="TableText">Must be set to a value before any files are exported to Enterprise Selling. After you set it, it is not modifiable.</p>
+                                <p class="TableText">Level of the location main hierarchy to use as the grouping identifier for Enterprise Selling. Typically it is set to Division. If fulfillments are allowed from warehouses, select a location level that includes stores and warehouses.</p>
+                                <p class="TableText">Enterprise Selling uses this identifier in the routing algorithm to find a fulfillment location. It first looks for a location in the same hierarchy location group as the order location. For example, if Region is selected as the group identifier and the order location is mapped to the East Coast Region, the routing algorithm first searches the fulfillment locations that are mapped to the East Coast Region before searching for locations outside the region. </p>
+                                <p class="TableText">Settings at the Enterprise Selling host control whether ES allows fulfillments from locations outside the specified group level.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">In progress folder</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Required if Enterprise Selling is enabled. Modifiable.</p>
+                                <p class="TableText">A temporary directory in which all refresh files are built prior to being moved to the ES destination folder. This folder must be defined prior to running the ES Refresh File job. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Destination_folder"></a>Destination folder</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if Enterprise Selling is enabled. Modifiable. Destination folder on the Enterprise Selling server to which the Refresh files are exported.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">Sell Thru %</span>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Number of weeks</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Required. Modifiable. Must be numeric value &gt;=0. </p>
+                                <p class="TableText">Number of weeks, starting with the current week, to retrieve sales for the sell-thru calculation exported to ES. </p>
+                                <p class="TableText">Set to 0 to base the sell-thru calculation on Life total for Net Sales rather than the sum of the last X weeks. Default: 0.</p>
+                                <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;"> If this parameter is set to 1, to  retrieve only the sales for the current week, and the refresh job is scheduled to run after midnight and it's the first day of the week, 0 sales can be retrieved because the business day has not begun for the week. We recommend you set this value to &gt; 1 if the refresh job is scheduled to run after midnight. </div>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Inventory status</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Required. Modifiable. </p>
+                                <p class="TableText">Inventory status that current OH is being retrieved for the sell-thru calculation exported to ES.</p>
+                                <ul>
+                                    <li>Available</li>
+                                    <li>Total (default).</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Location Maintenance</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p><b>Location Maintenance</b> &gt; <a href="../EDM-Parameters/Enterprise-Selling-Parameters.htm#top">Enterprise Selling</a></p>
+                <h4>Settings</h4>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="151px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="405px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Allow ES customer order</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Whether this location supports customer orders from Enterprise Selling. Default: False.</p>
+                                <p>Must be set to True for any type of location (store, web store, or warehouse) where you use Enterprise Selling, regardless of whether the location is used for order creation, order shipment or order pickup. This parameter must be set to True only for Enterprise Selling and not for other order management systems.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Send_inventory_movements_to_ES"></a>Send inventory movements to ES</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Whether merchandising sends inventory movements to ES for this location. Default: True. </p>
+                                <p>If you use Inventory Tracking (OIM) at POS to enter inventory documents and this location is a store, set this parameter to False because POS sends inventory movements to ES. If you have a warehouse/DC/head office location set up for customer orders, select this parameter because POS is not typically installed at these locations.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Allow customer pickup order</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Whether customer pickup orders are allowed at this location. Default: True (for store locations).</p>
+                                <p>Maps to the ES field: search_allowed_cd.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Routing priority</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>Whether merchandise purchased on a customer order can be shipped from this location. If this location does not  handle shipping orders, set this parameter to 0.</p>
+                                <p>If a location can ship orders, enter value greater than 0. This is used to establish the routing priority, to select a location to source the order. </p>
+                                <p>Maps to the ES field: ship_rout_priority.</p>
+                                <p>1 is the highest priority. More than one location can have the same priority. Default: 1.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><b>Location Maintenance</b> &gt; <a href="../EDM-Tables/Create-locations.htm#Add_address_information">Addresses</a>.</p>
+                <h4>Settings</h4>
+                <p>Required if  <i>Allow ES customer order</i> is selected.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="434px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. Select an address type. Only one address can be assigned to an address type. One address must be of type Main.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required. Alphanumeric field, maximum 60 characters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Address 1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. Alphanumeric field, used to identify the street name and civic code, maximum 50 characters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Address 2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Alphanumeric field used if an additional address line is required for a floor number, suite number, and so on. Maximum 50 characters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">City</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Alphanumeric field that identifies the city or town, max. 20 characters. Required if Allow Customer Order is selected for the location (Enterprise Selling tab).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">State</p>
+                                <p class="FieldName">Province</p>
+                                <p class="FieldName">County</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Alphanumeric field that identifies the state, province or county, 2-20 characters. Required if Allow Customer Order is selected for the location on the Enterprise Selling tab.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Zip code</p>
+                                <p class="FieldName">Postal code</p>
+                                <p class="FieldName">Post code</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Alphanumeric field for the mailing code, maximum 15 characters. Use the correct format. Required if Allow Customer Order is selected for the location (Enterprise Selling tab).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Country</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required. If you haven't assigned the location to a jurisdiction, select a country. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">E-mail</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Alphanumeric field, maximum 60 characters.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Product Management</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p><b>Product</b> &gt; <b>Style Maintenance</b> &gt; <a href="../EDM-Parameters/Enterprise-Selling-Parameters.htm#top">Enterprise Selling</a></p>
+                <p><b>Merchandise Hierarchy Group</b> &gt; <b>Enterprise Selling</b></p>
+                <h4>Settings</h4>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="435px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Allow customer order</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">If selected, Enterprise Selling can search on the style to fulfill customer orders. </p>
+                                <p class="TableText">Required and modifiable if tab is enabled. Defaults to its parent hierarchy group setting. However, modifying the setting at the hierarchy group level does not change the setting for the style if the style has already been set to its own value. Does not apply to pseudo-styles.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Threshold</td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Required. Can be edited if Allow customer order is selected. Can be any integer greater than or equal to 0.</p>
+                                <p class="TableText">To avoid potential stock-outs at the fulfillment location, you can set a threshold value (in units) for the style if it is eligible for customer orders. Enterprise Selling uses this value along with the on hand to determine the number of units available for customer orders.</p>
+                                <p class="TableText">For example, if threshold is set to 5 and on hand for a SKU/Location is 12 units, the maximum number of units that can be reserved for a customer order is 7. </p>
+                                <p class="TableText">Threshold value and on hand are sent to Enterprise Selling in the SKU Outlet Cross Reference file. Enterprise Selling decrements the threshold from the Merchandising OH. </p>
+                                <p class="TableText">Defaults to its parent hierarchy group setting. Editing the value at the hierarchy group level does not change the setting for the style if that style has been set to its own value.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows" />
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Purchase Order Management (POM)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p><a href="../Purchase-Order-Management/Create-styles.htm">Creating and editing styles</a>
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Pipeline</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The necessary data is passed in segments <i>Import Text File to EDM &amp; Prod</i> and <i>EDM &amp; Prod to Text</i>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

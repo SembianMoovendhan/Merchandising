@@ -1,0 +1,299 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing To Do information<MadCap:concept term="DL" /></h1>
+        <ol>
+            <li>Create an XML text file that conforms to the <a href="#File_layout">file layout</a>.</li>
+            <li>Run the <a href="../Job-Management/Merchandising-Import-XML.htm">Merchandising.Import XML Documents</a> Services Administration job. For information on running jobs, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>.</li>
+        </ol>
+        <h3><a name="File_layout"></a>File layout</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>XSD Definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The XSD file is installed with Merchandising and is called ToDo Entry Import.xsd.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>File structure definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="width: 887px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="887px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p>&lt;ToDoEntries&gt; </p>
+                                <p>	&lt;ToDoEntry&gt; </p>
+                                <p>		Header elements…</p>
+                                <p>			&lt; ToDoEntryDetails&gt;</p>
+                                <p>				&lt; ToDoEntryDetail&gt;</p>
+                                <p>					detail elements...</p>
+                                <p>				&lt;/ToDoEntryDetail&gt;</p>
+                                <p>			&lt;/ToDoEntryDetails&gt;</p>
+                                <p>	&lt;/ToDoEntry &gt;</p>
+                                <p>&lt;/ToDoEntries&gt;</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Header</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="73px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="109px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="433px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tag Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Valid</p>
+                                <p class="TableHeading">Values</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Action</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">“Add”</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Not required as the system always assumes an Add for this type of import.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EntityAction</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">“Submit”</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Not applicable.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CompanyId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The company number that the document resides. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Source</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Short</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Not applicable.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PONumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Not applicable. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">DistributionNumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Required if request is to rework/modify an existing distribution.</p>
+                                <p class="TableText">When not provided, the system will request a new distribution.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">StyleCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if neither UPC nor Vendor Style nor Pack is provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">VendorStyle</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 40</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if neither UPC nor Style nor Pack is provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">VendorCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if Vendor Style was provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ColorCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if Style or Vendor Style code is provided. For a non-colored style, must be set to 000</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PackCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if neither UPC nor Vendor Style nor Style is provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">POReceiptNumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The PO receipt number that the distribution request is for. The user must ensure the PO Receipt is posted successfully before posting the To Do Entry.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ReceiptDate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Datetime</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">yyyy-MMddTHH:mm</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Not applicable.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">LocationCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Not applicable.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">RequestType</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Not applicable.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="73px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="109px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="433px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tag Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Valid</p>
+                                <p class="TableHeading">Values</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Action</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">“Add”</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Not required as the system always assumes an Add for this type of import.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">UPCNumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 14</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if neither Style nor Vendor Style nor Pack is provided  </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">SizeCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String 17</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if Style or Vendor Style is provided. If style is not sized, then must set size code to NoSz.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Units</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&gt;=0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">The number of units received for a style/color/size.</p>
+                                <p class="TableText">If the PO Receipt was for a pack, then this is the number of packs received for the pack code</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3>XML example</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To request a new distribution</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="width: 888px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="888px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p>&lt;?xml version="1.0" encoding="utf-8"?&gt;</p>
+                                <p>	&lt;ToDoEntry CompanyId="86" Action="add" &gt;</p>
+                                <p>		&lt;POReceiptNumber&gt;101454&lt;/POReceiptNumber&gt;</p>
+                                <p>			&lt;ToDoEntryDetails&gt;</p>
+                                <p>				&lt;ToDoEntryDetail Action="add"&gt;</p>
+                                <p>					&lt;UPCNumber&gt;400000029047&lt;/UPCNumber&gt;</p>
+                                <p>					&lt;Units&gt;100&lt;/Units&gt;</p>
+                                <p>				&lt;/ToDoEntryDetail&gt;</p>
+                                <p>				&lt;ToDoEntryDetail Action="add"&gt;</p>
+                                <p>					&lt;UPCNumber&gt;400000029054&lt;/UPCNumber&gt;</p>
+                                <p>					&lt;Units&gt;100&lt;/Units&gt;</p>
+                                <p>				&lt;/ToDoEntryDetail&gt;</p>
+                                <p>			&lt;/ToDoEntryDetails&gt;</p>
+                                <p>	&lt;/ToDoEntry&gt;</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

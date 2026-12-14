@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Creating pricing rules<MadCap:concept term="EDM" /></h1>
+        <p>With pricing rules you can assign rounding rules by price point. You must create rounding rules before creating associated pricing rules.</p>
+        <p>For example, you can create a rounding rule that says when a price change is taken on items with retail prices between $.01 and $10.00, always round to the exact penny, but when the retail price is between $10.01 and infinity, always round the new retail price to the next lowest price ending in $.99.</p>
+        <p>
+            <img src="Images/PricingRule.png" style="width: 410.88px;height: 106.8797px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 0.9993668px;mc-thumbnail: hover;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="113px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="439px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Pricing rule code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. Code for pricing rule. Max. 20 alphanumeric characters.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Pricing rule description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required. Unique description of a pricing rule. Max. 60 alphanumeric characters.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Active </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether the pricing rule can be selected when creating price changes.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">From Value</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required. Lowest price in the price range the rounding rule applies. Each pricing rule must start with From Value set to 0.01. If there are multiple From/To Values in a pricing rule, the first one must start with a From Value of 0.01.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">To Value</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. Highest price in the price range to apply the rounding rule to. Each pricing rule must end with To Value set left empty. If there are multiple From/To Values in a pricing rule, the last one must end with the To Value left empty.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Rounding Rule</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required. Name of rounding rule attached to the pricing rule. Only active rounding rules can be attached.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Automatically displays the description of the attached rounding rule.</td>
+                </tr>
+            </tbody>
+        </table>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To create a pricing rule</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Navigation Bar</b> select <b>General</b> &gt; <b>Price Management</b> &gt; <b>Pricing Rule Worklist</b>.</li>
+                    <li>Select <b>Document</b> &gt; <b>New</b>.</li>
+                    <li>In the pricing rule header type a unique alphanumeric identifier in <b>Pricing rule code</b></li>
+                    <li>In <b>Pricing rule description</b> add a brief description.</li>
+                    <li>Enter values in the <b>From Value</b> and <b>To Value</b> fields.</li>
+                    <li>In the <b>Rounding Rule</b> field click Lookup and from the  <b>Rounding Rule Lookup</b> select an active rounding rule and click <b>OK</b>.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To edit a pricing rule</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Modify a pricing rule when you want to change the code, description, active status, price ranges or assigned rounding rules.</p>
+                <p>Pricing rules can be modified at any time, as long as the <span class="CharGUI">From</span> and <span class="CharGUI">To</span> values encompass the entire range of retail prices from $.00 to infinity.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">When a pricing rule is modified, the next time it is used to calculate a new price, the changes apply. Existing prices are not recalculated.</p>
+                <ol>
+                    <li>On the <b>Navigation Bar</b>, select <b>General</b> &gt; <b>Price Management</b> &gt; <b>Pricing Rule Worklist</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>Select the pricing rule to modify and click <b>Open</b> &gt; <b>OK</b>.</li>
+                    <li>Make the changes.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To delete a pricing rule</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can't delete a pricing rule if it is linked to a price change document. Make a pricing rule inactive before you delete it.</p>
+                <ol>
+                    <li>On the <b>Navigation Bar</b> select <b>General</b> &gt; <b>Price Management</b> &gt; <b>Pricing Rule Worklist</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>Select a pricing rule to delete and click Open &gt;&#160;OK.</li>
+                    <li>Clear the <b>Active</b> check box.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                    <li>Select <b>Pricing Rule Worklist</b> and choose the pricing rule to delete.</li>
+                    <li>Select <b>Document</b> &gt; <b>Delete</b> &gt; <b>Yes</b>.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

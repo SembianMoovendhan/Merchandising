@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="In the Enterprise Selling settings of Enterprise Data Management you set the information for interfacing with Enterprise Selling." />
+    </head>
+    <body>
+        <h1>ES in EDM system parameters<MadCap:concept term="ES" /></h1>
+        <p>In the <a href="../EDM-Parameters/Enterprise-Selling-Parameters.htm">Enterprise Selling</a> settings of Enterprise Data Management you set the information for interfacing with Enterprise Selling. This is enabled  if you have Enterprise Selling installed.</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="159px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="393px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">ES Refresh File</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ES location group level identifier</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Level of location main hierarchy to use as the grouping identifier for Enterprise Selling. Enterprise Selling uses this identifier in the routing algorithm to find a fulfillment location. Settings at the Enterprise Selling host determine whether ES allows fulfillments from locations outside the specified group level.</p>
+                        <p class="TableText">When <MadCap:variable name="AR.Merchandising" /> is installed, this parameter defaults to NULL. You must set it to a value before files are exported to Enterprise Selling. After the value is set, it cannot be modified. </p>
+                        <p class="TableText">You cannot select a level from the Alternate Location hierarchy.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">In progress folder</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Temporary directory where refresh files are built before being moved to the ES destination folder. This folder must be defined before running the ES Refresh File job. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Destination folder<a name="Destination_folder"></a></td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">To ensure that Enterprise Selling has up-to-date information, Enterprise Selling requires that these text files are exported daily from Merchandising:</p>
+                        <ul>
+                            <li>Outlet Refresh: includes all locations, both stores and warehouses</li>
+                            <li>SKU Refresh: includes all regular SKUs, but excludes styles whose status is New or Ordered, and pseudo styles.</li>
+                            <li>Outlet SKU Cross Reference: includes current on-hand information by SKU/location. For Enterprise Selling purposes, available inventory includes quantities reserved for customer order. For example, if there are 9 units in Available inventory and 1 in Reserved inventory, the on hand is 10 units.</li>
+                            <li>Outlet Group Refresh: includes location groups belonging to the location hierarchy level defined as the grouping identifier for Enterprise Selling. For example, if Region is the grouping identifier, this file contains location groups belonging to the region.</li>
+                            <li>Outlet Group Cross Reference: includes locations and the location group identifier they belong to. For example, if the location group is Region, this  shows the code for the region that each location belongs to. </li>
+                        </ul>
+                        <p class="TableText">These files are generated by the scheduled job, Export Refresh Files, and saved to this directory on the Enterprise Selling server.</p>
+                        <p class="TableText">See <MadCap:xref href="Send-refresh-files-to-ES.htm#top">Send refresh files to ES</MadCap:xref> for details on these text files.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">Sell Thru %</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Number"></a>Number of weeks</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Number of weeks, starting with the current week, to retrieve sales for the sell-thru calculation exported to ES. </p>
+                        <p class="TableText">Set to 0 to base the sell-thru calculation on Life total for Net Sales rather than the sum of the last X weeks.</p>
+                        <p class="TableText">Required. Modifiable. Must be numeric value &gt;=0. </p>
+                        <p class="TableText">Default: <span class="CharGUI" style="font-weight: bold;">0</span>.</p>
+                        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If this parameter is set to 1, to retrieve sales for only the current week, and the refresh job is scheduled to run after midnight and it's the first day of the week, 0 sales can be retrieved because the business day has not started for the week. We recommend setting this value to &amp;gt; 1 if the refresh job is scheduled to run after midnight.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows"><a name="Inventor"></a>Inventory status</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">Inventory status that current OH is being retrieved for the sell-thru calculation exported to ES.</p>
+                        <ul>
+                            <li>Available</li>
+                            <li>Total - default</li>
+                        </ul>
+                        <p>Required, can be edited</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

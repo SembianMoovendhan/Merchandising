@@ -1,0 +1,182 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Setting GL periods<MadCap:concept term="SL" /></h1>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">You set up a GL calendar  regardless of whether you are interfacing with a third party general ledger.</p>
+        <p>The General Ledger (GL) Periods screen allows you to view, maintain, export, and close GL periods for the Stock Ledger. You can also create new periods directly from the interface.</p>
+        <p>Stock Ledger periods follow a typical 12 period merchandise calendar: 4-5-4, 4-4-5, 5-4-4. The General Ledger period can be for any range of dates to allow for true month end periods in GL if required.</p>
+        <p>There is only one set of GL periods in a merchandise company. All GL companies must use the same calendar to define the GL periods. The history period is the intersection of both the GL and SL periods, and is used internally to capture the information that is required. GL periods can be created for dates in the <a href="../EDM-Tables/Add-and-edit-years.htm">merchandise calendar  in EDM</a>. Creating a GL period automatically creates a history period. </p>
+        <p>Information is sent to GL based on the periods you define here. Information can be sent to GL multiple times for a period. Every time information is sent the date is captured automatically. When the GL period is flagged as closed, transactions cannot be posted and GL cannot be updated.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To create a GL calendar</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>In <b>Enterprise Data Management</b>, on the <b>Navigation</b> bar select <b>Stock Ledger</b> &gt; <b>GL Periods</b>.<p><img src="Images/GLPeriods.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" /></p></li>
+                    <li>Select <b>Document</b> &gt; <b>New</b>.<table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0"><col width="200px" class="TableStyle-PatternedRowsBold-Column-Column1" /><col width="540px" class="TableStyle-PatternedRowsBold-Column-Regular" /><thead><tr class="TableStyle-PatternedRowsBold-Head-Header1"><td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td><td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td></tr></thead><tbody><tr class="TableStyle-PatternedRowsBold-Body-LightRows"><td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Code</td><td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Used in the export to GL. Max. 20 alphanumeric characters. Must be in the required format to interface with the GL system. Year and month are automatically applied and can be edited.</td></tr><tr class="TableStyle-PatternedRowsBold-Body-DarkRows"><td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Label</td><td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Description of the GL period. Max. 60 alphanumeric characters. Year and month are automatically applied and can be edited.</td></tr><tr class="TableStyle-PatternedRowsBold-Body-LightRows"><td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Start Date</td><td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Start of the GL period. Can be edited.</td></tr><tr class="TableStyle-PatternedRowsBold-Body-DarkRows"><td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">End Date</td><td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">End date of the GL period. Can be edited.</td></tr><tr class="TableStyle-PatternedRowsBold-Body-LightRows"><td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Date Last Sent</td><td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Read only, automatically updated when data is sent to the GL for the period.</td></tr><tr class="TableStyle-PatternedRowsBold-Body-DarkRows"><td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Date Closed</td><td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Read only, updated with the date when the period is flagged as closed.</td></tr></tbody></table></li>
+                    <li>In the New GL Period window select a <b>Period Type</b> for the calendar. <ol><li><b>Calendar</b>: typical retail calendar, which follows a 4-5-4, 4-4-5, or 5-4-4 pattern. If you select this, Stock Ledger uses the pattern that Merchandising uses.</li><li><b>Monthly</b>: select this to have Stock Ledger follow a true month-end calendar.</li></ol></li>
+                    <li>Enter a value in the <b>No. of Periods</b> field. This is how many periods the calendar includes, such as 12 for a year, 24 for 2 years.</li>
+                    <li>In <b>Start Date</b> enter the start date of the calendar.</li>
+                    <li>Click <b>OK</b> &gt; <b>Save</b>.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To set a GL period to export</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This optional parameter has 20 alphanumeric characters that identify a default GL period used by export files to transfer data from Stock Ledger to a third party general ledger system. If you choose to set this parameter, its default value is the earliest open GL period in the calendar. You can modify the default to any other open GL period or remove it at any time. Modifications affect  only future exports. This parameter must always be set to an open period. Therefore, if a GL period is been set to export, you can't close it until you first remove it from export.</p>
+                <ol>
+                    <li>In <b>Enterprise Data Management</b>, on the <b>Navigation</b> bar select <b>Stock Ledger</b> &gt; <b>GL Periods</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>In <b>Retrieve All</b> enter a start date if required, and click <b>OK</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Set GL period to export</b>.</li>
+                    <li>In  <b>Set GL export period</b>, enter a period number or click <b>Lookup</b> to select a period from the list of defined periods. This sets a new GL period default period. To reset the default to the earliest open GL period, delete the existing entry and save.</li>
+                    <li>Click <b>Save</b> &gt; <b>OK</b>.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Enhanced User Experience</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p><b>GL Periods grid</b><![CDATA[
+]]><br />The GL Periods grid is your primary workspace for managing periods. </p>
+                <p>From this screen you can:
+</p>
+                <ul>
+                    <li>
+                        <p>
+View all existing GL periods
+
+</p>
+                    </li>
+                    <li>
+                        <p>Edit period details inline
+</p>
+                    </li>
+                    <li>
+                        <p>
+Remove periods you no longer need
+
+</p>
+                    </li>
+                    <li>
+                        <p>Customize your grid layout (column sorting, column filtering, and layout preferences)</p>
+                    </li>
+                </ul>
+                <p><b>Export GL Periods</b>
+                </p>
+                <p>Use the export workflow to generate GL period export output.</p>
+                <ol>
+                    <li>
+                        <p>Open the GL Periods screen.</p>
+                    </li>
+                    <li>
+                        <p>Select Export from the ribbon bar or context menu.</p>
+                    </li>
+                    <li>
+                        <p>The system validates the period data and produces the export output.</p>
+                    </li>
+                </ol>
+                <p>The export follows the same validation rules as previous versions to ensure data integrity.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Periods must be closed in sequence. The system automatically determines which period is next.</p>
+                <p><b>Add a new GL Period</b>
+                </p>
+                <p>Use the new period workflow to create one or more GL periods at once.</p>
+                <ol>
+                    <li>
+                        <p>Open the GL Periods screen.</p>
+                    </li>
+                    <li>
+                        <p>Select Add New Period from the ribbon bar or context menu.</p>
+                    </li>
+                    <li>
+                        <p>In the dialog, configure the following:</p>
+                    </li>
+                </ol>
+                <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p>Field</p>
+                            </th>
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p>Description</p>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>Calendar Type</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Select either Merch Calendar (retail calendar pattern) or Fiscal Calendar (true month-end calendar).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>Number of Periods</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Enter how many new periods to create. This field is required.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p>Start Date</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p>Read-only. Automatically derived from the last End Date in the grid.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ol start="4">
+                    <li>
+                        <p>Review the settings and confirm to create the periods.</p>
+                    </li>
+                    <li>
+                        <p>The new rows appear in the grid with default values. You can edit them as needed.</p>
+                    </li>
+                </ol>
+                <p style="font-weight: bold;">Validation rules</p>
+                <p>The following rules apply when adding new GL periods:</p>
+                <ul>
+                    <li>
+                        <p><b>Calendar Type</b> - Only two options are available:</p>
+                        <ul>
+                            <li>
+                                <p>Merch Calendar - Follows the retail calendar pattern used by merchandising.</p>
+                            </li>
+                        </ul>
+                        <ul>
+                            <li>
+                                <p> Fiscal Calendar - Follows a standard month-end calendar.</p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        <p><b>Start Date</b> - Always read-only; calculated from the last End Date in the existing grid.</p>
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        <p><b>Number of Periods</b> - Must be provided before the workflow can proceed.</p>
+                    </li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

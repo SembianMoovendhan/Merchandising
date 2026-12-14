@@ -1,0 +1,969 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing employees<MadCap:concept term="DL" /></h1>
+        <ul>
+            <li>Run the <a href="../Job-Management/Create-Employee-Import-F.htm">Aptos.Create Employee Import Files</a> Services Administration job.</li>
+        </ul>
+        <p>For information about running jobs, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>.</p>
+        <p>Include the optional fields in the XML content only if a value will be provided for them.</p>
+        <p>Before employees can be imported into each of their applications, create these entities. This is not a prerequisite to running the System Administration job, but must be done before running the applicable application's import processes: </p>
+        <ul>
+            <li>positions (for CRDM and Merchandising)</li>
+            <li>countries (for CRDM)</li>
+            <li>locations (for CRDM).</li>
+        </ul>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>XSD definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The XSD file is installed with Merchandising and is called Employee Import.xsd.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>File structure definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="width: 889px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="889px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p>&lt;EmployeeImportT xmlns="http://epicor.com/EmployeeImport.xsd"&gt;&#160;&#160; </p>
+                                <p>	&lt;Employee&gt; </p>
+                                <p>		elements...</p>
+                                <p>	&lt;/Employee&gt;</p>
+                                <p>	&lt;Position&gt; </p>
+                                <p>		elements...</p>
+                                <p>	&lt;/Position&gt; </p>
+                                <p>&lt;/EmployeeImportT&gt;</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Employee</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Required to include at least one Employee record when creating a new employee.</p>
+                <p>If any field applies to more than one application, for example CRDM and POS, and the value needs to be set differently by application, include a separate record for each application. Use the EmployeeType field  to set which application the record applies to. </p>
+                <p>Only include the optional fields in the XML content if a value will be provided for them. </p>
+                <p>String field definitions state the maximum number of characters allowed. If the value being provided is fewer characters, then do not pad with blanks.</p>
+                <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">
+                    <p>Notes about DomainName, used by Merchandising when creating a Foundation user</p>
+                    <p style="margin-left: 0.5in;text-indent: -24px;">If the import file includes both the UserName and DomainName, the import job will create the foundation user with a Windows Only login type. </p>
+                    <p style="margin-left: 0.5in;text-indent: -24px;">If the import file includes the UserName without a DomainName, then the import job will create the foundation user with a Username/Password login type. In this case, the user will be prompted to enter the password on the first login (which is password) and then prompted to change the password.</p>
+                    <p style="margin-left: 0.5in;text-indent: -24px;">The Windows or Username/Password logon type is not supported via this import.</p>
+                    <p>To streamline user creation in Merchandising, you can also define each user's IM preferences with this file. Applicable only if the user requires access to Web IM, Ticket Printing and IM in Merchandising.</p>
+                    <p>ActionType "P" should be used with EmployeeType "P" as it is only applicable to the POS application. ActionType "P" will be ignored if used in the XML for EmployeeType "H", "M", "C", "R", or "L". If used in the XML for EmployeeType "S" or "A" it will be ignored for all applications except POS. </p>
+                </div>
+                <p>&#160;</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="73px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="103px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="437px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tag Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">&#160;</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ActionType </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (1)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">A</p>
+                                <p class="TableText">M</p>
+                                <p class="TableText">D</p>
+                                <p class="TableText">R</p>
+                                <p class="TableText">P</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">“A”dd – Only use this action to create a new employee. Employee must not already exist.</p>
+                                <p class="TableText">“R”eplace – This will either add a new employee if it does not exist or update an employee if it already exists.</p>
+                                <p class="TableText">“M”odify – This will update employee data for an existing employee.</p>
+                                <p class="TableText">“D”elete – This is to be used if an employee needs to be deleted. Note, a delete is only applicable for POS or CRM record type. The delete record will be ignored for CRDM as employees cannot be deleted via the CRMD import</p>
+                                <p class="TableText">	"P"assword Reset - This is to be used when a password reset is required for an existing employee. Note: a password reset is only applicable to POS.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EmployeeNumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Unique number that identifies the employee. </p>
+                                <p class="TableText">Applicable and required for CRDM, CRM and POS. </p>
+                                <p class="TableText">Merch does not maintain employee numbers.</p>
+                                <p class="TableText">Value must comply to the employee number length that is the lowest common denominator for the applications that this employee record is being imported for.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">EmployeeType</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (1)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">H</p>
+                                <p class="TableText">S</p>
+                                <p class="TableText">A</p>
+                                <p class="TableText">M</p>
+                                <p class="TableText">P</p>
+                                <p class="TableText">C</p>
+                                <p class="TableText">R</p>
+                                <p class="TableText">L</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Identifies which applications this employee record applies to.</p>
+                                <p class="TableText">“H”ead-office record types applies to Merch, CRDM, CRM and SA (if they have been enabled in the config file).</p>
+                                <p class="TableText">“S”ales associates record types applies to POS, CRDM, CRM and SA (if they have been enabled in the config file). </p>
+                                <p class="TableText">“A”ll record types applies to all applications enabled in the config file i.e. Merch, CRDM, CRM, POS and SA</p>
+                                <p class="TableText">“M”erchandising record types applies only to Merch (if enabled in the config file).</p>
+                                <p class="TableText">“P”OS record types applies only to POS (if enabled in the config file).</p>
+                                <p class="TableText">“C”RDM record types applies only to CRDM (if enabled in the config file).</p>
+                                <p class="TableText">C”R”M record types applies only to CRM (if enabled in the config file).</p>
+                                <p class="TableText">SA "L" record types applies only to SA (Sales Audit - if enabled in the config file).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">FirstName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (30)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required by all applications.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">MiddleName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (30)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If provided, only applicable to CRDM and POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">LastName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (30)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required by all applications</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ShortName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (15)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If provided, only applicable to CRDM and POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ActiveStatus</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (1)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">Y</p>
+                                <p class="TableText">N</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable to SA and SCRD but only required for CRDM.</p>
+                                <p class="TableText">Identifies whether or not the employee is active. </p>
+                                <p class="TableText">“Y” = active</p>
+                                <p class="TableText">“N” = not active</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">StatusCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (4)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">HIRE</p>
+                                <p class="TableText">TEMP</p>
+                                <p class="TableText">MATL</p>
+                                <p class="TableText">PATL</p>
+                                <p class="TableText">PEND</p>
+                                <p class="TableText">RESN</p>
+                                <p class="TableText">RETD</p>
+                                <p class="TableText">SICK</p>
+                                <p class="TableText">SUSP</p>
+                                <p class="TableText">TERM</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Identifies the employee current status. Required if loading employees into CRDM.  Optional if loading employees into POS. </p>
+                                <p class="TableText">Not applicable for Merch, CRM and SA.</p>
+                                <p class="TableText">“HIRE” = hired (permanent)</p>
+                                <p class="TableText">“TEMP” = Temporary</p>
+                                <p class="TableText">“MATL” = maternity leave</p>
+                                <p class="TableText">“PATL” = paternity leave</p>
+                                <p class="TableText">“PEND” = pending</p>
+                                <p class="TableText">“RESN” = resigned</p>
+                                <p class="TableText">“RETD” = retired</p>
+                                <p class="TableText">“SICK” = sick leave</p>
+                                <p class="TableText">“SUSP” = suspended</p>
+                                <p class="TableText">“TERM” = terminated</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">DateHired</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">yyyy-mm-dd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Required if loading employees into CRDM.</p>
+                                <p class="TableText">Optional if loading employees into SA. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">DateTerminated</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">yyyy-mm-dd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If provided, applicable only to POS and SA.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">StatusEffectiveDate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">yyyy-mm-dd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">If provided, applicable only to POS and CRDM.</p>
+                                <p class="TableText">Identifies the date the employee’s status was last changed or the date the status took effect for the employee.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">UserName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (50)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Field is only required and applicable if loading employee positions into Merchandising. </p>
+                                <p class="TableText">This is the foundation username that Merch positions are linked to. This job will create the user in foundation if the user does not already exist in Foundation. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">DomainName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (30)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">This is the name of the domain to which the username exists in.</p>
+                                <p class="TableText">Field is only applicable for Merchandising users that need to be created as Foundation users.</p>
+                                <p class="TableText">Only provide this field if this import will be used to create the user in Foundation (which is a prerequisite for loading employee positions in Merchandising).</p>
+                                <p class="TableText">If the domain name is provided, the Foundation user is created with a Windows Only login type. If the domain name is NOT provided, the foundation user is created with a Username/Password login type.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PrimaryPositionCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (4)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Field is required if loading employee positions into Merchandising.</p>
+                                <p class="TableText">Applicable but optional for POS and CRDM employees.</p>
+                                <p class="TableText">If creating a Merch employee, then the position codes must exist in Merch.</p>
+                                <p class="TableText">If creating a CRDM employee, then the position codes must exist in CRDM. </p>
+                                <p class="TableText"><span class="_Override" style="font-weight: bold;">Note,</span> position codes in POS must be provided as numeric code.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PrimaryLocationNumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Must be a valid location that already exists.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Indicates the number of the main location that the employee works in.</p>
+                                <p class="TableText">Required if loading employees into CRDM and CRM.</p>
+                                <p class="TableText">Applicable but optional for POS and SA.</p>
+                                <p class="TableText">If this value needs to differ between POS, SA and CRDM, then three separate employee record type for the same employee should be included in the same input file. One record type for “C”RDM only, one for “P”OS only and the other record type for SA”L” only.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">IgnorePrimaryLocationInPOS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String(1)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">N</p>
+                                <p class="TableText">Y</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">If provided, applicable only to POS.</p>
+                                <p class="TableText">Works in conjunction with the IgnorePrimaryLocationInPOS parameter in the job configuration file. When the parameter is set to false, this tag can be used to override the parameter. When the parameter is set to true this tag should not be used as it will be ignored.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">HouseAccountNumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (20)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If provided, applicable only to CRDM and SA.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">SSN </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999999999</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Social security number or government ID. If provided, applicable to POS only.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">DivisionNumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If provided, applicable to POS only.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">DepartmentNumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required and only applicable if loading employees into POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">JobTitle</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (30)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If provided, applicable to POS only.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Address1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (50)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If provided, applicable only to POS. Indicates the street name and number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Address2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (50)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">If provided, applicable only to POS.</p>
+                                <p class="TableText">Used if additional information to the street address is needed (i.e. floor numbers, suite numbers).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Address3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (50)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If provided, applicable only to POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Address4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (50)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If provided, applicable only to POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">City</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (20)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If provided, applicable only to POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">State </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (20)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">If provided, applicable only to POS. Indicates state, county or province.</p>
+                                <p class="TableText">The length of this field must be as defined in the Address State/Province/County Maximum Length parameter.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CountryCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (3)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If provided, applicable only to POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ZipCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (15)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If provided, applicable only to POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Email</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (50)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If provided, applicable only to POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">HomePhone</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (30)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If provided, applicable only to POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Fax</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (30)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If provided, applicable only to POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">BirthDate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">yyyy-MM-dd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If provided, applicable only to POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Sex</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (4)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If provided, applicable only to POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ISPSecurityLevel</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Required and only applicable if loading employees into POS.</p>
+                                <p class="TableText">Back office security level.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">POSSecurityLevel</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Required and only applicable if loading employees into POS.</p>
+                                <p class="TableText">POS security level.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Password</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (100)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Required and only applicable if loading employees into POS and if action type is ‘A’, ‘R’, or ‘P’.</p>
+                                <p class="TableText">Note: If action type is 'M' and the password is provided, it will be ignored.</p>
+                                <p class="TableText">Use the job configuration parameter PasswordEncryption to determine if and how the password should be encrypted.</p>
+                                <p class="TableText">The password value provided cannot exceed 16 characters if it is to be encrypted. If the password does exceed 16 characters, it will not be encrypted, regardless of the PasswordEncryption parameter setting.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PasswordChanged</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">yyyy-MM-dd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">If provided, applicable only to POS. Date password was last changed.</p>
+                                <p class="TableText">Note: When the action type is ‘A’, ‘R’, or ‘P’ regardless of whether the tag is provided or not the date will be hardcoded to 2000-01-01 so that a password reset will be triggered for that employee. When the action type is ‘M’, this tag will be ignored. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Accountability</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">WKSTN</p>
+                                <p class="TableText">CASHIER</p>
+                                <p class="TableText">NONE</p>
+                                <p class="TableText">EITHER</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required and only applicable if loading employees into POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">EmployeeID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Applicable only to POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">DiscountLevel</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Applicable only to POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ValidForScheduling </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">0</p>
+                                <p class="TableText">1</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Applicable only to POS.</p>
+                                <p class="TableText">Indicates if employee maybe scheduled by labor scheduler.</p>
+                                <p class="TableText"><span class="CharGUI">0</span> = not valid for scheduling (default)</p>
+                                <p class="TableText"><span class="CharGUI">1</span> = valid for scheduling.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Profile</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable only to POS.</p>
+                                <p class="TableText">The profile number of an existing profile to which this employee is associated.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">StoreAssignmentEffectiveDate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">yyyy-MM-dd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Applicable only to POS.</p>
+                                <p class="TableText">The date on which the store assignment takes effect.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">StoreAssignmentExpiryDate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">yyyy-MM-dd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable only to POS.</p>
+                                <p class="TableText">Date on which the store assignment expires.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">StoreAssignmentStatusCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (4)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Applicable only to POS.</p>
+                                <p class="TableText">Status code of assignment </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">StoreAssignmentStatusDate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable only to POS.</p>
+                                <p class="TableText">The date the store assignment status code was updated.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">WorkPhone</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (30)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Applicable only to POS.</p>
+                                <p class="TableText">Phone number at which the employee can be reached at this store.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">LanguagePreference</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (4)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable only to POS.</p>
+                                <p class="TableText">Employee correspondence language preference</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CompensationInterval</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Applicable only to POS.</p>
+                                <p class="TableText">Employee compensation interval </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CompensationRate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Float</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable only to POS.</p>
+                                <p class="TableText">Compensation rate per interval</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">AssociateGroupingCodeA</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (8)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Applicable only to CRM.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">AssociateGroupingCodeB</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (8)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Applicable only to CRM.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">TitlePositionCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (4)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Applicable only to CRDM.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">IMLocation </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (20)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">The default location code to be assigned to a Merchandising user that requires access to IM or Web IM.</p>
+                                <p class="TableText">Applicable only if assigning IM user preferences to a Merchandising user. </p>
+                                <p class="TableText">For a merchandising user, field is required if at least one of the other IM preferences has been set.</p>
+                                <p class="TableText">Must be a valid active location code in Merchandising.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">MustUseLocation</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (1)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">N</p>
+                                <p class="TableText">Y</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Applicable only if assigning IM user preferences to a Merchandising user. </p>
+                                <p class="TableText">For a merchandising user, field is required if at least one of the other IM preferences have been set.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">UseBatchTotals</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (1)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">N</p>
+                                <p class="TableText">Y</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable only if assigning IM user preferences to a Merchandising user. </p>
+                                <p class="TableText">For a merchandising user, field is required if at least one of the other IM preferences have been set.</p>
+                                <p class="TableText">If set to True, then the user must use batch totals when creating IM documents. If set to False, then batch totals are optional.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">IMRDForTransfer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String(1)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">N</p>
+                                <p class="TableText">Y</p>
+                                <p class="TableText">O</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Applicable only if assigning IM user preferences to a Merchandising user. </p>
+                                <p class="TableText">For a merchandising user, field is required if at least one of the other IM preferences have been set.</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;"><span class="CharGUI">Y</span> = Yes, must use IMRD to created transfer</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;"><span class="CharGUI">N</span> = No, must not use IMRD to create transfer</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;"><span class="CharGUI">O</span> = Optional, IMRD reference on transfers is optional for this user.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">IMRDForRTV</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (1)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">N</p>
+                                <p class="TableText">Y</p>
+                                <p class="TableText">O</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable if assigning IM user preferences to a Merchandising user. </p>
+                                <p class="TableText">For a merchandising user, field is required if at least one of the other IM preferences have been set.</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;"><span class="CharGUI">Y</span> = Yes, must use IMRD to created RTV</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;"><span class="CharGUI">N</span> = No, must not use IMRD to create RTV</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;"><span class="CharGUI">O</span> = Optional, IMRD reference on RTVs is optional for this user.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">CountAction</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">String (1)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">R</p>
+                                <p class="TableText">I</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Applicable only if assigning IM user preferences to a Merchandising user. </p>
+                                <p class="TableText">For a merchandising user, field is required if at least one of the other IM preferences have been set.</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;"><span class="CharGUI">R</span> = Replace (Inventory counts entered by the user replaces current system counts.)</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;"><span class="CharGUI">I</span> = Increment (Inventory counts entered by the user are added to current system counts.)</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Position</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This record type is applicable only if you are loading employee positions into Merchandising or CRDM. If an employee is assigned only one position, this record is not necessary because the position is loaded with the main employee type</p>
+                <p>Provide this record only if multiple positions are to be assigned to the employee, if an employee’s position needs to be deleted, or if the default’s employee position needs to be modified.</p>
+                <p>Include only the optional fields in the XML content if a value will be provided for them. </p>
+                <p>String field definitions state the maximum number of characters allowed. If the value being provided is fewer characters, do not add blanks.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="73px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="103px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="437px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tag Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">&#160;</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ActionType </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (1)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">A</p>
+                                <p class="TableText">M</p>
+                                <p class="TableText">D</p>
+                                <p class="TableText">R</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">“A”dd – Only use this action to assign a new position to an employee. </p>
+                                <p class="TableText">“R”eplace – This will either assign new position to an employee or modify the employee position data.</p>
+                                <p class="TableText" style="font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">“M”odify – this will update employee position data for an existing employee.</p>
+                                <p class="TableText">“D”elete – This is to be used to remove a position from an employee. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EmployeeNumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99999999 </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Applicable and required if loading employee positions in CRDM.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PositionCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">The code of the position that the employee has been assigned to.</p>
+                                <p class="TableText">Position code must exist in the Position table in Merchandising and CRDM.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PrimaryPosition</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (1)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">Y = yes</p>
+                                <p class="TableText">N = no</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Default position is set within Employee interface, but can be modified here.</p>
+                                <p class="TableText">If set to ‘Y’, this position becomes employee’s default.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">LocationNumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Applicable and required if loading employee positions into CRDM.</p>
+                                <p class="TableText">The number of the location where the employee is assigned the position. Must be a valid location that exists in CRDM </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EffectiveDate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable and required if loading employee positions into CRDM.</p>
+                                <p class="TableText">The date that the position assignment takes effect for the employee.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ExpirationDate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">yyyy-MM-dd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Applicable only to CRDM.</p>
+                                <p class="TableText">The date that the position assignment expires for the employee. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PrimaryAreaID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable only to CRDM.</p>
+                                <p class="TableText">The ID of the area within the location where the position will be performed. Must be a valid CRDM Store/Facility/Head Office area ID.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">UserName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">(50) AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Applicable and required if loading employee positions in Merchandising.</p>
+                                <p class="TableText">This is the foundation username that Merch positions are linked to. This job will create the user in foundation if the user does not already exist in Foundation.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>XML example</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="width: 889px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="889px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p>&lt;?xml version="1.0" encoding="utf-8" ?&gt;</p>
+                                <p>&lt;EmployeeImportT xmlns="http://epicor.com/EmployeeImport.xsd"&gt;&#160;&#160; </p>
+                                <p>	&lt;<span class="_Override" style="font-weight: bold;">Employee</span> ActionType="A" EmployeeNumber="23" EmployeeType="H"&gt;</p>
+                                <p>		&lt;FirstName&gt;Tim&lt;/FirstName&gt;</p>
+                                <p>		&lt;LastName&gt;Johnson&lt;/LastName&gt;</p>
+                                <p>		&lt;ActiveStatus&gt;Y&lt;/ActiveStatus&gt;</p>
+                                <p>		&lt;StatusCode&gt;HIRE&lt;/StatusCode&gt;</p>
+                                <p>		&lt;DateHired&gt;2010-01-23&lt;/DateHired&gt;</p>
+                                <p>		&lt;UserName&gt;tjohnson&lt;/UserName&gt;</p>
+                                <p>		&lt;DomainName&gt;AMERICAS&lt;/DomainName&gt;</p>
+                                <p>		&lt;PrimaryPositionCode&gt;A&lt;/PrimaryPositionCode&gt;</p>
+                                <p>		&lt;PrimaryLocationNumber&gt;0001&lt;/PrimaryLocationNumber&gt;</p>
+                                <p>		&lt;SSN&gt;122312434&lt;/SSN&gt;</p>
+                                <p>		&lt;DepartmentNumber&gt;1&lt;/DepartmentNumber&gt;</p>
+                                <p>		&lt;Address1&gt;123 McGill Street&lt;/Address1&gt;</p>
+                                <p>		&lt;CountryCode&gt;CA&lt;/CountryCode&gt;</p>
+                                <p>		&lt;ISPSecurityLevel&gt;1&lt;/ISPSecurityLevel&gt;</p>
+                                <p>		&lt;POSSecurityLevel&gt;1&lt;/POSSecurityLevel&gt;</p>
+                                <p>		&lt;Password&gt;pos&lt;/Password&gt;</p>
+                                <p>		&lt;Accountability&gt;NONE&lt;/Accountability&gt;</p>
+                                <p>	&lt;/Employee&gt;</p>
+                                <p><span class="_Override" style="font-weight: bold;">	&lt;Position</span> ActionType="A" EmployeeNumber="23"&gt;</p>
+                                <p>		&lt;PositionCode&gt;BUYER&lt;/PositionCode&gt;</p>
+                                <p>		&lt;PrimaryPosition&gt;N&lt;/PrimaryPosition&gt;</p>
+                                <p>		&lt;LocationNumber&gt;0001&lt;/LocationNumber&gt;</p>
+                                <p>		&lt;EffectiveDate&gt;2010-01-23&lt;/EffectiveDate&gt;</p>
+                                <p>	&lt;/Position&gt;</p>
+                                <p>&lt;/EmployeeImportT&gt;</p>
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="A seasonal index is a weekly percentage of annual sales for items that belong to the same seasonal profile group." />
+    </head>
+    <body>
+        <h1>About seasonal indices<MadCap:concept term="A&amp;R" /></h1>
+        <p>A seasonal index is a weekly percentage of annual sales for items that belong to the same seasonal profile group. Seasonal indices are maintained for a seasonal profile/year/location or a seasonal profile group/year/location group. When plotted on a graph with coordinates x (percent of contribution to annual sales) and y (each week in the year), the seasonal indices will show the selling curve for a seasonal profile group/location or seasonal profile group/location group.</p>
+        <p>The forecast and min/max processes use seasonal indices when generating min max values and lost and extra sales based on seasonalized data. They are also used in the calculation of lost and extra sales. </p>
+        <p>Seasonal indices can be entered and adjusted manually or generated based on sales history (seasonal indices generated from history can also be manually adjusted). Generating seasonal indices from sales history can be run on demand or as part of the A&amp;R scheduled processing. See <a href="Seasonal-index-schedules.htm">Seasonal Indices Schedules</a>. Seasonal indices can be generated for either Total sales or Regular sales.</p>
+        <p>Because you can generate seasonal indices at the location and location group levels, <MadCap:variable name="AR.A&amp;R short" /> determines which seasonal index to use for each location for:</p>
+        <ul>
+            <li>Generating min/max profiles from actual sales using WOS</li>
+            <li>Generating forecasts</li>
+            <li>Lost and extra sales.</li>
+        </ul>
+        <p>When a location belongs to a location group, <MadCap:variable name="AR.A&amp;R short" /> always uses the seasonal indices for the location group that the location belongs to, regardless of whether it was a member of that location group when the group’s seasonal indices were generated.</p>
+        <h4>If a location is not a member of a location group</h4>
+        <ul>
+            <li>If its own seasonal index exists, it is used.</li>
+            <li>If seasonal indices have not been generated for the location, there is no index for the location.</li>
+            <li>If a location is removed from a location group and indices are not regenerated before a process that uses seasonality is run, there is no index for the location.</li>
+        </ul>
+    </body>
+</html>

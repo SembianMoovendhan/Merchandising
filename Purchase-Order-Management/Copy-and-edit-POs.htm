@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>Copying and editing POs<MadCap:concept term="POM" /></h1>
+        <p>You can make changes to a PO from the purchase order. You can also do these tasks to one or more POs from the Order Worklist:</p>
+        <ul>
+            <li>create</li>
+            <li>modify</li>
+            <li>run queries</li>
+            <li>submit</li>
+            <li>cancel</li>
+            <li>reinstate</li>
+            <li>copy</li>
+            <li>email</li>
+            <li>send POs to the EDI or print queues</li>
+            <li>calculate key totals on groups of POs </li>
+            <li>view POs that require approval, and approve or reject them</li>
+            <li>display EDI POs in the EDI queue and send them electronically or remove them from the queue.</li>
+        </ul>
+        <p>Select the POs you want to work with, and choose an action.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Submitting POs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If your organization uses PO Approval, a PO must be approved before Merchandising can update on-order information. After you complete the PO, you submit it for approval. If approval is not required, then when you submit the PO, its status becomes Open and on-order updates occur.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Approving and rejecting POs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>After you submit a PO for approval an approver can open and modify it before approving it, or can reject it.</p>
+                <p>Depending on how your organization's approval parameters, standalone POs can require approval before on&#8209;order updating can occur. You can also require approval to print or send POs to vendors by EDI, or receive against them. Reapproval parameters control what changes to an approved PO require reapproval. For instance, you can set cost changes to styles on an approved PO to trigger reapproval of the PO.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Canceling and reinstating POs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can cancel POs with an Open status. Open POs can be canceled automatically or manually. You can't cancel a PO if it has any PO receipts on file with a status of Preliminary.</p>
+                <p>Automatic cancellation is based on the <span class="italics">days late</span> and <span class="italics">percent complete</span> <a href="../EDM-Parameters/PO-cancellation-rules.htm">PO cancellation rules</a> in Enterprise Data Management. Automatic cancelation rules for percentage received can be calculated at these levels:</p>
+                <ul style="list-style-type: circle;">
+                    <li><b>Total PO</b>: (Total PO received units / total PO ordered units * 100%)</li>
+                    <li><b>PO line</b>: (PO line total received units / PO line total ordered units * 100%)</li>
+                    <li><b>Location/SKU</b>: (each location/SKU on the PO must meet the condition for the PO to be canceled)</li>
+                </ul>
+                <p>You cancel blanket POs and other types of POs manually. The cancellation and its reason for cancellation are logged.</p>
+                <p>A PO with a status of canceled has a zero on order balance. You can reinstate POs that have been canceled. Reinstating a PO restores it to its final approval status before it was canceled.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">When you reinstate an automatically canceled PO, select the <span class="italics" style="font-weight: bold;">Cancellation exemption</span> check box on the PO header window to prevent the PO from being cancelled again for the same reason.</p>
+                <p>When a PO is cancelled its status is set to <i>Cancelled</i>. Sourcing distinguishes between Cancelled and Completed based on whether a PO is cancelled without being received or with receipt activity. For more information see <MadCap:xref href="Sourcing.htm#top">About Sourcing</MadCap:xref>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Deleting POs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>When a PO is deleted it is removed from the Worklist entries about it are deleted from the Enterprise Data Management activity and modification logs. You can delete a PO at the beginning and end of its <a href="PO-workflow.htm">life cycle</a>.</p>
+                <p>Any user can delete a Preliminary PO and, if your organization uses PO approval, any user can delete a Submitted PO before it is approved. In both cases you are deleting the PO before it has an impact on on-order quantities. After a PO has Open status, it affects on-order quantities and cannot be deleted.</p>
+                <p>Before you can delete an Open PO, you must cancel it. A Canceled PO remains in <MadCap:variable name="AR.Merchandising" /> for a minimum of 14 days so that other modules can access any data they require from it.</p>
+                <p>When a wholesale purchase order is deleted, the PO document number is also deleted from the system table used for calculating wholesale on-hand.</p>
+                <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If the <a href="../EDM-Parameters/General-AR-parameters.htm#Decrement_wholesale_inventory_based_on">Decrement wholesale inventory based on</a> parameter is <span class="italics" style="font-weight: bold;">Wholesale PO</span>, delete only the wholesale POs that are created in error or have been sent to Wholesale and where the wholesale inventory has been updated.</div>
+                <p>You can view a list of  Canceled POs in the worklist. Canceled POs are deleted from the worklist either automatically or manually by the System Administrator. You set the number of weeks before in the <a href="../EDM-Parameters/PO-cancellation-rules.htm#PO_cancel_cleanup_weeks">PO Cancel Cleanup Weeks</a> parameter.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Generating and printing POs and reports</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>For how to generate and print POs and reports, see <a href="Print-POs.htm">Printing POs</a>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Sending EDI POs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>For how to send EDI POs, see <a href="Purchase-order-options.htm#Electron">EDI&#160;POs</a>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

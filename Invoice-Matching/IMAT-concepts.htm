@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>IMAT concepts<MadCap:concept term="IMAT" /></h1>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Invoice</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>An IMAT invoice is a list of items, costs, discounts and charges associated with a group of goods purchased from a vendor. Most of this information is imported into the IMAT database from an electronically transmitted vendor invoice or copied from a paper vendor invoice by a data entry clerk. When you create an invoice in IMAT, the default values come from Purchase Order Management (POM) and/or Enterprise Data Management (EDM).</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Receipt</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>An IMAT receipt is a list of goods received from a vendor, the number of units of each style, and the unit, gross and net cost of each style. IMAT takes this information from Inventory Management (IM), POM, or Enterprise Data Management, depending on the type of receipt (PO or unsolicited) created in IM and the type of style (regular or pseudo) being received.</p>
+                <p>An invoice or receipt in IMAT is a different document than the vendor invoice or IM receipt that it is based upon. When you make adjustments to invoices or receipts in IMAT, the information is sent to IM. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Jurisdiction</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A jurisdiction is a geographical region with unique currency and/or unique sales tax regulations. Jurisdictions handle the multiple national currencies and sales tax structures of international retail operations. You can also use jurisdictions in domestic operations to simplify the sales tax structures of your retail business.</p>
+                <p>You create a Sales and Sourcing or Sourcing jurisdiction for each sales tax structure/currency to track. Vendors who invoice you in a currency and apply a set of sales tax types and rates to the invoice amount due are assigned to the corresponding jurisdiction. IMAT accesses currency, foreign exchange rates, tax types, and tax rates that you define for the vendor's jurisdiction. IMAT uses this information to calculate and validate sales tax to convert foreign currency values into your home currency.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Styles are a way to identify, organize and manage retail merchandise. There are two types of styles:</p>
+                <ul style="list-style-type: circle;">
+                    <li>A <span class="italics" style="font-weight: bold;">regular style</span> is a grouping of related SKUs. Total cost of a regular style is calculated by multiplying its unit cost by the number of units.</li>
+                    <li>A <span class="italics" style="font-weight: bold;">pseudo style</span> assigns a single style number to diverse items that are sold at varying retails at POS. The total cost of a pseudo style is recorded as a lump sum value regardless of the number of items in the lot.</li>
+                </ul>
+                <p>The difference in the way that regular and pseudo styles treat total cost means that IMAT handles the two style types differently.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Charge</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Charges are the monetary value of purchases made without making an immediate payment. They are usually paid when receiving a bill after a purchase.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Terms</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Terms are an agreement with a vendor for a discount to be applied to items ordered on a purchase order if the vendor invoice is paid within a stated time frame. They are defined in EDM where they are linked to vendors.</p>
+                <p>When you create an invoice in IMAT, default values for terms are drawn from the selected purchase order (in Purchase Order Management) or from the vendor's record (in Enterprise Data Management). Default values, including rate and applicable date, can be modified.</p>
+                <p>You can also set IMAT to verify terms on an invoice against those on the corresponding PO at the time that a match is confirmed between the invoice and the receipt. In this case, the most advantageous set of terms is accepted.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Discount </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A discount is an agreed-upon value deducted from the gross cost of goods received from a vendor. Discounts can be calculated as a percentage or a lump amount, and can be taken in goods or cash. They are defined in <a href="../EDM-Tables/Discount-types.htm">Enterprise Data Management</a> where they are linked to vendors.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Cost</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>IMAT evaluates the gross, net and final net cost values of items received. Gross (or first) cost is the original cost of goods.</p>
+                <p>Net cost results after vendor discounts are subtracted from the original cost of goods. Net final cost results after ordering costs are subtracted from the net cost.</p>
+                <p>IMAT gets gross unit cost information from different sources, depending on whether goods were received on a PO receipt or unsolicited receipt, and whether the styles are regular or pseudo styles.</p>
+                <ul style="list-style-type: circle;">
+                    <li>If a regular style is received on a PO receipt, the IMAT receipt draws its unit gross cost from the appropriate PO line on the corresponding purchase order</li>
+                    <li>If a regular style is received on an unsolicited receipt, the IMAT receipt draws its unit gross cost from the appropriate SKU cost on the IM receipt</li>
+                    <li>If a pseudo style is received on a PO receipt or an unsolicited receipt, the IMAT receipt draws its total gross cost from the appropriate total SKU cost on the IM receipt. It then calculates a unit gross cost by dividing this value by the number of units received.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Matching</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Matching occurs when information on a vendor's invoice corresponds to information from purchase orders, credit and debit memos, and receipts. Matching can be performed manually or automatically. An invoice is matched to one or more receipts if the merchandise net cost on the invoice is the same as the total merchandise net costs on the receipts within a specified tolerance. You can adjust discrepancies between the invoice and the receipt. The kinds of adjustment you can make depend on whether the goods are regular or pseudo styles. IMAT can be set up to calculate sales tax on invoice amounts and compare the result to the amount of tax charged by the vendor. Tax values must match within a specified tolerance.</p>
+                <p>If the tax values don't match, you correct the values on the invoice or receipt and run the matching process again.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

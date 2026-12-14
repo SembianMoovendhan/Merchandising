@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>Sales information<MadCap:concept term="Inventory Management" /></h1>
+        <p>Merchandising can receive sales information from Sales Audit (the default) or a text file. This is controlled by  <span class="CharGUI"><a href="../EDM-Parameters/General-IM-parameters.htm">Import Sales from Sales Audit</a></span> in Enterprise Data Management.</p>
+        <h2>How sales are updated in Merchandising</h2>
+        <p>Merchandising is updated with sales information from Sales Audit on a daily basis. Transactions are passed from Sales Audit to Inventory Management. Inventory Management verifies the selling price of the item (UPC) being sold and sends the information to <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup>. </p>
+        <p>If there are price differences while IM verifies the selling prices of the items, Infobase logs them. Typically, price discrepancies are due to POS discounts or price overrides entered at the cash register. POS discounts can be distinguished from overrides by their transaction reason code in IM. You define <a href="../EDM-Tables/About-transaction-reasons.htm">transaction reasons</a> in the Transaction Reason Code table in Enterprise Data Management.  </p>
+        <h2>How sales information is maintained in Infobase</h2>
+        <p>
+            <MadCap:popup>
+                <MadCap:popupHead>Infobase</MadCap:popupHead>
+                <MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody>
+            </MadCap:popup> keeps three categories of markdowns, identified by transaction code. These are different than transaction reasons.</p>
+        <p>The transaction codes are:</p>
+        <ul>
+            <li>700 – Permanent Price Changes</li>
+            <li>701 – Promotional Price Changes</li>
+            <li>601 – POS Discounts</li>
+        </ul>
+        <p>When a permanent price change becomes effective in Merchandising, the value of the inventory is reduced by the price change value by posting a 700 transaction that has zero units, and an extended retail amount based on the value of the price change.</p>
+        <p>When a promotional price change is in effect, markdown entries are booked at the time the sale is posted with a transaction code of 701. This way the price change value booked from a promotional price change are kept separate from the price change value booked from permanent price changes having taken effect.w</p>
+        <p>For POS discounts, the markdown value is taken at the time that the sale is posted. In Sales Audit and at POS, the POS Discounts must be defined. In Enterprise Data Management, define a <a href="../EDM-Tables/Transactions.htm">transaction reason</a> of type <i>POS Discount</i><![CDATA[  ]]><span class="_Override" style="font-weight: bold;">with the transaction reason code matching the POS Discount code</span>. When Sales Audit sends sales data to Inventory Management, they include records for POS Discounts, separated by POS Discount code. Inventory Management posts these POS Discounts to <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> as a transaction code 601 still separated by POS Discount code translated to a Merchandising Transaction Reason code. </p>
+        <p>The First and Last Sales Date are updated by style/color/store for the selling location in Infobase each time sale information is sent.</p>
+        <h2>Sales transactions that affect IM</h2>
+        <ul>
+            <li>Sale</li>
+            <li>Return</li>
+            <li>Layaway Sale</li>
+            <li>Employee Sale</li>
+            <li>Exchange</li>
+            <li>Layaway Pickup (final layaway payment)</li>
+            <li>Layaway return (cancel)</li>
+            <li>PLU/UP not found ($ amount entered manually)</li>
+            <li>Non-SKU/UP sale (sold by department or class)</li>
+            <li>Customer Order Sale</li>
+            <li>Customer Order Return.</li>
+        </ul>
+        <p>These are the most basic transactions that can occur. A transaction can be a combination of any of the above transactions, for example a layaway return that includes a POS Item Markdown and a subtotal discount.</p>
+        <h2>Discounts and Markdowns</h2>
+        <ul>
+            <li>Item Discount: on specific item only</li>
+            <li>Subtotal Discount: on the subtotal of the entire transaction</li>
+            <li>Price Override: overriding system price</li>
+            <li>SKU with an Active Promotion: HO temporary markdown</li>
+            <li>Overlapping Promos (takes lowest price).</li>
+        </ul>
+        <h2>Possible reason codes</h2>
+        <ul>
+            <li>Item Discount</li>
+            <li>Subtotal Discount</li>
+            <li>Price Override</li>
+            <li>Returns</li>
+            <li>Exchanges.</li>
+        </ul>
+        <h2>There are three ways to enter a discount at the register</h2>
+        <ul>
+            <li><b>Manual Override</b>: a POS markdown is taken by overriding the selling price of the item at the time of the sale, by selecting an override key on the register. The price discrepancy is booked in <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> as a POS Discount due to override.</li>
+            <li><b>Not Manual Override</b>: a POS markdown is taken by overriding the selling price of the items at the time of the sale. The price discrepancy is booked in Infobase as a POS Discount due to Variance. </li>
+            <li><b>Discount Key</b>: a POS markdown is taken by selecting a POS discount key at the register. The price discrepancy is booked as a POS Discount due to the transaction reason defined (user-defined).</li>
+        </ul>
+        <h2>Average cost used by Sales Posting</h2>
+        <p>The average cost used by Sales Posting can be calculated dynamically or at a point in time (fixed average cost). This is controlled by the <a href="../EDM-Parameters/Infobase.htm">average cost type</a> parameter in Enterprise Data Management. The default is to calculate the average cost dynamically.</p>
+        <p>A fixed average cost enables Business Intelligence (BI) and Merchandising to report the same cost of sales. A fixed average cost is calculated for every item sold on a day, including returns and layaways. If the item is sold more than once in a day, subsequent sales transactions use the same average cost for that day. When segment <a href="../Job-Management/3100-IM-Infobase-sales-posting.htm">3100 IM to Infobase - Sales Posting</a> is run, part of the process is to retrieve a fixed average cost. If a fixed average cost does not exist for the style, location or jurisdiction and a specific date, <MadCap:variable name="AR.Merchandising" /> calculates a fixed average cost and updates the value in the table.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">For how the average cost is calculated see <a href="../Admin/Transaction-scenarios.htm#Average_cost_calculation">average cost calculation</a>.</p>
+        <p> </p>
+    </body>
+</html>

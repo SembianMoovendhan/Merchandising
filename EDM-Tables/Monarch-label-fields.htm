@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" /><title>Monarch label fields</title>
+    </head>
+    <body>
+        <h1>Monarch label fields<MadCap:concept term="EDM" /></h1>
+        <p>You add these fields when you create Monarch labels, during creating Monarch labels.</p>
+        <h3>Header fields</h3>
+        <p>When you define a Monarch label, you add the information you want to include to the ticket_header table.</p>
+        <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" style="width: 13px;" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" style="text-align: center;">Field</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: left;">ticket_format_code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Same as the ticket_format_code in the ticket_format table.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: left;">printer_type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">'M' for Monarch.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: left;">description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Description of the ticket, for reference only.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: left;">header</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>The MPCL of the ticket header, which should include the format definition in full {F...} and the first part of batch definition, which encompasses the batch header and batch control, for example, {B,95,N,1|E,0,0,1,1,0,0|</p>
+                        <p>Note: It doesn’t matter what the value of the print quantity in the batch definition is, because the ticket generator replaces it with the correct print quantity according to the business requirements, as long as the default value is a valid integer number.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: left;">field_delimiter</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">'|' for Monarch tickets.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: left;">footer</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Include only the closing curly bracket '}', which corresponds to the batch's opening curly bracket that was defined earlier in the header. For example, {B...</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows" style="text-align: left;">ticket_header_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Autonumbered ID.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Ticket fields</h3>
+        <p>Add records to the ticket_field table for the variable data you want to include on the ticket. For a list of the supported fields see <a href="Ticket-field-data.htm">ticket field data</a>.</p>
+        <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ticket_header_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The ticket_header_id from the ticket_header record.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ticket_field_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">ID of the field in the ticket. Must be unique.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">name</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">One of the data field names in <a href="Ticket-field-data.htm">ticket field data</a>.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: left;">length</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">NULL (Not used at this time)</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: left;">type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">NULL (Not used at this time)</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">format_data</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>This should include only a field# element of batch data fields, which corresponds to a field# in the header, without a comma, double quotes, and a vertical bar.</p>
+                        <p>Note: The other option that can be added here beside field numbers is the letter 'C', which identifies a "continuation" in MPCL language, but still without a comma, double quotes, and a vertical bar. Refer to Monarch's MPCL language documentation for more details, available from https://printers.averydennison.com/en/home.html.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">first_position</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Can optionally be used to select a sub-string of the variable data.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">last_position</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Can optionally be used to select a sub-string of the variable data.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>11041 - MA Internal - History Import, Initialize<MadCap:concept term="Pipe" /></h1>
+        <p>This segment is run to clean up the working tables (the Pipeline import tables), before loading history into Merchandise Analytics.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Specifies the path where the log and error files are generated.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">C:\NSB Interface\MA Internal - History Import, Initialize</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">SortAreaSize</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Sort Area Size</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Specifies the RAM available in the MA database server.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">104857600</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Run this segment before any of these segments unless the working tables of the segments contain data that needs to be reposted to MA history live tables.</p>
+                <ul>
+                    <li style="margin-bottom: 1pt;">16021 Text File to MA – History Import, Update Imp Sku Hist</li>
+                    <li style="margin-bottom: 1pt;">16022 Text File to MA – History Import, Update Imp Sku Oh Hist</li>
+                    <li style="margin-bottom: 1pt;">16023 Text File to MA – History Import, Update Imp Color Hist</li>
+                    <li style="margin-bottom: 1pt;">16024 Text File to MA – History Import, Update Imp Color Oh Hist</li>
+                    <li style="margin-bottom: 1pt;">16025 Text File to MA – History Import, Update Imp Style Hist</li>
+                    <li style="margin-bottom: 1pt;">16026 Text File to MA – History Import, Update Imp Style Oh Hist</li>
+                    <li style="margin-bottom: 1pt;">16027 Text File to MA – History Import, Update Imp Group Hist</li>
+                    <li>16028 Text File to MA – History Import, Update Imp Group Oh Hist.</li>
+                </ul>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If one of the segments 16021 – 16028 has already run and there is some rejected history left in the working table, don't run segment 11041 before segment 16021 – 16028 or the rejected history will be lost.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Run this segment to clean up the working tables (the Pipeline import tables) before loading history into Merchandise Analytics.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <h4>Log file</h4>
+                <p>File name: STSMVInitialize.<span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span>.LOG (where <span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span> is a time stamp)</p>
+                <ul>
+                    <li>shows the progress of cleaning up the working tables of MA history load</li>
+                    <li>shows the Batch Sizes that should be used by MA history summarizing.</li>
+                </ul>
+                <h4>Error file</h4>
+                <p>File name: STSMVInitialize.<span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span>.ERR (where <span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span> is a time stamp)</p>
+                <p>This file is generated if the segment encounters errors.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

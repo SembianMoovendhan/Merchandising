@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="If your organization uses forecasting, there are several things to do before it can be implemented." />
+    </head>
+    <body>
+        <h1>Setting up A&amp;R for forecasting<MadCap:concept term="A&amp;R" /></h1>
+        <p>If your organization uses forecasting, there are several things to do before it can be implemented.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Choose your forecasting defaults</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>In <b>Enterprise Data</b> &gt; <b>Parameters</b> &gt; <b>Allocation Replenishment</b> &gt; <b><a href="../EDM-Parameters/AR-forecasting.htm" style="font-weight: normal;">Forecast</a></b>, define the company-wide defaults to use for forecasting. These parameters include the rules for outliers, lost and extra sales, and min/max calculations, the level at which a forecast schedule can be created, and how long to keep forecasts before they are deleted.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Set your forecasting parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>On the <b>A&amp;R Main Menu</b>, select <b>Table Maintenance</b> &gt; <b>Forecast Parameters</b> and set your parameters. See <MadCap:xref href="Set-forecast-parameters.htm#top">Setting forecast parameters</MadCap:xref> for detailed information. </li>
+                </ul>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Forecast models</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>A model is a variation of an algorithm or group of formulas used to determine a sales forecast. One-to-many forecast models can be assigned to the same item/location through model groups. Each time the forecast is run, <MadCap:variable name="AR.A&amp;R short" /> applies all of the models in the specified model groups to the item's historical sales data to determine which model results in the least error and is therefore best to use.</p>
+                        <p>You define forecast models to meet your own requirements. For each model you determine the algorithm, the number of observations, the smoothing weights if applicable and whether outliers, promotions, out of stock and seasonality are considered when the model is used. See <MadCap:xref href="Forecast-models.htm#top">Forecast models</MadCap:xref>.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot><span class="CharGUI">Model groups</span>
+                        </MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>You create groups of forecast models. You might create a group of slow moving models, or of less reactive models. At least one forecast model must be assigned to each model group, and a model can belong to multiple model groups. Once model groups are created, you assign them to item/locations. When the forecast job is run, <MadCap:variable name="AR.A&amp;R short" /> calculates the forecast using each of the models in the model group and determine which is the best to use for the final sales forecast. See <MadCap:xref href="Forecast-model-groups.htm#top">About forecast model groups</MadCap:xref>.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot><span class="CharGUI">Forecast eligibility</span>
+                        </MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>You determine whether items are eligible for forecasting. Forecast eligibility can be assigned down to the item/vendor/location level. See <MadCap:xref href="Forecast-eligibility.htm#top">About forecast eligibility</MadCap:xref>.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Alternate history</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>You can set up items to use alternate history if there is insufficient sales data for them to generate a forecast. See <MadCap:xref href="Alternate-history.htm#top">About alternate history</MadCap:xref>.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Forecast level/period/model</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>For each item/vendor/location, you can define the merchandise level and period at which forecasts are to run. For example, you could forecast department ABC at the style/week level and department XYZ at the style/color/week level. This parameter is also used to assign model groups to items. See <MadCap:xref href="Forecast-level-period-models.htm#top">About forecast level/period/models</MadCap:xref>.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot><span class="CharGUI">Forecast error</span>
+                        </MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>You define the rules that are applied to calculate forecast error for item/vendor/locations. Forecast error is the number of units the forecast sales value may be off by and is based on a comparison of past sales forecasts to actual sales in the same period. You specify the number of observations and iterations that will be used to calculate forecast error. During forecasting, for each model in the model group, <MadCap:variable name="AR.A&amp;R short" />:</p>
+                        <p>Run a forecast simulation for each past observation you specify.</p>
+                        <p>Run the number of series of forecast simulations you specify under the iteration parameter.</p>
+                        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                            <p style="margin-left: 0.5in;text-indent: 0px;">For example, if you are forecasting for week 7 and you specify the use of 3 observations and 3 iterations, <MadCap:variable name="AR.A&amp;R short" /> runs forecast simulations for weeks 4, 5 and 6 as one iteration; 3, 4 and 5 as the second iteration and 2, 3 and 4 as the third iteration. It will compare the generated forecasts with the actual sales, and using a technique called squared deviation, calculate the forecast error. This value is used to determine which model will deliver the most accurate forecast for the current period. See <MadCap:xref href="Forecast-error.htm#top">About forecast error</MadCap:xref>.</p>
+                        </div>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot><span class="CharGUI">Service level</span>
+                        </MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>Optional. For each item/vendor/location, you can define the percentage of time you want to be able to fill customer demand on a regular basis. If service level is defined, this percentage is used to calculate safety stock – the additional inventory you need to be able to meet customer demand. Safety stock is added to the max profile for a SKU/location. See <MadCap:xref href="Service-levels.htm#top">About service levels</MadCap:xref>.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot><span class="CharGUI">Forecast adjustments</span>
+                        </MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>Optional. You can define the rules for applying forecast adjustments to the item/vendor/location level. The rule includes the factor by which to increase or decrease the forecast and the time period for which the adjustment is to be applied. The adjustment is the last calculation applied to the forecast. See <MadCap:xref href="Forecast-adjustments.htm#top">About forecast adjustments</MadCap:xref>. </p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot><span class="CharGUI">Seasonal basics</span>
+                        </MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>Optional. You can set items to be seasonal basics, and  the season start and end weeks. Forecasting extracts historical sales for weeks (periods) with the defined seasonal from/to range. It generates forecasts beginning with the start week (period) specified. The last forecast will be generated for the end week (period) specified. See <a href="About-seasonal-basic-items.htm">About seasonal basics</a>.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot><span class="CharGUI">Forecast date exceptions</span>
+                        </MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>Optional. For each item/location, you can define date exceptions. This means that you can generate forecasts for a range of weeks (periods) in a forecast run, begin forecasts as of a week (period) or suspend forecasting as of a week (period). For example, if you are forecasting the next 26 weeks, you can set that only weeks X through Y need to be forecast. See <a href="About-forecast-date-exceptions.htm">About forecast date exceptions</a>.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot><span class="CharGUI">Calendar shifts and merchandising years</span>
+                        </MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>You can define merchandising years and calendar shifts. The merchandising year must be defined before forecasts can be run for it. You can identify the shifts that occur year to year because of holiday or other events that do not occur on the same dates. To account for the change in week, you can map week X in year A to week Y in year B. Calendar shifts can also accommodate 53-week years. See   <a href="About-calendar-shifts.htm">About calendar shifts</a>. </p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Optionally run these functions before scheduling or running forecasts</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can optionally run these functions before yor schedule and run forecasts.</p>
+                <ul style="list-style-type: circle;">
+                    <li><span class="CharGUI">Generate Seasonal Indices</span>: see <MadCap:xref href="Seasonal-index-schedules.htm#top">Seasonal indices</MadCap:xref> for instructions on scheduling seasonal indices</li>
+                    <li><span class="CharGUI">Lost and Extra Sales</span>: see <MadCap:xref href="Lost-extra-sales-schedules.htm#top">Lost and extra sale schedules</MadCap:xref> for scheduling instructions</li>
+                    <li><span class="CharGUI">Lead Time Mapping</span>: if generating min/max profiles from sales forecasts. See <MadCap:xref href="Create-location-lead-times.htm#top">Creating location lead times</MadCap:xref> for more information</li>
+                    <li><span class="CharGUI">Generate Size Scales</span>: if generating min/max profiles from sales forecasts that were created for a style or style/color. See <MadCap:xref href="Scheduled-size-scales.htm#top">About scheduled size scales</MadCap:xref> for more information.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>4. Schedule the forecasts</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Forecasts are run according to the schedule you define through <span class="CharGUI"><b>Schedules</b> &gt; <b>Sales</b> <b>Forecasts</b></span>. You define the forecast cycle and the frequency with which forecasts are run. You also define the server on which the process will run. See <MadCap:xref href="Scheduled-sales-forecasts.htm#top">Scheduled sales forecasts</MadCap:xref> and <MadCap:xref href="Application-servers.htm#top">Application servers</MadCap:xref> for more information.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

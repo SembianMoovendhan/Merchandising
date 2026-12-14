@@ -1,0 +1,425 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing stock status adjustments<MadCap:concept term="DL" /></h1>
+        <ol>
+            <li>Create an XML text file that conforms to the <a href="#File_layout">file layout</a>.</li>
+            <li>Run the <a href="../Job-Management/Merchandising-Import-XML.htm">Merchandising.Import XML Documents</a> Services Administration job. For information about running jobs, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>.</li>
+        </ol>
+        <h3><a name="File_layout"></a>File layout</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>XSD definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The XSD file is installed with Merchandising and is called Stock Status Adjustment Import.xsd.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>File structure definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>&lt; StockStatusAdj &gt;	Header elements....	&lt;SKUs&gt;			&lt;SKU&gt;				 Detail elements...			&lt;/SKU&gt;	&lt;/SKUs&gt;	&lt;Messages&gt;		&lt;Message&gt;			Detail elements...		&lt;/Message&gt;	&lt;/Messages&gt;&lt;/StockStatusAdj&gt;</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Header </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="73px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="109px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="433px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tag Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Action</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">“add”</p>
+                                <p class="TableText">“update” </p>
+                                <p class="TableText">“delete”</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">“add” will create a new document.</p>
+                                <p class="TableText">“update” will modify an existing document. </p>
+                                <p class="TableText">“delete” will remove a document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EntityAction</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">"Submit"</p>
+                                <p class="TableText">"Cancel"</p>
+                                <p class="TableText">"Reinstate”</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">"Submit" will create a document in submitted status if it does not already exist. If the document already exists, then submit will update an existing preliminary document to Submitted status. When a document is submitted, Inventory will be updated with the content of the document.</p>
+                                <p class="TableText">"Cancel" will cancel the document. The quantities will be backed out from Inventory.</p>
+                                <p class="TableText">“Reinstate” will revert the stock status document back to preliminary status. A new submit transaction is then needed to add the quantities back to inventory.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CompanyId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The company number that the document resides. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">DocumentNo</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">DocumentSource</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Short</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">1</p>
+                                <p class="TableText">2 </p>
+                                <p class="TableText">3 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">1 (Aptos Merch)</p>
+                                <p class="TableText">2 (Aptos WM)</p>
+                                <p class="TableText">3 (External system).</p>
+                                <p class="TableText">Must always be set to 3 for External System.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ExternalDocNo</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">SubmitDate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">DateTime</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">yyyy-MMddTHH:mm</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set to the current date when not provided on a Submit action.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PerformedBy</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 60</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The person who created the adjustment document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ExternalSystemName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The system that generated the document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">GroupingLabel</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Memo field that can be used for querying.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>SKU details </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>At least one SKU detail must be defined.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="73px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="109px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="433px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tag Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Action</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">“add”</p>
+                                <p class="TableText">“update” </p>
+                                <p class="TableText">“delete”</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Use "add" to add a new detail to a document, "update" to modify an existing detail of the document and "delete" to remove a detail from the document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">SKUId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Double (13,0)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">StyleCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if UPC is not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">StyleId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Decimal (12,0)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ColorCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if style code is provided and style is colored.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ColorId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Short</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PrimarySizeLabel</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String 8</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if style code is provided and style is sized.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">SecondarySizeLabel</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 8</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if style code is provided and style is sized as 2-dimensional.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">FromStockStatusCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String 3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be a valid system or user-inventory status that is predefined in EDM. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ToStockStatusCod</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be a valid system or user-inventory status that is predefined in EDM. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">LocationCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The location for which the stock status adjustment is being updated for.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">LocationId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Short</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">UnitsToAdjust</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&gt;=0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Indicates the number of units to move from the FROM inventory status to the TO inventory status.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">UPCNo</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">String 14</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Required if style code is not provided.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Message</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="73px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="109px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="433px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tag Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Action</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">“add”</p>
+                                <p class="TableText">“update” </p>
+                                <p class="TableText">“delete”</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Use "add" to add a new message to a document, "update" to modify an existing message and "delete" to remove a message from the document. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">MessageTypeDescription</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be a predefined message type for transaction type Inventory predefined in EDM.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">MessageText</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">String 255</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Free form message text.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3>XML examples</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To create and submit a stock status adjustment</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">&lt;?xml version="1.0" ?&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">&lt;StockStatusAdj CompanyId="15" Action="add" EntityAction = "Submit"&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">&lt;DocumentNo&gt;1000000&lt;/DocumentNo&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">&lt;DocumentSource&gt;3&lt;/DocumentSource&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">&lt;SubmitDate&gt;2010-07-23T00:00:00&lt;/SubmitDate&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">	&lt;SKUs&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">		&lt;SKU Action="add"&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">			&lt;FromStockStatusCode&gt;001&lt;/FromStockStatusCode&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">			&lt;ToStockStatusCode&gt;107&lt;/ToStockStatusCode&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">			&lt;LocationCode&gt;0011&lt;/LocationCode&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">			&lt;UPCNo&gt;400000008349&lt;/UPCNo&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">			&lt;UnitsToAdjust&gt;5&lt;/UnitsToAdjust&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">		&lt;/SKU&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">	&lt;/SKUs&gt;</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;font-family: 'Courier New';font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">&lt;/StockStatusAdj&gt;</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To edit a stock status adjustment</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="width: 887px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="887px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">&lt;?xml version="1.0" ?&gt;&lt;StockStatusAdj CompanyId="15" Action="update"&gt;&lt;DocumentNo&gt;1000000&lt;/DocumentNo&gt;&lt;GroupingLabel&gt;123&lt;/GroupingLabel&gt;	&lt;SKUs&gt;		&lt;SKU Action="update"&gt;			&lt;LocationCode&gt;0011&lt;/LocationCode&gt;			&lt;UPCNo&gt;222222222231&lt;/UPCNo&gt;			&lt;UnitsToAdjust&gt;30&lt;/UnitsToAdjust&gt;		&lt;/SKU&gt;	&lt;/SKUs&gt;&lt;/StockStatusAdj&gt;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To cancel a stock status adjustment</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="width: 889px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="889px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">&lt;?xml version="1.0" ?&gt;&lt;StockStatusAdj CompanyId="15" Action=" update" EntityAction = "Cancel"&gt;	&lt;DocumentNo&gt;000022&lt;/DocumentNo&gt;&lt;/StockStatusAdj&gt;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1><a name="top"></a>Enterprise Selling parameters<MadCap:concept term="EDM" /></h1>
+        <p>These parameters control how to communicate with Enterprise Selling and are accessible only if the Enterprise Selling Installation parameter is enabled. The ES Refresh File information controls the routing algorithm for fulfillment locations and the destination on the Enterprise Selling server of the Refresh files that keep ES databases current.</p>
+        <p>The Sell Thru % information specifies the number of weeks and the inventory status retrieved for the sell-thru calculation exported to ES.</p>
+        <p>
+            <img src="Images/Enterprise_Selling.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="159px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="393px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">ES Refresh File</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ES location group level identifier</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Required if Enterprise Selling is enabled. Default is Null. </p>
+                        <p class="TableText">Must be set to a value before any files are exported to Enterprise Selling. After you set it, it is not modifiable.</p>
+                        <p class="TableText">Level of the location main hierarchy to use as the grouping identifier for Enterprise Selling. Typically it is set to Division. If fulfillments are allowed from warehouses, select a location level that includes stores and warehouses.</p>
+                        <p class="TableText">Enterprise Selling uses this identifier in the routing algorithm to find a fulfillment location. It first looks for a location in the same hierarchy location group as the order location. For example, if Region is selected as the group identifier and the order location is mapped to the East Coast Region, the routing algorithm first searches the fulfillment locations that are mapped to the East Coast Region before searching for locations outside the region. </p>
+                        <p class="TableText">Settings at the Enterprise Selling host control whether ES allows fulfillments from locations outside the specified group level.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">In progress folder</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Required if Enterprise Selling is enabled. Modifiable.</p>
+                        <p class="TableText">A temporary directory in which all refresh files are built prior to being moved to the ES destination folder. This folder must be defined prior to running the ES Refresh File job. </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Destination_folder"></a>Destination folder</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if Enterprise Selling is enabled. Modifiable. Destination folder on the Enterprise Selling server to which the Refresh files are exported.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">Sell Thru %</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Number of weeks</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Required. Modifiable. Must be numeric value &gt;=0. </p>
+                        <p class="TableText">Number of weeks, starting with the current week, to retrieve sales for the sell-thru calculation exported to ES. </p>
+                        <p class="TableText">Set to 0 to base the sell-thru calculation on Life total for Net Sales rather than the sum of the last X weeks. Default: 0.</p>
+                        <p><span class="note">Note</span>: If this parameter is set to 1, to  retrieve only the sales for the current week, and the refresh job is scheduled to run after midnight and it's the first day of the week, 0 sales can be retrieved because the business day has not begun for the week. We recommend you set this value to &gt; 1 if the refresh job is scheduled to run after midnight. </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Inventory status</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">Required. Modifiable. </p>
+                        <p class="TableText">Inventory status that current OH is being retrieved for the sell-thru calculation exported to ES.</p>
+                        <ul style="list-style-type: circle;">
+                            <li>Available</li>
+                            <li>Total (default).</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

@@ -1,0 +1,510 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing UDAs<MadCap:concept term="DL" /></h1>
+        <ol>
+            <li>Create a tab-delimited text file that conforms to the <a href="#Import_file_format">file layout</a>.</li>
+            <li>Run Pipeline segment 16004 - Text file to IM Import Tables - Import UDAs. This segment loads the UDA text file into the UDA import tables. </li>
+            <li>Run segment 19000 - IM Import Tables to IM. This segment imports the UDAs from the UDA import tables into IM and creates the UDA documents. For information about running Pipeline segments, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>.</li>
+        </ol>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>What's updated for the adjustment types</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>What is updated depends on the user defined adjustment type applied.</p>
+                <p>Enter Units Only updates</p>
+                <ul>
+                    <li>Retail inventory, using current retail of the item</li>
+                    <li>Cost inventory, using average cost of the item</li>
+                    <li>Unit inventory, using the units entered</li>
+                </ul>
+                <p>Enter Units and Cost $ updates</p>
+                <ul>
+                    <li>Retail inventory, using current retail of the item</li>
+                    <li>Cost inventory, using the cost entered</li>
+                    <li>Unit inventory, using the units entered</li>
+                </ul>
+                <p>Enter Cost$ Only updates</p>
+                <ul>
+                    <li>Cost inventory, using the cost entered</li>
+                    <li>Unit inventory is not updated.</li>
+                    <li>Retail inventory is not updated.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Process configuration</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>	All fields are tab delimited with a line bread (&lt;CR&gt;&lt;LF&gt;) at the end of each record. For example, Field1&lt;tab&gt;Field2&lt;tab&gt;Field3&lt;tab&gt; … &lt;tab&gt;FieldN&lt;CR&gt;&lt;LF&gt; )</p>
+                <p>	To omit an optional field, provide two delimiting tab fields with no value between them (for example, if optional field 2 is omitted, the record would be provided as follows: Field1&lt;tab&gt;&lt;tab&gt;Field3&lt;tab&gt;…).</p>
+                <p>	Alphanumeric field definitions state the maximum number of characters allowed (for example 20 AN specifies that the alphanumeric value has a maximum length of 20 characters).  If the value being provided is fewer characters, then do not pad with blanks.</p>
+                <p>	The filename must  be labeled STSIMUDA.YYYYMMDDHHMMSS.GO</p>
+                <p>	Once processed, the system will rename STSIMUDA.YYYYMMDDHHMMSS.GO to STSIMUDA.YYYYMMDDHHMMSS.BAK</p>
+                <p>	If error occurred, then the system will create these additional two files:</p>
+                <p style="margin-left: 0.5in;text-indent: -24px;">	"STSIMUDA.YYYYMMDDHHMMSS.ERR - This file includes the UDA records that rejected plus the error message</p>
+                <p style="margin-left: 0.5in;text-indent: -24px;">	"STSIMUDA.YYYYMMDDHHMMSS.REP - This file will include only the rejected records that need to be re-processed</p>
+                <p>The file must be placed in the import folder defined by below pipeline parameter. The user can define the import folder.</p>
+                <h4>Pipeline Segment 16004</h4>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="70px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="698px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows"><span class="_Override" style="line-height: 13pt;">Input path</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows"><span class="_Override" style="line-height: 13pt;">The folder path where the input UDA files are to reside in. The folder path must be accessible from the Pipeline server.</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>	The UDA import creates all UDA documents in submitted status ( i.e. IB inventory will be updated by the adjustment).</p>
+                <p>	Two detail records are supported: for regular styles and for pseudo styles</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3><a name="Import_file_format"></a>File layout</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Header</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="582px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">H</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Header.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">‘A’dd is the only action supported.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">External Document No.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Specifies the document number of the external system that generated the document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Date Submitted</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The date the transaction actually occurred. Date format: mm/dd/yyyy.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Reason Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">5 AN </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be a pre-defined transaction reason code in Merchandising</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Performed By</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">60 AN </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Should represent the employee who created the transaction</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Grouping Label</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">A memo field that may be used to scope user defined adjustment documents</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Source</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be hard coded to 3.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">External System Name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Specifies the name of the external system that generated the document</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">2-sided Pseudo Style Adjustment</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">1 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Y or N. Active only if a cost and units type UDA Reason was selected. This option affects both sending and receiving locations for pseudo styles only. Required for pseudo styles if UDA type is cost and unit. Field will be ignored for regular styles.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Messages are optional.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="582px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Message.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">‘A’dd is the only action supported.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">External Document No.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Specifies the document number of the external system that generated the document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Message Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be an existing Message Type of the type ‘Inventory Management’. If the message type is exclusive, it must be unique within the document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Message Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">255 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Must adhere to the maximum length restriction of the Message Type, as stated in the Message Type table.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Detail record for regular styles</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>There must be least one detail record for a header record with the action ‘A’dd</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="582px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">D</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Detail.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">‘A’dd is the only action supported.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">External Document No.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Specifies the document number of the external system that generated the document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Record Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">S/P</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">‘S’ku or ‘P’ack.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">UPC No.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">13 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if Style Code or pack code not supplied. If record type ‘P’ then a pack UPC is required, if type ‘S’ then a SKU UPC is required.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 <span class="_Override" style="text-transform: uppercase;">A</span>N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Style Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if UPC No. not supplied and record type ‘S’.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Color Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">3 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if UPC No. not supplied and style is colored and record type ‘S’.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Primary Size Label</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">8 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if UPC No. not supplied and style is sized and record type ‘S’.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Secondary Size Label</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">8 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if UPC No. not supplied and style is 2 dimensional and record type ‘S’.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">12</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Units</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Int</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if reason code is of type “Units only” or “Cost $/Units”. Maximum of +/- 2,147,483,647.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">13</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Home Cost</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">+/-(14,2)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Specify the cost in home currency. Required if reason code is of type <span class="CharGUI">Cost $ only</span> or <span class="CharGUI">Cost $/Units</span> and if Location Cost is not provided. Maximum of +/-999,999,999,999.99.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">14</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Local Cost</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">+/-(14,2)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Specify the cost in location currency. Required if reason code is of type <span class="CharGUI">Cost $ only</span> or <span class="CharGUI">Cost $/Units</span> if Cost is not provided. Maximum of +/-999,999,999,999.99.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Detail record for pseudo styles</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>There must be at least one detail record for a header record with the action ‘A’dd</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="582px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">“DP”</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">“D”etail for “P”seudo Styles</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">“A”</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">“A”dd is the only action supported at this time</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">External Document No.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Specifies the document number of the external system that generated the document</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Record Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">“S” or “P”</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">“S”ku or “P”ack</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Used if not 2 sided pseudo style adjustments</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Sending Location</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Used for 2 sided pseudo style adjustments</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Receiving Location</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Used for 2 sided pseudo style adjustments</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">UPC No.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">13 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if Style Code or pack code not supplied. If record type 'P' then a pack upc is required, if type “S” then a SKU upc required.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Style Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if UPC No. not supplied and record type “S”</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Total Unit Adjustment</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Int</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Used and required for 1 sided pseudo style adjustment. Must be &gt;=0. Not applicable for 2-sided pseudo adjustments. If provided then the field will be ignored.</p>
+                                <p class="TableText">&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">12</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Total Retail Adjustment</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999,999,999.99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Used for 1 sided pseudo style adjustment. Must be &gt;=0. Default value = 0. Not applicable for 2-sided pseudo adjustments. If provided then the field will be ignored.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">13</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Total Cost Adjustment</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999,999,999.99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Used for 1 sided pseudo style adjustment. Must be &gt;=0. If value is not provided, the system will set the default as follows: Total Cost $ on hand / total retail $ on hand for the pseudo style/location. Apply the calculated ratio to the total retail $ provided. Not applicable for 2-sided pseudo adjustments. If provided then the field will be ignored.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">14</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Total Unit adjustment to sending location</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">INT</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Used for 2 sided pseudo style adjustment. Must be &gt;=0. Not applicable to 1-sided pseudo adjustments. If provided then the field will be ignored.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">15</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Total Retail adjustment to sending location</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">999,999,999.99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Used for 2 sided pseudo style adjustment. Must be &gt;=0. System will set to 0 if not provided. Not applicable to 1-sided pseudo adjustments. If provided then the field will be ignored.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">16</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">Total Cost adjustment to sending location</p>
+                                <p class="TableText">(total net final cost for the pseudo style)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">999,999,999.99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">Used for 2 sided pseudo style adjustment. </p>
+                                <p class="TableText">Must be &gt;=0. </p>
+                                <p class="TableText">If value is not provided, the system will set the default as follows: Total Cost $ on hand / total retail $ on hand for the pseudo style/location. Apply the calculated ratio to the total retail $ provided.</p>
+                                <p class="TableText">Not applicable to 1-sided pseudo adjustments. If provided then the field will be ignored.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

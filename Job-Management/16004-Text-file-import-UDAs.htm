@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>16004 - Text File to IM Import Tables - Import UDAs<MadCap:concept term="Pipe" /></h1>
+        <p>This segment loads UDAs (user-defined adjustments) from input text files<MadCap:conditionalText MadCap:conditions="JobManagement.Hidden"> (see Mapping Document for this segment for file layout)</MadCap:conditionalText> and imports them to the Import UDA tables in IM. For a description of the import file layouts, see the <span class="_Override" style="font-style: italic;">Data Load Reference Manual</span>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">The directory where the input files, error files and reprocess files are found.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">C:\NSB Interface\Text File to IM Import tables – Import UDAs</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Run this segment before segment 19000 IM Import Tables to IM.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment loads UDAs from input text files <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">(see Mapping Document for this segment for file layout)<span class="_Override" style="font-family: 'Times New Roman';"> </span></MadCap:conditionalText>found in the location specified by the segment parameter <span class="CharGUI">Path</span> and imports them into the Import UDA tables in IM.</p>
+                <p>After this segment runs successfully, segment 19000 must be run to create the UDA documents in IM. </p>
+                <p>After the segment runs successfully, the input file is renamed to STSIMUD.<span class="_Override" style="font-style: italic;">timestamp</span>.BAK and stored in the directory specified by segment parameter <span class="CharGUI">Path</span>.</p>
+                <p>If any errors are found in the .GO file, a .ERR file and a .REP file (containing records to be reprocessed) are generated.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">http://merchweb/requirements/pipeline/docs/41/UDAInToIMImportTables.doc</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">UDAInToIMImportTables.doc</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <h4>Input file</h4>
+                <p style="margin-bottom: 1pt;">File name: STSIMUDA.<span class="_Override" style="font-style: italic;">timestamp</span>.GO </p>
+                <h4>Error file</h4>
+                <p style="margin-bottom: 1pt;">File name: STSIMUDA.<span class="_Override" style="font-style: italic;">timestamp</span>.ERR </p>
+                <p style="margin-top: 1pt;margin-bottom: 1pt;">This file is only generated when the segment encounters unexpected errors.</p>
+                <p style="margin-top: 1pt;">This file is located in the directory defined by the segment parameter <span class="CharGUI">Path</span>.</p>
+                <table class="TableStyle-PatternedRows" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="314px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="359px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <th class="TableStyle-PatternedRows-HeadD-Regular-Header1" colspan="2">Possible errors</th>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Reason</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid record type/action. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The only valid record type/actions are ‘H’eader/’A’dd, ‘D’etail/’A’dd and ‘M’essage/’A’dd</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Invalid number of fields found in header record. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">A header record expects 9 fields.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid date submitted. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">A date must be provided in MM/DD/YYYY format.</td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Source must be 3.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Either UPC No. or Style mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Either Units or Cost mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid number of fields found in message record.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">A message record expects 5 fields.</td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Header must be followed by at least one detail.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid number of fields found in detail record. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">A detail record is expecting 13 fields.</td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Units must be numeric.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Cost must be numeric.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Record type must be 'P' or 'S'.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows"><span class="note">Note</span>: Applies to detail record. </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">If Record type = ‘P’, then pack code cannot be null</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

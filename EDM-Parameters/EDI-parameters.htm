@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>EDI parameters<MadCap:concept term="EDM" /></h1>
+        <p>EDI parameters control the default Electronic Data Interchange characteristics used when you create vendors. EDI parameters apply to sending and receiving EDI transactions for vendors, enterprises and locations.</p>
+        <p>
+            <img src="Images/SystemParameters_EDI.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="434px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Retailer interchange ID qualifier</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Can be modified but interchange ID qualifier must correspond to matching interchange ID code. </p>
+                        <p class="TableText">Required. Unique code to identify your vendors when sending or receiving EDI transactions. The value you select is used as a default if there is no value in this field when the vendor is created. </p>
+                        <p class="TableText">2 character alphanumeric code: </p>
+                        <p>'01' – DUNS # (Matching code is 9 digit DUNS #); </p>
+                        <p>'08' – UCC EDI (Matching code is 10 digit #); </p>
+                        <p>'12' – Telephone number (Matching code is 10 digit code: area code and telephone #). </p>
+                        <p class="TableText">Default: '12' – Telephone number.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Interchange ID Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified but the length and format of this code must conform to requirements of the selected interchange ID qualifier. </p>
+                        <p class="TableText">Required. Unique code to identify your vendors when you send or receive EDI transactions. The value you select is used as a default if there is no value in this field when the vendor is created. </p>
+                        <p>C: Alpha (A to Z)</p>
+                        <p>9: Numeric (0 to 9)</p>
+                        <p>A: Alphanumeric (A to Z and 0 to 9).</p>
+                        <p class="TableText">Maximum 15 characters. Default: 5555555555.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Send location ID qualifier</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Can be modified but Send location ID qualifier must correspond to matching Send location code. </p>
+                        <p class="TableText">Required. Unique code to identify your store's location when you send EDI transactions. The value you select is used as a default if there is no value in this field when the vendor is created. </p>
+                        <p class="TableText">1 to 2 alphanumeric characters</p>
+                        <p>'1' - DUNS # (Matching code is 9 digit DUNS #)</p>
+                        <p>'9' - DUNS # + 4 digit store # (Matching code is 9 digit #)</p>
+                        <p>'92' - Store # (default).</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Send location Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified but the length and format of this code must correspond to the requirements of the selected Send ID qualifier. </p>
+                        <p class="TableText">Required. Unique code to identify your store's location when you send EDI transactions. The value you select is used as a default if there is no value in this field when the vendor is created. Maximum 15 characters. Default: '92' - Store #.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Receive location ID qualifier</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. Unique code identifying your locations when they receive EDI transactions. The value you select is used as a default when you create EDI vendors in EDM. 1 to 2 alphanumeric characters. Can be set only to '92' - Store #.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Receive location Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified but the length and format of this code must correspond to the requirements of the selected Receive ID qualifier. </p>
+                        <p class="TableText">Required. Unique code to identify your store's location when you receive EDI transactions. The value you select is used as a default if there is no value in this field when the vendor is created. Up to 15 characters. Default: '92' - Store #.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Highest version supported</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. System-supplied. Defaults to the latest EDI version supported. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">850 – DTM Segment </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Used if vendor supports 850 – Purchase Order. Can be modified. DTM (Date Time qualifier) segment settings used for vendor maintenance. When selected, the setting is activated. Options include: </p>
+                        <ul style="list-style-type: circle;">
+                            <li>Cancel after: PO header cancel date is sent by EDI with the PO.</li>
+                            <li>Delivery request: PO header expected receipt date is sent by EDI with the PO.</li>
+                            <li>Effective: terms as of date are sent by EDI with the PO. </li>
+                        </ul>
+                        <p class="TableText">Default: Selected.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">850 – CTP Segment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">Used if vendor supports 850 – Purchase Order/ Can be modified. CTP segment (pricing information) settings used for vendor maintenance. When selected, the setting is activated.</p>
+                        <ul style="list-style-type: circle;">
+                            <li>MSR: (Manufacturer's Suggested Retail)  compare date retail for the style is sent by EDI with the PO.</li>
+                            <li>RES: (Resale) current retail for the style/color/location is sent by EDI with the PO. </li>
+                        </ul>
+                        <p class="TableText">Default: Selected.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing style and PO cost modify information<MadCap:concept term="DL" /></h1>
+        <ol>
+            <li>Create a tab-delimited text file that conforms to the <a href="#Import_file_definition">file layout</a>.</li>
+            <li>Run the <i>Purchasing.PO Cost and Style Cost Import</i> Services Administration job.</li>
+        </ol>
+        <p>For information on running jobs, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>. </p>
+        <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">A vendor style or style code can be specified. If both are supplied, the vendor style is ignored and the style code is used. </div>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><a name="Import_file_definition"></a>File layout</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="642px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Vendor code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if vendor-style has been provided. Ignored if a style code is provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Vendor style code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if style code is not provided. Ignored if a style code is provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if vendor style is not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">New cost</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">The user provides 1 cost which isused to update the PO first cost and the style cost regardless of the currency code. No additional logic is added to ensure the costs are all in the same currency. The assumption is that the PO cost and the style cost for the same style is already in the same currency.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Sample file</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="92px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="106px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="83px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">01</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">02</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">03</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">04</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">100004</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">100000000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">12.50</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

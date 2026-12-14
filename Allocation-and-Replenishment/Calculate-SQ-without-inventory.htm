@@ -1,0 +1,245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="If you choose not to consider effective inventory when calculating SKU/Location quantities, this is how A&amp;amp;R breaks the location SQ to SKU/Location SQ." />
+    </head>
+    <body>
+        <h1>Calculating SQ without inventory<MadCap:concept term="A&amp;R" /></h1>
+        <p>If you choose not to consider effective inventory when calculating SKU/Location quantities, this is how A&amp;R breaks the location SQ to SKU/Location SQ.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Step 1: Calculate the size break </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A&amp;R calculates the ideal size break by applying the size scale to the total suggested quantity for the style/color/location or style/location.</p>
+                <ul>
+                    <li>If you're distributing using Plans or Actual Selling, a size scale is applied against the location SQ. See <a href="Calculate-SKU-Location-Quantities.htm">Select Size Scales to Apply</a> for details.</li>
+                    <li>If you're distributing using Assortments, a size scale is applied against the style/color/location SQ.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Step 2: Round each SKU using standard rounding</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p> Round up at 50%.</p>
+                <p class="noteInDiv">Multiples are ignored for SKUs belonging to packs that are included in the distribution</p>
+                <h4>Distribution multiples</h4>
+                <p>For each SKU/location whose SQ is greater than 0 and location type is store, round each SKU/location’s SQ to distribution multiple if document source is ASN, PO Receipt, User-Initiated WH Pick, or Bulk PO whose SKU quantities available is known. <br />If a SKU of a comparable set is defined with a distribution multiple, for each SKU/Location A&amp;R rounds the DQ to the distribution multiple using the SKU’s distribution multiple rounding %.</p>
+                <h4>How distribution multiples are applied</h4>
+                <p>			A = Distribution Multiple Rounding Rule * Distribution Multiple </p>
+                <p>			B = INT (Original Qty ÷ Distribution Multiple)</p>
+                <p>			C = B * Distribution Multiple</p>
+                <p>			D = Original Qty - C</p>
+                <p>			E = (B + 1) * Distribution Multiple</p>
+                <p>			F = E - Original Qty</p>
+                <p>&#160;</p>
+                <p>			If D &gt;= A, set Adjusted Qty = F (add units to Original Qty)</p>
+                <p>			If D &lt; A, set Adjusted Qty = -D (remove units from Original Qty)</p>
+                <h4>Order multiples</h4>
+                <p>For each SKU/location whose SQ is greater than 0, round each SKU/Location SQ to order multiple if document source is Crossdock PO, Dropship PO, User-initiated Vendor Order or Bulk PO whose quantity available is not known.</p>
+                <h4>How order multiples are applied</h4>
+                <p>		A = Order Multiple Rounding Rule * Order Multiple </p>
+                <p>		B = INT (Original Qty ÷ Order Multiple)</p>
+                <p>		C = B * Order Multiple</p>
+                <p>		D = Original Qty - C</p>
+                <p>		E = (B + 1) * Order Multiple</p>
+                <p>		F = E - Original Qty</p>
+                <p>&#160;</p>
+                <p>		If D &gt;= A, set Adjusted Qty = F (add units to Original Qty)</p>
+                <p>		If D &lt; A, set Adjusted Qty = -D (remove units from Original Qty)</p>
+                <p>Apply Adjusted Qty to SQ. </p>
+                <p>If, as part of this step, an order or distribution multiple was applied, go to step 4.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Step 3: Increase or decrease quantities to reach the total SQ</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This step is skipped for styles whose distribution/order multiple is greater than 1.</p>
+                <p>A&amp;R maintains the total SQ assigned in the Method Details. If the result of applying a size scale and rounding is a total SQ across all SKUs that is not equal to the location SQ in Method Details, A&amp;R increases or decreases the SKU quantities one unit at a time, until the total SQ is achieved.</p>
+                <ul>
+                    <li>If you're distributing using Plans or Actual Selling, the total SQ across all SKUs for a location must equal the original location’s SQ .</li>
+                    <li>If you're distributing using Assortment, the total SQ across all SKUs for a location must equal the original style/color/location’s SQ .</li>
+                </ul>
+                <p>If the total SQ across all SKUs is greater than the original SQ, this is how A&amp;R removes units.</p>
+                <ul>
+                    <li>Determine the SKU with the highest deviation in error (difference between the rounded SQ and not rounded SQ), and remove 1 unit from that SKU.</li>
+                    <li>If the deviation in error is the same between SKUs, <MadCap:variable name="AR.A&amp;R short" /> randomly picks which SKU needs to be reduced by 1 unit.</li>
+                    <li>If Total SQ across all SKUs = location SQ or style/color/location SQ, then step is completed, otherwise repeat this step on remaining SKUs.</li>
+                </ul>
+                <p>If the Total SQ across all SKUs is less than the original SQ, this is how A&amp;R adds units.</p>
+                <ul>
+                    <li>Determine the SKU with the lowest deviation in error (difference between the rounded SQ and not rounded SQ), and add 1 unit to that SKU.</li>
+                    <li>If the deviation in error is the same between SKUs, <MadCap:variable name="AR.A&amp;R short" /> randomly picks which SKU to add a unit to.</li>
+                    <li>If Total SQ across all SKUs = location SQ or style/color location SQ, then step is completed, otherwise repeat this step on remaining SKUs.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Step 4: Set the SKU/Location SQ</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If distribution/order multiple logic was applied, then Set SKU/Location SQ to results of step 2.</p>
+                <p>If distribution/order multiple logic was not applied, then Set SKU/Location SQ to results of step 3.</p>
+                <p>		For example, assume a location is awarded 24 units.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="55px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="126px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="59px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">SKU</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">S</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">M</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">L</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">XL</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Total</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">Scale</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">10.87</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">28.18</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">32.26</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">28.69</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">100</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Step 1</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">24 units * scale</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">2.6088</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">6.7632</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">7.7424</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">6.8856</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">24</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Step 2</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">Rounded at 50%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">3</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">7</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">8</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">7</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">25</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Step 3</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">Deviation (2-1)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">0.3912</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">0.2368</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">0.2586</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">0.1144</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="FieldName">Step 4</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">SKU/Loc’n SQ</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">2</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">7</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">8</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">7</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">24</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

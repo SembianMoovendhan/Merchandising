@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Adding and editing currencies<MadCap:concept term="EDM" /></h1>
+        <p>All currencies used by your organization must be defined in Enterprise Data Management. A currency can be associated with each country defined in the Countries Table. When you add a currency, the Currency Conversion tables are updated to include default conversion rates of 1.000000 between your domestic currency and the new currency. You modify the default values to the actual rates. When you delete a currency, the corresponding conversion rates are automatically deleted from the Currency Conversion tables.</p>
+        <p>Adding, editing and deleting currencies are logged in the EDM Audit Trail.</p>
+        <p>
+            <img src="Images/Currencies.png" style="width: 545.9194px;height: 286.7194px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.000092px;mc-thumbnail: hover;" />
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To add a currency</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Navigation</b> bar select <b>General</b> &gt; <b>Currency</b> &gt; <b>Currencies</b>.<br /></li>
+                    <table class="TableStyle-PatternedRowsBold" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                        <col width="93px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="460px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Code </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required, unique alphanumeric reference to the currency, 3 characters. Can be modified.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Description </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required, alphanumeric description of the currency, max. 50 characters. Can be modified.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Symbol</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Currency symbol to use on printed reports. Max. 3 alphanumeric characters. The default symbol of a currency is its currency code, but this can be overwritten. You can also select the currency symbols $, ¥, £ and €.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Active</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Selected by default. Inactive currencies are not referenced by Merchandising applications and do not appear in selection lists.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Create Date</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Automatically set by Merchandising on the date that the currency is added. This is the current date on the system server. If you are in a different time zone from the server, this date can be different than the date on your computer.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <li>In the first empty <b>Code</b> field type the currency's alphanumeric reference.</li>
+                    <li>Type the currency's name in the <b>Description</b> field.</li>
+                    <li>Optionally enter a <span class="CharGUI">Symbol</span>.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To edit a currency</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can edit the Code and Description.</p>
+                <ol>
+                    <li>On the <b>Navigation</b> bar select <b>General</b> &gt; <b>Currency</b> &gt; <b>Currencies</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>Make the changes.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To delete a currency</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You cannot delete a currency if:</p>
+                <ul>
+                    <li>it is your domestic currency</li>
+                    <li>it is referenced in the country table</li>
+                    <li>it is linked to any vendor</li>
+                    <li>it is referenced on any Merchandising documents</li>
+                    <li>it is active.</li>
+                </ul>
+                <ol>
+                    <li>On the <b>Navigation</b> bar select <b>General</b> &gt; <b>Currency</b> &gt; <b>Currencies</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>Clear the <b>Active</b> check box for the currency you want to delete.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                    <li>Select the entire record.</li>
+                    <li>Select <b>Table</b> &gt; <b>Remove</b> &gt;  <b>Yes</b>.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

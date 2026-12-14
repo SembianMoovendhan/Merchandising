@@ -1,0 +1,275 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>16024 - Text File To MA - History Import, Upd Imp Color OH Hst<MadCap:concept term="Pipe" /></h1>
+        <p>This segment loads on hand history from input text files. It imports the on hand history into the import code table, converts the entity codes of the on hand history data into entity IDs defined in the MA system and imports the data with entity IDs into the import ID table. </p>
+        <p>For a description of the import file layouts, see the <span class="_Override" style="font-style: italic;">Merchandising Data Load Reference Manual</span>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Modifiable with Pipeline Admin.</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">BatchSizeForImpCdHistOhTable</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Batch Size For Import Code History On Hand table</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Specifies the number of rows inserted into the Import Code History table in each batch.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1000</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">BatchSizeForImpIdHistOhTable</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Batch Size For Import ID History On Hand table</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Specifies the number of rows retrieved from the Import Code History table and inserted into the Import ID History table in each batch.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1000</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">defaultCurrencyProvided</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Default Currency Provided</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Determines whether the import file contains data in the Home currency, Local currency. or both currencies. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Home</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ExtentSizeForImpCdHistOhTable</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Extent Size For Import Code History On Hand table</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Specifies the extent size used to rebuild the index on the Import Code History table. Only applicable for Oracle.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">5</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ExtentSizeForImpIdHistOhTable</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Extent Size For Import ID History On Hand table</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Specifies the extent size used to rebuild the index on the Import ID History table. Only applicable for Oracle.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">5</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">FieldsExpectedPerHistOhRecord</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Fields Expected Per History On Hand Record</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Specifies the number of tab delimited fields expected in each record of the import text file.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">11</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">MaxErrorDetailsToPrint</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Max Error Details To Print</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Specifies the maximum number of reported errors that can be printed in the error file.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Specifies the path where the input text file, the log file and the error file are located.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">C:\NSB Interface\Text File To MA - History Import, Update Imp Color Oh Hist</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">SegmentIdentifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Segment Identifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Specifies the level of history loaded, in this case StyleColor.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">StyleColor</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">WorkflowIdentifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Workflow Identifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Specifies whether the segment is loading History or On Hand History. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">HistOh</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Run this segment before segment 11024 MA Internal – History Import, Update Live Color Oh Hist.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>MA keeps the posting parameters in the post_parameter table. This segment checks this parameter for the latest week posted by loading beginning inventory (segment 5005).</p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1"><span class="CharGUI">Parameter ID </span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><span class="CharGUI">Parameter label</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1"><span class="CharGUI">Description</span>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">308</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">live merchandising_year_week</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Live week.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">309</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">BInv on_hand has been posted</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Indicates whether Beginning Inventory On Hand has been posted.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment loads on hand history from input text files found in the location specified by the segment parameter <i>Path</i>, imports the on hand history into the import code table, converts the entity codes of the on hand history data into entity IDs defined in the MA system and imports the data with entity IDs into the import ID table.</p>
+                <p>After this segment successfully loads the on hand history into the import ID table, segment 11024 loads on hand history from the import ID table into the live on hand history table.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping Document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">http://merchweb/requirements/pipeline/docs/41/MAHistoryImport.doc</MadCap:conditionalText></span>.</MadCap:conditionalText>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: none;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink" style="text-decoration: none;"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">MA History Load </MadCap:conditionalText></span><span class="Hyperlink">MAHistoryImport.doc</span>
+            </MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <h4>Log file</h4>
+                <p>File name: STSMVStyleColorHistOh.<span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span>.LOG (where <span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span> is a time stamp) found in the directory defined by segment parameter <span class="CharGUI">Path</span></p>
+                <ul>
+                    <li>Shows the progress of loading on hand history from the input text file into the import code table.</li>
+                    <li>Shows the progress of loading on hand history from the import code table into the import ID table.</li>
+                    <li>Shows the totals of the on hand history loaded into the import ID tables.</li>
+                </ul>
+                <h4>Error file</h4>
+                <p>File name: STSMVStyleColorHistOh.<span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span>.ERR (where <span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span> is a time stamp)</p>
+                <p>This file is only generated when the segment encounters unexpected errors.</p>
+                <p>The error log is written to the directory defined in segment parameter <span class="CharGUI">Path</span>.</p>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <th class="TableStyle-PatternedRows-HeadD-Regular-Header1" colspan="2">Possible errors</th>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Reason</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Import code table has contents, skipping to PreBuildImpIdHistOhTbl task.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">This indicates that some rejected history was left in the import code table the last time the segment ran. When the segment detects this history in the code table it will jump to the step that posts history from code table to ID table instead of trying to first load history from the text file into the code table.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Aborted – record in textfile…does not contain the correct number of fields… </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The segment fails and this error message displays if the number of fields in the records of the input file doesn’t match the segment parameter FieldsExpectedPerHistRecord.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Aborted processing of … textfile, number of acceptable errors exceeded. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Segment parameter MaxErrorDetailsToPrint specifies the maximum number of reported errors that can be printed in the error file for each Import History file. If the number of errors on an import file exceeds this number, the errors won’t be printed to the error file and this error message will be logged.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Aborted - no input files found to process. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">If no on hand history exists in the import code table and no input file is found, the segment will abort with this error.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Aborted - errors encountered inserting from input file(s) to import code table.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If any error occurs while inserting data from the text file to the import code table, the segment will abort with this error.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Aborted - history has been provided for calendar weeks that do not exist in the calendar table. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">If the history of any merchandise year week that is not currently defined in MA has been loaded, the segment will abort with this error.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">History provided for weeks &gt;= … - deleting... </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If Beginning Inventory On Hand has not been posted (specified by posted parameter 309), the client can only provide on hand history for weeks up to and including the week prior to the live week (specified by post parameter 308); if Beginning Inventory On Hand has been posted, the client can only provide on hand history for weeks up to, but not including, the week prior to the live week (specified by post parameter 308). If on hand history of any merchandise year week that is greater than or equal to (&gt;=) the cutoff week is provided, it will be deleted from the import code table and it won’t be loaded into the MA system. The segment will continue after logging this error.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">History has been provided for entity/weeks/location/inventory status/price status that are already on file - deleting… </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The segment deletes any duplicate history that already exists in the import ID table before inserting the on hand history from the import code table into the import ID table.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid style codes were provided… </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If the number of invalid style codes rejected and left in the code table is less than the value of segment parameter MaxErrorDetailsToPrint this message and the invalid style codes will be logged to the error file. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Too many bad style codes to log… </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">If the number of invalid style codes rejected and left in the code table exceeds the value of segment parameter MaxErrorDetailsToPrint, this message will be logged to the error file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid color codes were provided … </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If the number of invalid colors rejected and left in the code table is less than the value of segment parameter MaxErrorDetailsToPrint this message and the invalid color codes will be logged to the error file. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Too many bad color codes to log…</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">If the number of invalid colors rejected and left in the code table exceeds the value of segment parameter MaxErrorDetailsToPrint this message will be logged to the error file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid locations numbers were provided… </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If the number of invalid locations rejected and left in the code table is less than the value of segment parameter MaxErrorDetailsToPrint this message and the invalid locations will be logged to the error file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Too many bad location codes to log… </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">If the number of invalid locations rejected and left in the code table exceeds the value of segment parameter MaxErrorDetailsToPrint this message will be logged to the error file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid inventory status were provided… </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If the number of invalid inventory statuses rejected and left in the code table is less than the value of segment parameter MaxErrorDetailsToPrint, this message and the invalid inventory statuses will be logged to the error file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Too many bad inventory status to log… </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">If the number of invalid inventory statuses rejected and left in the code exceeds the value of segment parameter MaxErrorDetailsToPrint, this message and the invalid invalid inventory statuses will be logged to the error file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid price status were provided… </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If the number of invalid price statuses rejected and left in the code table is less than the value of segment parameter MaxErrorDetailsToPrint, this message and the invalid price statuses will be logged to the error file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Too many bad price status to log… </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">If the number of invalid price statuses rejected and left in the code table exceeds the value of segment parameter MaxErrorDetailsToPrint, this message and the invalid price statuses will be logged to the error file.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

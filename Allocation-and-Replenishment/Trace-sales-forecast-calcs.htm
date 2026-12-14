@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="You can view how each forecast value is calculated to check the results of the model used to generate the sales forecast. " />
+    </head>
+    <body>
+        <h1>Viewing trace results for sales forecasts<MadCap:concept term="A&amp;R" /></h1>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The ability to trace results is available if tracing is activated at implementation time. It can be activated at any time after initial implementation.</p>
+        <p>You can view how each forecast value is calculated to check the results of the model used to generate the sales forecast. Different screen displays appear according to the value type (Sales, Safety Stock and Forecast Error) and forecast algorithm used to generate the sales forecast. There is no trace for Actual Sales because these sales are the actual posted to Merchandising Analytics from Sales Audit and are not calculated by a sales forecast.</p>
+        <p>You can validate calculations for a sales forecast simulation and an actual sales forecast. Only one forecasted period/week can be validated at a time.</p>
+        <p>Calculations can be viewed at the level the item was forecasted, down to SKU. </p>
+        <h3>To display tracing sales forecast calculations</h3>
+        <ul>
+            <li>To display tracing information, right-click in a forecast week/year combination cell for the Sales value you want to view and select <b>Trace</b>.</li>
+        </ul>
+        <p>
+            <img src="Images/FC_FC_Sales_trace.png" style="width: 513.119px;height: 114.239px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 0.9993591px;margin-bottom: 0.9993591px;mc-thumbnail: hover;" />
+        </p>
+        <h4>Sales History Values Trace Display when Value type is Sales Forecast</h4>
+        <p>
+            <img src="Images/FC_Trace_Sales.png" style="width: 406.08px;height: 201.599px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 0.9993591px;margin-bottom: 1.000076px;mc-thumbnail: hover;" />
+        </p>
+        <h4>Algorithm Values Trace Display when Value type is Sales Forecast</h4>
+        <p>
+            <img src="Images/FC_Algo_Trace_Sales.png" style="width: 406.08px;height: 268.32px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 0.9993591px;margin-bottom: 1.000076px;mc-thumbnail: hover;" />
+        </p>
+        <h3>Values calculated by the algorithm</h3>
+        <p>These values calculated by the algorithm are shown, including the interim calculated values that are sent to other calculations. See <a href="Sales-forecast-algorithms.htm">Sales Forecasting Algorithms</a> for details of the algorithms. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="_Override" style="font-weight: bold;">Simple Moving Average</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Sum value of sales history</li>
+                    <li>Number of past observations (the number of past observations that were used to calculate the sales average).</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="_Override" style="font-weight: bold;">Weighted Moving Average</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Sum value of weighted sales history</li>
+                    <li>Number of weights (the total number of weights used to calculate the weighted sales average).</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="_Override" style="font-weight: bold;">Exponential Smoothing</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>ES value (the ES value of each past observation)</li>
+                    <li>Smoothing weight percentage</li>
+                    <li>Value of each past observation (the SSOE value of each past observation)</li>
+                    <li>Trend factor (the trend factor value of each past observation)</li>
+                    <li>Single smoothed value (the single smoothed value of each past observation)</li>
+                    <li>Double smoothed value (the double smoothed value of each past observation)</li>
+                    <li>DES value (the DES value of each past observation)</li>
+                    <li>SSOE percentage (the SSOE percentage applied to SSOE value)</li>
+                    <li>Smoothing weight percentage (the smoothing weight percentage applied to the single and double smoothing value).</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="_Override" style="font-weight: bold;">Adaptive Smoothing</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>SSOE Value (the SSOE value of each past observation)</li>
+                    <li>AccumError (the Accumulated error value of each past observation)</li>
+                    <li>MAD value (the MAD value of each past observation)</li>
+                    <li>Smoothing weight percentage (the smoothing weight percentage of each past observation)</li>
+                    <li>AS value (the AS value of each past observation)</li>
+                    <li>SSOE percentage (the SSOE percentage applied to the SSOE value).</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="_Override" style="font-weight: bold;">Simple Regression</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Sum X value and number of past observations used</li>
+                    <li>Sum Y value and number of past observations used</li>
+                    <li>Mean X value</li>
+                    <li>Mean Y value</li>
+                    <li>Beta value</li>
+                    <li>Alpha value.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="_Override" style="font-weight: bold;">TYLY Trend</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Sum value of TY sales history based on last X observations</li>
+                    <li>Sum value of LY sales history based on last observations</li>
+                    <li>LY sales history value that corresponds to the forecasted week/period</li>
+                    <li>Trend factor value that was applied to LY sales history value.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="_Override" style="font-weight: bold;">TYLY Season</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Sum value of TY sales history for all items belonging to the same seasonal profile based on last X observations</li>
+                    <li>Sum value of LY sales history for all items belonging to same seasonal profile based on last X observations</li>
+                    <li>LY sales history value that corresponds to the forecasted week/period</li>
+                    <li>Trend factor value applied to LY sales history value.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="_Override" style="font-weight: bold;">Base Factor</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>LY sales history value</li>
+                    <li>Base factor that was applied to LY sale value.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

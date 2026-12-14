@@ -1,0 +1,249 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>1034 - EDM &amp; PROD to Offline IM File, Startup<MadCap:concept term="Pipe" /></h1>
+        <p>This segment creates an Interface file containing an extract of the EDM &amp; PROD data required by the Storeworks application (NOI) in order to be compatible with Merchandising. The file created contains information about location, vendor, department, class, color, size, UPC, style and style size.<MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"> <span class="_Override" style="font-family: 'Times New Roman';">(Information on the format of the file can be found in the mapping document.)</span></MadCap:conditionalText></p>
+        <p>This segment supports multi-jurisdictions so that stores can belong to different sales jurisdictions. Therefore, EDM and PROD data sent from this segment to the Offline IM Triversity stores can be different for each jurisdiction, that is, stores in different jurisdictions can receive different interface files.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 305px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Modifiable with Pipeline Admin.</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">BatchSize</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Batch Size</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Batch size to use when selecting UPC, Style and Style Size by database trip.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">5000</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">BSCPollingPath</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">BSC Polling Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Base Unix Path where all the polling reference directories (one per location) will be added. These location directories will receive all the control files and data files that will be downloaded to a store. Should be updated according to the specific client configuration. </p>
+                                <p>The name of this path must follow the Unix convention: that is, it must use root (“/”) instead of back-slash (“\”). Unix file names are also case-sensitive. This path should be limited to 20 characters or less.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">/SYSRES/plmsc/script</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ClassLevelId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Class Level Id</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">An identifier that specifies the class level from the merchandise hierarchy. Should be updated according to the specific client configuration. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">DeptLevelId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Department Level ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">An identifier that specifies the department level from the merchandise hierarchy. Should be updated according to the specific client configuration. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">FileAccessTimeOut</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">File Access Time Out</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">The maximum amount of time in seconds that the segment will wait to have access to a store's interface file before rejecting the transaction.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1800</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">FileName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">File Name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">An identifier used to create the name of the file in which EDM &amp; PROD entities are deposited for Offline IM systems. Should be the value set here. Due to restrictions related to BSC polling, this name is not user-defined.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Descriptor</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">IsSendingFileManually</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Is Sending File Manually</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">If the file will be downloaded manually to the store, the value should be set to 1 (yes), otherwise the value should be 0 (no). Should be updated according to the specific client configuration. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">LevelBetweenClass</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Number of levels between class and department</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Number of levels between the class and department levels in the merchandise location hierarchy. Should be updated according to the specific client configuration. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ManualFileName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Manual File Name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Identifier for the interface files when they are sent manually.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ManualPath</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Manual Path Name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Used to specify the directory of the Interface file when startup file is sent manually to INS stores by NSB installer. Should be updated according to the specific client configuration. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">C:\NSB Interface\EDM &amp; PROD to Offline IM File\Manual</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">NTPollingPath</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">NT Polling Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">The directory in which the Descriptor interface file submitted for NT polling to Offline IM systems is placed.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">C:\NSB Interface\EDM &amp; PROD to Offline IM File\Polling</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">The directory in which the interface files containing EDM &amp; PROD entities for Offline IM systems are built. The directory must be different than that in which data from other modules is deposited. Each company must also have its own directory for the module.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">C:\NSB Interface\EDM &amp; PROD to Offline IM File\In Progress</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PCDirectory</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">PC Directory </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Directory on the PC where the files will be downloaded at the store. Should be updated according to the specific client configuration. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">c:\STS\in\</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">UnixServer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Unix Server</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Server where the BSC Polling application is installed. Should be updated according to the specific client configuration. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Commrd</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">UnixPassword</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Unix Password</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">A valid password associated with the Unix user name. Should be updated according to the specific client configuration. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">System</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">UnixUserName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Unix User Name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Valid user name to the Unix server. Should be updated according to the specific client configuration. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">root</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment should be run when performing the startup for stores running Triversity cash registers. The segment should run before any of these segments:</p>
+                <ul>
+                    <li>1032 - EDM &amp; PROD to Offline IM File</li>
+                    <li>1033 - EDM &amp; PROD to Offline IM File, Master Data</li>
+                    <li>3012 - IM To Offline IM File</li>
+                    <li>2000 - POM To Offline IM File</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">This Pipeline component must be installed: STSPLToOIMMasterData.dll </p>
+                <p>At the beginning of the process the segment reads the value of the maximum core_replication_queue_ID from the merchandising core_replication_queue. After creating the files, it sets the last sequence ID of segment 1032 and segment 1033 to this value. This allows INS stores to receive all the modifications for the entities they are interested in.</p>
+                <p>The information will be written in the default system language and the store currency. </p>
+                <p>If a default address is defined for a location, this information will be used. Otherwise, the Main address will be used.</p>
+                <p>The vendor name comes from the Vendor table not from the Address table as is the case for Segment 1032 EDM &amp; PROD to Offline IM File.</p>
+                <p>The system parameter_price_lookup.uses_ftp_flag determines the type of polling application that will be used to download the files to the INS store.</p>
+                <p>If the value is True (1), BSC Polling will be used to download the files.</p>
+                <p>When BSC Polling is used, the file name will include the location polling reference formatted this way: 1550Descriptor.cpm where 1550 is a 4-digit number representing the polling reference to use for the specific location.</p>
+                <p>If the value is False (0), Data Exchange Polling will be used to download the files.</p>
+                <h4>After the file is complete, a copy is made for all the locations that have</h4>
+                <ul>
+                    <li>location is flagged as using Offline IM </li>
+                    <li>location runs Triversity cash registers</li>
+                    <li>the location status is not Closed</li>
+                </ul>
+                <p>The files are moved to the directory specified in the segment parameter corresponding to the type of polling application used by the client.</p>
+                <p>If the parameter IsSendingFileManually is activated, files will not be sent to the location(s) immediately. The files can be prepared and then downloaded to the location(s) at a later time or the files can be put on a CD and mailed to the location(s) etc.</p>
+                <p>A log file is created in the same directory as the one used to create the interface file (segment parameter: Path). This file is named Descriptor.log and it allows the user to see all the steps performed along with timing information and the number of rows written, by entity. </p>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <h4>Example of the content of the log file after the segment finishes </h4>
+                    <p>Writing descriptor: language used is: 'English - United States' , currency is: 'United States Dollar'.</p>
+                    <p>Starting at time : 3-2-2004 10:29:45 AM</p>
+                    <p>Default address transfer type ID: 1</p>
+                    <p>Maximum core_replication_queue_ID: 381490</p>
+                    <p>Color written: 82 rows.</p>
+                    <p>Size written: 1023 rows.</p>
+                    <p>Vendor written: 159 rows.</p>
+                    <p>Department written: 24 rows.</p>
+                    <p>Class written: 67 rows.</p>
+                    <p>Location written: 401 rows.</p>
+                    <p>Style written: 14183 rows.</p>
+                    <p>StyleSize written: 41056 rows.</p>
+                    <p>UPC written: 47272 rows.</p>
+                    <p>Interface File copied successfully for store 0520</p>
+                    <p>Interface File copied successfully for store 0530</p>
+                    <p>Interface File copied successfully for store 0540</p>
+                    <p>Interface File copied successfully for store 1550</p>
+                    <p>In progress file deleted: C:\NSB Interface\EDM &amp; PROD to Offline IM File, Startup\In Progress\Descriptor_InProgress.cpm</p>
+                    <p>Last Sequence ID of Segment '1032 - EDM &amp; PROD to Offline IM File' updated.</p>
+                    <p>Last Sequence ID of Segment '1033 - EDM &amp; PROD to Offline IM File, Master Data' updated.</p>
+                    <p>End time : 3-2-2004 10:30:23 AM</p>
+                </div>
+                <p>Master entity data required by Triversity stores that use Offline IM (i.e. color, vendor, department, class, store, style, style size and UPC) is retrieved from EDM &amp; PROD and placed in the interface files for the Triversity stores that use Offline IM. The Compare At Retail (List Retail in POS) and the Primary Vendor Cost value (Current Cost in POS) for the same style can be different for stores in different jurisdictions. If the multi sales jurisdiction flag is set to true, a style can have multiple style retails – one style retail per sales jurisdiction. The stores in jurisdiction A only receive the Compare At Retails for jurisdiction A; the Style Current Costs sent to the stores in jurisdiction A are converted to the currency of jurisdiction A.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">MAP-EDM and Product to NOI Data Mapping (NOI)</MadCap:conditionalText>
+        </p>
+        <p style="font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="Hyperlink" style="line-height: 13pt;"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">\\americas\share\dev\ProjectProposals\0001- INS-SIT Integration\MAP-EDM and Product to NOI Data Mapping (NOI).doc</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">MAP-EDM and Product to NOI Data Mapping (NOI).doc</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">If the segment itself fails, search the Manager log in the Pipeline folder on the Pipeline server for error messages. </MadCap:conditionalText>
+                </p>
+                <p MadCap:conditions="JobManagement.Client">No troubleshooting information is currently available for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

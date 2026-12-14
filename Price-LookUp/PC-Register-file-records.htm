@@ -1,0 +1,675 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>PC Register file records<MadCap:concept term="PLU" /></h1>
+        <h3>PC Register file header records</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Queue file header</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The first record in the queue file is a HO-type record. This identifies the stores the queue applies to. If there are fewer than 10 stores, the remaining part of the record is blank filled. If there are more than 10, additional stores are listed on this HO record. The store list can be blank.</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 672px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="135px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="127px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="218px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="192px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1 Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">HO</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Automatically set to HO</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">2 Store List</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">999 (*10 stores)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p>30 Numeric Only. </p>
+                                <p>Currently not supported.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>H1 - DDCC Department/Class File Header (2F File)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>The DDCC file header is followed by any number of D1-type details.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 672px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="129px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="150px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="203px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="190px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1 Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">H1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Automatically set to H1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">2 Filler</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">(blanks)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">30</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>H2 - Active PLU File Header (25 File)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The ACTIVE PLU file header is followed by any number of D2-type details.</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 673px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="127px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="151px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="203px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="192px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1 Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">H2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Automatically set to H2</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">2 Filler</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">blank</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">30</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>H3 - Active Promo File Header (27 File)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The ACTIVE PROMO file header is followed by any number of D3-type details.</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 672px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="128px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="149px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="203px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="192px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1 Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">H3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Automatically set to H3</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">2 Filler</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">blank</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">30</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>H4 - Pending PLU File Header (50 File)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The PENDING PLU file header is followed by any number of D2 and D4-type details. </p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 673px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="129px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="149px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="203px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="192px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1 Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">H4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Automatically set to H4</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2 Activation Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">MMDDYY</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">6 Numeric Only</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">3 Filler</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">blanks</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">24</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>H5 - Pending Promo File Header (60 File)</p>
+        <p>The PENDING PROMO file header is followed by any number of D3-type details.</p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 673px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="127px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="145px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="209px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="192px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Length</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1 Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">H5</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Automatically set to H5</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2 Activation Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">MMDDYY</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">6 Numeric Only</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Promo effective date</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">3 Filler</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">blank</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">24</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">&#160;</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>File Detail Records</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>D1 - DDCC Department/Class Detail (2F File)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 674px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="129px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="226px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="129px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="190px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1 Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">D1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Automatically set to D1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2 DDCC</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9999</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">4 Numeric Only</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">POS Dept Group No.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Where</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Non-merchandise: 0001 - 0099</p>
+                                <p>0031: Other Non-Merchandise, usually a default non merchandise category</p>
+                                <p>0095: Special Fee</p>
+                                <p>0096: Reserved for future use</p>
+                                <p>0097: Reserved for future use</p>
+                                <p>0098: Layaway Fee</p>
+                                <p>0099: Gift Certificate</p>
+                                <p>Merchandise Items</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>0101 to 9999. CC portion cannot be 00.</p>
+                                <p>Departments</p>
+                                <p>If the CC portion is 00, a department will be created.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">3 Key Taxability</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Profile linking. See <MadCap:xref href="Step-24.htm">PLU and setting up taxability</MadCap:xref> for how to set up tax for PC registers.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Where:</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>DDCC KEY TAXABILITY field: two digits 99,</p>
+                                <p>0-9,A-D, 0-7. </p>
+                                <p>First byte tells the register which tax table to use if the item is taxable.</p>
+                                <p> Second byte tells the register if the item is taxable. </p>
+                                <p>First digit, tax table number</p>
+                                <p>Single Tax Rate (or non-GST)</p>
+                                <p>Up to 6 tables are supported</p>
+                                <p>0: register table 1</p>
+                                <p>1: register table 2</p>
+                                <p>2: register table 3</p>
+                                <p>3: register table 4</p>
+                                <p>4: register table 5</p>
+                                <p>5: register table 6</p>
+                                <p>6: currently not supported</p>
+                                <p>7: currently not supported. </p>
+                                <p><span class="note">Note</span>: At the register, each table can be associated to one of two rates set at the register. </p>
+                                <p>Dual Tax Rate (or with GST). </p>
+                                <p>Up to six tables are supported</p>
+                                <p>0: register table 1 + second rate taxable (GST)</p>
+                                <p>1: register table 2 + second rate taxable (GST)</p>
+                                <p>2: register table 3 + second rate taxable (GST)</p>
+                                <p>3: register table 4 + second rate taxable (GST)</p>
+                                <p>4: register table 5 + second rate taxable (GST)</p>
+                                <p>5: register table 6 + second rate taxable (GST)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>8: register table 1 + second rate non-taxable (non GST)</p>
+                                <p>9: register table 2 + second rate non- taxable (non GST). </p>
+                                <p>A: register table 3 + second rate non- taxable (non GST)</p>
+                                <p>B: register table 4 + second rate non-taxable (non GST); C = register table 5 + second rate non- taxable (non GST); D = register table 6 + second rate non- taxable (non-GST). </p>
+                                <p>At the register, each table above can be associated to one of two rates set at the register. The second rate can be associated to only one rate at the register. If needed, the register can have three rates.</p>
+                                <p>Second digit, taxability</p>
+                                <p>An even value for the second digit indicates taxable. Odd indicates non-taxable. </p>
+                                <p>Start with 0: taxable item. </p>
+                                <p>Add: </p>
+                                <p>+1 to make it non-taxable</p>
+                                <p>+2 to prompt for additional data at the register</p>
+                                <p>+4 to print a additional receipt.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">4 Reportability</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>99</p>
+                                <p>[0-9] [0-9]</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>2 Numeric Only</p>
+                                <p>User-defined field</p>
+                                <p>Currently not supported.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Automatically set to 00</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">5 Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">############</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">12</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">POS Dept Description</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Where:</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>DESCRIPTION FLAGS: </p>
+                                <p>/V - Printer validation of this SKU. </p>
+                                <p>/V is added to beginning of description </p>
+                                <p>%99: Employee discount rate on SKU</p>
+                                <p>%99, where 99 is the rate, is added to end of description</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">6 Filler</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">blank</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>D2 - PLU Detail (25 and 50 Files)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 675px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="128px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="240px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="146px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="161px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1 Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">D2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Automatically set to D2</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2PLU/UPC key</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99999999999999</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">14, right-justified, zero-filled Numeric Only</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">UPC</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Where:</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>For example: </p>
+                                <p>UPC = 401010010001</p>
+                                <p>PLU key = 00401010010001</p>
+                                <p>Non-merchandise. </p>
+                                <p>If using preset fees,</p>
+                                <p>Format: 00DDCC00000000. </p>
+                                <p>Also see D1 - “DDCC Department/Class Detail (2F File). </p>
+                                <p>00003100000000 = Not used Other Non-Merchandise.</p>
+                                <p>Special Fee: 00009500000000</p>
+                                <p>00009600000000: Reserved for future use.</p>
+                                <p>00009700000000: Reserved for future use. </p>
+                                <p>Layaway Fee: 00009700000000</p>
+                                <p>00009800000000: Not used, gift certificate</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">3 Tax/Prompt</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">2 Numeric Only</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Profile linking. See <MadCap:xref href="Step-24.htm">PC Register</MadCap:xref> for how to set up tax for PC Register.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Where</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>TAX/PROMPT FIELD: two digits 99</p>
+                                <p>[0] [0-9]</p>
+                                <p>[1] [0-9]</p>
+                                <p>[2] [0-9]</p>
+                                <p>[3] [0-9]</p>
+                                <p>[4] [0-9]</p>
+                                <p>[5] [0-9]</p>
+                                <p>[6] [0-9]</p>
+                                <p>[7] [0-9]</p>
+                                <p>[8] [0-9]</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Price lookup; *</p>
+                                <p>Not used. </p>
+                                <p>Enter price; * </p>
+                                <p>Not used. </p>
+                                <p>Not used. </p>
+                                <p>Not used. </p>
+                                <p>Not used. </p>
+                                <p>Not used. </p>
+                                <p>Delete PLU entry (pending file only)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">* The second digit is a FOR quantity, 0 and 1 are equivalent. Currently only 0 and 1 are supported.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">4 Price (cents)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9999999</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">7 Numeric Only</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Current selling retail</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">5 DDCC key</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9999</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">4 Numeric Only</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">POS Department No. that Style or Style/Color is linked to </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">6 Filler</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">blank</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>D3 - Promo Detail (27 and 60 Files)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 672px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="219px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="167px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="168px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1 Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">D3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Automatically set to D3</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2 PLU/UPC key</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99999999999999</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">14, right-justified, zero-filled Numeric Only</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">UPC</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">For example: UPC = 401010010001; PLU key = 00401010010001</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">3 Promo</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">2 Numeric Only</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Automatically set to 00</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Where:</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">PROMO FIELD: 2 digits 99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">[0] [0-9]</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">New price, second digit is a FOR quantity*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">* The second digit is a FOR quantity, 0 and 1 are equivalent. Currently only 0 and 1 are supported.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">[2] [0]</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">% off</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">[4] [0]</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">$ off</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">[8] [0]</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Delete Promo pending file only</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>All other values</p>
+                                <p>(Default)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">New Price</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">4 Discount %, Dollar off amount, or new price</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9999999</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">7 Numeric Only</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">New price</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">5 Expiry Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">MMDDYY</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">6 Numeric Only</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Price change end date</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">6 Filler</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">(blanks)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>D4 - PLU Description Detail (25 and 50 Files)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 675px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="245px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="144px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="168px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1 Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">D4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Automatically set to D4</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">2 Style Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">####################</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Stle PLU Desc.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Where</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">DESCRIPTION FIELDS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>%99: employee discount rate on SKU</p>
+                                <p>%99: where 99 is the rate, added to end of description</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">3 Filler</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">blank</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">10</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">D4 records follow every D2 record if sending style descriptions to the register.</p>
+        <p> </p>
+    </body>
+</html>

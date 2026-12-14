@@ -1,0 +1,302 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing employees to Merchandising<MadCap:concept term="DL" /></h1>
+        <p>If the job configuration file parameter for <span class="CharGUI">MerchEnabled</span> is True, this job updates the Merchandising database with the employee positions.</p>
+        <p>If the username assigned to the employee position does not exist in the Foundation database, this job creates the user in the Foundation database as a prerequisite to loading the employee positions in Merchandising.</p>
+        <ul>
+            <li>If the XML import file includes both the UserName and DomainName, the import job creates the Foundation user with a Windows Only login type.</li>
+            <li>If the XML import file includes the UserName without a DomainName, the import creates the Foundation user with a Username/Password login type. In this case, the user is prompted to enter the password on the first login and then change the password.</li>
+        </ul>
+        <p>The Windows or username and password logon type is not supported with this import.</p>
+        <p>Merchandising is updated with employee position records from the consolidated input file whose EmployeeType is Head-Office, Merchandising, or All.</p>
+        <p>Before employee positions can be imported into Merchandising, the master table for Positions must be created. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Merchandising - Employee positions</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Merchandising’s employee position table is updated with the fields mapped to the corresponding fields in the input file’s Employee type for the default employee position or EmployeePosition type for additional position assignments, if provided by the customer.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="137px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="141px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="439px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mod</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mapped Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Position code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">PrimaryPositionCode</p>
+                                <p class="TableText">or</p>
+                                <p class="TableText">PositionCode</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">The position must exist in the Merch position table, otherwise an error will occur.</p>
+                                <p class="TableText">If the username is mapped to only one position, then this is set to the PrimaryPositionCode from the input file Employee type. </p>
+                                <p class="TableText">If the UserName is mapped to multiple positions, then Merch is updated with each position assigned to that user, as defined in the input file’s EmployeePosition type.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Default position flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">PrimaryPosition</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">If the username is mapped to only one position, then set this flag to True.</p>
+                                <p class="TableText">If the username is mapped to multiple positions, then set it to the value provided for PrimaryPosition defined in the input file EmployeePosition type.</p>
+                                <p class="TableText">Only one position can be flagged as the default.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">UserName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">50 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">UserName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">The user must exist in the Foundation database, if it does not then this job will first create the Foundation user before loading the employee positions into Merchandising.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Merchandising – Foundation users</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Foundation users, if not already created, for a Merchandising user aree created using these fields from the input file Employee type. <span class="note">Note</span>: If an employee is imported and the DomainName is not provided, the Foundation user is created as a username/password user. The default password of <i>password</i> is used, and users must set their password the first time they log in.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="137px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="141px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="439px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mod</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mapped Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">UserName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">50 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">UserName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Domain</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">30 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Domain</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Full Name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">FirstName + LastName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">If the user already exists, then the full name can only be modified from the UI. The First and Last name are concatenated together with a blank.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Merchandising - IM User Preferences</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>After the input file is imported, if IM user preferences have been provided, user preferences table in Merchandising is updated based on mapping for the UserName in the input file.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="137px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="141px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="492px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <MadCap:conditionalText>Mand</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <MadCap:conditionalText>Mod</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <MadCap:conditionalText>Mapped Field</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <MadCap:conditionalText>Notes</MadCap:conditionalText>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <MadCap:conditionalText>Location</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>IMLocation</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <MadCap:conditionalText>Must be an active location.</MadCap:conditionalText>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <MadCap:conditionalText>Must Use Location</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>MustUseLocation</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <MadCap:conditionalText>Set to True or False.</MadCap:conditionalText>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <MadCap:conditionalText>Use Batch Totals</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>UseBatchTotals</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <MadCap:conditionalText>Set to True or False.</MadCap:conditionalText>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <MadCap:conditionalText>IMRD For Transfer</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>IMRDForTransfer</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Valid options are:</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">Must Use</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">Must Not Use</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">
+                                    <MadCap:conditionalText>This input is optional.</MadCap:conditionalText>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <MadCap:conditionalText>IMRD for RTV</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>IMRDForRTV</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Valid options are:</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">Must Use</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">Must Not Use</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">
+                                    <MadCap:conditionalText>This input is optional.</MadCap:conditionalText>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <MadCap:conditionalText>Count Action</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>CountAction</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Valid options are:</p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">Replace </p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">
+                                    <MadCap:conditionalText>Increment.</MadCap:conditionalText>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <MadCap:conditionalText>User Name</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <MadCap:conditionalText>Yes</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <MadCap:conditionalText>No</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <MadCap:conditionalText>UserName</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <MadCap:conditionalText>The user must exist in the foundation database, if it does not then this job will first create the foundation user before assigning IM user preferences to that user. </MadCap:conditionalText>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

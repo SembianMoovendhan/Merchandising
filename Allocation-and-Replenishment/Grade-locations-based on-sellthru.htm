@@ -1,0 +1,563 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Locations are graded based on sales and on hand information." />
+    </head>
+    <body>
+        <h1>About grade locations based on sell thru grade groups<MadCap:concept term="A&amp;R" /></h1>
+        <p>Locations are graded based on sales and on hand information.</p>
+        <h4>Formula for calculating sell thru %</h4>
+        <p><span class="_Override" style="font-style: italic;">(Store sales / BOW Store stock (effective inventory)) X 100</span>
+        </p>
+        <p>Weeks with zero on hand are excluded.</p>
+        <p>The calculated % sell thru is then compared to the sell thru lower limit index defined for each grade. </p>
+        <h4>Example</h4>
+        <p>There are 5 locations in the chain with this sales data:</p>
+        <p><b>Location 1</b>
+        </p>
+        <p>		Week 1 sales = 100 units, BOW OH = 500</p>
+        <p>		Week 2 sales = 100 units, BOW OH = 400</p>
+        <p><b>Location 2</b>
+        </p>
+        <p>		Week 1 sales = 100 units, BOW OH = 300</p>
+        <p>		Week 2 sales = 100 units, BOW OH = 200</p>
+        <p><b>Location 3</b>
+        </p>
+        <p>		Week 1 sales = 50 units, BOW OH = 100</p>
+        <p>		Week 2 sales = 50 units, BOW OH = 50</p>
+        <p><b>Location 4</b> (ineligible)</p>
+        <p>		Week 1 sales = 10 units, BOW OH = 10</p>
+        <p>		Week 2 sales = 0 units, BOW OH = 10</p>
+        <p><b>Location 5</b> (not added to document)</p>
+        <p>		Week 1 sales = 50 units, BOW OH = 100</p>
+        <p>		Week 2 sales = 50 units, BOW OH = 50</p>
+        <p>Chain average sell thru (eligibility: false) = <br />(100 + 100 +100 + 100 + 50 + 50 + 10 + 0 + 50 + 50) ÷ (500 + 400 + 300 + 200 + 100 + 50 + 10 + 10 + 100 + 50) * 100 = 35%</p>
+        <p>Chain average sell thru (eligibility: true) = <br />(100 + 100 +100 + 100 + 50 + 50 + 50 + 50) ÷ (500 + 400 + 300 + 200 + 100 + 50 + 100 + 50) * 100 = 36%</p>
+        <p>Document average sell thru (eligibility: false) = <br />(100 + 100 + 100 + 100 + 50 + 50 + 10 + 0) ÷ (500 + 400 + 300 + 200 + 100 + 50 + 10 + 10) * 100 = 29%</p>
+        <p>Document average sell thru (eligibility: true) = <br />(100 + 100 + 100 + 100 + 50 + 50) ÷ (500 + 400 + 300 + 200 + 100 + 50) * 100 = 32%</p>
+        <p>Distribution document was created for locations 1,2,3,4. Location 4 is ineligible.</p>
+        <h4>The distribution document is created using these sell thru grades</h4>
+        <table class="TableStyle-PatternedRows" style="width: 300px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+            <col width="114px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="186px" class="TableStyle-PatternedRows-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Grade</td>
+                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Sell thru lower limit index </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">A</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">160</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">B</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">40</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">C</td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">0</td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>Grade locations on document</h4>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scenario: Chain average, Eligibility = False</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 529px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="52px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="268px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="152px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="57px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">Loc’n</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Sales <span class="_Override" style="font-family: 'Palatino Linotype';font-weight: normal;line-height: 13pt;">÷ </span>OH </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Index</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Grade</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">1</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">((100 + 100) ÷ (500 + 400)) * 100 = 22</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">22 ÷ 35 * 100 = 63 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">2</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">((100 + 100) ÷ (300 + 200)) * 100= 40</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">40 ÷ 35 * 100 = 114</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">3</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">((50 + 50) ÷ (100 + 50)) * 100 = 67</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">67 ÷ 35 * 100 = 191</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">A</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">4</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">((10 + 0) ÷ (10 + 10)) * 100 = 50 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">50 ÷ 35 * 100 = 143</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scenario: Document average, Eligibility = False</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 529px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="52px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="268px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="152px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="57px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">Loc’n</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Sales <span class="_Override" style="font-family: 'Palatino Linotype';font-weight: normal;line-height: 13pt;">÷ </span>OH </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Index</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Grade</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">1</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">((100 + 100) ÷ (500 + 400)) * 100 = 22</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">22 ÷ 29 * 100 = 76</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">2</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">((100 + 100) ÷ (300 + 200)) * 100= 40</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">40 ÷ 29 * 100 = 138</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">3</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">((50 + 50) ÷ (100 + 50)) * 100 = 67</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">67 ÷ 29 * 100 = 231 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">A</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">4</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">((10 + 0) ÷ (10 + 10)) * 100 = 50 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">50 ÷ 29 * 100 = 172</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">A</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scenario: ‘High Fashion’ stores from the ‘West Coast’ region, which includes stores 1, 2, 4. Apply Eligibility = False; Avg. = ((100 + 100 + 100 + 100 + 10 + 0) ÷ ((500 + 400 + 300 + 200 + 10 + 10)) * 100 = 29% </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 529px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="55px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="268px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="149px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="57px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">Loc’n</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Sales <span class="_Override" style="font-family: 'Palatino Linotype';font-weight: normal;line-height: 13pt;">÷ </span>OH </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Index</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Grade</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">1</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">((100 + 100) ÷ (500 + 400)) * 100 = 22</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">22 ÷ 29 * 100 = 76</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">2</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">((100 + 100) ÷ (300 + 200)) * 100= 40</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">40 ÷ 29 * 100 = 138</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="FieldName">4</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">((10 + 0) ÷ (10 + 10)) * 100 = 50 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">50 ÷ 29 * 100 = 172</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">A</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scenario: Chain average, Eligibility = True. Chain average =  </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 530px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="268px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="152px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="57px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">Loc’n</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Sales <span class="_Override" style="font-family: 'Palatino Linotype';font-weight: normal;line-height: 13pt;">÷ </span>OH </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Index</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Grade</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">1</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">((100 + 100) ÷ (500 + 400)) * 100 = 22</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">22 ÷ 36 * 100 = 61 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">2</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">((100 + 100) ÷ (300 + 200)) * 100= 40</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">40 ÷ 36 * 100 = 111</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">3</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">((50 + 50) ÷ (100 + 50)) * 100 = 67</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">67 ÷ 36 * 100 = 186</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">A</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">4</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">((10 + 0) ÷ (10 + 10)) * 100 = 50 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">50 ÷ 36 * 100 = 139</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scenario: Document average, Eligibility = True</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 530px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="52px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="269px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="152px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="57px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">Loc’n</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Sales <span class="_Override" style="font-family: 'Palatino Linotype';font-weight: normal;line-height: 13pt;">÷ </span>OH </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Index</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Grade</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">1</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">((100 + 100) ÷ (500 + 400)) * 100 = 22</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">22 ÷ 32 * 100 = 69</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">2</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">((100 + 100) ÷ (300 + 200)) * 100= 40</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">40 ÷ 32 * 100 = 125</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">3</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">((50 + 50) ÷ (100 + 50)) * 100 = 67</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">67 ÷ 32 * 100 = 209 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">A</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">4</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">((10 + 0) ÷ (10 + 10)) * 100 = 50 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">50 ÷ 32 * 100 = 156</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">A</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scenario: ‘High Fashion’ stores from the ‘West Coast’ region, which includes stores 1, 2, 4. Apply Eligibility = True; Avg. = ((100 + 100 + 100 + 100) ÷ ((500 + 400 + 300 + 200)) * 100 = 28%  </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 529px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="54px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="268px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="148px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="59px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">Loc’n</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Sales <span class="_Override" style="font-family: 'Palatino Linotype';font-weight: normal;line-height: 13pt;">÷ </span>OH </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Index</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Grade</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">1</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">((100 + 100) ÷ (500 + 400)) * 100 = 22</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">22 ÷ 29 * 100 = 76</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">2</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">((100 + 100) ÷ (300 + 200)) * 100= 40</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">40 ÷ 29 * 100 = 138</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">B</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="FieldName">4</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">((10 + 0) ÷ (10 + 10)) * 100 = 50 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">50 ÷ 29 * 100 = 172</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">A</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Merging IMRD transfers<MadCap:concept term="Inventory Management" /></h1>
+        <p>You can merge styles from multiple IMRD transfers with a Preliminary status onto one IMRD Transfer document. Merging is useful if you generated many IMRD transfer documents for the same from/to location during the day. It merges them so that only one document is downloaded to a location.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Conditions for merging transfers</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can merge transfers with:</p>
+                <ul>
+                    <li>same from/to locations</li>
+                    <li>same create date, and/or</li>
+                    <li>same begin send date.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Results of merging transfers</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>A new transfer is created for each group of IMRD transfers that match the merge criteria.</li>
+                    <li>The transfer has a new IMRD transfer number.</li>
+                    <li>The create date and last activity date is the system date.</li>
+                    <li>The source is Merchandising.</li>
+                    <li>The external system and external document number s null if the documents you merge have a non-null value.</li>
+                    <li>If the documents have different begin or end send dates, the dates used for the merged transfer are the lowest begin send date and highest end send date.</li>
+                    <li>If the documents  have different grouping labels descriptions or reason codes, the merged transfer document has the grouping label, description and reason code from the source document with the lowest IMRD transfer number.</li>
+                    <li>If the documents have different attributes, all attributes are added to the new IMRD transfer.</li>
+                    <li>If the documents have the same attribute codes but different attribute sets, the attribute code/set from the source document with the lowest IMRD transfer is used.</li>
+                    <li>If the documents have different messages, all messages are added to the merged transfer.</li>
+                    <li>If the documents have the same message type but different message codes, the message type/code from the source document with the lowest IMRD transfer is used.</li>
+                    <li>In the IMRD Details, each detail line from the source documents that matches the merge criteria is added to the new document. If the documents being merged have identical SKUs are but different quantities, the highest quantity is used.</li>
+                    <li>All merged IMRD transfers are canceled and the grouping label on each is the new IMRD transfer number.</li>
+                    <li>When you merge, a new IMRD transfer with a Preliminary status is created and the original transfers are cancelled. The new IMRD transfer is included in the grouping label of the cancelled IMRD transfer documents.</li>
+                    <li>If you merge documents with different header information, such as different descriptions, reason codes, and messages, the transfer with the lowest document number is used as the basis for the new merged document.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h2>To merge multiple IMRD transfers</h2>
+        <ol>
+            <li>On the <b>Outbound Worklist</b> screen, select <b>IMRD&#160;Transfers</b> &gt; <b>Merge IMRD Transfer</b>.</li>
+            <li>Enter Locations, Create dates, Begin Send dates, End Send dates and click <b>Execute</b>.</li>
+        </ol>
+        <p>
+            <img src="Images/IMRD_Merge.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+        </p>
+        <p>&#160;</p>
+        <table class="TableStyle-PatternedRows" style="width: 528px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+            <col width="164px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="364px" class="TableStyle-PatternedRows-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                        <p class="FieldName">Locations: <br />Merge all From/To Location combinations</p>
+                        <p class="FieldName">OR</p>
+                        <p class="FieldName">From Location / To Location</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Either merge all IMRD Transfers regardless of from/to location or enter the from/to locations of the documents to merge.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                        <p class="FieldName">Create dates: <br />Merge documents with the same date only</p>
+                        <p class="FieldName">OR</p>
+                        <p class="FieldName">Specify using Range/List/All:</p>
+                        <p class="FieldName">From/To</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                        <p>Merge all IMRD Transfer documents with the same create date, or enter a range or list of create dates, or choose all dates.</p>
+                        <p>For Range  enter or select the From and To dates.</p>
+                        <p>For List enter or select dates.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                        <p class="FieldName">Begin Send dates:<br />Merge documents with the same date only</p>
+                        <p class="FieldName">OR</p>
+                        <p class="FieldName">Specify using Range/List/All:</p>
+                        <p class="FieldName">From/To</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                        <p>Merge all IMRD Transfer documents with the same begin send date, or enter a range or list of begin send dates, or choose all dates.</p>
+                        <p>For Range  enter or select the From and To dates.</p>
+                        <p>For List enter or select dates.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                        <p class="FieldName">End Send dates: <br />Merge documents with the same date only</p>
+                        <p class="FieldName">OR</p>
+                        <p class="FieldName">Specify using Range/List/All:</p>
+                        <p class="FieldName">From/To</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                        <p>Merge all IMRD Transfer documents with the same end send date, or enter a range or list of end send dates, or choose all dates.</p>
+                        <p>For Range  enter or select the From and To dates.</p>
+                        <p>For List enter or select dates.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p> </p>
+    </body>
+</html>

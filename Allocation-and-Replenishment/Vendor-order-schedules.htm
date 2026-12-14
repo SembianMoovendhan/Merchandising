@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="When you create vendor order schedules. You enter a selection criteria for the vendor and merchandise you want to query on or create the schedule for." />
+    </head>
+    <body>
+        <h1>About vendor order schedules<MadCap:concept term="A&amp;R" /></h1>
+        <p>When you create vendor order schedules. You enter a selection criteria for the vendor and merchandise you want to query on or create the schedule for. After you set the selection criteria, <MadCap:variable name="AR.A&amp;R short" /> displays the cross sections of the selection criteria, their current schedule information (if previously entered) and where the schedule information is inherited from, if applicable.</p>
+        <p>For each schedule, you set if the scheduling interval is based on number of days or number of weeks. This lets you  generate vendor orders every X days or every X weeks. If the cycle is weekly, you can specify which days of a week to generate the vendor orders on. This lets you balance your processing load so that not all items that need to be ordered weekly are processed on the same day. <MadCap:variable name="AR.A&amp;R short" /> maintains run dates to show when the review process was last runand when it will be run next. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Rules for generating distribution documents</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>For each schedule where parameter <span class="CharGUI">Group distribution by</span> is set to <span class="CharGUI">Per Style</span>, one distribution document for each style analyzed is generated. </li>
+                    <li>If two or more schedules due for review on the same day include the same merchandise group and only the location selection differs on each schedule, generate one distribution per style that includes all locations.</li>
+                </ul>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;"><i>Only the location selection differs</i> means that the schedules share a common distribution description, employee position, Group distribution by selection, retain for distribution request, generate PO request, effective inventory time frame, distribution message selection (optional), distribution attribute selection (optional), and distribution custom property selection (optional).</p>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p style="margin-left: 0.5in;text-indent: 0px;">Group ABC at locations 1 to 5 is scheduled for review every Monday (7 day cycle).</p>
+                    <p style="margin-left: 0.5in;text-indent: 0px;">Group ABC at locations 6 to 10 is scheduled for review every 2<span class="_Override" style="font-size: 80%;vertical-align: super;">nd</span> Monday (14 day cycle)</p>
+                    <p style="margin-left: 0.5in;text-indent: 0px;">On those Mondays when all of stores 1 to 10 are reviewed, <MadCap:variable name="AR.A&amp;R short" /> generates only one distribution to stores 1 to 10 for each ABC style requiring replenishment.</p>
+                    <p>If 2 or more schedules due for review on the same day include the same merchandise group and any of distribution description, employee position, group distribution by selection, retain for distribution request, generate PO request, effective inventory time frame, distribution message selection (optional), distribution attribute selection (optional), and distribution custom property selection (optional) differs, generate a separate distribution for each style for the locations on each unique schedule detail.</p>
+                </div>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p style="margin-left: 0.5in;text-indent: 0px;">Group ABC at locations 1 to 5 is scheduled for review every Monday (7 day cycle).</p>
+                    <p style="margin-left: 0.5in;text-indent: 0px;">Group ABC at locations 6 to 10 is scheduled for review every 2<span class="_Override" style="font-size: 80%;vertical-align: super;">nd</span> Monday (14 day cycle).</p>
+                    <p style="margin-left: 0.5in;text-indent: 0px;">Group ABC at locations 11 to 15 is scheduled for review on Monday &amp; Friday of each week.</p>
+                    <p style="margin-left: 0.5in;text-indent: 0px;">The schedules for locations 1 to 5 and 6 to 10 are the same except for the locations included and the cycle period. The schedule for locations 11 to 15 also includes AR distribution message 123.</p>
+                    <p style="margin-left: 0.5in;text-indent: 0px;">On Mondays when stores 1 to 15 are reviewed <MadCap:variable name="AR.A&amp;R short" /> generates one distribution to stores 1 to 10 for each ABC style requiring replenishment. It generates a separate distribution for stores 11 to 15 for each ABC style requiring replenishment and attaches AR distribution message 123 to each of the distributions.</p>
+                    <p>For each schedule where parameter <span class="CharGUI">Group distribution by</span> is set to <span class="CharGUI">All styles</span>, one distribution document is generated that includes all styles analyzed for that schedule. For example, if you create schedules at the department level then a distribution document per department is created. All styles must belong to the same vendor and PO pre-distribution type.</p>
+                    <p>If two or more schedules due for review on the same day include the same merchandise group and only the location selection differs on each schedule, generate one distribution per PO pre-distribution type that includes all locations.</p>
+                </div>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p style="margin-left: 0.5in;text-indent: 0px;">Group ABC at locations 1 to 5 is scheduled for review every Monday (7 day cycle).</p>
+                    <p style="margin-left: 0.5in;text-indent: 0px;">Group ABC at locations 6 to 10 is scheduled for review every 2<span class="_Override" style="font-size: 80%;vertical-align: super;">nd</span> Monday (14 day cycle)</p>
+                    <p style="margin-left: 0.5in;text-indent: 0px;">On each Monday when all of stores 1 to 10 are reviewed, <MadCap:variable name="AR.A&amp;R short" /> generates one distribution to stores 1 to 10.</p>
+                    <p>If two or more schedules due for review on the same day include the same merchandise group and any of distribution description, employee position, ‘group distribution by’ selection, retain for distribution request, generate PO request, effective inventory time frame, distribution message selection (optional), distribution attribute selection (optional), and distribution custom property selection (optional) differs, generate a separate distribution per PO pre-distribution type for the locations indicated on each.</p>
+                </div>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p style="margin-left: 0.5in;text-indent: 0px;">Group ABC at locations 1 to 5 is scheduled for review every Monday (7 day cycle).</p>
+                    <p style="margin-left: 0.5in;text-indent: 0px;">Group+R distribution message 123.</p>
+                    <p>If you create lower level exceptions, ensure that all vendors are redefined at that lower exception level. For example, if you want to review Department 1 for vendors 1, 2, 3, 4 and 5 every Wednesday but for Sub-Class 1A (a child of Department 1) you only want to review vendors 3, 4 and 5 on Tuesday and vendors 1 and 2 on Wednesday, you need to create schedule exceptions.</p>
+                    <p>In this example, three schedules need to be set up:</p>
+                    <p><span class="_Override" style="font-weight: bold;">Tuesday</span>: Department 1 for Vendors 1, 2, 3, 4 and 5</p>
+                    <p><span class="_Override" style="font-weight: bold;">Tuesday</span>: Sub-Class 1A for Vendors 3, 4 and 5</p>
+                    <p><span class="_Override" style="font-weight: bold;">Wednesday</span>: Sub-Class 1A for Vendors 1 and 2.</p>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Rules for generating purchase orders </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If the vendor order schedule parameter for <span class="CharGUI">Generate PO</span> is selected, a purchase order is generated for each merchandise group/vendor/PO Predistribution type combination where distribution quantities have been generated. This means that if multiple distributions are generated for the same merchandise group/vendor/PO type combination, the purchase order details are consolidated onto one purchase order.</p>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p>You create a vendor order schedule for these merchandise/vendor combinations: </p>
+                    <p>Class ABC Vendor A</p>
+                    <p>Class ABC Vendor B</p>
+                    <p>Class XYZ Vendor C</p>
+                    <p>Class XYZ Vendor D </p>
+                    <p>&#160;</p>
+                    <p><MadCap:variable name="AR.A&amp;R short" /> generates these distribution documents:</p>
+                    <p>Distribution #1, Class ABC, Vendor A, style abc-10, style abc-11</p>
+                    <p>Distribution #2, Class ABC, Vendor A, style abc-20, style abc-21 </p>
+                    <p>Distribution #3, Class ABC, Vendor B, style abc-30, style abc-31</p>
+                    <p>Distribution #4, Class ABC, Vendor B, style abc-40, style abc-41 </p>
+                    <p>Distribution #5, Class XYZ, Vendor C, style abc-50, style abc-51</p>
+                    <p>Distribution #6, Class XYZ, Vendor C, style abc-60, style abc-61 </p>
+                    <p>Distribution #7, Class XYZ, Vendor D, style abc-70, style abc-71</p>
+                    <p>Distribution #8, Class XYZ, Vendor D, style abc-80, style abc-81 </p>
+                    <p>&#160;</p>
+                    <p><MadCap:variable name="AR.A&amp;R short" /> generates one PO per merchandise group/vendor</p>
+                    <p>PO #1, Class ABC, Vendor A, style abc-10, style abc-11, style abc-20, style abc-21 </p>
+                    <p>PO #2, Class ABC, Vendor B, style abc-30, style abc-31, style abc-40, style abc-41 </p>
+                    <p>PO #3, Class XYZ, Vendor C, style abc-50, style abc-51, style abc-60, style abc-61 </p>
+                    <p>PO #4, Class XYZ, Vendor D, style abc-70, style abc-71, style abc-80, style abc-81 </p>
+                    <p>You can choose the application server to process the schedule so that you can split the processing load across multiple servers for optimal performance.</p>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

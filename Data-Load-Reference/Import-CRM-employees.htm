@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h2>Importing CRM employees<MadCap:concept term="DL" /></h2>
+        <p>Set the job configuration parameter for <i>CRMEnable</i> to True to have this job will create employee files for CRM.</p>
+        <ul style="list-style-type: circle;">
+            <li>Files are created as tab-delimited text files.</li>
+            <li>Files are placed in the <span class="CharGUI">CRMInputFolder</span> as specified in the job configuration file.</li>
+            <li>Files are named: Employee_{company_id}_yyyyMMdd_HHmm.dat.</li>
+        </ul>
+        <p>The CRM employee file contains the records from the consolidated input file whose EmployeeType is either CRM, Head-office, Sales Associate or All.</p>
+        <p>Refer to CRM documentation for how employees are imported into CRM. </p>
+        <p>CRM 6 does not support Unicode encoding, so this file is generated using ANSI encoding. </p>
+        <h3>CRM - Employees</h3>
+        <p>All fields in this output file are mapped to the corresponding fields in the input file’s Employee type.</p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 889px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="155px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="85px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="155px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="373px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mapped Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Action code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (1)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ActionType</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Supported actions are:</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">A (add)</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">M (modify)</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">R (replace)</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">D (delete).</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Sales associate no</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9 </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">EmployeeNumber</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Sales associate name</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">30 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">FirstName+LastName</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set to the first 30 characters of the first+last name.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Sales associate AKA</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">12 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">FirstName+LastName</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Set to the first 12 characters of the first name+last name.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">5</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Employee No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9 N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">EmployeeNumber</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set to the first 12 characters of the first name+last name.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">6</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Home store</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">9 N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">PrimaryLocationNumber</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">7</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Associate grouping A</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">8 A</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">AssociateGroupingA</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set to Null if not provided.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">8</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Associate grouping B</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">8 A</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">AssociateGroupingB</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Set to Null if not provided.</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

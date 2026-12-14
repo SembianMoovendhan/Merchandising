@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing break packs<MadCap:concept term="DL" /></h1>
+        <ol>
+            <li>Create an XML text file that conforms to the <a href="#File_layout">file layout</a>. </li>
+            <li>Run the <a href="../Job-Management/Merchandising-Import-XML.htm">Merchandising.Import XML Documents</a> Services Administration job. For information about running jobs, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>.</li>
+        </ol>
+        <h3><a name="File_layout"></a>File layout</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>XSD definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can install the The XSD file, called Break Pack Import.xsd, from the WebFx folder &gt; schemas &gt; import.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>File structure definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">&lt; BreakPack &gt;	  elements…&lt;/ BreakPack &gt;</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>&#160;</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tag Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CompanyId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Required. </p>
+                                <p class="TableText">Company number for which the pack inventory will be updated.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PackCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">LocationCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Required. </p>
+                                <p class="TableText">Must be a location of Warehouse of DC type.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Quantity</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Required. </p>
+                                <p class="TableText">Number of packs to decrement from pack inventory. Must be &gt;0</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">DistributionNumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">String 20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Required if a break pack is due to a pack distribution that was shipped bya store shipment.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

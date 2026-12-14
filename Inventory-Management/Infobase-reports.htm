@@ -1,0 +1,695 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Infobase reports<MadCap:concept term="Inventory Management" /></h1>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Average Cost of Sales Transaction Report</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This report displays all the transactions in <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> Inventory that are included in the calculation of the average cost used in the posting of a sales transaction.</p>
+                <p>The report is sorted by Sales Transaction Number and then by Style Code. Report details are displayed according to the sequence specified by the Average cost location level parameter.</p>
+                <p style="margin-top: 6pt;">To generate the report, enter this information in the Query Wizard.</p>
+                <table style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" class="TableStyle-PatternedRows" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="408px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Select transaction dates</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Range of sales transaction dates to include, in DD/MM/YYYY format. Default is current date.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Merchandise hierarchy level</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Merchandising hierarchy level where you want the information reported, such as , class, department, chain. Optional.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Select merchandise groups</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">List or range of merchandising groups applicable to the Merchandising hierarchy level to  include in the report. Optional.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Select styles</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">List or range of styles to include in the report. Optional.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Select Transactions</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">List or range of transactions numbers to include in the report.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Information in the report</h3>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="408px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">From date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Start date of transactions included in the report.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">To date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">End date of transactions included in the report.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Transaction number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Sales transaction number posted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Average cost (home)</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Transaction cost in home currency divided by transaction unit.</p>
+                                <p>Use this chart to determine average cost.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td colspan="2" class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <h4>Sys. Param. Avg. Cost Location Lvl		Avg. Cost Merch. Lvl	Avg. Cost home currency</h4>
+                                <p>Chain		Style	Style/Chain Level</p>
+                                <p>Jurisdiction		Style	Style/Jurisdiction Level</p>
+                                <p>Location		Style	Style/Location Level</p>
+                                <p>Chain		SKU	SKU/Chain Level</p>
+                                <p>Jurisdiction		SKU	SKU/Jurisdiction Level</p>
+                                <p>Location		SKU	SKU/Location Level</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Valuation retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Transaction valuation retail divided by transaction unit for sales transaction.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Last net final PO cost</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style's last net final PO cost.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Transaction date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Transaction date when sales transaction was posted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Average cost (local)</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Transaction cost in location's currency divided by transaction unit.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td colspan="2" class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <h4>Sys. Param. Avg. Cost Location Lvl		Avg. Cost Merch. Lvl	Avg. Cost locat. currency</h4>
+                                <p>Chain		Style	Style/Chain Level</p>
+                                <p>Jurisdiction		Style	Style/Jurisdiction Level</p>
+                                <p>Location		Style	Style/Location Level</p>
+                                <p>Chain		SKU	SKU/Chain Level</p>
+                                <p>Jurisdiction		SKU	SKU/Jurisdiction Level</p>
+                                <p>Location		SKU	SKU/Location Level</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Selling retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Transaction selling retail divided by transaction unit for sales transaction.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Goal IMU%</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Goal IMU% defined in the Merchandise Group the style belongs to.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Register number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Register number where sales transaction occurred.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Total cost (home)</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Sum of transaction costs for transactions  posted before this sales transaction for the same location/transaction type/transaction date/document number/inventory status.</p>
+                                <p>If the system parameter for average cost merchandise level is set to Style, SKU transaction home costs that belong to the style are included (excluding transaction costs from this sales transaction).</p>
+                                <p>If the system parameter for average cost merchandise level is set to SKU, only transaction home costs for the specific SKU are included (excluding transaction costs from this sales transaction).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Total cost (local)</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Sum of transaction cost in location's currency across transactions posted before this sales transaction for the same location/transaction type/transaction date/document number/inventory status. </p>
+                                <p>If the system parameter for average cost merchandise level is set to Style, all SKU transaction local costs for the style are included (excluding transaction costs from this sales transaction).</p>
+                                <p>If the system parameter for average cost merchandise level is set to SKU, only transaction local costs for the specific SKU are included (excluding transaction costs from this sales transaction).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Total units</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Sum of transaction units across transactions posted before this sales transaction for the same location/transaction type/transaction date/document number/inventory status. </p>
+                                <p>If the system parameter for average cost merchandise level is set to Style, all SKU transaction units for the style are included (excluding transaction units from this sales transaction).</p>
+                                <p>If the system parameter for average cost merchandise level is set to SKU, only transaction units for the specific SKU are included (excluding transaction units from this sales transaction).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style Code and Short Description the sales transaction was posted against.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Color</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Included if the system parameter for average cost merchandise level is SKU. </p>
+                                <p>If the system parameter is Style, this column heading is excluded.</p>
+                                <p>Both color code and style/color long descriptions appear.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Size Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Included if the system parameter for average cost merchandise level is SKU. </p>
+                                <p>If the system parameter is Style, this column heading is excluded.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Jurisdiction/Location/Chain</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Location code and description, jurisdiction code and description, or chain name where sales transactions were made.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Location code and short description.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Transaction Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Transaction type description.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Transaction Date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Transaction date.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Document Number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Document number, applicable for only some of  transaction types, such as Receipt and Transfer.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Inventory Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Inventory status description.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Units</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The transaction units for this transaction. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Home Cost</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Transaction cost of transaction in home currency.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Local Cost</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Transaction cost of transaction in local currency.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Transaction totals</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Sum of all transactions.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Head Office Requested Transfer Report</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This report displays the units sent as a result of a head office IMRD Transfer request. Once the IMRD Transfer document is submitted, this report can be run and emailed to the sending store as a printable working document.</p>
+                <p>Details are sorted in ascending sequence by IMRD Number followed by From Location.</p>
+                <p style="margin-top: 6pt;">To generate the report enter this information in the Query Wizard.</p>
+                <table style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" class="TableStyle-PatternedRows" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="408px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Select submitted dates</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Range of dates on which the IMRD was submitted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Select locations</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">List or range of locations to include in the report.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Print status</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p>IMRDs in submitted status to include in the report, based on the IMRD print status flag:</p>
+                                <p><b>No</b>: include only IMRDs that have not yet printed</p>
+                                <p><b>Yes</b>: include only IMRDs that have been printed</p>
+                                <p><b>Both</b>: default, printed status is ignored and all IMRDs are included</p>
+                                <p><b>Update print status</b>: whether to update the print status for the IMRD's location when the report is printed.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Information in the report</h3>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="408px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Document number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">IMRD document number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Date submitted</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date IMRD document was submitted. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">From location</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Code and full name of location sending the merchandise.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">To location</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Code and full name of location receiving the merchandise.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Code of style appearing on the document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Short description of style on document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">All</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Whether the number of units requested on the IMRD Transfer document is ALL.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Color Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Color of the style on document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Color Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style/color short description.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Size Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Size style/color.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">On Hand</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number of units on hand for style/color/size at From location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Requested</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number of units of style/color/size requested to be sent to To location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Sent</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number of units of style/color/size  sent to receiving location by sending location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Original Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Style/color's permanent original selling retail for From location, displayed in From location's currency.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Current Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style/color's permanent selling current retail for the From location, displayed in From location's currency.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Completed by</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Allows the store associate to initial or enter name of the user who followed-up on transfer request.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Sales by Reason Report</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This report displays sales information by location/transaction date broken down by reason. This report is identical to the sales summary report except the details are broken down by reason code. </p>
+                <p>To generate the report, enter this information in the Query Wizard</p>
+                <table style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" class="TableStyle-PatternedRows" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="408px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Select transaction dates</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Whether to generate the report for yesterday or a range of dates.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Select locations</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">List or range of locations to include on the report.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Report currency</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Whether to report currency values in home (default) or location currency.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Information in the report</h3>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="408px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Location code sales transaction is posted against.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Location Short Name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Location short name.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Transaction Date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date of transaction</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Reason Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Reason code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Reason Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Reason description.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Total Sales retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Total retail amount sold.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">POS Discounts</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Total discounts applied at POS. Includes all POS discount types except for POS Variances.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">POS Variances</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Total POS variance amount.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Returns Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Total return retail amount.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Net Sales Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Total sales retail minus returns retail.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Report Totals</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Report grand totals for: Total sales retail; POS discounts; Variance discounts; Returns retail and Net sales retail.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Sales Details Report</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Detailed list of sales transactions from Sales Audit or from an external sales import interface. The details are broken down by location, transaction date, style, color, size and transaction type.</p>
+                <p>To generate the report, enter this information in the Query Wizard.</p>
+                <table style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" class="TableStyle-PatternedRows" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="408px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Select transaction dates</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Whether to generate the report for yesterday or a range of dates.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Select locations</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">List or range of locations to include in report.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Report Currency</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Whether to report currency values in home or location currency.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Information in the report</h3>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="408px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Location code and short name for which sales transaction is posted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Transaction Date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date of the transaction</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style code for which the transaction is posted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Color</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Color code for which the transaction is posted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Size</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Size code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Transaction Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Transaction type code and description the detail line applies to.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Reason</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Transaction reason code for POS discount type transaction.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Units</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number of units that detail line applies to.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Cost</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Transaction cost, in local or home currency.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Retail cost, in local or home currency.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Subtotals</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Subtotal (sum) by location/transaction for units, cost and retail.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Retail Excluding Discounts</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Subtotal (sum) of sales and return transactions, excluding POS discounts.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">POS Discounts</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Subtotal (sum) of the POS discount transactions, excluding sales and return transactions.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Sales Summary Report</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This report provides a summarized list of sales transactions posted to Sales Audit or from an external sales import interface. It includes sales information summarized by location and transaction date.</p>
+                <p>To generate the report, enter this information in the Query Wizard.</p>
+                <table style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" class="TableStyle-PatternedRows" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="408px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Select transaction dates</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Whether to generate the report for yesterday or a range of dates.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Select locations</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">List or range of locations include in report.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Report Currency</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Whether to report currency values in home or location currency.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Information in the report</h3>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="408px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Location code sales transaction are posted against.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Location Short Name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Location short name.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Transaction Date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date of transaction</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Total Sales retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Total retail amount sold.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">POS Discounts</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Total discounts applied at POS. Includes all POS discount types except for POS Variances.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">POS Variances</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Total POS variance amount.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Returns Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Total return retail amount.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Net Sales Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Total sales retail minus returns retail.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Report Totals</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Report sums for: Total sales retail, POS discounts, Variance discounts, Returns retail and Net sales retail.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Stock Status Report</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This report is a record of all transactions occurring in a location during a specific time period. It also includes the opening and ending inventory for the date range selected. It can be used as an audit trail of all inventory movements in and out of a location for that date range.</p>
+                <p>Details will be sorted by transaction date followed by transaction type. However, Opening Inventory will be listed first, followed by all transactions for the location and transaction date range specified. Ending Inventory will be listed last.</p>
+                <p>To generate the report, enter this information in the Query Wizard.</p>
+                <table style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" class="TableStyle-PatternedRows" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="408px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Select transaction dates</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Range of dates to include in the report in DD/MM/YYYY format.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Select locations</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">List or range of locations to include.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Information in the report</h3>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="408px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Identification number and name of location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">From Date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Start date of transactions</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">To Date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">End date of transactions</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Transaction Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Transaction type description.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Transaction Date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date of transaction</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Document Number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Identification number of document associated with transaction. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Inventory Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Status of inventory units affected by transaction.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Units</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number of units in transaction.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Valuation Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Total retail value of transaction.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Selling Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Total selling retail value of transaction.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Home Cost</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Total transaction cost in home currency.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Local Cost</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Total transaction cost in local currency.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

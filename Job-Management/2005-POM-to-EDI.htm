@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>2005 - POM to EDI Text File<MadCap:concept term="Pipe" /></h1>
+        <p>The segment creates an EDI (Electronic Data Interchange) file based on the EDI 850 transaction format.</p>
+        <blockquote>
+            <p>For a description of the exported file layouts, see <a href="../Data-Load-Reference/Export-EDI-850-POst.htm">Exporting EDI information</a> in the Data Load Reference. </p>
+        </blockquote>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 353px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">BillingAddressType</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Billing Address Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Billing Address Type to be used in the N1*BY section of the EDI file.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">MAIN</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CreateBulkOutOfDropShipPOs</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Create Bulk out of Dropship POs</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Determines whether a Bulk PO, one for each location on the Dropship, will be created from DropShip POs.
+</p>
+                                <p>
+&#160;
+
+If set to 1, the PO will then be treated the same as a Bulk PO and include tags that are reserved for Bulk POs.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">InHouseOrVendorUPC</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">In House or Vendor UPC</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Determines whether Inhouse Or Vendor UPC will be added to EDI file for SKUs. <br />V = Vendor; I= Inhouse.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">V</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Mod74</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Mod 74</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">If this parameter is set to 1 then an additional VP element will be added to each of the PO1 and SLN sections in the EDI file. This element will hold the Vendor UPC Number value for the SKU on the PO. It will be added as REF*BT*{0} where {0} holds the external document number.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Mod100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Mod 100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>If this parameter is set to 1 then an additional REF section will be added in the EDI file. This section will hold the External Document Number value from the PO. </p>
+                                <p>It will be added as REF*BT*{0} where {0} holds the external document number.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Mod135</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Mod 135</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">If this parameter is set to 1 then an additional DTM section will be added to the EDI file. This element will hold the System Cancel Date on the PO. It will be added as DTM*{0}*{1} where {0} holds the date type value of '001' and {1} holds the system cancel date. <br />An additional requirement for the system cancel date to be added as above is that the edi_850_dtm_cancel_after_flag must be set to true in the vendor table. This is the 'Cancel after' parameter in the '850 - DTM Segment' section of the Vendor Maintenance form in the EDM module of Merchandising.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Mod216</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Mod 216</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">If this is set to 1 then additional information is added to file in sections BEG02 -&gt; BEG04.<br />If the external system name on the PO is 'Replendistro' then RE*{0}** will be added, where (0) holds the PO number. If the external system name is 'Allocdistro' then AL*{0}** will be added. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">NetOrFirstCost</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Net or First Cost</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Net Or First Cost value to be used for styles in the PO1 and SLN sections.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">NET</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Specifies the directory where the EDI file is generated.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">C:\Nsb Interface\POM to EDI Text File\</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">ShippingAddressType</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Shipping Address Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Shipping Address Type to be used in segment’s N1*ST section.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">MAIN</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Should be run regularly throughout the day.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">The segment requires this Pipeline DLL to be installed:</p>
+                <ul>
+                    <li MadCap:conditions="JobManagement.Internal">STSPLPOMToEDI.dll</li>
+                </ul>
+                <p MadCap:conditions="JobManagement.Internal">The segment requires that the Merchandising .NET DLL's are installed and the Nsb.Purchasing.Controller.Interfaces.tlb file has been created.</p>
+                <p>These entities and actions are published to the Merchandising replication queue when a PO is for an EDI vendor. POM subscribes to these entities and actions by this segment.</p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Entity</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PO (100)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">SendEDI (S)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>SendEDI is published to the Merchandising replication queue when these conditions are true:</p>
+                                <ul>
+                                    <li>EDI order flag is true</li>
+                                    <li>PO Status is Open</li>
+                                    <li>Approval Status is Approved, Reapproved or None</li>
+                                    <li>Export Status (po.edi_status) is Pending Send</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">ResendEDI (RS)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>ResendEDI is published to the Merchandising replication queue when these conditions are true:</p>
+                                <ul>
+                                    <li>EDI order flag is true</li>
+                                    <li>PO Status is Open</li>
+                                    <li>Approval Status is Approved, Reapproved or None</li>
+                                    <li>Export Status (po.edi_status) is Pending Resend</li>
+                                </ul>
+                                <p>After the PO is processed its export status is set to Sent or Resent.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment populates a database table called edi850temp. Any POs that were not successfully exported will remain in this table after the segment has been executed. To determine the errors, Pipeline tracing should be turned on. The errors preventing the PO from being exported will be listed in the trace file.</p>
+                <p MadCap:conditions="JobManagement.Hidden">No troubleshooting information is currently available for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

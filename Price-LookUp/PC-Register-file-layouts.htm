@@ -1,0 +1,278 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>PC Register file layout<MadCap:concept term="PLU" /></h1>
+        <h2>ASCII PLU file layouts</h2>
+        <p>Each file has a header with one record and details with multiple records. Each file type can be downloaded to registers.</p>
+        <ul>
+            <li>DDCC Department/Class File. Also known as the 2F File.</li>
+            <li>Active PLU File style file. Also known as the 25 File.</li>
+            <li>Active Promo File styles on promotion. Also known as the 27 File.</li>
+            <li>Pending PLU File modifications to the style file: adds, modifies, or deletes. <br />Also known as the 50 File.</li>
+            <li>Pending Promo File modifications to pending promotions: adds, or deletes. <br />Also known as the 60 File.</li>
+        </ul>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">All records are of a fixed length of 32 bytes long, ASCII characters only. All records are ended with Carriage Return + Line Feed characters (Hex 0D0A).</p>
+        <h2>Examples of file records</h2>
+        <h4>H0 – Queue File Header</h4>
+        <h4>H1 – “DDCC” Department/Class File Header (2F File)</h4>
+        <p>Plus multiple D1 records</p>
+        <h4>D1 - DDCC Detail</h4>
+        <h4>H2 – Active PLU File Header (25 File)</h4>
+        <p>Plus multiple D2 + D4 records</p>
+        <h4>D2 - PLU Detail</h4>
+        <h4>D4 - PLU Description Detail (optional)</h4>
+        <h4>H3 – Active Promo File Header (27 File)</h4>
+        <p>Plus multiple D3 records</p>
+        <p>D3 - Promo Detail</p>
+        <p>H4 – Pending PLU File Header (50 File)</p>
+        <h4>Plus multiple D2 + D4 records</h4>
+        <h4>D2 - PLU Detail</h4>
+        <h4>D4 - PLU Description Detail (optional)</h4>
+        <h4>H5 – Pending Promo File Header (60 File)</h4>
+        <p>Plus multiple D3 records</p>
+        <h4>D3 - Promo Detail</h4>
+        <h2>Example 1</h2>
+        <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+            <col width="354px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="321px" class="TableStyle-PatternedRows-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <th class="TableStyle-PatternedRows-HeadE-Regular-Header1">             1-----          2 -----            3 <p class="centered-text">12345678901234567890123456789012</p></th>
+                    <th class="TableStyle-PatternedRows-HeadD-Regular-Header1">&#160;</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">H0                                CrLf</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Queue header</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">H1                                CrLf</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">DDCC File</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                        <p class="FieldName">D1010100      Shoes </p>
+                        <p class="FieldName">CrLf</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">DDCC 0101, Description Shoes, Taxable</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                        <p class="FieldName">D1020101      Socks </p>
+                        <p class="FieldName">CrLf</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                        <p>DDCC 0201, Description Socks,</p>
+                        <p>Non-taxable</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">H2                               CrLf</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style File</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                        <p class="FieldName">D2004010100100010000124990101 </p>
+                        <p class="FieldName">CrLf</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                        <p>Style 0101.001</p>
+                        <p>UPC = 401010010001</p>
+                        <p>Price = $124.99</p>
+                        <p>DDCC = 0101</p>
+                        <p>Price lookup; For quantity = 1</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">D4Dress Shoes            CrLf</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style 0101.001 Desc. Dress Shoes</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                        <p class="FieldName">D2004010100200000000049990101 </p>
+                        <p class="FieldName">CrLf</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                        <p>Style 0101.002</p>
+                        <p>UPC = 401010020000</p>
+                        <p>Price = $49.99</p>
+                        <p>DDCC = 0101</p>
+                        <p>Price lookup</p>
+                        <p>For quantity = 1</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">D4Leather Sandals          CrLf</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style 0101.002 Desc. Sandals</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                        <p class="FieldName">D2004020100100080000009000201   </p>
+                        <p class="FieldName">CrLf</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                        <p>Style 0201.001</p>
+                        <p>UPC = 402010010008</p>
+                        <p>Price = $9.00</p>
+                        <p>DDCC = 0201</p>
+                        <p>Price lookup</p>
+                        <p>For quantity = 1</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">D4Dress Socks                CrLf</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style 0201.001 Desc. Dress Socks</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                        <p class="FieldName">D2004020100200070000004500202 </p>
+                        <p class="FieldName">CrLf</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                        <p>Style 0201.002</p>
+                        <p>UPC = 402010020007</p>
+                        <p>Price = $4.50</p>
+                        <p>DDCC = 0201</p>
+                        <p>Price lookup</p>
+                        <p>For quantity = 1</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">D4Casual Socks              CrLf</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style 0201.002 Desc. Casual Socks</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">H3                                  CrLf</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Active Promo</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                        <p class="FieldName">D300402010010008000000450123198 </p>
+                        <p class="FieldName">CrLf</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                        <p>Dress Socks on promo till 12/31/04</p>
+                        <p>New price = $4.50</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                        <p class="FieldName">D300402010020007000000225123198 </p>
+                        <p class="FieldName">CrLf</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                        <p>Casual Socks on promo till 12/31/04</p>
+                        <p>New price = $2.25</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">H4120198                     CrLf</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Pending PLU Starting 12/01/98</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                        <p class="FieldName">D2004010100300090000079990101 </p>
+                        <p class="FieldName">CrLf</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                        <p>Style 0101.003 </p>
+                        <p>UPC = 401010030009</p>
+                        <p>Price = $79.99</p>
+                        <p>DDCC = 0101</p>
+                        <p>Price lookup</p>
+                        <p>For quantity = 1</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">D4Sneakers                   CrLf</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style 0101.003 Desc. Sneakers</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                        <p class="FieldName">D2004010100400080000049990101   </p>
+                        <p class="FieldName">CrLf</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                        <p>Style 0101.004</p>
+                        <p>UPC = 401010040008</p>
+                        <p>Price = $49.99</p>
+                        <p>DDCC = 0101</p>
+                        <p>Price lookup</p>
+                        <p>For quantity = 1</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">D4Casual Shoes                    CrLf</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style 0101.004 Desc, Casual Shoes</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">H5121198                            CrLf</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Pending Promo Starting 12/11/04</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                        <p class="FieldName">D300401010010001400002500123198 </p>
+                        <p class="FieldName">CrLf</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                        <p>Dress shoes on sale: </p>
+                        <p>$25.00 off</p>
+                        <p>Ending 12/31/04</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                        <p class="FieldName">D300401010040008000002999123198 </p>
+                        <p class="FieldName">CrLf</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                        <p>Casual shoes on sale </p>
+                        <p>New price $29.99</p>
+                        <p>Ending 12/31/04</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h2>Example 2</h2>
+        <p><span class="_Override" style="font-family: 'Courier New';">H0   Queue Header File</span>
+        </p>
+        <p><span class="_Override" style="font-family: 'Courier New';">H1                               DDCC File</span>
+        </p>
+        <p><span class="_Override" style="font-family: 'Courier New';">D1DDCCttbbdddddddddddd	DDCC</span>
+        </p>
+        <p><span class="_Override" style="font-family: 'Courier New';">H2   Style File</span>
+        </p>
+        <p><span class="_Override" style="font-family: 'Courier New';">D2UUUUUUUUUUUUUU00$$$$$$$DDCC    Style </span>
+        </p>
+        <p><span class="_Override" style="font-family: 'Courier New';">D4sssssssssssssssssss   Style description </span>
+        </p>
+        <p><span class="_Override" style="font-family: 'Courier New';">H3   Active Promo File</span>
+        </p>
+        <p><span class="_Override" style="font-family: 'Courier New';">D3UUUUUUUUUUUUUUppPPPPPPPmmddyy  Style on Promo</span>
+        </p>
+        <p><span class="_Override" style="font-family: 'Courier New';">H4mmddyy  Pending PLU  File</span>
+        </p>
+        <p><span class="_Override" style="font-family: 'Courier New';">D2UUUUUUUUUUUUUU00$$$$$$$DDCC    Pending Style</span>
+        </p>
+        <p><span class="_Override" style="font-family: 'Courier New';">D4ssssssssssssssssssss  Style description </span>
+        </p>
+        <p><span class="_Override" style="font-family: 'Courier New';">H5mmddyy                         Pending Promo File</span>
+        </p>
+        <p><span class="_Override" style="font-family: 'Courier New';">D3UUUUUUUUUUUUUUppPPPPPPPmmddyy  Style on Promo</span>
+        </p>
+        <h2>Logic for POS processing</h2>
+        <p>The 2F file (class) can be sent without the 25 file (style) if NO classes are deleted.</p>
+        <p>If the 25 (style) and 2F (class) files are sent all PLU files are deleted.</p>
+        <p>If the 27 file (promo) is sent the 60 file (PLU promo pending) is deleted.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The  parameter to  process a 25 file (style) without a 2F file (class) downloaded is system parameter 429.</p>
+        <h2>PC Register file names</h2>
+        <p>The downloaded file name is:  <span class="_Override" style="font-style: italic;">POLLPLU.AS1</span> or <span class="_Override" style="font-style: italic;">POLLPLU.AS2</span>.</p>
+        <p><span class="_Override" style="font-style: italic;">POLLPLU.AS1</span> will be merged before <span class="_Override" style="font-style: italic;">POLLPLU.AS2</span>.</p>
+        <p>File location is <span class="_Override" style="font-style: italic;">\PCREG\directory</span></p>
+        <p>&#160;</p>
+    </body>
+</html>

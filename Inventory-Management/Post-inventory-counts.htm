@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>Posting inventory counts<MadCap:concept term="Inventory Management" /></h1>
+        <p>When you are confident that the counts entered represent the units in a location, and that the shrink value calculated on the most recent Preliminary Shrink Report is company loss, you are ready to post the store’s count. </p>
+        <p>You can separately post inventory counts for each location on an ICD. After you post all the locations on an ICD, its status changes from <i>partially posted</i> to <i>posted</i> and the location'sinventory (units and value) and book shrinkage (pending or actual) are updated.</p>
+        <ol>
+            <li>In the ICD, on the <b>Locations</b> tab, in the <b>To Be Posted</b> column select the <span class="_Override" style="font-family: Symbol; font-weight: bold;">Ö</span> and <b>Save</b></li>
+            <li>On the <b>Actions</b> menu  select <b>Post Inventory Counts</b>.</li>
+        </ol>
+        <h2>Final shrinkage reports</h2>
+        <p>Part of the Count Posting process involves producing Final Shrinkage reports, which are similar to the Preliminary Shrinkage reports. They show the actual values that have been posted to Pending Shrink, Actual Shrink or Beginning Inventory, depending on how your ICD is set up. These reports are your audit trail of what was posted during the Count Posting process. Generate these reports  from the Reports menu. For a final shrink report, specify <span class="CharGUI">Final </span>as a criteria when running the Query Wizard. For a detailed description of the reports available, see <MadCap:xref href="Physical-inventory-reports.htm">Physical Inventory Reports</MadCap:xref>.</p>
+        <h2>Inventory and shrinkage updates</h2>
+        <p>Part of the Count Posting process involves updating inventory as well as booking actual shrink or pending shrink. For both actual and pending shrink updates, the transaction cost is the average cost of the SKU for the location on the count date.  </p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">For how the average cost is calculated see <a href="../Admin/Transaction-scenarios.htm">average cost calculation</a>.</p>
+        <p>The beginning inventory transaction, actual shrinkage, or move to Pending Shrink is posted to <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> with a transaction date equal to the valuation date.</p>
+        <p>Price changes that became effective after the count date but prior to the posting are revised to reflect what was actually on hand.</p>
+        <p>If the Update type on the ICD Header is Pending Shrink, the Post Inventory Counts  <span class="_Override" style="font-weight: bold;">moves</span> these values from the status of Available to the status of Unavailable - Pending Shrink for each style:</p>
+        <ul>
+            <li>Units – pending shrink</li>
+            <li>Cost value (units shrink X average cost of SKU)</li>
+            <li>Retail value (units shrink X retail of SKU).</li>
+        </ul>
+        <p>If the Update type on the ICD Header is Actual Shrink, the Post Inventory Counts function :</p>
+        <ul>
+            <li>removes Units in Unavailable – Discrepancy and Unavailable – Pending Shrink and add them to Available. Shrink is then subtracted from Available.</li>
+            <li>removes Cost value (units shrink X average cost of SKU).</li>
+            <li>removes Retail value (units shrink X retail of SKU).</li>
+            <li>updates Actual Shrinkage with the total amount of units shrink, cost value of shrink and retail value of shrink.</li>
+        </ul>
+        <p>If the Update type on the ICD Header is Beginning Inventory, the Post Inventory Counts function adds units, cost value (units X current cost, unless another cost is specified in the count file) and retail value (units X retail) to the style’s available inventory.</p>
+        <p>The inventory count detail table is updated with shrink units, costs and retails. This matches ib_inventory.</p>
+        <p>If a specific SKU has 0 units on hand and cost on hand is not equal to 0 after the count (regardless whether there are shrink units), the cost is shrunk and reassigned to the other SKUs for the style in order to maintain the average cost of the style/location.</p>
+        <p>&#160;</p>
+    </body>
+</html>

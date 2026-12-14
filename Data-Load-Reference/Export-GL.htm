@@ -1,0 +1,397 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h2>Exporting SL GL information<MadCap:concept term="DL" /></h2>
+        <ol>
+            <li>Run Pipeline segment 5006 - Infobase to Stock Ledger - Post Transactions. </li>
+            <li>Run segment 6001 - Stock Ledger to general Ledger Esp Tbls - Export Trans.</li>
+            <li>Run segment 28000 - Stock Ledger Exp Tables to Text File - Export Trans.</li>
+            <li>Import the exported files into the other system. </li>
+        </ol>
+        <p>You can do Stock Ledger exports in Standard (for Amounts up to and including 10 digits), Standard Fixed Length (for Amounts greater than 10 digits), Lawson or JDE format. </p>
+        <p>For information about running Pipeline segments, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>.</p>
+        <h3>Standard Format (STSSLProcessing.STSGLFormatSTS)</h3>
+        <p>Use this format only if the GL Amounts will not exceed 10 digits. If GL Amounts exceed 10 digits, use SLProcessing.StandardFixedLengthFormat.</p>
+        <h3>File constraints</h3>
+        <p>Fixed Record Length of 72 bytes.</p>
+        <p>Each record ends with a &lt;cr&gt;&lt;lf&gt;.</p>
+        <p>ASCII format only.</p>
+        <p>No Headers or Labels.</p>
+        <p>The Interface File is made up of three record types:</p>
+        <ul>
+            <li>The Batch Header Record</li>
+            <li>The Detail Record</li>
+            <li>The Trailer Record.</li>
+        </ul>
+        <p>The Batch Header Record is the first record of the Batch followed by Detail Records. The Trailer Record is the last record for the Batch. The combination of Batch Header, many Detail Records followed by one Trailer Record represents one Journal Entry. Multiple Journal Entries can be present in one file.</p>
+        <p>Maximum file size of 32700 Detail Records.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Batch header record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="80px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="216px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="592px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Position</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1&#8209;2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RECORD TYPE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Always <span class="CharGUI">BH</span> for the Batch Header.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">3&#8209;52</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">UNUSED</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Blanks.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">53-63</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">TOTAL BATCH DEBITS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Numeric integer value indicating total debit amount in batch.</p>
+                                <p class="TableText">Right justified and padded with blanks if value is less than the maximum allowed.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">64-65</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">G.L. PERIOD NO.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Numeric integer value from 00 to 13 indicating the period the entry is to be posted to General Ledger.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">66-70</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">PERIOD ENDING DATE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Numeric integer value of period ending date in Julian Format (e.g. 87125).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">71-72</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">G.L. COMPANY NUMBER</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Numeric integer value. Company number must exist in the General Ledger Company Status file.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Detail record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="80px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="216px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="592px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Position</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1&#8209;2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RECORD TYPE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Always <span class="CharGUI">DT</span> for all Detail type records.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">3&#8209;31</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">JOURNAL ENTRY DESCRIPTION</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">A description to represent the entire journal entry. For example: "SL Posting 03/21/14".</p>
+                                <p class="TableText">Where MM/DD/YY equals the period ending date. Date can correspond to Batch Header's Julian date.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">32&#8209;32</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">DETAIL TYPE INDICATOR</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">" " if record is a normal dollar record.</p>
+                                <p class="TableText">"*" if record contains statistical information.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">33&#8209;52</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">G.L. ACCOUNT NUMBER</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Numeric integer value. G/L account number must be an existent and postable account in General Ledger. If the Detail Type indicator is a " " the account type must be an existent dollar type account (i.e. account type = A/L/R/E). If the Detail Type indicator is a "*" the account type must be an existent management account (i.e. account type = M).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">53-63</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">AMOUNT</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Numeric integer value indicating amount in pennies. Credit amounts are preceded by a negative ("&#8209;").</p>
+                                <p class="TableText">Right justified and padded with blanks if the value is less than the maximum allowed.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">64-65</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">G.L. PERIOD NO.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Numeric integer value from 00 to 13 indicating the period the entry is to be posted to General Ledger. As in Batch Header.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">66-70</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">PERIOD ENDING DATE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Numeric integer value of period ending date in Julian Format. As in Batch Header. Example: 87125.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">71-72</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">G.L. COMPANY NUMBER</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Numeric integer value. Company number must exist in the General Ledger Company Status.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Trailer record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="80px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="216px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="592px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Position</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1&#8209;2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RECORD TYPE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Always <span class="CharGUI">TH</span> for the Batch Trailer.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">3&#8209;52</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">UNUSED</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Blanks.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">53-63</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">TOTAL BATCH CREDITS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Numeric integer value indicating total credit amount in batch. Credit amount is preceded by a negative ("&#8209;") sign. Right justified and padded with blanks if the value is less than the maximum allowed. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">64-65</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">G.L. PERIOD NO.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Numeric integer value from 00 to13 indicating the period the entry is to be posted to in General Ledger. As in Batch Header.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">66-70</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">PERIOD ENDING DATE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Numeric integer value of period ending date in Julian Format. As in Batch Header. Example: 87125.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">71-72</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">G.L. COMPANY NUMBER</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Numeric integer value. Company number must exist in the General Ledger Company Status file. As in Batch Header.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>Standard Fixed length Format (SLProcessing.StandardFixedLengthFormat)</p>
+        <p>Use this format if the GL Amounts will exceed 10 digits (Amount fields are expressed in pennies). If GL Amounts are less than 10 digits, STSSLProcessing.STSGLFormatSTS can be used.</p>
+        <h3>File constraints</h3>
+        <p>Fixed Record Length of 82 bytes.</p>
+        <p>Each record ends with a &lt;cr&gt;&lt;lf&gt;.</p>
+        <p>ASCII format only.</p>
+        <p>No headers or labels.</p>
+        <p>The Interface File has three record types:</p>
+        <ul>
+            <li>Batch Header Record</li>
+            <li>Detail Record</li>
+            <li>Trailer Record.</li>
+        </ul>
+        <p>The Batch Header Record is the first record of the Batch followed by Detail Records. The Trailer Record is the last record for the Batch. The combination of Batch Header, many Detail Records followed by one Trailer Record represents one Journal Entry. Multiple Journal Entries can be present in one file.</p>
+        <p>Maximum file size of 32700 Detail Records.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Batch header record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="80px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="216px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="592px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Position</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1&#8209;2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RECORD TYPE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Always <span class="CharGUI">BH</span> for the Batch Header.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">3&#8209;52</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">UNUSED</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Blanks.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">53-73</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">TOTAL BATCH DEBITS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Numeric integer value indicating total debit amount in batch.</p>
+                                <p class="TableText">Right justified and padded with blanks if value is less than the maximum allowed.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">74-75</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">G.L. PERIOD NO.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Numeric integer value from 00 to 13 indicating the period the entry is to be posted to General Ledger.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">76-80</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">PERIOD ENDING DATE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Numeric integer value of period ending date in Julian Format (e.g. 87125).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">81-82</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">G.L. COMPANY NUMBER</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Numeric integer value. Company number must exist in the General Ledger Company Status file.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Detail record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="80px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="216px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="592px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Position</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1&#8209;2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RECORD TYPE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Always <span class="CharGUI">DT</span> for all Detail type records.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">3&#8209;31</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">JOURNAL ENTRY DESCRIPTION</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">A description to represent the entire journal entry. For example: "SL Posting 03/21/14".</p>
+                                <p class="TableText">Where MM/DD/YY equals the period ending date. Date can correspond to Batch Header's Julian date.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">32&#8209;32</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">DETAIL TYPE INDICATOR</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">" " if record is a normal dollar record.</p>
+                                <p class="TableText">"*" if record contains statistical information.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">33&#8209;52</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">G.L. ACCOUNT NUMBER</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Numeric integer value. G/L account number must be an existent and postable account in General Ledger. If the Detail Type indicator is a " " the account type must be an existent dollar type account (i.e. account type = A/L/R/E). If the Detail Type indicator is a "*" the account type must be an existent management account (i.e. account type = M).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">53-73</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">AMOUNT</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Numeric integer value indicating amount in pennies. Credit amounts are preceded by a negative ("&#8209;"), otherwise zero filled.</p>
+                                <p class="TableText">Right justified and padded with blanks if the value is less than the maximum allowed. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">74-75</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">G.L. PERIOD NO.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Numeric integer value from 00 to 13 indicating the period the entry is to be posted to General Ledger. As in Batch Header.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">76-80</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">PERIOD ENDING DATE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Numeric integer value of period ending date in Julian Format. As in Batch Header. Example: 87125.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">81-82</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">G.L. COMPANY NUMBER</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Numeric integer value. Company number must exist in the General Ledger Company Status.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Trailer record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="80px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="216px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="592px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Position</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1&#8209;2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RECORD TYPE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Always <span class="CharGUI">TH</span> for the Batch Trailer.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">3&#8209;52</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">UNUSED</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Blanks.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">53-73</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">TOTAL BATCH CREDITS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Numeric integer value indicating total credit amount in batch. Credit amount is preceded by a negative ("&#8209;") sign. Right justified and padded with blanks if the value is less than the maximum allowed. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">74-75</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">G.L. PERIOD NO.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Numeric integer value from 00 to13 indicating the period the entry is to be posted to in General Ledger. As in Batch Header.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">76-80</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">PERIOD ENDING DATE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Numeric integer value of period ending date in Julian Format. As in Batch Header. Example: 87125.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">81-82</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">G.L. COMPANY NUMBER</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Numeric integer value. Company number must exist in the General Ledger Company Status file. As in Batch Header.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

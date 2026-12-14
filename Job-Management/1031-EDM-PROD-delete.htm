@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>1031 - EDM &amp; PROD Internal - System Delete Styles<MadCap:concept term="Pipe" /></h1>
+        <p>This segment deletes styles in PROD whose <i>To be Deleted</i> date is earlier than the current system date.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" style="width: 150px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 175px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter display name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ApplicationID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Application ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Value specified is used by the segment for security purposes.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CompanyID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Company ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Value specified is used by the segment for connectivity purposes to determine what company the segment should access.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Company the segment has been installed for</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">TaskProgID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Task Prog ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Indicates to the process that runs scheduled task that the system deletion of styles must be performed.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">STSPRODScheduledTask.STSPRODStyleDelete</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment allows styles flagged for deletion to be deleted as part of an unattended task. Depending on the number of styles to be deleted, the segment may run for an extended period of time, and can be resource intensive. Although there are no restrictions on when the segment can be run, in case there are many styles to be deleted, we recommend that a separate job be scheduled on the weekend to handle style housekeeping.</p>
+                <p>Style deletions are replicated to Merchandising Analytics (MA) by segments “EDM &amp; PROD to MA” and “MA Internal – Housekeeping”, to Sales Audit (SA) by segments “EDM &amp; PROD to Sales Audit”, and to Customer Information Management (CIM) by segment “EDM &amp; PROD to Customer Info Mgmt”. segment "EDM &amp; PROD Internal - System Delete Styles" should thus be scheduled to run before these segments if the changes are to take effect in MA, SA, and CIM. These segments can be scheduled in the same job.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The segment calls the run method on the Merchandising scheduled task controller.</p>
+                <p>Merchandising scheduled task controller invokes the Merchandising component specified by the segment parameter ‘TASKPROGID’ (i.e., “STSPRODScheduledTask. STSPRODStyleDelete”), which cleans up the to-be-deleted styles.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If any errors occur when this segment run, an error log is generated at the location specified by the registry key:</p>
+                <ul>
+                    <li>32-bit: HKEY_LOCAL_MACHINE\SOFTWARE\STS Systems\STSExceptionsLog </li>
+                    <li>64-bit: HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432node\STS Systems\STSExceptionsLog </li>
+                </ul>
+                <p>The error log name is PRODScheduledTaskErrors_yyyymmdd.log (where yyyymmdd is a timestamp)</p>
+                <p>Segment failure without an error log indicates a setup problem.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

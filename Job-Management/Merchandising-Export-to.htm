@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1 MadCap:conditions="JobManagement.Deleted">Merchandising.Export to E-Commerce<MadCap:concept term="Pipe" /></h1>
+        <p MadCap:conditions="JobManagement.Deleted">This job exports styles, hierarchies and locations from Merchandising into XML files for use by the Epicor E-Commerce application.</p>
+        <p MadCap:conditions="JobManagement.Deleted">The job supports these options:</p>
+        <ul>
+            <li MadCap:conditions="JobManagement.Deleted">Startup: This is required for a live startup, the XML files will include all data relevant to the requested types (styles, hierarchies and/or locations)</li>
+            <li MadCap:conditions="JobManagement.Deleted">Changes Only: Once the startup has been run, the export will only send data that has been created, modified, or deleted since the last export</li>
+            <li MadCap:conditions="JobManagement.Deleted">Re-Start: In the event where all data needs to be regenerated, the user can re-start the export (the process is identical to Startup, but the user must specify that they require a re-start).</li>
+        </ul>
+        <p MadCap:conditions="JobManagement.Deleted">The export will create one or more files (depending on what the user requires) and save these in a location defined by the user in the configuration file.</p>
+        <p MadCap:conditions="JobManagement.Deleted">It is assumed that the E-Commerce system will pick up the generated XML files and process them.</p>
+        <table MadCap:conditions="JobManagement.Deleted" class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="396px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.Merchandising.ECommerce.exe</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Configuration file name</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Nsb.Merchandising.ECommerce.exe.config</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Input file name format</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Does not apply.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Output Files</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p>After the process has completed, the  files created depend on the configuration file, and can include:</p>
+                        <p>[<span class="_Override" style="font-style: italic;">ExportFolder</span>]\Hierarchy[yyyyMMddhhmmss].xml</p>
+                        <p>[<span class="_Override" style="font-style: italic;">ExportFolder</span>]\Location[yyyyMMddhhmmss].xml</p>
+                        <p>[<span class="_Override" style="font-style: italic;">ExportFolder</span>]\Style[yyyyMMddhhmmss].xml</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p MadCap:conditions="JobManagement.Deleted">The configuration file contains:</p>
+        <table MadCap:conditions="JobManagement.Deleted" class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="148px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="404px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><span class="CharGUI">ExportFolder</span>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Fully qualified path to the folder you want to export to. <br />For example: C:\Epicor\Merchandising\EcomExport\</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><span class="CharGUI">Include Hierarchies</span>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether to export Hierarchies. Possible values: True or False.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><span class="CharGUI">Include Styles</span>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether to export Styles. Possible values: True or False.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><span class="CharGUI">Include Locations</span>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether to export Locations. Possible values: True or False.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">RestartExport</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p>Generally set to false. However, should you wish to restart the export process from the beginning, exporting all the data, set this to true. Once completed, this switch will automatically be set back to false. </p>
+                        <p>The restart will only affect those items that are set to true (Include Hierarchies, Include Styles, Include Locations). </p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h4 MadCap:conditions="JobManagement.Deleted">Config file switches</h4>
+        <p MadCap:conditions="JobManagement.Deleted">If necessary, the <span class="CharGUI">Switches</span> section of this file can be modified for troubleshooting purposes:</p>
+        <table MadCap:conditions="JobManagement.Deleted" class="TableStyle-PatternedRowsBold" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="149px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="405px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">DisableAll</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether to allow message logging. Possible values: O (allow) or 1 (disable).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EnableAll</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether to allow message logging for the switches detailed below. Possible values: 0 (allow message logging for the switches set to 1) or 1 (turn on all logging, regardless of the settings below).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">AddTimeStamp</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether to add a timestamp to the log messages. Possible values: 0 (do not add) or 1 (add the timestamp).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Base</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether to log calls to Foundation. Possible values: 0 (do not log) or 1 (log).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Error</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether to log general error messages. Possible values: 0 (do not log) or 1 (log).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EcomExportMethods</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether to log method calls. Possible values: 0 (do not log) or 1 (log).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">EcomExportErrors</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether to log export errors. Possible values: 0 (do not log) or 1 (log).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EcomExportMessages</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether to log export messages. Possible values: 0 (do not log) or 1 (log).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">EcomExportSQL</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Whether to log SQL calls. Possible values: 0 (do not log) or 1 (log).</td>
+                </tr>
+            </tbody>
+        </table>
+        <p> </p>
+    </body>
+</html>

@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="2" MadCap:lastHeight="903" MadCap:lastWidth="1103">
+    <head>
+        <meta name="description" content="Example of calculating short-shipped and adjusted quantities." />
+    </head>
+    <body>
+        <h1>Short shipped and adjusted quantities<MadCap:concept term="A&amp;R" /></h1>
+        <h3>Example of calculating short-shipped and adjusted quantities</h3>
+        <p>Given: </p>
+        <p>Original SQ for location A is 34 units. This will always be the SQ displayed in the distribution document.</p>
+        <p>Distribution multiple for SKU is 24.</p>
+        <p>Rounding % is 30</p>
+        <p><MadCap:variable name="AR.Merchandising" /> rounds SKU/location up to 48 based on rounding % <br />(30% of 24 = 7.2. 24 + 7.2 = 31.2. SQ is 34; therefore, round to 48).</p>
+        <p>Rounded SQ is 48 units (this value is not displayed in the distribution document).</p>
+        <p>Calculate Adjusted Quantity displayed in the distribution: </p>
+        <p>Adjusted Qty = Rounded SQ - Original SQ (48- 34 = 14)</p>
+        <h4>If there are not enough units available to satisfy all locations’ rounded SQs</h4>
+        <p><MadCap:variable name="AR.Merchandising" /> uses an iterative process based on the balancing rule (days of supply, prorate evenly, or prorate proportionally) and starts to short-ship units from each SKU/Location selected as candidates for short-shipping in the amount of a multiple against the <span class="_Override" style="font-weight: bold;">rounded</span> quantity, not the original quantity. </p>
+        <p>The first time SKU/Location A is cycled through the process, 24 units are removed. <br />Its remaining rounded SQ is now 24 units.</p>
+        <p>Assume total rounded SQ is still greater than Available.</p>
+        <p>On the second pass, <MadCap:variable name="AR.Merchandising" /> removes 24 units. SKU/Location A’s rounded SQ is now 0.</p>
+        <p>The short-shipped quantity for SKU/Location A displays 48 units, which is correct since it was short-shipped 2 multiples of 24 units. DQ is set to 0 units.</p>
+    </body>
+</html>

@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="Creating a store shipment completes the distribution. It relieves the warehouse of the allocated inventory, moving it from the warehouse to a store." />
+    </head>
+    <body>
+        <h1>About generating store shipments<MadCap:concept term="A&amp;R" /></h1>
+        <p>Creating a store shipment completes the distribution. It relieves the warehouse of the allocated inventory, moving it from the warehouse to a store. The store inventory is  in transit until the store receives the shipment. If you use <MadCap:popup><MadCap:popupHead>distributions without WMS</MadCap:popupHead><MadCap:popupBody>This parameter is set during installation</MadCap:popupBody></MadCap:popup>, you can request that store shipments are generated in Inventory Management for one or more distributions on the worklist. They can be generated on demand or scheduled for later processing by the Unified Server. Store shipments can also be generated on demand from the distribution document.</p>
+        <h3>For each distribution</h3>
+        <ul>
+            <li>The <i>Pick List Printed</i> check box must be selected, that is, a pick list has been printed for this distribution.</li>
+            <li>Distributions selected must have the same <i><a href="Distribution-setting-reference.htm">Distribute from</a></i> location.</li>
+            <li>If the distribution document Source is PO, ASN or PO Receipt, each line of each distribution must be linked to a PO Receipt, meaning that all merchandise has been received.</li>
+            <li>No re-work requests exist for any of the distributions selected.</li>
+            <li>Distribution status is Released or Frozen.</li>
+        </ul>
+        <p>When the store shipment is created, <MadCap:variable name="AR.Merchandising" /> assigns a shipment # from a user defined <a href="../EDM-Parameters/IM-inbound.htm#Begin_range">begin range</a> and <a href="../EDM-Parameters/IM-inbound.htm#End_range">end range</a> set in the IM parameters of EDM. In addition:</p>
+        <ul>
+            <li>The status of the shipment is be set to <i>Sent</i>.</li>
+            <li>The <i>Date Shipped</i> of the shipment is set to the current system date.</li>
+            <li>The <i>Expected Store Receipt Date</i> of the shipment is set to the current system date + the Location Lead Time, as defined in the Merchandise Location Parameters. If there are multiple styles on the shipment with differing Lead Times, the largest lead time is used.</li>
+            <li><i>Store Shipment Printed</i> is cleared.</li>
+        </ul>
+        <p>&#160;</p>
+    </body>
+</html>

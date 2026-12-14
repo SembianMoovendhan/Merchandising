@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Configure Web IM Native App through MDM</h1>
+        <p>Utilize an MDM tool to configure the Web IM app settings across devices, thereby eliminating the need for manual configuration on each individual device.</p>
+        <h3>IOS (iPad, iPod, iPhone)</h3>
+        <p>Web IM App's Bundle Identifier: <i>com.aptos.webim.universal</i></p>
+        <h4>App key settings</h4>
+        <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col style="width: 183px;" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col style="width: 538px;" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key Description</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Key Name</th>
+                    <th colspan="1" class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</th>
+                    <th colspan="1" class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Note</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Printer URL</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ticket_printer_url</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">string</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Enter the url for the ticket printer service. this may be the same as the server_url, but may be different.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Show Offline</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">show_offline</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">boolean</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Default true. Set to false to hide the offline button, preventing users from using the offline functionality.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Show Settings</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">show_settings</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">boolean</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Default true. Set to false to hide the settings button (prevents users from changing settings)</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Use camera for barcode scanning</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">use_camera</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">boolean</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Default true. Set to false to prevent camera barcode scanner use.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Web IM Server URL</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">server_url</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">string</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Enter the url to access Web IM</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Sample Apple MDM provisioning file:</h3>
+        <p class="code">&lt;plist version="1.0"&gt;</p>
+        <p class="code">&lt;dict&gt;</p>
+        <p class="code">&lt;key&gt;bundleId&lt;/key&gt;</p>
+        <p class="code">&lt;string&gt;com.aptos.webim.universal&lt;/string&gt;</p>
+        <p class="code">&lt;key&gt;server_url&lt;/key&gt;</p>
+        <p class="code">&lt;string&gt;https://appsvr1-dv-mtl.aptos.net/retailweb&lt;/string&gt;</p>
+        <p class="code">&lt;key&gt;ticket_printer_url&lt;/key&gt;</p>
+        <p class="code">&lt;string&gt;https://appsvr1-dv-mtl.aptos.net/&lt;/string&gt;</p>
+        <p class="code">&lt;key&gt;use_camera&lt;/key&gt;</p>
+        <p class="code">&lt;true/&gt;</p>
+        <p class="code">&lt;key&gt;show_settings&lt;/key&gt;</p>
+        <p class="code">&lt;false/&gt;</p>
+        <p class="code">&lt;key&gt;show_offline&lt;/key&gt;</p>
+        <p class="code">&lt;true/&gt;</p>
+        <p class="code">&lt;/dict&gt;</p>
+        <p class="code">&lt;/plist&gt;</p>
+        <h3>&#160;</h3>
+        <h3>Android</h3>
+        <p>Web IM App's package name: <i>com.aptos.WebIM_Android</i></p>
+        <h4>App key settings</h4>
+        <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key Description</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Key Name</th>
+                    <th colspan="1" class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</th>
+                    <th colspan="1" class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Note</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Web IM Server URL</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">server_url</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">string</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Enter the url to access Web IM</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Use camera for barcode scanning</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">use_camera</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">boolean</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Default true. Set to false to prevent camera barcode scanner use.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Show Settings</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">show_settings</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">boolean</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Default true. Set to false to hide the settings button (prevents users from changing settings)</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Printer URL</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">ticket_printer_url</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">string</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Enter the url for the ticket printer service. this may be the same as the server_url, but may be different.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Show Offline</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">show_offline</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">boolean</td>
+                    <td colspan="1" class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Default true. Set to false to hide the offline button, preventing users from using the offline functionality.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Sample Android MDM provisioning file:</p>
+        <p class="code">&lt;managedAppConfiguration&gt;</p>
+        <p class="code">&lt;version&gt;1&lt;/version&gt;</p>
+        <p class="code">&lt;bundleId&gt;com.aptos.WebIM_Android&lt;/bundleId&gt;</p>
+        <p class="code">&lt;dict&gt;</p>
+        <p class="code">&lt;string keyName="server_url"&gt;</p>
+        <p class="code">&lt;defaultValue&gt;</p>
+        <p class="code">&lt;value&gt;https://appsvr1-dv-mtl.aptos.net/retailweb&lt;/value&gt;</p>
+        <p class="code">&lt;/defaultValue&gt;</p>
+        <p class="code">&lt;/string&gt;</p>
+        <p class="code">&lt;string keyName="ticket_printer_url"&gt;</p>
+        <p class="code">&lt;defaultValue&gt;</p>
+        <p class="code">&lt;value&gt;https://appsvr1-dv-mtl.aptos.net/&lt;/value&gt;</p>
+        <p class="code">&lt;/defaultValue&gt;</p>
+        <p class="code">&lt;/string&gt;</p>
+        <p class="code">&lt;string keyName="use_camera"&gt;</p>
+        <p class="code">&lt;defaultValue&gt;</p>
+        <p class="code">&lt;value&gt;true&lt;/value&gt;</p>
+        <p class="code">&lt;/defaultValue&gt;</p>
+        <p class="code">&lt;/string&gt;</p>
+        <p class="code">&lt;string keyName="show_settings"&gt;</p>
+        <p class="code">&lt;defaultValue&gt;</p>
+        <p class="code">&lt;value&gt;false&lt;/value&gt;</p>
+        <p class="code">&lt;/defaultValue&gt;</p>
+        <p class="code">&lt;/string&gt;</p>
+        <p class="code">&lt;string keyName="show_offline"&gt;</p>
+        <p class="code">&lt;defaultValue&gt;</p>
+        <p class="code">&lt;value&gt;true&lt;/value&gt;</p>
+        <p class="code">&lt;/defaultValue&gt;</p>
+        <p class="code">&lt;/string&gt;</p>
+        <p class="code">&lt;/dict&gt;</p>
+        <p class="code">&lt;/managedAppConfiguration&gt;</p>
+    </body>
+</html>

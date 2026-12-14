@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>About assigning vendor UPCs<MadCap:concept term="Prod" /></h1>
+        <p>You can assign more than one vendor UPC to a SKU (color/size combination). For <MadCap:popup><MadCap:popupHead>EDI</MadCap:popupHead><MadCap:popupBody>Electronic data interchange is an electronic communication method
+that provides standards for exchanging data by electronic means. 
+By using the same standard, two companies or organizations,
+even in different countries, can electronically exchange documents
+such as purchase orders, invoices and shipping notices.</MadCap:popupBody></MadCap:popup> purposes, each vendor can have only one active vendor UPC. The active vendor UPC will be referenced on the purchase order for POs that generate EDI orders.</p>
+        <p>From the Vendor UPCs worklist, you can:</p>
+        <ul>
+            <li>Assign a vendor UPC and an activation date</li>
+            <li>Modify the vendor UPC or the activation date</li>
+            <li>Delete vendor UPCs.</li>
+        </ul>
+        <p>You can assign vendor UPCs by style, pack and PO. There is a worklist for each type of assignment.</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 680px;" cellspacing="0">
+            <col width="107px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="445px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">UPC Number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. See <a href="#Vendor_UPC_formats">Vendor UPC formats</a>.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Activation Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required. Default is current date, but can be set to any future date. Because styles can be assigned multiple vendor UPCs and only one UPC can be active for EDI orders, Purchase Order Management uses the UPC with the most recent activation date.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Last Activity Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Default is current calendar date when UPC number is assigned. Any Purchase Order Management or Inventory Management transaction (purchase orders, sales, receipts, transfers) that references the UPC number updates this field to the date that the transaction took place.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+        <table class="TableStyle-PatternedRows" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+            <col width="56px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="139px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="359px" class="TableStyle-PatternedRows-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1" colspan="3" style="text-align: center;"><b><a name="Vendor_UPC_formats"></a>Vendor UPC formats</b>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">
+                        <p class="TableHeading">Digits</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">
+                        <p class="TableHeading">Mask</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">
+                        <p class="TableHeading">Description</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                        <p class="TableText">8 </p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                        <p class="TableText">XXXXXXXV</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                        <p class="TableText">X	UCC company prefix and item number combination; the leading digit must be between<br />1 – 9 inclusive.</p>
+                        <p class="TableText"><code>V	</code>Check digit</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                        <p class="TableText">12 </p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                        <p class="TableText">MMMMMMZZZZZV</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                        <p class="TableText">1st M: Can be any digit except 4. Currently 0, 2, 3, 6 and 7 are reserved.</p>
+                        <p class="TableText">M	Manufacturer's ID#. If none is defined any numeric value is valid.</p>
+                        <p class="TableText">Z	Vendor's SKU number. Each portion of the UPC is unique to each SKU the vendor supplies.</p>
+                        <p class="TableText">V	Check digit</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                        <p class="TableText">13 </p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                        <p class="TableText">MMMMMMMZZZZZV</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                        <p class="TableText">1st 2 Ms: Must be between 10 and 99 inclusive</p>
+                        <p class="TableText">M	Manufacturer's ID #</p>
+                        <p class="TableText">Z	Vendor's SKU number</p>
+                        <p class="TableText">V	Check digit</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                        <p class="TableText">14 </p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                        <p class="TableText">Corresponds to the 12-digit or 13-digit identifier, right-justified and padded with one or two leading zeros to 14 digits.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

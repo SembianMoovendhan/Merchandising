@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing SL initial CC percent<MadCap:concept term="DL" /></h1>
+        <h3>To import Stock Ledger initial CC percent information in standard format</h3>
+        <ol>
+            <li>Create a tab-delimited text file that conforms to the <a href="#Import_file_definition">file layout</a>.</li>
+            <li>Run Pipeline segment 16005 - Text File to Stock Ledger - Imp Initial CC Percentages.</li>
+        </ol>
+        <p>For information about running Pipeline segments, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>.</p>
+        <p><span class="note">Note</span>: This segment is to be run only once at startup when the client is ready to go live with Stock Ledger.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><a name="Import_file_definition"></a>File layout</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="158px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="166px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="500px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Merchandise Hierarchy Group Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Must exist in PROD.</p>
+                                <p class="TableText">The Merchandise Group has to be on the Merchandise Hierarchy Level selected in EDM as the Level at which Cumulative Values are tracked (Accumulation Period Dependant Parameters).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Location Hierarchy Group Code or Location Code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">If “Location” has been chosen in EDM as the location level at which Cumulative Values are tracked than this field must contain a Location Code otherwise it has to contain a Location Group Code. </p>
+                                <p class="TableText">Must exist in the system.</p>
+                                <p class="TableText">If it is a Location Group Code, it has to be on the Cumulative Values Location Level chosen in EDM (Accumulative Period Dependant Parameters).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Initial Cost Value in Home Currency</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">N (15,2)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Initial cost value for the startup period (home currency).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Initial Retail Value in Home Currency</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">N (15,2)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Initial retail value for the startup period (home currency).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">5</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Initial Cost Value in Location Currency</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">N (15,2)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Initial cost value for the startup period (location currency).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">6</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Initial Retail Value in Location Currency</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">N (15,2)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Initial retail value for the startup period (location currency).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">7</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Jurisdiction Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Must exist in EDM.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Sample file</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 469px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="104px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="40px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">01</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">02</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">03</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">04</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">05</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">06</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">07</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">35-1-28-2121</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">E</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">29.20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">90.00</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">29.20</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">90.00</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">HOME</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p style="margin-top: 4pt;font-family: Verdana;font-weight: normal;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">&#160;</p>
+    </body>
+</html>

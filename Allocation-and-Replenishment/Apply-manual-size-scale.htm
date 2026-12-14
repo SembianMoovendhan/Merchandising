@@ -1,0 +1,410 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Enter the size scale for each style/color on the distribution document as a ratio or a percent. A&amp;R re-apportions each style/color scale to 100% if necessary. This can be required if the manual scale is entered with ratios or some SKUs are not reorderable." />
+    </head>
+    <body>
+        <h1>Applying manual size scales<MadCap:concept term="A&amp;R" /></h1>
+        <p>You enter the size scale for each style/color on the distribution document as a ratio or a percent. <MadCap:variable name="AR.A&amp;R short" /> re-apportions each style/color scale to 100% if necessary. This can be required if the manual scale is entered with ratios or if some of the SKUs are not reorderable. At distribution time, if the SKU quantity available is not known, which means that A&amp;R generates the order quantities for POM, and a SKU is NOT re-orderable, <MadCap:variable name="AR.A&amp;R short" />:</p>
+        <ol>
+            <li>sets the SKU's scale and SQ to 0 and sets the corresponding SKU status to <i>Not Re-orderable</i></li>
+            <li>reapportions the size scale to 100 % and applies the scale element based on total share of the orderable SKUs instead of using the total ratio for all SKUs</li>
+            <li>for each SKU/Grade, calculates SKU/grade SQ as <i>SKU/Grade SQ = SKU scale * SQ per Location</i> for the style/color/grade</li>
+            <li>round each SKU/Grade SQ to whole units using standard rounding. </li>
+        </ol>
+        <h3>Example </h3>
+        <p>Two style/colors are added to the distribution document and the SQs are calculated at the style/color/grade level.</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="139px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="67px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="76px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="86px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="64px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Style/Color</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Grade</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Location Count</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">SQ per Location</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">SQ</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">ABC White Available = 100 units</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">A</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">30</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">60</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">B</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">40</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">ABC Black Available = 200 units</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">A</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">60</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">120</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">B</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">40</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">80</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>You enter a size scale using ratios.</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="155px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="70px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="70px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="64px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Style/Color</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">S</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">M</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">L</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Total</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">ABC White </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">6</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                        <p class="FieldName">ABC Black </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p class="TableText">4</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Reapportion each style/color scale to 100%.</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="98px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="101px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="95px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="92px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="64px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Style/Color</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">S</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">M</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">L</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Total</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">ABC White </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">3 ÷ 6 = 50%</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">1 ÷ 6 = 17%</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">2 ÷ 6 = 33%</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">100%</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                        <p class="FieldName">ABC Black </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">1 ÷ 4 = 25%</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">2 ÷ 4 = 50%</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">1 ÷ 4 = 25%</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p class="TableText">100%</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Calculate SQ per Location at the SKU/grade level</p>
+        <table style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col width="104px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="76px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="76px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="108px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="114px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="108px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Style/Color</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Grade</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Loc. Count</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">SQ per Location</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">S per location</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">M per location</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">L per location</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">ABC White </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">A</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">30</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">50% * 30 = 15</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">17% * 30 = 5</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">33% * 30 = 10</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">B</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">50% * 20 = 10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">17% * 20 = 3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">33% * 20 = 7</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">ABC Black </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">A</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">60</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">25% * 60 = 15</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">50% * 60 = 30</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">25% * 60 = 15</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">B</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">40</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">25% * 40 = 10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">50% * 40 = 20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">25% * 40 = 10</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

@@ -1,0 +1,450 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing retail exceptions<MadCap:concept term="DL" /></h1>
+        <p>Adding Permanent Retail Price Exceptions for styles of status Ordered or Received can be done only if the segment parameter <i>StartupStyle</i> is enabled. When startup is complete, do these actions in Price Management or through price change import. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Layout if <a href="../Pricing-By-Instruction/About-pricing-by-instruction.htm">Pricing by Instruction</a> is not enabled</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" style="width: 74px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mod</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Permanent Retail Price Exceptions. Record must not be provided for pseudo styles.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">‘A’dd.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>20 AN</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be a style that exists in PROD or will exist in PROD when a preceding record in the file is processed.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Price Exception Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>1 N</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">1 - Style/Color/Jurisdiction</p>
+                                <p class="TableText">2 - Style/Pricing Group</p>
+                                <p class="TableText">3 - Style/Pricing Group/Color</p>
+                                <p class="TableText">4 - Style/Location</p>
+                                <p class="TableText">5 - Style/Location/Color</p>
+                                <p class="TableText">For any style/color/location, load price exceptions  in this order of price exception types: 1, 2, 3, 4, &amp; 5. The one loaded later takes precedence over the one loaded earlier.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">(Color, Pricing Group or Location) Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">Color: 3 AN</p>
+                                <p class="TableText">Pricing Group: 10 AN</p>
+                                <p class="TableText">
+                                    <MadCap:conditionalText>Location: 20 AN</MadCap:conditionalText>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If Price Exception Type is 1 a color code must be specified, and the color must exist in PROD and have been assigned to the style, or will be when a preceding record in the file is processed. If Price Exception Type is 2 or 3 a pricing group code must be specified, and the pricing group must exist and be active in EDM. If Price Exception Type is 4 or 5 a location code must be specified, and the location must exist and be active in EDM.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Color Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>3 AN</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if Price Exception Type is 3 or 5, ignored otherwise. If specified, the color must exist in PROD and have already been assigned to the style (or will be once a preceding record in the file is processed).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Original Selling Retail</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Float</MadCap:conditionalText> </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Item’s original retail price in the currency of the country to which the jurisdiction/pricing group/location belongs. Required for a retail price exception. Not required for a mix match price exception.</p>
+                                <p class="TableText">Between 0.00 and 999999999.99 inclusive, max 2 decimal places.</p>
+                                <p class="TableText">When importing a lower level current selling retail price exception, this field must not be populated if the original retail/original price status combination matches its active higher level original price/original price status combination.  For example, if the style/jurisdiction level original price/price status combination is 10.00/REG, then, if loading a color level current retail exception for the same style/jurisdiction, do not populate the original values if they are also 10.00/REG.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Original Price Status Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>3 AN</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be an active price status defined in the price status table. Required for a retail price exception. Not required for a mix match price exception.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Current Selling Retail (Permanent)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Float</MadCap:conditionalText> </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Item’s current retail price in the currency of the country to which the jurisdiction/pricing group/location belongs. <span class="_Override" style="font-weight: bold;">Any value provided is ignored unless the style’s status is &gt;= Ordered.</span> If the latter condition is met, a value is required if specifying a retail price exception, and if not provided, it will default to the item’s original selling retail.</p>
+                                <p class="TableText">Between 0.00 and 999999999.99 inclusive, max 2 decimal places.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Current Price Status Code (Permanent)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>3 AN</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be an active price status defined in the price status table. <span class="_Override" style="font-weight: bold;">Any value provided is ignored unless the style’s status is &gt;= Ordered.</span> If the latter condition is met, a value is required if specifying a retail price exception, and if not provided, it defaults to the item’s original price status.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Mix &amp; Match Rule Code 1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Integer</MadCap:conditionalText> </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Must be an active Mix &amp; Match Rule as defined in the Mix &amp; Match Pricing Rules table. Required if specifying a mix match price exception (not required if specifying a retail price exception). Must be unique among the four mix match rules assigned to the exception.</p>
+                                <p class="TableText">
+                                    <MadCap:conditionalText>Between 1 and 999999 inclusive.</MadCap:conditionalText>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">12</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Mix &amp; Match Rule Code 2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>Integer</MadCap:conditionalText> </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Must be an active Mix &amp; Match Rule as defined in the Mix &amp; Match Pricing Rules table. Must be unique among the four mix match rules assigned to the exception.</p>
+                                <p class="TableText">
+                                    <MadCap:conditionalText>Between 1 and 999999 inclusive.</MadCap:conditionalText>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">13</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Mix &amp; Match Rule Code 3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Integer</MadCap:conditionalText> </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Must be an active Mix &amp; Match Rule as defined in the Mix &amp; Match Pricing Rules table. Must be unique among the four mix match rules assigned to the exception.</p>
+                                <p class="TableText">
+                                    <MadCap:conditionalText>Between 1 and 999999 inclusive.</MadCap:conditionalText>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">14</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Mix &amp; Match Rule Code 4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>Integer</MadCap:conditionalText> </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Must be an active Mix &amp; Match Rule as defined in the Mix &amp; Match Pricing Rules table. Must be unique among the four mix match rules assigned to the exception.</p>
+                                <p class="TableText">
+                                    <MadCap:conditionalText>Between 1 and 999999 inclusive.</MadCap:conditionalText>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">15</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Jurisdiction Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <MadCap:conditionalText>20 AN</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Jurisdiction in which a style color price exception will apply. Required for a style color exception and EDM system parameter “Multi-Sales Jurisdiction” = true, ignored otherwise. If specified, must be a sales or sales &amp; sourcing jurisdiction defined in the jurisdiction table whose availability status is 3 (available).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Layout if <a href="../Pricing-By-Instruction/About-pricing-by-instruction.htm">Pricing by Instruction</a> is enabled</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="72px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="113px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="92px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="489px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mod</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be set to RE for permanent retail price exceptions.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">‘A’dd.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be a style that exists in PROD (or will exist in PROD after a preceding record in the file is processed).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Price Exception Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>1 N</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">1 - Style/Color/Jurisdiction</p>
+                                <p class="TableText">6- Style/Color/Size/Jurisdiction</p>
+                                <p class="TableText">4 - Style/Location</p>
+                                <p class="TableText">5 - Style/Color/Location</p>
+                                <p class="TableText">7- Style/Color/Size/Location</p>
+                                <p class="TableText">Load price exceptions in this order of price exception types: 1,6, 4, 5, 7. The one being loaded later takes precedence over the one loaded earlier.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Color code or Pricing Group or Location Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If Price Exception Type is 1 or 6 a color code must be specified, and the color must exist in PROD and have already been assigned to the style (or will be once a preceding record in the file is processed). If Price Exception Type is 4, 5, or 7 a location code must be specified, and the location must be specified the location must exist and be active in EDM.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Color Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if Price Exception Type is 5 or 7, ignored otherwise. If specified, the color must exist in PROD and have already been assigned to the style (or will be once a preceding record in the file is processed).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Original Selling Retail</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Float</MadCap:conditionalText> </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Item’s original retail price in the currency of the country to which the jurisdiction/pricing group/location belongs. Required if specifying a retail price exception (not required if specifying a mix match price exception).</p>
+                                <p class="TableText">Between 0.00 and 999999999.99 inclusive, max 2 decimal places.</p>
+                                <p class="TableText">When importing a lower level current selling retail price exception, this field must not be populated if the original retail/original price status combination matches its active higher level original price/original price status combination.  For example, if the style/jurisdiction level original price/price status combination is 10.00/REG, then, if loading a color level current retail exception for the same style/jurisdiction, do not populate the original values if they are also 10.00/REG.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Original Price Status Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>3 AN</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be an active price status defined in the price status table. Required if specifying a retail price exception (not required if specifying a mix match price exception).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Current Selling Retail (Permanent)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Float</MadCap:conditionalText> </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Item’s current retail price in the currency of the country to which the jurisdiction/pricing group/location belongs. <span class="_Override" style="font-weight: bold;">Any value provided is ignored unless the style’s status is &gt;= Ordered.</span> If the latter condition is met, a value is required if specifying a retail price exception, and if not provided, it will default to the item’s original selling retail.</p>
+                                <p class="TableText">Between 0.00 and 999999999.99 inclusive, max 2 decimal places.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Current Price Status Code (Permanent)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>3 AN</MadCap:conditionalText>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be an active price status defined in the price status table. <span class="_Override" style="font-weight: bold;">Any value provided is ignored unless the style’s status is &gt;= Ordered.</span> If the latter condition is met, a value is required if specifying a retail price exception, and if not provided, it will default to the item’s original price status.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Mix &amp; Match Rule Code 1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Integer</MadCap:conditionalText> </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Must be an active Mix &amp; Match Rule as defined in the Mix &amp; Match Pricing Rules table. Required if specifying a mix match price exception (not required if specifying a retail price exception). Must be unique among the four mix match rules assigned to the exception.</p>
+                                <p class="TableText">
+                                    <MadCap:conditionalText>Between 1 and 999999 inclusive.</MadCap:conditionalText>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">12</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Mix &amp; Match Rule Code 2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>Integer</MadCap:conditionalText> </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Must be an active Mix &amp; Match Rule as defined in the Mix &amp; Match Pricing Rules table. Must be unique among the four mix match rules assigned to the exception.</p>
+                                <p class="TableText">
+                                    <MadCap:conditionalText>Between 1 and 999999 inclusive.</MadCap:conditionalText>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">13</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Mix &amp; Match Rule Code 3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <MadCap:conditionalText>Integer</MadCap:conditionalText> </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Must be an active Mix &amp; Match Rule as defined in the Mix &amp; Match Pricing Rules table. Must be unique among the four mix match rules assigned to the exception.</p>
+                                <p class="TableText">
+                                    <MadCap:conditionalText>Between 1 and 999999 inclusive.</MadCap:conditionalText>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">14</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Mix &amp; Match Rule Code 4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <MadCap:conditionalText>Integer</MadCap:conditionalText> </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Must be an active Mix &amp; Match Rule as defined in the Mix &amp; Match Pricing Rules table. Must be unique among the four mix match rules assigned to the exception.</p>
+                                <p class="TableText">
+                                    <MadCap:conditionalText>Between 1 and 999999 inclusive.</MadCap:conditionalText>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">15</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Jurisdiction Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required of Price Exception Type is 1 or 6 and EDM system parameter “Multi-Sales Jurisdiction” = true, ignored otherwise. If specified, must be a sales or sales &amp; sourcing jurisdiction defined in the jurisdiction table whose availability status is 3 (available). If no value will be provided, then a tab must still be provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">16</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Size Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Required of Price Exception Type is 6 or 7, ignored otherwise. If specified, the size code must exist in PROD and have already been assigned to the style (or will be once a preceding record in th efile is processed). If no value will be provided, then a tab must still be provided.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Retail exception pricing hierarchy for start-ups</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>At start-up, import pricing exceptions in this sequence: </p>
+                <ul>
+                    <li>style</li>
+                    <li>style/color</li>
+                    <li>style/pricing group</li>
+                    <li>style/pricing group/color</li>
+                    <li>style/location</li>
+                    <li>style/location/color</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>General rules for original retail and price status</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A retail exception is defined for a jurisdiction </p>
+                <p>An original selling retail and original price status exception at any of the levels below style can optionally be entered for a jurisdiction. It is never required. To do this:</p>
+                <ul>
+                    <li>The style original retail and original price status for each jurisdiction must already be assigned.</li>
+                    <li>The original retail/price status entered for the exception cannot be 'redundant'. In other words, the same original retail/price status cannot exist at a higher level.</li>
+                    <li>When a higher level original retail/price status is entered, all lower level original retail/price status redundancies are deleted.</li>
+                    <li>In the case of pricing groups, any style and style/color changes will not affect the pricing group or pricing group/color exceptions. The location and location/color exceptions will only be deleted if the location is not part of any pricing group assigned to the style.</li>
+                </ul>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;"> The same redundancy rules apply to mix and match rules assigned at each exception level.</p>
+                <p>&#160;</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

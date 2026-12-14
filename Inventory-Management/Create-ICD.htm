@@ -1,0 +1,371 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Creating an inventory control document<MadCap:concept term="Inventory Management" /></h1>
+        <p>An inventory control document (ICD) is the basis of your physical inventory in Merchandising. To prepare for a physical count, you create an ICD that includes which locations to count and what merchandise to count. You can create ICDs for count/valuation dates prior to the current date and for Aptos Warehouse Management or any other warehouse management system. Pseudo styles are included in physical counts.</p>
+        <p>If pack inventory is being loaded, create a separate ICD for locations (warehouses and distribution centers) with pack inventory.</p>
+        <h2>Creating an ICD</h2>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Add ICD header information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>
+                <img src="Images/ICD_1.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+            </p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="435px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Inventory count no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">ICD reference number. Automatically assigned, based on a range of available numbers defined in IM parameters. When the ICD is created by an external system such as Warehouse Managemen), this number can be fed derived the external system.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Merchandise level</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Merchandise level in the merchandise hierarchy to take the inventory at. For example, if you will be counting a class of merchandise, select <i>class</i>.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Grouping label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <MadCap:snippetText src="../Resources/Snippets/Grouping label.flsnp" />
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Description of ICD, maximum 60 alphanumeric characters. Can be used to query on ICDs. For example, you can group ICDs for Audited Counts as <i>Audited Count</i>. Then, to see ICDs where the count was audited, you can query on the description <i>Audited Count</i> and the ICDs are displayed in the Physical Inventory Worklist.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Update type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>What will be updated when the ICD/location is posted.</p>
+                                <p><b>Beginning inventory</b>: load the beginning inventory for a location (location start up) or the entire chain (system start-up).Count date and valuation date should be the day before the day of live (the last day of the period before live). Merchandising forces an end-of-week date. </p>
+                                <p><b>Actual shrink</b>: monetary value variances between system on-hand and actual counts will be booked as actual shrink. Unit discrepancies will be removed from the system’s on-hand.</p>
+                                <p><b>Pending shrink</b>: variances (monetary value/units) between system on-hand and actual counts will be booked as pending shrink. The inventory status of these units is changed to <i>Unavailable – Pending Shrink</i> and are booked to actual shrink at the next physical inventory where the update type is <i>actual shrink</i>.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Count date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date for Merchandising to use to determine book quantity (a snapshot of the inventory is taken).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Valuation date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date the adjustment between counted quantity and book quantity is booked to <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup>.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p><b>Preliminary</b>: ICD is created but counts have not been entered.</p>
+                                <p><b>Counted</b>: ICD has had counts imported or manually entered, but counts have not been posted.</p>
+                                <p><b>Partially posted</b>: At least one, but not all, locations are posted.</p>
+                                <p><b>Posted</b>: ICD has had the discrepancy between the system on hand values and the counted values update the update type specified for all ICD/location combinations.</p>
+                                <p><b>Canceled</b>: ICD is canceled.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Date created</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date ICD is created.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Last activity date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date ICD was last accessed, either date it was created or date it was last modified.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Source</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Where the ICD was created. Default is Merchandising unless the document is interfaced from another system. In that case, the name of the source is Other.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">External system</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">If the source of the ICD is Other, the ICD was created in another system such as Warehouse Management and interfaced to IM. Shows where the ICD is interfaced from.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Ext. doc. no.</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Reference number for the count document in the external system.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Add location information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/ICD_2.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <p>Click the Locations tab and choose the locations to include as part of the physical inventory.</p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="435px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Preliminary</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number of locations on ICD with a status of Preliminary.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Counted</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number of locations on ICD with a status of Counted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Posted</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number of locations on ICD with a status of Posted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Location No.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Code for location being counted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location Name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Name of the location being counted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Displays the current inventory count status for each location.</p>
+                                <p><span class="_Override" style="font-weight: bold;">Preliminary</span>: no counts have been entered for location.</p>
+                                <p><span class="_Override" style="font-weight: bold;">Counted</span>: location has counts imported or manually entered, but count has not been posted. </p>
+                                <p><span class="_Override" style="font-weight: bold;">Posted</span>: location has discrepancy between system on hand values and the counted values update the <span class="_Override" style="font-style: italic;">Update type</span> chosen.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">To Be Posted</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Whether to post the location’s count  during the next posting.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Posted Date</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Date the posting was done. Appears for locations whose counts are posted.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Add style information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Click the  Merchandise tab and choose the styles to count as part of the physical inventory. You can select styles based on the merchandise hierarchy level you selected earlier in the Merchandise level field. For example, if you selected style level in the Merchandise level field, then you can pick and choose which styles will be counted. If you selected a higher level, then you can pick and choose which groups in that level to count. All the styles, including pseudo styles, that belong to those groups will be part of the physical inventory. If you are counting a selection of styles (that is, cycle counts), select Style  as the Merchandise type so that within the Merchandise tab, only the styles you want to include in the count can be defined.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">All styles should be loaded into Product Management prior to the count date or on the count date. <br />Any price changes to bring the current retail up to date since the styles were loaded and live must have an effective date equal to or prior to the valuation/count date and must have been made effective on or prior to the valuation/count date.</p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="435px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Reference number for the item being counted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor Style</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Vendor's style code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Alphanumeric representation of the Merchandising Group Code.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>4. Add messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can assign messages to the ICD header to communicate information about the physical inventory for other users’ reference, for example, that this count is a full financial count for audit purposes. Messages can be predefined in Enterprise Data in advance of physical inventory and added to an ICD. You can also add your own text messages.</p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="435px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Message Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">From the list select a message type.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">To choose a predefined message, select it by choosing its associated code. If you are entering a free-form message, leave this field blank.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Message</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">If you choose a predefined message, it appears here after you select a code. You can also enter your own text message.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>5. Add inventory count details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The Inventory Count details contain count specifics for the styles selected for the physical inventory within each location. You can make manual corrections to counts here. For details see <MadCap:xref href="Modify-inventory-counts.htm">Modifying Inventory Counts</MadCap:xref>.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">To avoid  double-booking counts, do not manually enter counts for Warehouse Management locations.</p>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="434px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Description of the ICD, maximum 60 alphanumeric characters. Derived from the description field in the ICD Header.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Location</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Select the location code and name you want to view the Inventory Count details for.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Batch totals: &#160;&#160;Current entry</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Automatically generated number that tracks total units entered in the session.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Inventory count no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">From the ICD Header, reference number for the ICD. Automatically assigned based on a range defined in the system parameters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Current status of physical inventory process.</p>
+                                <p><b>Preliminary</b>: no counts have been entered</p>
+                                <p><b>Counted</b>: location has had counts imported but count has not been posted</p>
+                                <p><b>Posted</b>: location has had discrepancy between system on hand values and counted values update the <i>update type</i>.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Count action</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Options are Increment or Replace. </p>
+                                <p><b>Increment</b>: if a second or subsequent count for a SKU is made against the ICD, the count entries are added  to get a total count for the SKU.</p>
+                                <p><b>Replace</b>: if a second or subsequent count for a SKU is made against the ICD, the original counted figure is replaced with the new entry. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Pack</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Identifies pack items.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style / Pack Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Internal reference number for item being counted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Text describing the style being counted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Color</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Code of color of the style being counted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Color Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Text describing color of style being counted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Size Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Size descriptions for primary size and if applicable, secondary size of the style, for example, a range of widths for a shoe size.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Count</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Total count entered in Inventory Management up to this point for the style/color/size. Is updated with current entry quantities when the details are saved.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">In Transit</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Quantity of a SKU  owned by a location with an inventory status of Unavailable - In Transit. During a physical inventory, the in-transit quantity is not considered available on hand (that can be physically counted) in the sending or receiving location. It is assumed the goods are not physically in either location and therefore Merchandising does not expect any counts against them. At time of posting shrinkage/overage, the in-transit quantities remain untouched.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Current Entry</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Current modification to the count, an adjustment or  replacement depending upon the Count Action field. Current count quantities are updated based on the Count Action setting.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Cost</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Appears only if Update type = Beginning Inventory. </p>
+                                <p>If <a href="../EDM-Parameters/Multi-jurisdiction.htm">multi-jurisdiction</a> is enabled in Enterprise Data Management, home and local costs are displayed. </p>
+                                <p>For pseudo styles, this is the total cost for the style. Is displayed for all inventory types: beginning inventory, pending shrink, and actual shrink.</p>
+                                <p>If you do not work in a multi-jurisdiction organization, this value is reported in the home currency only.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Current Count</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Revised count. If the User Preference is set to Increment Current count this field equals Count + Current entry. If it is set to Replace, this field equals the value of the current entry.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Applies only to pseudo styles. Total retail for the style. Displayed for all inventory types: beginning inventory, pending shrink, and actual shrink). </p>
+                                <p>If you do not work in a multi-jurisdiction organization, this value is reported only in the location’s currency.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Book Quantity</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Value the location should have on hand, not including items with a status of Unavailable – In Transit.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Shrink</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Difference between Book Quantity and Current Count.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">New Style</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Assigned when a style is created in style maintenance but is not currently on a PO. If counts are loaded for these styles at the time that the count is posted, the style's status changes from New to Received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number of vendor supplying the item.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Name of vendor supplying the item.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor Style</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Vendor’s reference number for style being counted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Merchandise Group Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Displays style’s Merchandising Group (lowest level in Merchandising hierarchy).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Merchandise Group Label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Description of the Merchandising Group style belongs to.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">UPC</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Universal Product Code is a numeric code to uniquely identify merchandise to the color and size level.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

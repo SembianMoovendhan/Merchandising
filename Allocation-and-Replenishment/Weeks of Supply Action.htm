@@ -1,0 +1,284 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Weeks of Supply Action</h1>
+        <h2>Overview
+</h2>
+        <p>The Weeks of Supply (WOS) action calculates distribution quantities based on historical net sales and a target weeks-of-supply value. It is available on User Initiated Allocations that use the SKU Min/Max Method.
+
+</p>
+        <p>The system calculates average weekly sales for each SKU/location over a lookback period, multiplies by the desired weeks of supply, and updates quantities only when the result exceeds the existing Min/Max value.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Definitions</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p>Term</p>
+                            </th>
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p>Definition</p>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>Weeks of Supply (WOS)</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>A target quantity calculated as average weekly net sales multiplied by a desired number of weeks.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>Last X Weeks</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>The number of completed historical weeks used to calculate average weekly sales. The current week is excluded. Valid range: 1–104.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>Desired Weeks of Supply</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>The target number of weeks of inventory to distribute. Valid range: 1–52.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>SKU Min/Max Method</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>A distribution method that sets minimum and maximum replenishment quantities per SKU/location.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p>Effective Inventory</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p>The store's current inventory, subtracted from the WOS target before setting the Distributed Quantity.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Availability</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The WOS action is enabled when all of the following conditions are met:</p>
+                <ul>
+                    <li>The distribution method is SKU Min/Max Method.</li>
+                    <li>The document status is not Canceled, Frozen, Released, or Completed.</li>
+                </ul>
+                <p>The action appears in the grid header only (not in the right-click menu) on whichever grid is active:</p>
+                <ul>
+                    <li>SKU Location Quantities grid — when the distribution has no pre-defined pack lines.</li>
+                    <li>Pack Location Quantities grid — when the distribution has at least one pre-defined pack line.</li>
+                </ul>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">WOS is not available for scheduled warehouse picks, vendor review, wholesale review, or any distribution method other than SKU Min/Max.</p>
+                <p>&#160;</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Run the Weeks of Supply action</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>
+                        <p>Open a User Initiated Allocation that uses the SKU Min/Max Method.</p>
+                    </li>
+                    <li>
+                        <p>On the active distribution quantity grid, select <b>Actions &gt; Weeks of Supply</b>.</p>
+                    </li>
+                </ol>
+                <p>
+                    <img src="Images/WeeksOfSupply.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;">
+                    </img>
+                </p>
+                <ol start="3">
+                    <li>
+                        <p>In the Weeks of Supply dialog, enter values for:</p>
+                    </li>
+                </ol>
+                <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1">
+                    </col>
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular">
+                    </col>
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular">
+                    </col>
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p>Field</p>
+                            </th>
+                            <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p>Description</p>
+                            </th>
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p>Valid range</p>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>Last X weeks</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Number of historical weeks of net sales to include.</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>1–104 (whole number)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p>Desired weeks of supply</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p>Target weeks of inventory to distribute.</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>1–52 (whole number)</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    <img src="Images/WeeksofSupply3.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+                </p>
+                <ol start="4">
+                    <li>
+                        <p>Select <b>OK</b>.</p>
+                        <p>The system calculates quantities for all lines on the document. Select Cancel to close the dialog without applying changes.</p>
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Calculation logic</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>For each SKU/location line, the system:</p>
+                <ol>
+                    <li>
+                        <p>Retrieves net sales for the specified lookback period (excluding the current week).</p>
+                    </li>
+                    <li>
+                        <p>Calculates average weekly sales: Sum of net sales ÷ Last X Weeks.</p>
+                    </li>
+                    <li>
+                        <p>Multiplies average weekly sales by Desired Weeks of Supply to produce the WOS target.</p>
+                    </li>
+                    <li>
+                        <p>Subtracts effective inventory from the WOS target.</p>
+                    </li>
+                    <li>
+                        <p>Applies distribution multiples, capacity ceiling, protected stock, and warehouse availability constraints.</p>
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Update rules</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p>Condition</p>
+                            </th>
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p>Result</p>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>WOS quantity &gt; Min/Max value</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Suggested Quantity and Distributed Quantity are updated to the WOS value.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p>WOS quantity ≤ Min/Max value (including zero or missing sales)</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>Quantities are not updated; existing Min/Max values are retained.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>Additional constraints applied to the final Distributed Quantity:</p>
+                <ol>
+                    <li>
+                        <p>Distribution multiples are respected.</p>
+                    </li>
+                    <li>
+                        <p>Capacity from the Min/Max profile acts as a ceiling.</p>
+                    </li>
+                    <li>
+                        <p>Protected stock is not distributed against.</p>
+                    </li>
+                    <li>
+                        <p>Warehouse available quantity is not exceeded.</p>
+                    </li>
+                    <li>
+                        <p>Protection and balancing rules apply when warehouse stock is insufficient across locations.</p>
+                        <p>&#160;</p>
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Re-run or undo the action</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p><b>Re-run:</b> Open the dialog again, enter new values, and select OK. The system recalculates all lines. If the new WOS value falls below Min/Max, quantities reset to Min/Max.</p>
+                <p><b>Undo Distribution Method</b>: Clears all WOS-calculated values. If you re-apply SKU Min/Max, previous WOS results are not restored — you must re-run the action.</p>
+                <p><b>Manual override</b>: You can manually edit any quantity after the WOS action has been applied.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Example</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <h5>WOS exceeds Min/Max (update applied):</h5>
+                <p class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <br>
+                    </br>Min/Max Distributed Quantity = 36. <br></br>Inputs: Last 8 Weeks, Desired WOS = 3. <br></br>Net sales over 8 weeks = 162. <br></br>Average weekly sales = 20.25. <br></br>WOS target = 61 (20.25 × 3, rounded up). <br></br>Since 61 &gt; 36, the system updates to 61 units.</p>
+                <h5>WOS below Min/Max (no update):</h5>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <br />Min/Max Distributed Quantity = 84. <br />Same inputs<br />Net sales = 149. <br />Average weekly sales = 18.62. <br />WOS target = 56 (18.62 × 3, rounded up). <br />Since 56 &lt; 84, the system retains 84 units.</div>
+                <p>&#160;</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

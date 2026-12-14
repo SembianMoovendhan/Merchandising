@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="You can generate dynamic min/max profiles for:stores, and warehouses if the SKU’s PO distribution type is Bulk and at least one store is mapped to the warehouse or DC." />
+    </head>
+    <body>
+        <h1>Min/max profile schedules<MadCap:concept term="A&amp;R" /></h1>
+        <p>You can generate dynamic min/max profiles for:</p>
+        <ul>
+            <li>stores</li>
+            <li>warehouses if the SKU’s PO distribution type is <i>Bulk</i> and at least one store is mapped to the warehouse or DC.</li>
+        </ul>
+        <h3>Min/max profile settings</h3>
+        <p>How <MadCap:variable name="AR.A&amp;R short" /> generates dynamic min/max profiles depends on your settings in <b>Enterprise Data Management</b> &gt; <b>Allocation and Replenishment</b> &gt;&#160;<b>Forecasting</b> &gt; <b>Min/Max Rules</b> &gt;  <a href="Create-sales-forecast-schedules.htm">Generate method</a>.</p>
+        <ul>
+            <li><b>Based on actual sales</b> using WOS, as a separate job. The dynamic min/max values are set to the sum of the future sales that will cover <span class="_Override" style="font-style: italic;">n</span> weeks of supply. Actual sales using WOS reviews the last <span class="_Override" style="font-style: italic;">x</span> weeks of sales history and calculates future sales requirements using the weighted moving average algorithm. The future sales requirements are always calculated when the dynamic min/max profiles are generated and are not maintained in a sales forecast. </li>
+            <li><b>Based on sales forecasts</b>, as part of the optional sales forecasting job. <MadCap:variable name="AR.A&amp;R short" /> sets the dynamic min/max quantities to what the sales forecast has predicted will be sold during a specified coverage period. The <a href="../EDM-Parameters/AR-forecasting.htm#Generate_method">Generate Method</a> parameter controls if the coverage period is calculated based on variable lead-times or fixed weeks of supply.</li>
+        </ul>
+        <p>If you use lead times, the coverage period is set to the sum of the lead times mapped to the min and max profile type. However, if the total lead time maps to a partial week, the min/max profiles are calculated based on a fraction of a week.</p>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>For example, if the total lead time is 15 days, <MadCap:variable name="AR.A&amp;R short" /> calculates the coverage period as 15/7 = 2.1428 weeks. The min/max profiles are set to the sum of 2 forecasted weeks plus 14.28% of the 3<span class="_Override" style="font-size: 80%;vertical-align: super;">rd</span> forecasted week. In other words, a total lead time of 15 days is 2 whole weeks plus 1 extra day. Every day of a partial week is awarded equal weighting so 1 day of a week accounts for 14.28% of a week.</p>
+        </div>
+        <p>If min/max profiles are system-generated and  <i>Update dynamic min/max start date</i> is selected, <MadCap:variable name="AR.A&amp;R short" /> sets the SKU/Location Min/Max Profile's <i>Dynamic start date</i> to the item/location's '1st Sales Date' + number of days defined in the parameter <span class="CharGUI">Dynamic Start Date Number of Days</span>, based on <a href="../EDM-Parameters/AR-forecasting.htm#Update_dynamic_min/max_start_date">Update dynamic min/max start date</a> parameter in <span class="CharGUI" style="font-weight: bold;">EDM Parameters &gt;Allocation Replenishment &gt; Forecast</span>. The date is not reset.</p>
+        <p>If the forecast or generate level is style, the item's first sale date is the date on which the first sale is recorded for any of the colors of that style.</p>
+        <p>If the forecast or generate level = Style, then comparable set are not applicable.</p>
+        <p>If the forecast or generate level is style/color, the item's first sale date is the date on which the first sale is recorded for the style/color. </p>
+        <p>If the forecast or generate level = style/color and the style/color belongs to a comparable set, then the item's first sale date is the earliest sale date recorded for any of the colors in the comparable set. </p>
+        <p>For example, Style 1 Red and Style 2 red belong to the same comparable set. </p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 432px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="84px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Style</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Color</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Size</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Primary</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">1st Sales Date</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Units Sold</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Style 1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">Red</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">S</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">Jan 2007</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">100</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                        <p class="FieldName">Style 2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">Red</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">S</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">Y</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">Null</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p class="TableText">0</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p><MadCap:variable name="AR.A&amp;R short" /> sets the dynamic start date for primary style 2/red even though it does not have a sales date. This is because style 2/red is linked to style 1/red, which does have a sales date.</p>
+        <p>If the forecast or generate level is SKU, the item's first sale date is the date on which the first sale is recorded for the style/color that the applicable SKU belongs to. </p>
+        <p>If the forecast or generate level = SKU and the SKU belongs to a comparable set, the item's first sale date is the earliest sale date recorded for any of the colors in the comparable set.</p>
+        <p>If the first sales date + number of days is before the current date, <MadCap:variable name="AR.A&amp;R short" /> sets the dynamic start date to the current date.</p>
+        <p>If a first sales date does not exist, in other words the item was never sold at that location, the dynamic start date is not set.</p>
+        <p>For additional information see <a href="Create-sales-forecast-schedules.htm">Processing performed to generate sales forecasts</a>.</p>
+        <p>You can generate dynamic min/max profiles for a comparable set. When dynamic min/max profiles are generated for a comparable set using the sales forecast, <MadCap:variable name="AR.A&amp;R short" /> uses the forecast for the primary style/color or SKU that was derived using comparable set logic.</p>
+        <p>When dynamic min/max profiles are generated for a comparable set using actual sales based on WOS, <MadCap:variable name="AR.A&amp;R short" /> uses the set’s sales history to determine its quantities. Min/max profiles will be generated for only the primary SKUs of a comparable set.</p>
+        <p>Min/max profiles can be generated for both selling locations and warehouses. Warehouse min/max profiles apply only to items ordered specifically for the warehouse to be stocked at the warehouse location and distributed in the future to selling stores. Forecasted min/max profiles for a warehouse or distribution center will only be generated if the SKU’s <span class="CharGUI">PO Distribution Type</span> is <span class="CharGUI">Bulk</span>. At least one store must be mapped to the warehouse or distribution center for the SKU.</p>
+        <p>This process is run on a regularly scheduled basis through Server Management. We recommend you run it weekly after the week's sales are posted.</p>
+        <p>&#160;</p>
+    </body>
+</html>

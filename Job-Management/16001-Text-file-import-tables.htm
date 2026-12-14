@@ -1,0 +1,280 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>16001 - Text File To EDM, PROD &amp; POM Import Tables - Import<MadCap:concept term="Pipe" /></h1>
+        <p>This segment loads EDM and PROD master entity information from input text files and imports the master data into Merchandising import tables. </p>
+        <p>See the <span class="_Override" style="font-style: italic;">Merchandising Data Load Reference Manual</span> for the file layout details and information on the master entities that can be imported.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Do not run this segment  if Sourcing is installed.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Modifiable with Pipeline Admin.</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Mod64</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Mod64</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Indicates whether the customer modification Style Reclassification is supported.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Specifies the path where the input text file and the error file are located.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">C:\NSB Interface\Text File to EDM &amp; PROD Import Tables - Imp Master Entities</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">MaxErrorsAllowedPerFile</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Maximum Number of Errors Allowed per Import File</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p>Maximum number of errors allowed per import file.</p>
+                                <p>Example: Setting the value to 70 means the import will stop after the 70th error. Setting to -1 will report all errors.<br />Used only by UPC imports.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">0 (stop after the first error)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Run this segment before segment 17000 EDM, PROD &amp; POM Import Tables to EDM, PROD &amp; POM. Do not run this segement if Sourcing is installed. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment loads EDM &amp; PROD master entity information from input text files found in the location specified by the segment parameter <span class="CharGUI">Path</span>, and imports the master data into the Merchandising import tables.</p>
+                <p>After this segment runs successfully, segment 17000 loads the master entities from the import tables into the live EDM &amp; PROD tables.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Errors for the segment are recorded in the Pipeline Engine Manager.log, and in an error log specific to the segment whose path is defined by the segment parameter Path.</p>
+                <h4>Manager Log</h4>
+                <p>Errors that the segment can log to the Manager.log include this error.</p>
+                <table class="TableStyle-PatternedRows" style="width: 673px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="240px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="433px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Reason</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">The task reported failure on execution</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">This error occurs when there’s no valid text file found in the input directory (as specified by the <span class="CharGUI">path</span> segment parameter)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h4>Segment Error Log</h4>
+                <p>The errors generated by the segment are found in the directory specified by the segment parameter <i>Path</i>. The file is named according to the convention: XXXX.timestamp.ERR, where XXXX is the file base name of the import text file.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">For errors related to UPC imports, see UPC Import Error Log and Reprocess File.</p>
+                <table class="TableStyle-PatternedRows" style="width: 672px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="240px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="432px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Reason</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Resulting PO Predistribution Type is required when Replenish Flag = Y.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">For style Add or Modify where the replenish flag is set to Y, the resulting PO predistribution type was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Resulting PO Predistribution Type must be a number between 1 and 4.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">For style Add or Modify where the replenish flag is set to Y, a value other than 1, 2, 3 or 4 has been provided for resulting PO predistribution type.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">'Pack Code' is required for Pack UPC.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">For UPC imports where UPC type is set to P, the pack code was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Minimum on order cost for bulk or crossdock orders must be greater than or equal to 0 (value provided = |1).</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">For vendor Add or Modify, a negative value was provided for the column “minimum on order cost for bulk or cross dock orders”.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Minimum On Order Cost for Bulk and Crossdock Orders must be numeric.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">For vendor Add or Modify, a non-numeric value is provided for the column “minimum on order cost for bulk or cross dock orders”.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Minimum on order cost for dropship orders must be greater than or equal to 0 (value provided = |1).</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">For vendor Add or Modify, a negative value is provided for the column “minimum on order cost for dropship orders”.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Minimum On Order Cost for Dropship Orders must be numeric.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">For vendor Add or Modify, a non-numeric value is provided for the column “minimum on order cost for dropship orders”.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Uses Offline IM flag is required.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">When importing a location, the value of the Uses Offline IM flag must be either Y or N.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Uses Offline IM flag must be set to 'Y' or 'N'.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">When importing a location, a value other than Y or N was provided for Uses Offline IM flag.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Record has incorrect number of fields.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Record of a certain entity doesn’t have the number of columns expected<MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"> as indicated in the mapping document</MadCap:conditionalText>.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style code is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">When importing a style color description or style size description, the style code was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Color code is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">When importing a style color description, the color code was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Locale identifier is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">When importing a style color description, a style size description or merch group description, the locale identifier was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Size code is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">When importing a style size description, the size code was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Ticket label override is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">When importing a style size description Add or Modify, the ticket label override was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Hierarchy Group Code is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">When importing a merch group description, the hierarchy group code was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Merchandise group label is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">When importing a merch group description Add or Modify, the hierarchy group label was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Merchandise group short label is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">When importing a merch group description Add or Modify, the hierarchy group short label was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Action type must be A, M, or D.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">When importing a style color description, style size description or merch group description, a value other than A, M or D was provided for the action type.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Country code is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">When importing a country, the country code was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Country description is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">When importing a country using action type <span class="CharGUI">A</span>, the country description was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Currency code is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">1. When importing a country using action type <span class="CharGUI">A</span>, the currency code was not provided. 2. When importing a currency, the currency code was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Currency description is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">When importing a currency using action type <span class="CharGUI">A</span>, the currency description was not provided. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Currency symbol is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">When importing a currency using action type <span class="CharGUI">A</span>, the currency symbol was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Calendar year code is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">When importing a calendar year, the year code was not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">No. of weeks in period 1-12 is mandatory.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">When importing a calendar year, the number of weeks was not specified for one of periods 1 through 12.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">A period can only have 4 or 5 weeks.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">When importing a calendar year, a value other than 4 or 5 is provided for the number of weeks for one of the 13 periods.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Action type must be ‘A’ or ‘D’.</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">When importing a calendar, a color, a country or a currency, a value other than A or D is provided for the action type.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>UPC import error log and <a name="reprocess_file"></a>reprocess file</h3>
+                <p>Errors generated by the UPC import are logged in the .ErrorDesc file. This file is generated in the same folder as the import files. For example, if errors are encountered for file Style32.GO, the error log will be named Style32.ErrorDesc.</p>
+                <p style="font-style: normal;">When the number of invalid lines is greater than that specified by the <i>Maximum Number of Errors Allowed per Import File</i> segment parameter, the system stops reading the import file and writes the lines with errors, and all lines still not read, to a .Reprocess file.</p>
+                <p style="font-style: normal;">To reprocess the file, correct the errors, rename the file to .GO and move the file to the folder specified by the <i>Path</i> segment parameter.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Deleted"><a name="jobmanagement_segmentreference_383582314_2115045"></a><a name="jobmanagement_segmentreference_383582314_83365"></a>ValidateImportFile Utility</h3>
+        <p MadCap:conditions="JobManagement.Deleted">The ValidateImportFile utility is intended for Epicor personnel and is used to validate the format of the UPC data import files. This utility should be run before running segment 16001.</p>
+        <p MadCap:conditions="JobManagement.Deleted">To launch the utility, double-click the ValidateImportFile.exe file found in the <span class="_Override" style="font-style: italic;">drive</span>:\Epicor \Merchandising\Tools\NETUtilities folder.</p>
+        <p MadCap:conditions="JobManagement.Deleted">
+            <img src="Images/ValidateImportFiles.png" style="width: 381.4397px;height: 183.0394px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.000092px;" />
+        </p>
+        <p class="note" MadCap:conditions="JobManagement.Deleted" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Currently, only <span class="CharGUI">UPC</span> can be selected from the <span class="CharGUI">Data Load Type</span> panel.</p>
+        <table MadCap:conditions="JobManagement.Deleted" style="width: 551px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" class="TableStyle-PatternedRows" cellspacing="0">
+            <col width="167px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="384px" class="TableStyle-PatternedRows-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Select Validate Directory</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The location of the UPC data import (*.go) files. Use the drop-down list to pick a previously selected folder or click the browse button to specify a new one.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Stop validating UPC import file after # errors found</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Whether to stop validating after the specified number of errors is found. Also enables the number of errors box where the number of errors allowed can be specified. For example, if 10 is specified, processing will stop when the 11th error is found.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Validation Error Files</td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">When an error occurs, lists the error (*.ErrorDesc) files created for each of the .GO files included in the <span class="CharGUI">Select Validate Directory</span>.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h4 MadCap:conditions="JobManagement.Deleted">To validate the format of a UPC data import file</h4>
+        <p MadCap:conditions="JobManagement.Deleted">Launch the ValidateImportFile utility.</p>
+        <p MadCap:conditions="JobManagement.Deleted">Select or specify the <span class="CharGUI">Select Validate Directory</span>, containing the UPC data import files.</p>
+        <p MadCap:conditions="JobManagement.Deleted">Click <span class="CharGUI">Start</span>.</p>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>About matching on taxes<MadCap:concept term="IMAT" /></h1>
+        <p>If you have <a href="../EDM-Parameters/Invoice-matching.htm#Match_on_taxes">Match on taxes</a> enabled in Enterprise Data Management, IMAT:</p>
+        <ul>
+            <li>calculates the amount of sales tax due on a merchandise purchase</li>
+            <li>validates invoiced sales taxes against system calculations</li>
+            <li>tracks the sales tax component of RTVs, voided invoices, and adjustments to invoices and/or receipts.</li>
+        </ul>
+        <p>Tax information is maintained at the detail and total level for each invoice, as well as in the subledger. This enables your retail organization to comply with the appropriate tax laws in its dealings with vendors.</p>
+        <p>Tax information used by IMAT is maintained in EDM, where a jurisdiction is created for each region that has a unique sales tax structure. The tax types, rates, and tax exemptions of the sales tax structure are defined for the jurisdiction. Vendors who operate in this jurisdiction are assigned to it.</p>
+        <p>When you create an invoice, IMAT draws tax data from the vendor's jurisdiction record and uses it to calculate sales taxes. The effective tax rate is the one in force on the date from the vendor's paper invoice.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If a vendor hasn't been assigned to a jurisdiction, or if no sales tax structure has been defined for a vendor's jurisdiction, taxes can't be calculated for the invoice.</p>
+        <p>The invoice matching parameter set assigned to each vendor contains a value for tax amount tolerance. If the amount of sales tax entered on the invoice is the same as the system calculation (within the tolerance), the invoice is flagged as having valid tax information.</p>
+        <p>Only invoices with valid sales tax amounts are processed by automated matching; all others will be held for review and manual matching.</p>
+        <p>If tax is invalid, and no match can be found, you can't issue a debit/credit memo to adjust items on the invoice unless you first correct the tax. You can, however, issue:</p>
+        <ul>
+            <li>Discount debit/credit memo to adjust invoice discounts</li>
+            <li>Receipt unit adjustment</li>
+            <li>Receipt cost adjustment</li>
+            <li>Receipt discount correction.</li>
+        </ul>
+        <p>If tax is invalid and the invoice has been matched to a receipt, you have the option to accept the match unchanged, or to adjust the tax amount on the invoice. If you accept the match, <MadCap:variable name="AR.Merchandising" /> flags the invoice as <i>manually matched</i>.</p>
+        <p>When an RTV is set to Return in Inventory Management, IMAT generates a matching RTV debit memo and releases it to the Accounts Payable system.</p>
+        <p>If <a href="../EDM-Parameters/Invoice-matching.htm#Match_on_taxes">Match on taxes</a> is active, IMAT calculates a default tax amount, based on the tax structure of the vendor's jurisdiction, and the style/size on the RTV. This tax amount will be charged back to the vendor.</p>
+        <p>When an invoice is voided in IMAT, the tax amount charged on the original invoice is also voided.</p>
+        <p>&#160;</p>
+    </body>
+</html>

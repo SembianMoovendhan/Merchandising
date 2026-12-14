@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>7001 - Invoice Matching Internal - Exec outstanding processes<MadCap:concept term="Pipe" /></h1>
+        <p>This segment is a scheduled task that should run automatically on a daily or weekly basis according to client needs. It retrieves outstanding matching processes outstanding and runs the action <i>Automated Matching</i>. This automated process matches the invoices contained in each process to a receipt.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified with Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ApplicationID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Application ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Merchandising Application ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CompanyID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Company ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Company ID used by the Aptos Foundation Component that defined the database with the IMAT tables</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Company the segment is installed for</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">TaskProgID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Task Prog ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Prog ID of the IMAT component called by scheduled task controller</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">STSIMATScheduledTask.<br />STSIMATAutoMatchTask</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Schedule the segment to run daily or weekly according to client needs. If a client manually executes “Automated Matching” after creating a process there no need to run this segment. If a client creates processes in IMAT and lets the segment execute the automated matching, the segment should be run as often as processes are created.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>There are no Pipeline parameters in the source or destination database for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The Matching Process can be done manually through the Invoice Matching or automatically by running this segment.</p>
+                <p>The Matching Process consists of linking an invoice with a receipt in order to release the invoice and send it to the accounts payable application.</p>
+                <p>This segment calls the DTS package “Scheduled Task”. There is only one task in this package and a script that calls STSScheduledTaskController.dll. This controller then calls the component specified in the Pipeline parameter (TaskProgId).</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping Document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None presently available.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Each time the segment runs, a block of information is added to a log file. The name of the log file is STSIMatMatchTask.log and it’s stored in the directory specified in the registry key of the Pipeline server:</p>
+                <div class="code">32-bit: HKEY_LOCAL_MACHINE\SOFTWARE\STS Systems\STSExceptionsLog </div>
+                <div class="code">64-bit: HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432node\STS Systems\STSExceptionsLog </div>
+                <p>A start block with the text <span class="_Override" style="font-style: italic;">Category: Undefined error</span> appears at the beginning of the log file. This is normal and doesn’t indicate a problem with the execution of the segment.</p>
+                <h4>Example of a scheduled task that ran successfully</h4>
+                <p style="margin-bottom: 2pt;">CSTSPRODStyleDelete</p>
+                <p style="margin-bottom: 2pt;">Source: 0 () in CSTSPRODStyleDelete:doExecuteTask<br />Description: === End of log for company ID = ' 73 ' ===<br />Timestamp: 2003-08-28 13:01:34	Category: Undefined error</p>
+                <p style="margin-bottom: 2pt;">----------------------------------------------------------------</p>
+                <p style="margin-bottom: 2pt;">CSTSPRODStyleDelete</p>
+                <p style="margin-bottom: 2pt;">Source: 0 () in CSTSPRODStyleDelete:doExecuteTask<br />Description: === Start of log for company ID = ' 73 ' ===<br />Timestamp: 2003-08-28 13:02:44	Category: Undefined error</p>
+                <p>----------------------------------------------------------------</p>
+                <p style="margin-bottom: 2pt;">CSTSPRODStyleDelete</p>
+                <p style="margin-bottom: 2pt;">Source: 0 () in CSTSPRODStyleDelete:doExecuteTask<br />Description: === End of log for company ID = ' 73 ' ===<br />Timestamp: 2003-08-28 13:02:44	Category: Undefined error</p>
+                <p>If the segment doesn’t complete successfully, an error message is logged. Example:</p>
+                <p style="margin-bottom: 2pt;">----------------------------------------------------------------</p>
+                <p style="margin-bottom: 2pt;">CSTSPRODStyleDelete</p>
+                <p style="margin-bottom: 2pt;">Source: Style (100000247) in STSItemProc:XApproveDeletion</p>
+                <p style="margin-bottom: 2pt;">Description: Style can't be deleted. It is referenced in these documents: </p>
+                <p style="margin-bottom: 2pt;">(0 distribution rule record(s))<br />(0 location eligibility record(s))<br />(0 location protection record(s))<br />(0 merchandise location distribution parameter(s))<br />(0 pick review parameter(s))<br />(0 size scale(s))<br />(0 vendor review parameter(s))</p>
+                <p style="margin-bottom: 2pt;">Timestamp: 2003-11-14 14:36:13	Category: Referential integrity violation</p>
+                <p style="margin-bottom: 2pt;">----------------------------------------------------------------</p>
+                <p style="margin-bottom: 2pt;">CSTSPRODStyleDelete</p>
+                <p style="margin-bottom: 2pt;">Source: Style (100000311) in STSItemProc:XApproveDeletion</p>
+                <p style="margin-bottom: 2pt;">Description: Style can't be deleted. It is referenced in these documents: </p>
+                <p style="margin-bottom: 2pt;">(0 distribution rule record(s))<br />(0 location eligibility record(s))<br />(0 location protection record(s))<br />(0 merchandise location distribution parameter(s))<br />(0 pick review parameter(s))<br />(0 size scale(s))</p>
+                <p style="margin-bottom: 2pt;">(0 vendor review parameter(s))</p>
+                <p style="margin-bottom: 2pt;">PO (PO No.: 55807)</p>
+                <p style="margin-bottom: 2pt;">Inventory Management (User-Defined Adjustment Number: 000019)</p>
+                <p style="margin-bottom: 2pt;">Infobase (Style is referenced in Infobase table.: On Order)</p>
+                <p style="margin-bottom: 2pt;">Infobase (Style is referenced in Infobase table.: On Order Total)</p>
+                <p style="margin-bottom: 2pt;">Pricing (Price Change Style of price change document: 000294, 000380)</p>
+                <p style="margin-bottom: 2pt;">Timestamp: 2003-11-14 14:36:16	Category: Referential integrity violation</p>
+                <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">If the segment fails, search the Manager log in the Pipeline folder on the Pipeline server for error messages.</MadCap:conditionalText>
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

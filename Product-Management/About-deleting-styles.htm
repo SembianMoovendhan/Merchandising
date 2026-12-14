@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="If your employee role and position limit your access to some styles, you can delete only the styles you are authorized to handle." />
+    </head>
+    <body>
+        <h1>About deleting styles<MadCap:concept term="Admin" /><MadCap:concept term="Prod" /></h1>
+        <p>If your employee role and position limit your access to some styles, you can delete only the styles you are authorized to handle.</p>
+        <p>A style can't be deleted if it is pending reclassification.</p>
+        <h3><a name="Deactivating_styles"></a>Deactivating styles</h3>
+        <p>Before a style can be deleted, you make it inactive by clearing its Active check box. An inactive style can't be assigned to Merchandising transactions, with the exception of price change documents, for the purpose of liquidating inventory.</p>
+        <p>An inactive style can be deleted immediately or on a future date. If the style is awaiting later deletion, its status is set to <i>Submitted to delete</i>.</p>
+        <p>A style that has been submitted for deletion can be changed at any time to <i>Not submitted</i>.</p>
+        <p>A style can be deactivated at any time to be reactivated later. You don't have to delete a deactivated style.</p>
+        <p>If a style on an purchase order is set to inactive, it is treated as an active style on the PO. That is, you can still modify the quantity on order, save, approve and submit the PO. However, you can't add an inactive style to a new PO or to a new PO line on a  PO.</p>
+        <p>If a style on an inventory document is set to inactive, you can make changes to the document but the inactive style can't be added to any other  inventory documents.</p>
+        <h3>Verification</h3>
+        <p>Just before an inactive style is deleted, <MadCap:variable name="AR.Merchandising" /> checks that:</p>
+        <ul>
+            <li>the style is not assigned to a merchandise group that is pending reclassification</li>
+            <li>the style is not referenced on any current Merchandising document such as purchase orders, PO receipts and transfers</li>
+            <li>the transactional database doesn't contain on hand references for any of the style's SKUs in any location, regardless of their inventory status</li>
+            <li>the transactional database doesn't contains on order references for any of the style's SKUs in any location</li>
+            <li>the transactional database doesn't contain on order references for any of the style's SKUs in any location.</li>
+        </ul>
+        <h3><a name="Deletion_fails"></a>Deletion fails</h3>
+        <p>If a delete request fails, the style's delete status is set to <i>Delete refused</i>. Reasons for the failure are recorded in the Delete Refused log against the datestamp of the delete request. Each time you run the delete process for the same style, it clears the Delete Refused log for that style. The log retains information only about the last attempt to delete a style.</p>
+        <p>If a delete request fails for a style submitted for deletion at a later date, the delete date is reset to <i>Null</i> so that the request won't be resubmitted.</p>
+        <p>A style with delete refused status can be modified at any time to <i>Not submitted</i>. This removes references to the style from the Delete Refused log.</p>
+        <h3>Deletion succeeds</h3>
+        <p>If the style meets the deletion criteria, then the delete request succeeds. The style and its related information are removed from the database:</p>
+        <ul>
+            <li>Main and alternate merchandise hierarchies</li>
+            <li>SKUs and UPCs</li>
+            <li>Assigned prices (current, original, future)</li>
+            <li>Style lists</li>
+            <li>Transactional database.</li>
+        </ul>
+        <p>&#160;</p>
+    </body>
+</html>

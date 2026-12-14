@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" /><title>About Pack by Store Dropship POs</title>
+    </head>
+    <body>
+        <h1>About Pack by Store Dropship POs<MadCap:concept term="POM" /></h1>
+        <p>If you want a vendor to ship merchandise directly to stores, use Pack by Store Dropship predistribution for the Standalone PO. The vendor packs merchandise by store and ships it directly to the stores in the allocation.</p>
+        <p>A Standalone Pack by Store Dropship PO is the same as other POs except for the receiving location where merchandise is to be shipped. Because you assign several receiving locations to each PO line, you specify the receiving locations and corresponding quantities on a line-by-line basis in the Details window.</p>
+        <h3>Handling reserve quantities in Dropship PO Distributions</h3>
+        <p>When you create a Dropship PO, you can set the style/color/size total quantities. These are used as the Available Quantity when you create a distribution document to break down the locations.</p>
+        <p>One of the POM business rules is that the Distributed Quantity must equal the Available Quantity between a distribution document and a Dropship PO. Since it can be time-consuming to adjust the Distributed Quantity to equal the Available Quantity, you can disable this rule.</p>
+        <h4>If this rule is disabled </h4>
+        <p>When a distribution is created for a dropship PO to determine the location breakdown on the PO, if the distributed quantity on the distribution document is not the same as the Available Quantity on the PO, the quantity calculated on the distribution document is used to update the PO and to set the order quantity on the PO. The Reserve Quantity on the distribution document is disregarded.</p>
+        <h4>If this rule is enabled</h4>
+        <p>When a distribution is created for a dropship PO to determine the location breakdown on the PO, if the distributed quantity on the distribution document is not the same as the Available Quantity on the PO, the distributed quantity must equal the Available Quantity between the dropship PO and the distribution. There will be no Reserve Quantity on the distribution document.</p>
+        <h4>Example</h4>
+        <p>In POM, you create a Standalone Dropship PO with total quantities of 100 units.</p>
+        <p>In A&amp;R, you create a distribution for the Standalone PO with an Available Quantity of 100, the same as the PO quantities.</p>
+        <p>The distributed quantity is calculated by <MadCap:variable name="AR.Merchandising" /> to be 80 units. </p>
+        <p>On the distribution, the Distributed Quantity is set to 80. Because the Available Quantity is 100, the Reserve Quantity is set to the remaining 20 units.</p>
+        <h4>Results for the example</h4>
+        <table class="TableStyle-PatternedRows" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');width: 680px;" cellspacing="0">
+            <col width="270px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="284px" class="TableStyle-PatternedRows-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">
+                        <p class="TableHeading">RULE ENABLED</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">
+                        <p class="TableHeading">RULE DISABLED</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                        <p>You can't save the distribution until you adjust it so that the Distributed Quantity is 100 units and Reserve Quantity is zero, to make the Distributed Quantity equal the Available Quantity.</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                        <p>You can save the distribution without making any adjustments. The Reserve Quantity is disregarded.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                        <p>The Dropship PO Total Quantity will still be 100 and the Order Quantity on the PO will also be 100 units.</p>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                        <p>The Dropship PO Total Quantity will be adjusted to 80 units and the Order Quantity will be updated to 80.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

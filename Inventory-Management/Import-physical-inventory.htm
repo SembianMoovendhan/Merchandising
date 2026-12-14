@@ -1,0 +1,245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing physical inventory counts<MadCap:concept term="Inventory Management" /></h1>
+        <p>Retailers do physical inventory counts by having store personnel or a third party inventory service, such as  RGIS, Washington Services, scan their merchandise counts into a hand held scanning device. The scanned data is sent to a file and imported into Inventory Management where it adds the details of the Inventory Control Document you set up for the  locations and groups of merchandise. </p>
+        <p>
+            <img src="Images/Import_Counts.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Prepare your file</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Before you import physical inventory counts, set up the file formats in Inventory Management. </p>
+                <p>If the count is for beginning inventory, make sure your file format includes location, UPC, units and cost with the client providing the average cost of the style location. If the count is for actual or pending shrink, make sure your file format includes location, UPC and units. Retail should only be provided in physical inventory files if inventory is being loaded for pseudo styles, and then it is a total retail. Cost for pseudo styles is total cost. Units in inventory records for packs represent the number of packs, as opposed to total SKUs, and the cost should be a cost per SKU in the pack, not a cost per pack. </p>
+                <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">
+                    <p>Notes</p>
+                    <p>Regular and pseudo styles can appear on the same document</p>
+                    <p>Beginning inventory documents for regular styles <span class="_Override" style="font-weight: bold;">must</span> include Units and Cost</p>
+                    <p>Beginning inventory documents for pseudo styles <span class="_Override" style="font-weight: bold;">must</span> include Units and Retail</p>
+                    <p>If this is not a beginning inventory document, counts for regular styles <span class="_Override" style="font-weight: bold;">must</span> include Units <span class="_Override" style="font-weight: bold;">only</span></p>
+                    <p>If multi-jurisdiction is selected in EDM, retail and cost can be imported in the location currency or the home currency or both. </p>
+                </div>
+                <h3>Types of file formats</h3>
+                <p>The file format for importing inventory counts are defined in the Enterprise Data module. By defining the file format, Inventory Management knows which fields to expect and in the order in which they will appear in the file when you import it.</p>
+                <p>There are two formats of files that can be loaded in Inventory Management:</p>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Fixed format</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>If you use a fixed format each field in the file is in a fixed order and occupies a set number of positions in the record. For example, the location code is always in positions 1 to 4 of a record, UPC is in positions 5 to 16 and the Quantity Counted of the UPC is in positions 17 to 20.</p>
+                        <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                            <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                            <col width="435px" class="TableStyle-PatternedRows-Column-Regular" />
+                            <thead>
+                                <tr class="TableStyle-PatternedRows-Head-Header1">
+                                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Code</td>
+                                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Reference number you must assign to this definition. Alphanumeric, maximum 8 characters.</td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Text describing the format so that a user knows which one to select.</td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Import type</td>
+                                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Fixed or delimited, selected when creating the count import definition.</td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Active</td>
+                                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Whether the entry is active. Default is selected.</td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Type</td>
+                                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                        <p><b>Cost (home currency)</b>: unit cost of item in home currency</p>
+                                        <p><b>Cost (local currency)</b>: unit cost of item in local currency</p>
+                                        <p><b>Location</b>: location code of store or warehouse for which count is being done</p>
+                                        <p><b>Retail (home currency)</b>: unit retail for item in home currency</p>
+                                        <p><b>Retail (local currency)</b>: unit retail for item in local currency</p>
+                                        <p><b>UPC</b>: numeric code (Universal Product Code) uniquely identifying merchandise counted, down to the style/color/size level</p>
+                                        <p><b>Units</b>: number of units counted of the UPC at the location</p>
+                                        <p><b>Zone</b>
+                                        </p>
+                                        <p><b>Pack Code</b>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Start Position</td>
+                                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Position number of first character of associated field.</td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                                    <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Length</td>
+                                    <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Number of characters field will take in record.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3>To set up a fixed file format</h3>
+                        <ol>
+                            <li>In <b>Enterprise Data</b> click  <b>General</b> &gt; <b>Inventory</b> &gt; <b>Count Import</b>.</li>
+                            <li>Click <b>New</b>.</li>
+                            <li>For Import type, select <b>Fixed</b> &gt; <b>OK</b>.</li>
+                            <li>Enter a reference code of up to 8 alphanumeric characters for the file format.</li>
+                            <li>Enter a description for this file format.</li>
+                            <li>For <b>Type</b> select the first field to appear, the start position within the record, and length of the field.</li>
+                            <li>Repeat for each field appearing within a record.</li>
+                        </ol>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Delimited format</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>Using a delimited format means that each field in the file will be in a certain order, but can be a different length in each record. To separate fields without knowing how long fields will be for record, you specify a delimiter. This is a symbol that is the marker of the end of the field. The most common delimiter is the comma, but any character can be used if it is set up in your count format. For example you can set up a delimited format file using a comma as a delimiter as: Location, UPC, Quantity Counted. This means that whether the location code is 2 digits or 20 digits, all numbers  until the first comma in the file represent the location code.</p>
+                        <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                            <col width="95px" class="TableStyle-PatternedRows-Column-Regular" />
+                            <col width="457px" class="TableStyle-PatternedRows-Column-Regular" />
+                            <thead>
+                                <tr class="TableStyle-PatternedRows-Head-Header1">
+                                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Code</td>
+                                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Reference number you must assign to this definition. Alphanumeric, maximum 8 characters.</td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Import type</td>
+                                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Fixed or delimited as selected when creating the ICD.</td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Active</td>
+                                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Whether the entry is active. Default is selected.</td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Text describing the format so that a user knows which one to select.</td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Delimiter</td>
+                                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                        <p>Symbol that signals the end of a field. </p>
+                                        <ul>
+                                            <li>tab</li>
+                                            <li>semi-colon</li>
+                                            <li>comma</li>
+                                            <li>space</li>
+                                            <li>character</li>
+                                            <li>ASCII code.</li>
+                                        </ul>
+                                        <p>After you select a symbol, it appears display in the field to the right, except for characters and ASCII code, where you are prompted to enter them. </p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Type</td>
+                                    <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                        <p><b>Cost (home currency)</b>: unit cost for item in home currency</p>
+                                        <p><b>Cost (local currency)</b>: unit cost of item in local currency</p>
+                                        <p><b>Location</b>: location code of store or warehouse for which the count is being done</p>
+                                        <p><b>Retail (home currency)</b>: unit retail for item in home currency</p>
+                                        <p><b>Retail (local currency)</b>: unit retail for item in local currency</p>
+                                        <p><b>UPC</b>: Universal Product Code is a unique identifier for the merchandise.</p>
+                                        <p><b>Units</b>: number of units counted of the UPC at the location. </p>
+                                        <p><b>Zone</b>
+                                        </p>
+                                        <p><b>Pack Code</b>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3>To set up a delimited file format</h3>
+                        <ol>
+                            <li>In <b>Enterprise Data</b> click <b>General</b> &gt; <b>Inventory</b> &gt; <b>Count Import</b>.</li>
+                            <li>Click <b>New</b>.</li>
+                            <li>For Import type, select <b>Delimited</b> &gt; <b>OK</b>.</li>
+                            <li>Enter a reference code of up to 8 alphanumeric characters for the file format.</li>
+                            <li>Enter a description for this file format.</li>
+                            <li>Select the delimiter to be used as a separator between each field in a record.</li>
+                            <li>For <b>Type</b> select the fields in the order in which they will appear in a record.</li>
+                        </ol>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Import the count</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>After you have the count for a location, you can upload the file to Inventory Management. Specify the path and file name of where the count file has been placed so that Inventory Management knows where the file is being imported from.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Only one user can import a count at a time. The import can be done on any computer where Merchandising is installed. To eliminate the risk of double-booking counts, do <b>not</b> import counts for Warehouse Management locations.</p>
+                <p>Records are imported for unit counts that are greater than zero.</p>
+                <p>When a count is imported:</p>
+                <ul>
+                    <li>A style’s status will be set to Received (if it is not already Received). The system will also ensure a style’s last net final PO cost is updated. If there is no last net final PO cost, the primary vendor’s current cost (in domestic currency) will be used. However, if there is no current cost, an error will display.</li>
+                    <li>The inventory count detail table will be updated with book on hand units, costs and retails, average cost, and in transit units, costs and retails. The cost and retail values in this table will appear on reports.</li>
+                    <li>Cost values are calculated using the average cost as of the count date. If book on hand in units is zero or negative, the last net final PO cost will be used.</li>
+                    <li>Retail values are calculated using the current retail as of the count date.</li>
+                </ul>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">In the multi-jurisdiction parameter is selected in EDM, cost and retail can be imported in both home and local currencies.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">For how the average cost is calculated see <a href="../Admin/Transaction-scenarios.htm#Average_cost_calculation">average cost calculation</a>.</p>
+                <p>Book on hand is the on hand at the end of the day of the count date (that is, it includes all transactions dated on the count date or earlier that were posted to <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> prior to the count being imported. It is calculated by taking the total on hand for the SKU/location at the time the information is being asked for, minus all transactions that are dated after the count date. This calculation method takes into account that old transactions could have been cleaned up in Infobase.</p>
+                <p>If any changes are done to the book on hand (for example, backdating Inventory Management transactions or price changes for the count date or earlier), after you import the count run Recalculate Count Values to update the counted values.</p>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="101px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="451px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Import Action</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">When the information is brought into your count file, do you want to add the units (increment) or do you want to replace what is there with the new value (replace).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Import Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">This is where you specify the file format for the counts that you are importing.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Import file</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">This is where you specify the path and file name of your inventory count. Click <span class="CharGUI">Browse</span> to use exploring functionality to find the file.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>To import a count</h3>
+                <ol>
+                    <li>On the <b>Main</b> menu select <b>Physical Inventory</b>.</li>
+                    <li>Click <b>Table</b> &gt; <b>Retrieve All</b> to view the worklist of all inventory counts defined on your system.</li>
+                    <li>Highlight the inventory count (must have a status of Preliminary) and on the <b>Navigate</b> menu, select <b>Import Counts</b> &gt; <b>OK</b>.</li>
+                    <li>Select how you want to treat rejections; either log to a file (and enter the location of the error log), ignore and continue, or abort and cancel the import. </li>
+                    <li>Enter the path or location of the import file or browse to  it.</li>
+                    <li>Select whether you want to add the values in the count you are importing to your current inventory values or replace your inventory values with those in the count you are importing. </li>
+                    <li>Enter the Count Import definition code or do a lookup and select it from the list.</li>
+                    <li>Click <b>Yes</b> to view the log file.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Review the count import error log</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Any import errors, for example if a UPC does not exist in the system,  are logged. To specify the file you want errors logged to, browse to the file or create a new file. You can investigate the errors and correct them. You can reimport the information to the count if your user preference for Count Action is set to Increment, or you can manually enter the information in the Inventory Count details.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

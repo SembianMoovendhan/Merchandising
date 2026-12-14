@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="The scheduled warehouse review process reviews, on a cyclical basis, individual SKU/location needs for replenishable SKUs that have on-hand in the warehouse, whether that on-hand is in loose units or in packs." />
+    </head>
+    <body>
+        <h1>About warehouse reviews<MadCap:concept term="A&amp;R" /></h1>
+        <p>The scheduled warehouse review process reviews, on a cyclical basis, individual SKU/location needs for replenishable SKUs that have on-hand in the warehouse, whether that on-hand is in loose units or in packs. You can schedule the review process as part of the scheduled overnight processing that controls the date and time on which the job runs. After the process is initiated, <MadCap:variable name="AR.A&amp;R short" /> checks the review parameters to determine which merchandise/locations to review. Only merchandise/locations selected for review trigger analysis for location need. </p>
+        <p><MadCap:variable name="AR.A&amp;R short" /> reviews each SKU/location’s inventory and compares it to SKU min/max profiles. If a SKU/location does not meet its ideal inventory requirements, the process automatically generates a distribution suggesting the number of SKU units or packs to pick and ship from warehouse inventory for the location.</p>
+        <p>A system parameter controls whether or not to add a SKU/location with <i>no need</i> to a distribution document. <i>No need</i> means that the distributed quantity is 0, which can be because the SKU/location already has enough on hand, wasn’t eligible, or has no min/max profile defined for it.</p>
+        <p>After the warehouse pick job is initiated, Merchandising verifies the pick review schedules to determine which SKU/locations are eligible for warehouse picks.</p>
+        <p>If the Warehouse Pick is generated because of a scheduled system review and a <a href="../EDM-Parameters/General-AR-parameters.htm#Minimum_constraint_level">minimum constraint level</a> is defined in the EDM Allocation and Replenishment system parameters for the current day of the week, <MadCap:variable name="AR.A&amp;R short" /> applies the constraint at the level determined by the system parameter.</p>
+        <p>If document suggested quantities do not meet the minimum constraint requirement for the current day, quantities are adjusted to zero and  <i>Minimum constraint not met</i> appears in the <span class="CharGUI">SKU status</span> field. </p>
+        <p>If SKU suggested quantities do not meet the minimum constraint requirement for the current day, quantities are adjusted to zero and  <i>Minimum constraint not met</i> appears in the <span class="CharGUI">SKU status</span> field. If a SKU is part of a comparable set, it is analyzed individually.</p>
+        <p>If location suggested quantities do not meet the minimum constraint requirement for the current day, quantities are adjusted to zero and <i>Minimum constraint not met</i> appears in the <span class="CharGUI">SKU status</span> field.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The WH Pick review process uses SKU Min/Max as the distribution method for calculating the final SQ and DQ. For details of the calculations, see <a href="Location-protection.htm">Location Protection</a>, <a href="Balancing-rules.htm">Balancing Rules</a>, and <a href="Multiple-rounding-rules.htm">Multiple Rounding Rules</a>. </p>
+        <p style="font-weight: normal;font-style: normal;letter-spacing: 0em;text-decoration: none;font-family: Arial;">You can use warehouse reviews to modify multiple warehouse review schedules at one time. See <a href="Warehouse-review-parameters.htm">Mass modifying warehouse review schedules</a> for more details.</p>
+        <h3>Comparable sets</h3>
+        <p>If a SKU is a member of a comparable set and the SKU location is reviewed, only the primary style color of a comparable set is reviewed. The inventory of the comparable set is used to determine which SKUs of the comparable set will be picked.</p>
+        <p>If the distribution document resulting from the warehouse pick review contains a comparable set, a distribution line appears for each style color that belongs to the comparable set, because both primary and secondary style colors can be distributed based on picking priority only if the warehouse has available on hand of the style color.</p>
+        <p>&#160;</p>
+    </body>
+</html>

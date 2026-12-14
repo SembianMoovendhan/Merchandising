@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/SimpleBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Interfacing store packs<MadCap:concept term="Sref" /></h1>
+        <p>Whether you can use store packs depends on the version of Sourcing you use.</p>
+        <p>You create and work with POs in Sourcing and then send them to Merchandising. If a PO includes a store pack, the store pack flag is sent to Merchandising when the PO is created or modified in Sourcing. Sourcing maintains the PO store pack flag at the PO header level and Merchandising maintains it at the PO line level. Sourcing provides this flag at the line level.</p>
+        <p>You can create a distribution against a Store Pack Bulk PO to determine the store pack definition to base vendor packing instructions on. PO lines flagged as store pack from the same PO and for the same ERD (shipment date) will be added to the same distribution document. After the store pack details are determined, the information is released from Merchandising and interfaced to Sourcing, and the Store Pack Definition Released flag is set to True by Merchandising. </p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If you modify a store pack definition in Merchandising after it is released to Sourcing, you are prompted in Merchandising about whether the store pack definition needs to be re-released to Sourcing when you save your changes. </p>
+        <h3>Details that are released to Sourcing from a Store Pack Distribution</h3>
+        <ul>
+            <li>PO Number</li>
+            <li>ERD (shipment date)</li>
+            <li>SKUs and quantities by Store Pack type (store pack type = grade code). This is the number of SKU units in each store pack. </li>
+            <li>Number of locations per Grade (the number of packs the vendor will package for each store pack type).</li>
+            <li>	SKUs and quantities that will remain in Reserve. These are the SKU units that will not be packed in any designated 'store pack'.</li>
+        </ul>
+        <p>For example, P0 # 10001 ERD = April 13, 2008</p>
+        <table class="TableStyle-SimpleBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/SimpleBold.css');" cellspacing="0">
+            <col class="TableStyle-SimpleBold-Column-Column1" />
+            <col class="TableStyle-SimpleBold-Column-Regular" />
+            <col class="TableStyle-SimpleBold-Column-Regular" />
+            <col class="TableStyle-SimpleBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-SimpleBold-Head-Header1">
+                    <td class="TableStyle-SimpleBold-HeadE-Column1-Header1">Store Pack 'A' # of Packs = 10	</td>
+                    <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">Store Pack 'B' # of Packs = 15	</td>
+                    <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">Store Pack 'C' # of Packs = 5</td>
+                    <td class="TableStyle-SimpleBold-HeadD-Regular-Header1">	SKU units remaining in Reserve </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-SimpleBold-Body-Row1">
+                    <td class="TableStyle-SimpleBold-BodyB-Column1-Row1">abc/red/sm 30<br />abc/red/med 65<br />abc/red/lrg 30<br /><br />xyz/blk/sm 30<br />xyz/blk/med 65<br />xyz/blk/lrg 30</td>
+                    <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">abc/red/sm 25<br />abc/red/med 50<br />abc/red/lrg 25<br /><br />xyz/blk/sm 25<br />xyz/blk/med 50<br />xyz/blk/lrg 25</td>
+                    <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">abc/red/sm 5<br />abc/red/med 15<br />abc/red/lrg 5<br /><br />xyz/blk/sm 5<br />xyz/blk/med 15<br />xyz/blk/lrg 5</td>
+                    <td class="TableStyle-SimpleBold-BodyA-Regular-Row1">abc/red/sm 2<br />abc/red/med 0<br />abc/red/lrg 3<br /><br />xyz/blk/sm 0<br />xyz/blk/med 1<br />xyz/blk/lrg 2</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

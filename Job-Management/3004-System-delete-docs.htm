@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>3004 - IM Internal - System Delete Documents<MadCap:concept term="Pipe" /></h1>
+        <p>This segment cleans up different types of IM documents based on the document status and IM parameters.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Modifiable with Pipeline Admin.</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Error file location</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Yes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>No info is available.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>These Inventory Management parameters are found in Enterprise Data\Parameters\Inventory Management.</p>
+                <h3>PO receipt cleanup weeks</h3>
+                <p>If a Fully Matched PO receipt has been received more than x weeks ago (where x = PO receipt cleanup weeks), it will be deleted by this segment, i.e., the PO receipt receive date + PO receipt cleanup weeks is earlier than the current system date.</p>
+                <h3>unsolicited receipt cleanup weeks</h3>
+                <p>If a Fully Matched unsolicited receipt has been received more than x weeks ago (where x = unsolicited receipt cleanup weeks), it will be deleted by this segment, i.e., the unsolicited receipt receive date + unsolicited receipt cleanup weeks is earlier than the current system date. </p>
+                <h3>transfer cleanup weeks</h3>
+                <p>If a transfer has been received more than x weeks ago (where x = transfer cleanup weeks), it will be deleted by this segment, i.e., the transfer receive date + transfer cleanup weeks is earlier than the current system date.</p>
+                <h3>RTV cleanup weeks</h3>
+                <p>If a Fully Matched RTV has been returned more than x weeks ago (where x = RTV cleanup weeks), it will be deleted by this segment, i.e., the RTV return date + RTV cleanup weeks is earlier than the current system date.</p>
+                <h3>inventory move cleanup weeks</h3>
+                <p>If a Submitted inventory move request document that is not referenced by any RTV or transfer, was created more than x weeks ago (where x = inventory move cleanup weeks), it will be deleted by this segment, i.e. the IMRD create date + inventory move cleanup weeks is earlier than the current system date.</p>
+                <h3>user defined adjustment cleanup weeks</h3>
+                <p>If a user-defined adjustment document of status Submitted was submitted more than x weeks ago (where x = user defined adjustment cleanup weeks), it will be deleted by this segment, i.e., the UDA submit date + user defined adjustment cleanup weeks is earlier than the current system date.</p>
+                <h3>shrink adjustment cleanup weeks</h3>
+                <p>If a shrinkage adjustment document of status Submitted was submitted more than x weeks ago (where x = shrink adjustment cleanup weeks), it will be deleted by this segment, i.e., the adjustment submit date + shrink adjustment cleanup weeks is earlier than the current system date.</p>
+                <h3>stock status adjustment cleanup weeks</h3>
+                <p>If a stock status adjustment document of status Submitted was submitted more than x weeks ago (where x = stock status adjustment cleanup weeks), it will be deleted by this segment, i.e., the adjustment submit date + stock status adjustment cleanup weeks is earlier than the current system date.</p>
+                <h3>inventory count cleanup weeks</h3>
+                <p>If an inventory control document of status Posted was posted more than x weeks ago (where x = inventory count cleanup weeks), it will be deleted by this segment, i.e., the latest post date (in one of the inventory control locations) + inventory count cleanup weeks is earlier than the current system date.</p>
+                <h3>ASN cleanup weeks</h3>
+                <p>If an advanced shipping notice that is not referenced by any PO receipt and distribution, was created more than x weeks ago (where x = ASN cleanup weeks), it will be deleted by this segment, i.e., the ASN create date + ASN cleanup weeks is earlier than the current system date.</p>
+                <h3>average cost adjustment cleanup weeks</h3>
+                <p>If an average cost adjustment document of status Submitted was submitted more than x weeks ago (where x = average cost adjustment cleanup weeks), it will be deleted by this segment, i.e., the adjustment submit date + average cost adjustment cleanup weeks is earlier than the current system date.</p>
+                <h3>store shipment cleanup weeks</h3>
+                <p>If a store shipment was received more than x weeks ago (where x = store shipment cleanup weeks), it will be deleted by this segment because the store shipment receive date + store shipment cleanup weeks is earlier than the current system date.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>IM documents that are deleted by this segment.</p>
+                <ul>
+                    <li>PO receipt</li>
+                    <li>PO receipt that is Canceled and is not referenced by any distribution</li>
+                    <li>A Fully Matched PO receipt that was received more than x weeks ago (where x = PO receipt cleanup weeks)</li>
+                    <li>PO receipt for a crossdock PO can always be deleted even when the distribution is still on file</li>
+                    <li>The referenced distribution is Canceled or Completed</li>
+                    <li>Unsolicited receipt</li>
+                    <li>Unsolicited receipt that is Canceled</li>
+                    <li>A Fully Matched unsolicited receipt that was received more than x weeks ago (where x = unsolicited receipt cleanup weeks)</li>
+                    <li>Transfer</li>
+                    <li>Transfer that is Canceled</li>
+                    <li>A transfer that was received more than x weeks ago (where x = transfer cleanup weeks)</li>
+                    <li>RTV (return to vendor)</li>
+                    <li>RTV that is Canceled</li>
+                    <li>A Fully Matched RTV that was returned more than x weeks ago (where x = RTV cleanup weeks)</li>
+                    <li>Inventory move request</li>
+                    <li>Inventory move request that is Canceled</li>
+                    <li>A Submitted inventory move request document that is not referenced by any RTV or transfer and was created more than x weeks ago (where x = inventory move cleanup weeks)</li>
+                    <li>User defined adjustment</li>
+                    <li>User-defined adjustment that is Canceled</li>
+                    <li>A user-defined adjustment document of status Submitted that was submitted more than x weeks ago (where x = user defined adjustment cleanup weeks)</li>
+                    <li>Shrinkage adjustment</li>
+                    <li>Shrinkage adjustment that is Canceled</li>
+                    <li>A shrinkage adjustment document of status Submitted that was submitted more than x weeks ago (where x = shrink adjustment cleanup weeks)</li>
+                    <li>Stock status adjustment</li>
+                    <li>A stock status adjustment that is Canceled</li>
+                    <li>A stock status adjustment document with a status of Submitted that was submitted more than x weeks ago (where x = stock status adjustment cleanup weeks)</li>
+                    <li>Inventory control</li>
+                    <li>An inventory control that is Canceled</li>
+                    <li>All the locations of an inventory control document with a status of Posted that were posted more than x weeks ago (where x = inventory count cleanup weeks)</li>
+                    <li>ASN (advanced shipping notice)</li>
+                    <li>An ASN that is not referenced by any PO receipt and distribution and that was created more than x weeks ago (where x = ASN cleanup weeks)</li>
+                    <li>Average cost adjustment</li>
+                    <li>An average cost adjustment document of status Submitted that was submitted more than x weeks (where x = average cost adjustment cleanup weeks)</li>
+                    <li>Store shipment</li>
+                    <li>A store shipment that was received more than x weeks ago (where x = store shipment cleanup weeks)</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping Document<MadCap:keyword term="Segment 3004 - IM Internal - System Delete Documents:mapping document" /></MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None presently available.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If any errors occur during the execution of this segment, an error log will be generated at the location specified by the registry key:</p>
+                <ul>
+                    <li>32-bit: HKEY_LOCAL_MACHINE\SOFTWARE\STS Systems\STSExceptionsLog </li>
+                    <li>64-bit: HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432node\STS Systems\STSExceptionsLog </li>
+                </ul>
+                <p>The error log name is IMSTErrors_yyyymmdd.log (where yyyymmdd is a timestamp)</p>
+                <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">If the segment itself fails, search the Manager log in the Pipeline folder on the Pipeline server for error messages. </MadCap:conditionalText>
+                </p>
+                <p>Segment failure without an error log indicates a setup problem.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

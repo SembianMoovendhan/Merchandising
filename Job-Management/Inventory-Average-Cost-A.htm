@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Inventory.Average Cost Adjustment Import<MadCap:concept term="Pipe" /></h1>
+        <p>This job imports average cost adjustments from an external system to Merchandising. The average cost adjustment document is then created in submitted status.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The import supports only additions. Importing modifications or deletions of existing average cost adjustment documents is not supported.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To import average cost adjustments</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>Create a tab-delimited text file and put it in a designated folder conforming to Aptos' import file layout. See the <a href="../Data-Load-Reference/Import-average-cost.htm">Data Load Reference</a>  for layout information.</li>
+                    <li>Run the import job in Services Admin Server Management. From there, the import job will be run on-line or based on a schedule.</li>
+                    <li>The import file must use the same average cost adjustment calculation level as Merchandising. The Merchandising level is set in Aptos Retail, Enterprise Data &gt; Parameters &gt; System Parameters &gt; Infobase. The calculation level must be one of:<ol><li>Average cost by Style/chain</li><li>Average cost by SKU/chain</li><li>Average cost by Style/location</li><li>Average cost by SKU/location</li><li>Average cost by Style/jurisdiction</li><li>Average cost by SKU/jurisdiction</li></ol></li>
+                </ol>
+                <p>For example, if Merchandising is set to average cost by Style/jurisdiction, and the import is sending an average cost by Style/location, the record will be rejected. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="396px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.Inventory.AverageCostImport.exe</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Nsb.Inventory.AverageCostImport.exe.config</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Input file name format</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&lt;anything&gt;.GO</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Output Files</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>If there are no errors, the original file will be renamed to: </p>
+                                <p> &lt;originalFilename&gt;.&lt;DateTime&gt;.SUCCEEDED</p>
+                                <p>For example: TC.GO.20110121124741.SUCCEEDED</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Configuration file keys</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="148px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="404px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ImportFileExtension</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Generally set to ".go". </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows"><span class="CharGUI">ImportFolder</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Fully qualified path to the folder you want to import from. <br />For example: C:\Epicor\Merchandising\AvgCostImport\</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Configuration file switches</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table style="width: 550px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+                    <col width="170px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="380px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">DisableAll</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether to allow message logging. Possible values: O (allow) or 1 (disable).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EnableAll</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether to allow message logging for the switches detailed below. Possible values: 0 (allow message logging for the switches set to 1) or 1 (turn on all logging, regardless of the settings below).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">AddTimeStamp</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether to add a timestamp to the log messages. Possible values: 0 (do not add) or 1 (add the timestamp).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Base</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether to log calls to Foundation. Possible values: 0 (do not log) or 1 (log).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Error</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether to log general error messages. Possible values: 0 (do not log) or 1 (log).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">AverageCostImportMethods</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether to log method calls. Possible values: 0 (do not log) or 1 (log).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">AverageCostImportErrors</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether to log Average Cost Import errors. Possible values: 0 (do not log) or 1 (log).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">AverageCostImportMessages</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether to log export messages. Possible values: 0 (do not log) or 1 (log).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">AverageCostImportSQL</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Whether to log SQL calls. Possible values: 0 (do not log) or 1 (log).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

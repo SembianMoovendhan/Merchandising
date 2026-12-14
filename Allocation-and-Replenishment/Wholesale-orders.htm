@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="With A&amp;R you can create a wholesale order distribution from the distribution worklist or by a scheduled process." />
+    </head>
+    <body>
+        <h1>About wholesale orders<MadCap:concept term="A&amp;R" /></h1>
+        <p>With A&amp;R, you can create a wholesale order distribution from the distribution worklist or by a scheduled process. See <a href="Wholesale-order-reviews.htm">Scheduling and Performing a Wholesale Order Review</a>. This distribution type generates a Dropship PO that can be sent to the wholesale system. In both cases, A&amp;R uses the wholesale warehouse inventory as the available inventory to distribute from. </p>
+        <p>For both options, the wholesale system must provide Merchandising with the quantity available to distribute at either the SKU or pack level. This is the wholesale inventory that is  physically received in the wholesale warehouse minus what is reserved for other wholesale orders.</p>
+        <h3>Before you create a wholesale order</h3>
+        <ol>
+            <li>Create a vendor in Merchandising that corresponds to each wholesale warehouse</li>
+            <li>Flag the vendor as a wholesale vendor. Select the <b><a href="../EDM-Parameters/General-AR-parameters.htm">Interface to Wholesale</a></b> parameter in EDM.</li>
+        </ol>
+        <h3>Retrieving wholesale inventory </h3>
+        <p>A&amp;R uses the wholesale inventory as the available OH to order from. The wholesale system provides Merchandising with its inventory information using one of these methods:</p>
+        <ul>
+            <li><b>Wholesale inventory import</b>: wholesale inventory data is loaded into the Merchandising database through the wholesale inventory import job. The wholesale inventory is only up to date as of the last time the wholesale inventory was refreshed in Merchandising. </li>
+            <li><b>Database view</b>: a database view of the wholesale system is created in Merchandising, allowing for real-time inventory information to be retrieved. As soon as Merchandising sends a wholesale order to Wholesale, the wholesale system update the wholesale inventory with the orders, and Merchandising retrieves the on-hand information.</li>
+        </ul>
+        <p>With either of these methods, the Wholesale system can provide Merchandising the quantity available to distribute at either the style/color/size level or pack level, or both. <br />The wholesale SKU data is accessible from the MA topic and can be included in Query Designer views for reporting.</p>
+        <h3>Calculating wholesale available on-hand</h3>
+        <p>Calculating wholesale available on-hand is based on the <span class="italics"><a href="../EDM-Parameters/General-AR-parameters.htm#Decrement_wholesale_inventory_based_on" style="font-style: normal;">Decrement wholesale inventory based on</a></span> EDM parameter for <MadCap:variable name="AR.A&amp;R short" />. Based on this parameter, wholesale orders created or modified since the last time the wholesale inventory on-hand table in Merchandising was completely replaced by a refresh import file and/or those that have not been sent to Wholesale are decremented from the wholesale available on-hand calculations when generating the next wholesale distribution.</p>
+        <ul>
+            <li><b>None</b>: sets the available on-hand to the wholesale SKU/pack on-hand that was either imported or retrieved from the wholesale system. Wholesale inventory is not decremented.</li>
+            <li><b>Wholesale distribution created</b>: sets the available on-hand to the wholesale SKU/pack on-hand that was last imported or retrieved from the wholesale system minus the sum of the SKU/pack distributed quantities across all wholesale distributions that are for the same SKU/pack. Only distributed quantities from wholesale distributions generated since the last wholesale inventory refresh import was run are decremented from the on-hand calculations.</li>
+        </ul>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>In this example the available on-hand is needed for SKU1</p>
+            <p>The OH in the Wholesale Inventory table for SKU1 = 100 </p>
+            <p>The system has two distributions that include SKU1: <br />Distribution A, SKU1 DQ = 10<br />Distribution B, SKU1 DQ = 20</p>
+            <p>Wholesale available OH is set to 70 (100-10-20)</p>
+            <p><span class="CharGUI">Wholesale PO created</span>—Sets the available on-hand to the wholesale SKU/pack <br />on-hand that was last imported or retrieved from the wholesale system <span class="CharGUI">minus</span> the sum of the SKU/pack ordered quantities across all wholesale POs that are for the same SKU. In other words, POs in submitted or open status will also be decremented from the wholesale available SKU/pack on-hand (POs in cancelled status are ignored). Only ordered quantities from wholesale POs generated since the last wholesale inventory refresh import (and those not yet sent to the wholesale system), are decremented from the on-hand calculations.</p>
+        </div>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>In this example the available on-hand is needed for SKU1</p>
+            <p>The OH in the Wholesale Inventory table for SKU1 = 100 </p>
+            <p>The system has 3 POs that includes SKU1:<br />PO A, status = submitted, SKU1 on order = 10<br />PO B, status = open, SKU1 on order = 20<br />PO C, status = cancelled, SKU1, cancelled on order = 10</p>
+            <p>Wholesale available OH = 70 (100-10 -20)   </p>
+            <p><span class="CharGUI">Wholesale PO becomes open</span>—Sets the available on hand to the wholesale SKU/pack <br />on-hand that was last imported or retrieved from the wholesale system <span class="CharGUI">minus</span> the sum of the SKU/pack ordered quantities across all wholesale POs in open status that are for the same SKU/pack (POs in submitted or cancelled status are ignored). Only ordered quantities from wholesale open POs generated since the last wholesale inventory refresh import (and those not yet sent to the wholesale system), are decremented from the on-hand calculations.</p>
+        </div>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>In this example the available on-hand is needed for SKU1</p>
+            <p>The OH in the Wholesale Inventory table for SKU1 = 100 </p>
+            <p>The system has 3 POs that includes SKU1:<br />PO A, status = submitted, SKU1 on order = 10<br />PO B, status = open, SKU1 on order = 20<br />PO C, status = cancelled, SKU1, cancelled on order = 10</p>
+            <p>Wholesale available OH = 80 (100 - 20)</p>
+        </div>
+        <p>&#160;</p>
+    </body>
+</html>

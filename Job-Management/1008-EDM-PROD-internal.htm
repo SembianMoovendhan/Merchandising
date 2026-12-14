@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>1008 - EDM &amp; PROD Internal - Update Location Status<MadCap:concept term="Pipe" /></h1>
+        <p>This segment updates the status of locations in EDM based on the location dates.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ApplicationID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Application ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Value used by the segment for security purposes. Not currently used by the segment. Default: 100.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CompanyID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Company ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Value used by the segment for connectivity purposes. It is used to determine what company the segment should access. Not currently used by the segment.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">TaskProgID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Task ProgID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p>Indicates to the common process that runs scheduled tasks that location status update must be performed. Not currently used by the segment.</p>
+                                <p>Default: STSMELocationScheduledTask.STSMELocationStatus</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This is a housekeeping task and should generally be run once a week as part of a housekeeping run. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment calls the Save method on the EDM business object, which updates the status of locations in EDM depending on the location dates.<MadCap:conditionalText MadCap:conditions="JobManagement.Internal"> (See section 6.3, Location Status Change in <span class="Hyperlink">\\SERVER2\DEV\Releases\Merch\3.0\Product Reference\Requirements\EDM Fox Location Data Requirements.doc</span>.)</MadCap:conditionalText><MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document<MadCap:keyword term="Segment 1008 - EDM &amp; PROD Internal - Update Location Status:mapping document" /></MadCap:conditionalText></p>
+                <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None presently available.</MadCap:conditionalText>
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If any error occurs when the Merchandising business object updates the location status, the error will be logged to the Windows Event Viewer (Control Panel/Administration Tools/Component Services/ Event Viewer/Application).</p>
+                <p>Segment failure without an error log indicates a setup problem or Pipeline defect.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

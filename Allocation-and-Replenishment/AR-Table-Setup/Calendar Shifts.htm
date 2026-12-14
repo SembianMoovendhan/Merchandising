@@ -1,0 +1,182 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Calendar ShiftsDescription:</h1>
+        <p>Use this table to identify calendar shifts that occur year to year due to holidays or other events that do not occur during the same weeks each year such as Easter, Thanksgiving or Back to School.</p>
+        <p>You select the fiscal year / week(s) and map them to a past fiscal year / week(s) for a location or group of locations. You can specify the holidays by location as holidays or events can be held in different weeks depending on where the location is situated or some locations may not observe a specific holiday.</p>
+        <p>You can also optionally specify an adjustment factor for each week being mapped which allows a change to the value of the history being extracted (i.e. a factor of 1.00 means history is unchanged, factor of 2.00 means history will be doubled).</p>
+        <p>When last year’s or any prior year’s weekly data is required to generate this year’s or any future year’s weekly data, the system will verify the mapping and extract sales from the week that is mapped to the current or future week.</p>
+        <p>Calendar shifts will be used when generating seasonal indices for future years and in forecast calculations for the TY/LY algorithms and the Base factor algorithm.</p>
+        <h3>How Calendar Shift works:</h3>
+        <h3>Inheritance</h3>
+        <ol>
+            <li>
+                <p>If retrieving a calendar shift at the location level and that location is not defined with a calendar shift, then system moves up the hierarchy and displays the parameter value from its parent (enterprise).</p>
+            </li>
+            <p>For example,</p>
+            <table style="mc-table-style: url('../../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+                <col style="width: 84px;" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                <col style="width: 134px;" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                <col style="width: 165px;" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                <tbody>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Level</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Inherit From</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">-</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">2</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Loc</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">level 1</td>
+                    </tr>
+                </tbody>
+            </table>
+            <li>
+                <p>If a calendar shift is not defined for the selection criteria and there are no parent values defined, then a row is returned but value will be blank (there are no values to inherit from).</p>
+            </li>
+        </ol>
+        <h3>Set Calendar Shift</h3>
+        <ol>
+            <li>
+                <p>A mapping can only occur between two different years.</p>
+            </li>
+            <li>
+                <p>Can only map a year to its previous year.</p>
+            </li>
+            <li>
+                <p>The previous week/year can be mapped by multiple weeks.</p>
+            </li>
+        </ol>
+        <p>For example,</p>
+        <table style="mc-table-style: url('../../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col style="width: 120px;" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col style="width: 176px;" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col style="width: 208px;" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Year 2004</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Prior Year 2003</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Adjustment
+ Factor</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Wk 10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Wk 9</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1.25</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Wk 9</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Wk 9</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Wk 8</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Wk 8</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Wk 7</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Wk 6</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">0.75</td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">
+            <br />
+            <ol>
+                <li>If you do not map a week, then by default the forecast process assumes that week is mapped to the same week of the prior year.</li>
+                <br />
+                <li>If a year has a 53rd week, then by default the forecast process will assume that week 53 be mapped to week 52 of the prior year only if that prior year doesn’t have a 53rd week (you can override this default).</li>
+            </ol>
+        </p>
+        <h3>Update Audit Trail</h3>
+        <ol>
+            <li>
+                <p>The system adds an entry to the modification log when a calendar shift mapping is created. The entry includes the following:</p>
+                <ol>
+                    <li>
+                        <p> Sets the application to ‘A&amp;R’.</p>
+                    </li>
+                    <li>
+                        <p>Sets the application type to ‘Calendar Shifts’.</p>
+                    </li>
+                    <li>
+                        <p>Sets the application_identifier to the mapped year + week.</p>
+                    </li>
+                    <li>
+                        <p>Sets the application_key to the year + week that it mapped to.</p>
+                    </li>
+                    <li>
+                        <p>Sets the application_level to enterprise or location.</p>
+                    </li>
+                    <li>
+                        <p>Sets the action to ‘add’.</p>
+                    </li>
+                </ol>
+            </li>
+            <li>
+                <p>The system adds an entry to the modification log when a calendar shift mapping is modified. The entry includes the following:</p>
+                <ol>
+                    <li>
+                        <p> Sets the application to ‘A&amp;R’.</p>
+                    </li>
+                    <li>
+                        <p>Sets the application type to ‘Calendar Shifts’.</p>
+                    </li>
+                    <li>
+                        <p>Sets the identifier to the mapped year + week.</p>
+                    </li>
+                    <li>
+                        <p>Sets the key to the year + week that it mapped to.</p>
+                    </li>
+                    <li>
+                        <p>Sets the level to enterprise or location.</p>
+                    </li>
+                    <li>
+                        <p>Sets the action to ‘modify’.</p>
+                    </li>
+                    <li>
+                        <p>Sets the field to the attribute that is being modified (i.e. adjustment).</p>
+                    </li>
+                    <li>
+                        <p>Sets the old value to the attribute value before the modification.</p>
+                    </li>
+                    <li>
+                        <p>Sets the new value to the attribute value after the modification.</p>
+                    </li>
+                </ol>
+            </li>
+            <li>
+                <p>The system adds an entry to the modification log when a calendar shift mapping is reset (deleted). The entry includes the following:</p>
+                <ol>
+                    <li>
+                        <p>Sets the application to ‘A&amp;R’.</p>
+                    </li>
+                    <li>
+                        <p>Sets the application type to ‘Calendar Shifts’.</p>
+                    </li>
+                    <li>
+                        <p>Sets the application_identifier to the mapped year + week.</p>
+                    </li>
+                    <li>
+                        <p>Sets the application_key to the year + week that it mapped to.</p>
+                    </li>
+                    <li>
+                        <p>Sets the application_level to enterprise or location.</p>
+                    </li>
+                    <li>
+                        <p>Sets the action to ‘delete’.</p>
+                    </li>
+                </ol>
+            </li>
+        </ol>
+    </body>
+</html>

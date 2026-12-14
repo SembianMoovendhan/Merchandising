@@ -1,0 +1,297 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="This model type uses a specified number of periods and a ceiling percentage change from a previous year." />
+    </head>
+    <body>
+        <h1>Simple linear regression<MadCap:concept term="A&amp;R" /></h1>
+        <p>This model type uses a specified number of periods (<span class="_Override" style="font-style: italic;">n</span>) and a ceiling percentage change from a previous year (<span class="_Override" style="font-style: italic;">Y</span>).</p>
+        <p>Using least square analysis, it plots a line through a series of points with the coordinates x (period number in time) and y (sales units for the period). If daily sales units are zero because of out of stock or promotional sales discounts, no point is plotted for the period to eliminate zero skewing. The greater the number of periods used, the less reactive the forecast is.</p>
+        <p>No sales forecasts can be less than zero or greater than Y% more or less than the previous year's actual sales for the same period. This formula performs one calculation for each period to forecast.</p>
+        <p>1. <img src="Images/11_25v2.png" /></p>
+        <p>where:</p>
+        <ul>
+            <li><span class="_Override" style="font-style: italic;">MeanX </span>is the sum of the observation period numbers divided by the number of observations.</li>
+            <li><span class="_Override" style="font-style: italic;">sumx </span>is the sum of the observation period numbers.</li>
+            <li><span class="_Override" style="font-style: italic;">n </span>is the number of observations being used in the calculation.</li>
+        </ul>
+        <p>2. <img src="Images/11_26.png" /></p>
+        <p>where:</p>
+        <ul>
+            <li><span class="_Override" style="font-style: italic;">MeanY </span>is the average sales per period.</li>
+            <li><span class="_Override" style="font-style: italic;">sumy </span>is the total sales units for all observations.</li>
+            <li><span class="_Override" style="font-style: italic;">n </span>is the number of observations.</li>
+        </ul>
+        <p>3. <img src="Images/11_27.png" /></p>
+        <p>4. <img src="Images/11_28.png" /></p>
+        <p>5. <img src="Images/11_29.png" /></p>
+        <h4>Example using 6 weeks' history when current week is 11</h4>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" style="text-align: center;">
+                        <p class="TableHeading">Past Week</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">x</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">y</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">xy</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">xx</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">yy</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Week 1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">12</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">12</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">144</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Week 2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">14</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">28</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">196</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Week 3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">16</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">48</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">9</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">256</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Week 4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">18</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">72</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">16</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">324</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Week 5</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">5</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">100</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">25</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">400</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Week 6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">22</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">132</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">36</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">484</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">Sum</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">21</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">102</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">392</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">91</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">1804</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="84px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="108px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="141px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="76px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" style="text-align: center;">
+                        <p class="TableHeading">Week to Forecast</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">x</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">a</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">b</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">Calculate</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">Forecast</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">102/6 – (2*(21/)6) = 10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">((6*392) –(21*102))/((6*91) – (21 * 21)) = 2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">10 + (2*7)</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">24</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">9</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">10 + (2*8)</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">26</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">9</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">10 + (2*9)</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">28</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If the parameter <i>Exclude OH history prior to 1st sales date</i> is selected, then the number of past observations excludes any weeks prior to the week or period when the first sales occurred. </p>
+    </body>
+</html>

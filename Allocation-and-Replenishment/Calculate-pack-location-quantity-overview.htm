@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="4" MadCap:lastHeight="779" MadCap:lastWidth="1069">
+    <head>
+        <meta name="description" content="If you distribute packs or packs and loose units, there are three steps for calculating Pack Location Quantities: give one pack to each location, allocate remaining packs, and fill remaining needs with loose units." />
+    </head>
+    <body>
+        <h1>Calculate pack location quantity overview<MadCap:concept term="A&amp;R" /></h1>
+        <p>If you distribute packs or packs and loose units, there are three main phases for calculating Pack Location Quantities.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><a name="1."></a>1. Give one pack to every location</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p><MadCap:variable name="AR.A&amp;R short" /> attempts to give one pack to every location while respecting tolerance parameters. This ensures that all locations have the chance to get at least one unit. </p>
+                <p>If you select <i><a href="Set-pack-tolerance-parameters.htm#Minimum_1_pack_per_location">Minimum 1 pack per location</a></i>, <MadCap:variable name="AR.A&amp;R short" /> forces 1 quantity of every selected pack to all locations on the distribution. Threshold overflow parameters are ignored because all locations regardless of need will receive 1 pack. However, if the pack contains a SKU for which a location is not eligible, the location won't receive the pack containing the ineligible SKU. If there are not enough packs to allocate one per location, locations with the greatest need are filled first. This parameter does not apply to scheduled WH picks or scheduled vendor order processes.</p>
+                <p>If you don't select  <i>Minimum 1 pack per location</i>, <MadCap:variable name="AR.A&amp;R short" /> allocates 1 pack to each location that has SKU need &gt; 0. <MadCap:variable name="AR.A&amp;R short" /> determines which pack to allocate.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><a name="2."></a>2. Allocate remaining packs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p><MadCap:variable name="AR.A&amp;R short" /> allocates as many of the remaining packs as possible to locations that still have need until SKU/location needs are  met, tolerances are reached, or no packs remain.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Fill remaining needs with loose units</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p><MadCap:variable name="AR.A&amp;R short" /> fills any remaining SKU/Location need with loose units while respecting tolerance parameters, provided that packs and loose for the same SKU are allocated on the document. This phase applies only if A&amp;R is not able to fill the SKU/location needs using the available packs.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

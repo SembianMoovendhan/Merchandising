@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>Planning Export Utility<MadCap:concept term="Pipe" /></h1>
+        <p>The Planning Export Utility populates tables in the database  to process History Transactions by creating planning elements for each table group and selecting the elements to export to Planning.</p>
+        <h2>Launching the application</h2>
+        <p>Get the latest version of the Pipeline Export Utility from \\Americas\share\dev\Releases\Merch\4.3\PipelineFramework.</p>
+        <p>Launch the application and select the data source name for the MA database from the  list. </p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The DSN must be set up in <i>Settings &gt; Control Panel &gt; Data Sources (ODBC)</i>. </p>
+        <p>
+            <img src="Images/7_1.jpg" style="width: 450px;height: 175.0003px;margin-left: 18px;margin-top: 3.79944px;mc-thumbnail: hover;" />
+        </p>
+        <p>Enter the appropriate user name and password and click <b>OK</b>. </p>
+        <p>
+            <img src="Images/7_5.jpg" style="width: 450px;height: 175.0003px;margin-left: 18px;" />
+        </p>
+        <h3>Navigation</h3>
+        <p>
+            <img src="Images/plan element view_4.3.2.png" style="width: 464.5325px;height: 308.2666px;margin-top: 5.99976px;margin-right: 5.156647px;margin-bottom: 1.990082px;" />
+        </p>
+        <ol>
+            <li>Select from <span class="CharGUI" style="font-weight: bold;">Table Groups</span> to see corresponding elements after they are added.</li>
+            <li>Click the tabs to change views.</li>
+            <li><span class="CharGUI" style="font-weight: bold;">Add</span>, <span class="CharGUI" style="font-weight: bold;">Edit</span>, <span class="CharGUI" style="font-weight: bold;">Delete</span> buttons are used to add a new element/indicator or modify or delete the highlighted element/indicator. <br /><br /><b>Menu and Toolbar </b><br /><img src="Images/7_3.jpg" style="width: 319.0003px;height: 204px;margin-right: 3.749756px;" /></li>
+            <li>Save (Ctrl+S) - Saves from all tables to the database. <br />Changes are not saved until this command is issued.<br /></li>
+            <li>Print (Ctrl+P) - Not yet implemented</li>
+            <li>Exit (Ctrl+X) - End application</li>
+        </ol>
+        <h2>Plan Export Levels view</h2>
+        <p>This view controls the levels that will be exported, based on <span class="CharGUI">Export Flag</span> and <span class="CharGUI">Default Export Flag</span>. You choose the levels to export by selecting them from the left pane and adding them to the right. The top panes are for <span class="CharGUI">Export Flag</span>; these values are temporary and are replaced by the value in <span class="CharGUI">Default Export Flag</span> after each export to Planning. The bottom panes are for <span class="CharGUI">Default Export Flag</span>. These values are set once. </p>
+        <p>
+            <img src="Images/7_6.png" style="width: 410.88px;height: 325.44px;margin-top: 4.5px;" />
+        </p>
+        <p>Use the <span class="CharGUI">&gt;&gt;</span> and <span class="CharGUI">&lt;&lt;</span> buttons to add and remove selections.</p>
+        <h2>Defining a new export level</h2>
+        <p>You can define a new export level directly in the database. However, if you are defining a non-standard export level, keep these things in mind:</p>
+        <ul>
+            <li>The plan_exp_level_id must be above 1000.</li>
+            <li>The plan_exp_level_label must be unique</li>
+            <li>If the period_indicator is set to None (`N'): </li>
+            <li>The additional_from_clause must contain:<br /><span class="_Override" style="font-family: 'Courier New';font-size: 9pt;line-height: 11pt;"> `, calendar_date cd'</span></li>
+            <li>For Oracle, the additional_where_clause must contain: <ul><li>AND c<span class="_Override" style="font-size: 9pt;line-height: 11pt;">d.calendar_date = (SELECT TO_CHAR((SYSDATE),'dd-mon-yy') FROM dual)  </span></li><li>AND  merch_year_wk &lt;= ( SELECT  merch_year* 100 + merch_week FROM calendar_date  </li><li>WHERE calendar_date = (SELECT TO_CHAR((SYSDATE),'dd-mon-yy') FROM dual) ) </li><li>AND  merch_year_wk  &gt;= ( SELECT merch_year* 100 + merch_week FROM calendar_date  </li><li>WHERE calendar_date = (SELECT TO_CHAR((SYSDATE - 7),'dd-mon-yy') FROM dual))'</li><li><span class="_Override" style="font-family: 'Courier New';font-size: 9pt;line-height: 11pt;">(SELE</span><span class="_Override" style="font-family: 'Courier New';">CT TO_CHA</span>R((SYSDATE - 7), 'dd-mon-yy') FROM dual)</li></ul></li>
+            <li>This statement represents 7 days ago; if you wanted 10 days ago then the statement should be:<ul><li>SELECT TO_CHAR((SYSDATE - <span class="_Override" style="font-weight: bold;">10</span>), 'dd-mon-yy') FROM dual)</li></ul></li>
+            <li>You can use either <span class="_Override" style="font-family: 'Courier New';">merch_year_wk</span> or <span class="_Override" style="font-family: 'Courier New';">merch_year_pd</span> based on your requirements.</li>
+            <li>For SQL, you must use the proper conversion. For example: <br /><span class="_Override" style="font-family: 'Courier New';font-size: 9pt;line-height: 11pt;">convert(char(10), calendar_date, 120)<br />convert(char(10), getdate(), 120)</span></li>
+        </ul>
+        <p>Once you add any rows to plan_exp_level table, you must remember to add rows into plan_exp_table table. Check the table itself table, to see its relationship to plan_exp_level table. </p>
+        <h2>Plan Element view</h2>
+        <p>The right pane will be empty until new elements are added and saved. If standard elements already exist in the database, the display will be similar to what's shown below:</p>
+        <p>
+            <img src="Images/plan_element_def_4.3.2.png" style="width: 557.4394px;height: 442.2393px;margin-top: 5.99976px;margin-right: 0.7264709px;margin-bottom: 5.976715px;" />
+        </p>
+        <h2>Adding a new element</h2>
+        <p>This utility shows the SQL expression linked to a planning element and allows you to set the expression for elements you add. The expression can be added in either home or local currency, or in both. If you enter the expression in one currency, you can have the system create it in the other. A Planning parameter (<span class="CharGUI" style="font-weight: bold;">EDM &gt; Parameters &gt;Planning &gt; Multi-Jurisdiction &gt; Planning currency type</span>) determines what SQL expression is used when data are being exported. </p>
+        <ol>
+            <li>On the <span class="CharGUI" style="font-weight: bold;">Plan Element Definition</span> tab, click <span class="CharGUI"><b>Add New Element</b>.<img src="Images/Plan_element_add.png" style="width: 465.5991px;height: 369.0663px;margin-left: 18px;margin-top: 5.99976px;margin-right: 16.52472px;margin-bottom: 5.992584px;" /></span></li>
+            <li>Enter:</li>
+            <li>A valid <span class="CharGUI" style="font-weight: bold;">Element Number</span> from Planning</li>
+            <li>A valid <span class="CharGUI" style="font-weight: bold;">Element</span><span class="CharGUI" style="font-weight: bold;">Name</span>.</li>
+            <li>Select:<ol><li>An <span class="CharGUI" style="font-weight: bold;">OTB</span> (Open To Buy) <b>Element Name</b></li><li>An <span class="CharGUI" style="font-weight: bold;">OTB</span><span class="CharGUI" style="font-weight: bold;">Operator</span></li><li><span class="CharGUI" style="font-weight: bold;">Location</span> or <span class="CharGUI" style="font-weight: bold;">Chain</span></li><li><span class="CharGUI" style="font-weight: bold;">Week</span> or <span class="CharGUI" style="font-weight: bold;">Period</span></li><li><span class="CharGUI" style="font-weight: bold;">Version Code</span>.</li></ol></li>
+            <li>Select the appropriate options:<ol><li><span class="CharGUI" style="font-weight: bold;">Export</span> if this element is to be exported</li><li><span class="CharGUI" style="font-weight: bold;">Beginning</span><span class="CharGUI" style="font-weight: bold;">On</span><span class="CharGUI" style="font-weight: bold;">Hand</span> if beginning of period is to be used for data</li><li><span class="CharGUI" style="font-weight: bold;">Unit Type</span> of the element: select <span class="CharGUI" style="font-weight: bold;">Units</span>, <span class="CharGUI" style="font-weight: bold;">Retail</span> or <span class="CharGUI"><b>Cost</b>.</span></li></ol></li>
+            <li>Choose <span class="CharGUI" style="font-weight: bold;">Head Office</span> or <span class="CharGUI" style="font-weight: bold;">Local</span> and build the sum statement by entering it directly or by using the <span class="CharGUI" style="font-weight: bold;">Add Field</span>, <span class="CharGUI" style="font-weight: bold;">Add</span><span class="CharGUI" style="font-weight: bold;">Expression</span> and arithmetic buttons (<span class="CharGUI">+</span>, <span class="CharGUI">-</span>, <span class="CharGUI">/</span>, <span class="CharGUI">*</span>). Click <span class="CharGUI" style="font-weight: bold;">Copy to Local</span> or <span class="CharGUI" style="font-weight: bold;">Copy to Head Office</span> to have the system build the expression in the other currency.</li>
+        </ol>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The <span class="CharGUI" style="font-weight: bold;">Add Expression</span> section is enabled or disabled according to the Table Group you select.<br /><span class="CharGUI" style="font-weight: bold;">Reset</span> clears the text box and writes <span class="_Override" style="font-family: 'Courier New';font-weight: bold;font-size: 10pt;line-height: 12pt;">sum()</span> in it.<br />You can add a field by double-clicking it, or highlighting it and clicking <span class="CharGUI" style="font-weight: bold;">Add Field</span>.<br />To add an expression to the sum statement, select a function from the function list. The corresponding list of statuses will appear on the status list. Double-click the status or highlight it and click <span class="CharGUI" style="font-weight: bold;">Add Expression</span>.<br />When you have finished entering the related data for this element, click <span class="CharGUI" style="font-weight: bold;">Table</span><span class="CharGUI" style="font-weight: bold;">Groups</span>, select the <span class="CharGUI" style="font-weight: bold;">Plan</span><span class="CharGUI" style="font-weight: bold;">Element</span><span class="CharGUI" style="font-weight: bold;">Level</span> tab or click the menu to save and return to the <span class="CharGUI" style="font-weight: bold;">Plan</span><span class="CharGUI" style="font-weight: bold;">Element</span> view. </p>
+        <p>The element is not saved to the database till you click <span class="CharGUI" style="font-weight: bold;">Save</span> on the menu or press <span class="CharGUI" style="font-weight: bold;">Ctrl+S</span>.</p>
+        <p>If you are not finished entering the data for this element but the view has changed, click <span class="CharGUI" style="font-weight: bold;">Edit</span>.</p>
+        <h2>To add an indicator to an element</h2>
+        <p>From the <span class="CharGUI" style="font-weight: bold;">Plan Element Definition</span> window select the item you want to add an indicator to and click <span class="CharGUI" style="font-weight: bold;">Add Indicator</span>.</p>
+        <p>You can add location and period. Each element can have more than one indicator of any combination with location and period (location/chain or week/period). All other fields are filled and disabled.</p>
+        <p>
+            <img src="Images/Plan_element_edit indicator.png" style="width: 466.1318px;height: 369.0663px;margin-top: 5.99976px;margin-right: 11.98511px;margin-bottom: 5.992584px;" />
+        </p>
+        <h2>To edit an element</h2>
+        <p>Click <span class="CharGUI" style="font-weight: bold;">Edit Element</span> on the <span class="CharGUI" style="font-weight: bold;">Plan Element Definition</span> window.</p>
+        <p>Modify the necessary fields.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;"><span class="CharGUI" style="font-weight: bold;">Location</span> and <span class="CharGUI" style="font-weight: bold;">Period</span> fields are disabled; to modify either one, click <span class="CharGUI" style="font-weight: bold;">Edit Indicator</span>.</p>
+        <p>When you have finished entering the related data for this element, click <span class="CharGUI" style="font-weight: bold;">Table</span><span class="CharGUI" style="font-weight: bold;">Groups</span>, select the <span class="CharGUI" style="font-weight: bold;">Plan</span><span class="CharGUI" style="font-weight: bold;">Element</span><span class="CharGUI" style="font-weight: bold;">Level</span> tab or click the menu to save and return to the <span class="CharGUI" style="font-weight: bold;">Plan</span><span class="CharGUI">Element</span> view.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The element is not saved to the database until you click <span class="CharGUI">Save</span> on the menu or press <span class="CharGUI">Ctrl+S</span>.</p>
+        <h2>To edit an indicator</h2>
+        <ol>
+            <li>In the <span class="CharGUI">Plan Element Definition</span> window, click Edit Indicator.</li>
+            <li>Modify <span class="CharGUI">Location</span> and/or <span class="CharGUI">Period</span></li>
+            <li>Once you are done, click <span class="CharGUI">Table</span><span class="CharGUI">Groups, </span>select the <span class="CharGUI">Plan</span><span class="CharGUI">Element</span><span class="CharGUI">Level</span> tab or click the menu to save and return to the <span class="CharGUI">Plan</span><span class="CharGUI">Element Definition</span> view.</li>
+        </ol>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The element is not saved to the database till you click <span class="CharGUI">Save</span> on the menu or press <span class="CharGUI">Ctrl+S</span>.</p>
+        <h2>To delete  an element</h2>
+        <ol>
+            <li>Highlight the element to be deleted.</li>
+            <li>Click <span class="CharGUI">Remove Element</span>.</li>
+        </ol>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The element is not saved to the database till you click <span class="CharGUI">Save</span> on the menu or press <span class="CharGUI">Ctrl+S</span>.</p>
+        <h2>To delete an indicator</h2>
+        <ol>
+            <li>Highlight the indicator to be deleted.</li>
+            <li>Click <span class="CharGUI">Remove Indicator</span>. </li>
+        </ol>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The element is not saved to the database till you click <span class="CharGUI">Save</span> on the menu or press <span class="CharGUI">Ctrl+S</span>.</p>
+        <h2>Plan Element Level</h2>
+        <p>Select the <span class="CharGUI">Export Type</span> by clicking any of the fields on the left pane.</p>
+        <p>
+            <img src="Images/7_9.jpg" style="width: 427.6666px;height: 338.1331px;margin-top: 3.6px;margin-right: 3.250061px;margin-bottom: 1.000092px;" />
+        </p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The middle and the right panes will be empty if you haven't created any elements on plan element view.</p>
+        <p>When you change views or change <span class="CharGUI">Export Types</span>, changes will be temporarily saved; however, to permanently save you must select Save from the <span class="CharGUI">File</span> menu or press <span class="CharGUI">Ctrl + S</span>. </p>
+        <h2>Plan Element Groups View</h2>
+        <p>Select <span class="CharGUI">Element Groups</span> by clicking any of the fields on the left pane.</p>
+        <p>
+            <img src="Images/7_8.png" style="width: 410.88px;height: 324.4791px;" />
+        </p>
+        <p>Instructions for using this are the same as for Plan Element Levels view.</p>
+        <p>Click <span class="CharGUI">Add</span> and <span class="CharGUI">Remove</span> buttons to move elements to and from the <span class="CharGUI">Elements to be added</span> and <span class="CharGUI">Elements already added</span> lists.</p>
+        <p>Whatever elements you select here will be saved in the database (plan_element_group_list table). If there are values in this table when you open the application, they will be displayed in the right hand pane when you select the element group they are associated with from the left hand pane.</p>
+        <p>&#160;</p>
+    </body>
+</html>

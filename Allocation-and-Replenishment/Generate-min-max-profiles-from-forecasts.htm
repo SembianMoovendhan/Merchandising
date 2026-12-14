@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="A&amp;R sets the min/max quantities to the quantities it system calculates will be sold for the coverage period." />
+    </head>
+    <body>
+        <h1>Generating min/max profiles from forecasts<MadCap:concept term="A&amp;R" /></h1>
+        <p>A&amp;R sets the min/max quantities to the quantities it system calculates will be sold for the coverage period.</p>
+        <p>In <b>Enterprise Data Management</b> &gt; <b>Allocation &amp; Replenishment Parameters</b> &gt; <b>Forecast</b> tab &gt; <b>Min/Max Rules</b> whether you set <a href="../EDM-Parameters/AR-forecasting.htm#Generate_method">Generate method</a> to  <b>Forecasts using WOS</b> or <b>Forecasts using lead times</b> controls how the coverage period is calculated.</p>
+        <ol>
+            <li>Based on your generate method:<ol><li>If the min/max process is initiated from the server monitor, A&amp;R verifies min/max schedules and generates dynamic min/max for SKU/locations where the schedule’s next run date is the same as the current system date.</li><li>If the min/max process is initiated from the sales forecast process, A&amp;R generates dynamic min/max profiles for all SKU/locations forecasted in that forecast run.</li></ol></li>
+            <li>Calculate the min/max coverage period. For each SKU/location, A&amp;R verifies the coverage method for the SKU/location.<ol><li>If coverage method is lead times, A&amp;R sets each min and max coverage period to the sum of all lead times flagged for min and max, taking partial weeks into account.</li><li>If coverage method is weeks of supply, A&amp;R sets the min and max coverage period to the minimum and maximum weeks of supply.</li></ol></li>
+            <li>Update the dynamic min/max profiles for stores. For each SKU/store location A&amp;R:<ol><li>determines the anticipated sales for coverage period</li><li>determines the anticipated safety stock for coverage period</li><li>sets the dynamic min profile to anticipated sales for coverage period</li><li>sets the dynamic max profile to anticipated sales + safety stock for coverage period.</li></ol></li>
+            <li>Update the dynamic min/max profiles for warehouses. For each SKU/warehouse location where the SKU is a warehoused reserve item that is replenished to a store, A&amp;R verifies locations mapped to warehouses.</li>
+            <li>For each location mapped to a warehouse, A&amp;R <ol><li>determines the anticipated sales and safety stock for the coverage period</li><li>sets warehouse dynamic min to the sum of anticipated sales for locations mapped to that warehouse for the min coverage period</li><li>sets warehouse dynamic max to the sum of anticipated sales + safety stock for all locations mapped to that warehouse for the max coverage period.</li></ol></li>
+            <li>Apply size scale. If the forecast is calculated at a level above SKU/location, min/max quantities are broken down to SKU/location. A&amp;R:<ol><li>uses the lowest level size scale assigned to the item/location to determine the breakdown for each SKU</li><li>applies the scale breakout percentage to determine the SKU/location level.</li></ol></li>
+            <li>Update the min/max source for each SKU/location by setting the Source field to show that dynamic min/max profiles are generated using a sales forecast.</li>
+            <li>Update the order point. If a SKU/location does not have min/max profiles, the order point is set to the user-defined system default.</li>
+            <li>Add an entry to the Process Error log for any items where min/max profiles could not be calculated. Possible errors and warnings include:<ol><li>Sales forecast does not exist for SKU/store or its parent. A min/max profile has not been generated for the SKU/store.</li><li>A sales forecast exists for all forecasted weeks or periods are less than current week or period. A min/max profile has not been generated for the SKU/store.</li></ol></li>
+        </ol>
+        <p>&#160;</p>
+    </body>
+</html>

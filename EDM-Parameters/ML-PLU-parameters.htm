@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>PLU parameters<MadCap:concept term="EDM" /></h1>
+        <p>Sales associates use Price Lookup (PLU) to verify the prices of items at the cash register. PLU Parameters control the computer directories and hardware settings that transmit price information to store location registers.</p>
+        <p>
+            <img src="Images/PLU_Parameters.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="435px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">File directories </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">At each day-end, PLU builds a set of current price files for each location designated as a Store. </p>
+                        <p class="TableText">These directory names are required before PLU can create and transmit files to store locations. Do not edit these settings. If you need to change the locations, coordinate with the point of sale (POS) application to make sure the files are sent.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Main</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required and defined during installation. Directory where PLU  stores the daily current price files. Maximum 50 alphanumeric characters.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Transmission log</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required and defined during installation. Directory where PLU logs successful data transmissions. Maximum 50 alphanumeric characters.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Error log</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required and defined during installation. Directory where PLU logs unsuccessful data transmissions. Maximum 50 alphanumeric characters. Not used by Pipeline segments 1007 and 1537.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PC register setup</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Settings that control how the PLU and store registers exchange data. Can be modified.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Use style send</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Controls whether registers can identify a style from a style code segment embedded in the UPC number. </p>
+                        <p>Selected: Registers can identify styles from style code segments embedded in UPCs.</p>
+                        <p>Cleared: Registers need a full UPC  to identify a style. </p>
+                        <p class="TableText">Default: Cleared.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">UPC style code length</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Available if Use style send is selected. Number of UPC digits used for the style code. Integer: 1 to 13.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Send description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Controls whether registers can receive a PLU item description. </p>
+                        <p>Selected: Registers can receive PLU item descriptions</p>
+                        <p>Cleared: Registers can't receive PLU item descriptions. </p>
+                        <p class="TableText">Default: Cleared.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Send check digit</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Controls whether PLUs must send a UPC check digit to registers. </p>
+                        <p>Selected: Registers must receive the UPC check digit.</p>
+                        <p>Cleared: Registers contain their own check digit routines. </p>
+                        <p class="TableText">Default: Cleared.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Backup files </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">PLU can back up current price files before transmitting them to stores. Backups allow for retransmission in case of communication failure. Directory names are required before PLU can back up transmission files. </p>
+                        <p class="TableText">You can edit or delete these settings. If you change or delete directories, the new settings become effective at the next PLU file transmission. Backup files in an old directory are not transferred to a new directory, and are not automatically deleted at the end of the retention period.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Pipeline directory</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Directory where PLU stores backup files from the Pipeline server. Maximum 50 alphanumeric characters.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Application directory</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Directory where PLU stores backup files from the application server. Maximum 50 alphanumeric characters.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Retention period</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Length of time in days that PLU retains backup files. </p>
+                        <p class="TableText">Each backup file has a date stamp. When the current date is later than a file date stamp by the number of days in this field, PLU deletes the backup file.</p>
+                        <p class="TableText">If you change this value, the new value becomes effective at the next PLU file transmission. <span class="note">Note</span>: If you reduce the value,  it can trigger a mass cleanup of backup files at your next day end. Integer: 1 to 366.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Use mix and match</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Controls whether store registers use mix and match codes. </p>
+                        <p>Selected: Registers use mix and match codes</p>
+                        <p class="TableText">Default: Cleared.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Tax by size</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Select if different sizes of a style can be taxed at different rates, for example when a range of children's sizes is tax free, but the range of adults' sizes is taxable. Default: Cleared.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Override PLU settings for style</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Select if PLU profile linking is overridden at the style level. Default: Cleared.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Retrieve group code with UPC</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Reserved for future use. Default: Cleared.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Send price change to Warehouse Management</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Available if you use Warehouse Management and do not have  Allow Pricing by Instruction enabled. If you don't use Warehouse Management, this value can't be modified. Controls whether price change data is sent to Warehouse Management. </p>
+                        <p>Selected: Permanent price changes are sent on to Warehouse Management. Default: Cleared.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Use FTP</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Selected if you use File Transfer Protocol (FTP) to send PLU files to a polling server. After you set this value it can't be modified. </p>
+                        <p>Selected: PLU files are transmitted to a polling server using FTP. </p>
+                        <p>Cleared: PLU files remain on the Pipeline server. Default: Cleared.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PLU key</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Required. Key field in the transmission files generated by PLU. </p>
+                        <p>Style/color ID</p>
+                        <p>Style code (default).</p>
+                        <p><span class="note">Note</span>: If you have the system parameter ES installed enabled, PLU&#160;key is ignored when refresh files are generated for Enterprise Selling. </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Shared attribute code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Required. A 6 character alphanumeric attribute code shared between style and location. Must meet these requirements: </p>
+                        <ul style="list-style-type: circle;">
+                            <li>valid active code defined as style attribute and as location attribute</li>
+                            <li>mandatory and exclusive as a style attribute</li>
+                            <li>mandatory and non-exclusive as a location attribute</li>
+                            <li>a dummy code is generated at installation. You modify this code to a value that is valid for your system configuration.</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Store register setup</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">How  PLU and store registers exchange data. Can be edited if store registers change.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Override PLU key to SKU</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">PLU key to SKU, applicable only for locations that are mapped to the Store register type.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Brand attribute code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Optional. Can be edited. Choose a style attribute code  used to set the brand field in the ITEM file generated by PLU. The style attribute code must be exclusive and active. Applies only to Store register types.</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

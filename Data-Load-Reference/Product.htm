@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>Product styles<MadCap:concept term="DL" /></h1>
+        <p>The EDM &amp; PROD Import interface is used to import style and EAN information from a flat text file into the EDM &amp; PROD tables.</p>
+        <p>There are multiple records used for providing style information:</p>
+        <ul>
+            <li>Style record - first and main record with style general information</li>
+            <li>Style Vendor record - links secondary vendors to styles</li>
+            <li>Style Attribute Set record - links attributes and attribute sets to styles</li>
+            <li>Style Custom Property record - links custom properties and their values to styles</li>
+            <li>UPC record - links colors, sizes and UPCS to styles</li>
+            <li>Style Retail record - links selling retails for non-HOME jurisdictions to styles</li>
+            <li>Retail Exceptions record - links Pricing Group and Location selling retail exceptions to styles.</li>
+        </ul>
+        <p>Style Attachments record - links files to styles. Pictures should have a .jpg format to display in Merchandising and Web IM.</p>
+        <p>Client will build the text, tab-delimited files according to these layouts and name them with a .GO extension.  The rest of the name is up to Client but it should be noted that Pipeline will import the .GO files in alphabetical order so this should be considered in the naming convention so that files are imported in this order:</p>
+        <p>1 - Style</p>
+        <p>2 - UPC (EAN)</p>
+        <p>3 - Style Retail</p>
+        <p>4 - Retail Exceptions</p>
+        <p>5 - Style Attributes</p>
+        <p>6 - Style Custom Properties</p>
+        <p>7 - Style Vendors</p>
+        <p>8 - Style Attachments</p>
+        <p>Note: Style Vendors, Style Attributes, Style Custom Properties and Style Attachments can actually be done at any point once the Style record is loaded.</p>
+        <p>The files are placed in this folder on the Pipeline server: </p>
+        <ul>
+            <li>Test: TBD</li>
+            <li>Prod: TBD</li>
+            <li>Two pipeline segments are run:  </li>
+            <li>Segment 16001 (Prod)/ 1016001 (Test): Text File to EDM &amp; PROD Import Tables</li>
+            <li>Segment 17000 (Prod)/ 1017000 (Test): EDM &amp; PROD Import Tables to EDM &amp; PROD</li>
+            <li>These two segments will always be scheduled to run together (segment 16001/1016001 followed by segment 17000/1017000).</li>
+            <li>Segment 16001/1016001 will read the flat text files and place them into import tables.</li>
+        </ul>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">Record Type 'RS' will insert data into an import style table<br />Record Type 'SA' will insert data into an import style attribute table<br />Segment 17000/1017000 will pick up the information from the import file tables and update the appropriate EDM &amp; PROD tables.<br /></div>
+        <p>&#160;</p>
+    </body>
+</html>

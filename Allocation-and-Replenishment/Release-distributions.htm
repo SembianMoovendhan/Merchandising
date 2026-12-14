@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="4" MadCap:lastHeight="1263" MadCap:lastWidth="874">
+    <head>
+        
+        <meta name="description" content="After you complete and review a distribution document, release it to WMSWarehouse Management System for picking and shipping." />
+    </head>
+    <body>
+        <h1>Releasing distributions<MadCap:concept term="A&amp;R" /></h1>
+        <p>After you complete and review a distribution document, release it to <MadCap:popup><MadCap:popupHead>WMS</MadCap:popupHead><MadCap:popupBody>Warehouse Management System</MadCap:popupBody></MadCap:popup> for picking and shipping. All distributions except those created for Dropship POs need to be released to WMS. A distribution document that is linked to a Crossdock PO is released to WMS by  <MadCap:popup><MadCap:popupHead>POM</MadCap:popupHead><MadCap:popupBody>Purchase Order Management</MadCap:popupBody></MadCap:popup>. It <span class="_Override" style="font-weight: bold;">can’t</span> be released from A&amp;R.</p>
+        <p>If you are using a WMS, releasing a distribution document sends it to WMS. Any edits you make to the distribution are also sent to WMS. If you do not use a WMS, only the document status changes. </p>
+        <p>If the distribution source is PO Receipt or WH Pick (user-initiated), <MadCap:variable name="AR.Merchandising" />verifies that the distributing location has sufficient inventory to meet each SKU total quantity distributed. If any SKU total quantity distributed is no longer available, a warning message appears that distribution of the quantity will result in negative inventory. </p>
+        <p>If the distribution source is PO or ASN and a PO Receipt is linked to the source PO or ASN, <MadCap:variable name="AR.Merchandising" /> verifies that the distributing location has sufficient inventory to meet each SKU total quantity distributed. If any SKU total quantity distributed is no longer available, a warning message appears that distribution of the quantity will result in negative inventory. </p>
+        <h3>Rules for releasing a distribution</h3>
+        <ul>
+            <li>A distribution cannot be released if it is over allocated. The sum of the SKU DQ across all locations cannot exceed the quantity available for the SKU. </li>
+            <li>A Store Pack distribution document can’t be released until the store pack definition has been released to POM/Sourcing. </li>
+            <li>The distribution document’s status must be Open.</li>
+            <li>If document’s status is Pending Approval and you’re an approver, you can release the distribution document while it is in Pending Approval status.</li>
+            <li>A distribution document whose Document source is Crossdock PO can only be released to WMS by POM, when the PO becomes Open. </li>
+            <li>A distribution document can’t be released if there are outstanding rework requests for the distribution in the To Do Rework List.</li>
+            <li>A distribution whose document source is Bulk PO can  be released only if its PO status is Open. </li>
+            <li>If PO Approval is used, the PO status must be approved, re-approve, pending re-submit or pending re-approval.</li>
+            <li>Distribution documents with an approval status of pending re-submit or re-approval can be released because after the PO is approved, it is sent to the vendor. As a result, the merchandise may already be received in the WH, and the distribution can be released.</li>
+            <li>A distribution whose document source is ASN or PO Receipt can be released even if its associated PO is cancelled.</li>
+            <li>If you do not use a WMS, any distribution document that contains a pseudo style cannot be released. Instead, you can create a two-sided UDA.</li>
+        </ul>
+        <h4>Two ways to release</h4>
+        <ul>
+            <li>manually</li>
+            <li>automatically by scheduled overnight processing based on the release date on the distribution document if the status is Open.</li>
+        </ul>
+        <h3>To manually release a distribution document</h3>
+        <p>You can release a distribution from the document or the Distribution Worklist.</p>
+        <ul>
+            <li>Highlight the distribution and click <b>Table</b> &gt; <b>Release</b>. To release multiple distributions, highlight the distribution lines while pressing the <b>Shift</b> key.</li>
+        </ul>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>Triggers for sending documents<MadCap:concept term="Inventory Management" /></h1>
+        <p>By document type, these events cause documents to be sent or re-sent to stores. You can't resend an individual document. Instead, you resend the poll file containing that document.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>IMRD Transfers</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>An IMRD is downloaded to all <i>From</i> locations on the IMRD when the status of the IMRD is Submitted.</p>
+                <p>An IMRD is downloaded (re-sent) to all <i>From</i> locations if the <i>To</i> location is modified on an IMRD with a status of Submitted</p>
+                <p>When a <i>From</i> location is added to an IMRD with a status of Submitted, the IMRD is downloaded only to the added location</p>
+                <p>When a <i>From</i> location is deleted from an IMRD with a status of Submitted, a delete notification is downloaded only to the deleted location</p>
+                <p>When a detail line is added, deleted or modified (Units Requested and/or Comparison Operator is modified) on an IMRD Transfer with a status of Submitted, the IMRD is downloaded (re-sent) to all <i>From</i> locations on the IMRD</p>
+                <p>When an IMRD Transfer with a status of Submitted is canceled, a delete notification is downloaded to all <i>From</i> locations on the IMRD</p>
+                <p>When an IMRD Transfer with a status of Submitted is deleted, a delete notification is downloaded to all <i>From</i> locations on the IMRD. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Transfers</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A transfer is downloaded to the <i>From</i> location when the status of the transfer is set to Ready to Send (INS only)</p>
+                <p>When the <i>From</i> location and/or the “To” location is modified on a transfer with a status of Ready to Send, the transfer is downloaded (re-sent) to the “From” location (INS only)</p>
+                <p>When a detail is added, deleted or modified (Units Sent is modified) on a transfer with a status of Ready to Send, the transfer is downloaded (re-sent) to the <i>From</i> location (INS only)</p>
+                <p>When a transfer with a status of Ready to Send is canceled, a delete notification is downloaded to the <i>From</i> location (INS only)</p>
+                <p>When a transfer with a status of Ready to Send is deleted, a delete notification is downloaded to the <i>From</i> location (INS only)</p>
+                <p>A transfer is downloaded to the “To” location when the status of the transfer is set to Sent (INS and IC)</p>
+                <p>When a detail is added, deleted or modified (Units Sent is modified) on a transfer with a status of Sent, the transfer is downloaded (re-sent) to the “To” location (INS and IC)</p>
+                <p>When a transfer with a status of Sent is canceled, a deleted notification is downloaded to the To location (INS and IC).</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Store Shipments</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A store shipment is downloaded to the To location when the status of the store shipment is set to Sent</p>
+                <p>Since a store shipment cannot be modified in Inventory Management (only entry of received units or status change to Received can be done), and WMS does not send modifications of store shipments, there are <span class="_Override" style="font-weight: bold;">not</span> any subsequent downloads (re-sends) of a store shipment document to the To location.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>IMRD RTVs (IC only)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>An RTV is downloaded to the <i>From</i> location when the status of the RTV is set to Submitted.</p>
+                <p>An RTV with a Submitted status is re-sent when a modification to these fields is made: RTV Header - From Location, Vendor; RTV Details - Quantity, Comparison Operator. When a <i>From</i> location is added, the document is downloaded to the added location only. When detail information is modified, the document is re-sent to all locations.</p>
+                <p>When a <i>From</i> location is deleted, a delete notification is sent only to the location that was deleted.</p>
+                <p>When the status of an RTV is changed from Submitted to Canceled, the RTV is downloaded to the from locations using INS/IC.</p>
+                <p>When an RTV with a Submitted status is deleted, a delete notification is sent to the From locations using INS/IC.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PO and/or PO-ASN</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A separate document is created and sent for each PO referenced on the ASN notice received by <MadCap:variable name="AR.Merchandising" /> from the vendor</p>
+                <p>A delete notification is downloaded whenever an ASN notice is deleted</p>
+                <p>For dropship POs, if the vendor <span class="_Override" style="font-weight: bold;">is not</span> flagged as an EDI-856 vendor, the PO is sent</p>
+                <p>For dropship POs, if the vendor <span class="_Override" style="font-weight: bold;">is</span> flagged as an EDI-856 vendor, the PO-ASN (not the PO) is sent.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>About adjustments<MadCap:concept term="Inventory Management" /></h1>
+        <p>With IM you can create these  adjustments:</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Stock Status Adjustments</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You use a Stock Status Adjustment (SSA) to change the inventory status of an item for a set period of time. SSAs are useful to flag items and their quantities as temporarily unavailable at a location. Although the items are temporarily unavailable, they are still owned by the location.</p>
+                <p>For example, you can flag units as unavailable when:</p>
+                <ul>
+                    <li>they are sent for repair</li>
+                    <li>they are used in a window or store display</li>
+                    <li>they are lent for a fashion show or advertising shoot</li>
+                    <li>they are used at a trade show.</li>
+                </ul>
+                <p>In these situations, you change the stock status from Available to Unavailable - User-Defined. When the merchandise is returned to the location, you do a SSA to change the status from Unavailable to Available.</p>
+                <p>If you use the Warehouse Management System (WMS) to create or modify stock status adjustments, WMS will sends a notice to the queue for Inventory Management when a UDA is created or modified. The SSA has a status of Submitted.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Shrinkage Adjustments</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You use a shrinkage adjustment (SA) to adjust your on hand inventory when known shrink occurs at a location such as stolen merchandise. You can create Pending Shrink or Actual Shrink adjustments.</p>
+                <p>A shrinkage adjustment that updates Pending Shrink changes the inventory status of the items from Available to Unavailable–Pending Shrink. The units tracked with an inventory status of Unavailable–Pending Shrink are flagged for shrink the next time a physical inventory is done and actual shrink is updated.</p>
+                <p>A shrinkage adjustment that updates Actual Shrink removes the inventory from Merchandising and changes the value to Actual Shrink within Stock Ledger. </p>
+                <p>A shrinkage adjustment to adjust inventory within a Warehouse Management warehouse does not update the inventory position in Warehouse Management. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><a name="User-Def"></a>User-Defined Adjustments (UDAs)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You use a user-defined adjustment (UDA) to adjust inventory cost and/or units of an item/location, or to adjust a pseudo style’s total units, total retail and total cost.</p>
+                <p>Types of UDAs:</p>
+                <ul>
+                    <li>Cost Only: For example, freight. Can be entered in either location or home currency.</li>
+                    <li>Units Only: For example, receiving errors that require inventory adjustments only.</li>
+                    <li>Cost and Units: For example, write-offs. You can also use this type of UDA to adjust inventory total units, total retail and total cost for pseudo styles. You can create a 1 sided adjustment to affect a specific location or a 2 sided adjustment to affect sending and receiving locations. Can be entered in either location or home currency.</li>
+                </ul>
+                <p>These UDAs adjust inventory cost and/or units. They do not replace the existing cost or units. For example, if you create an adjustment that affects cost only, and want to change the inventory cost from $100.00 to $90.00, you enter an amount of $-10.00.</p>
+                <p>UDA types that affect cost or units only can be entered by style or pack code. UDAs that affect both cost and units can be entered by style and apply to pseudo styles, but not to packs.</p>
+                <p>If you use the Warehouse Management System (WMS) to create or modify adjustments to cost or units, WMS sends a notice to the queue for Inventory Management when a UDA is created or modified. The UDA has a status of Submitted.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If you make a mistake while you are entering information for adjustment documents, click <span class="CharGUI" style="font-weight: bold;">Clear</span> to begin again.</p>
+                <h3>Location and home currency</h3>
+                <p>If you work in a multi-jurisdictional organization and the parameter Multiple sales jurisdiction organization in <b>EDM</b> &gt; <b>Parameters</b> &gt; <b>System</b> &gt; <b>General</b> is selected, you can enter cost and retail adjustment values in home or location currency. The system calculates and displays the value in the other currency. On the detail grid of the UDA, both values can be modified.</p>
+                <h3>UDAs for pseudo styles</h3>
+                <p>A 1 sided user defined cost and units adjustment enables you to enter an adjustment to, not a replacement for, the inventory total units, total retail and total cost of a pseudo style for a specific location. For example, to change the total cost from $200 to $190, enter -10.</p>
+                <p>A 2 sided user defined cost and units adjustment enables you to adjust the inventory total units, total retail and total cost of a pseudo style for both the sending and receiving location. Use this instead of a transfer or store shipment if you need to adjust units, total retail or total cost of a pseudo style. You can enter one adjustment value to update both locations. If the value entered is negative, the transaction value for the sending location is negative and the transaction value for the receiving location is positive. If the value entered is positive, the transaction value for the sending location is positive and the transaction value for the receiving location is negative. For both one-sided and two-sided adjustments, you choose whether retail and cost values are entered in home or location currency.</p>
+                <p>You can correct discrepancies between what was sent and what was received by creating another UDA.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Average Cost Adjustments (ACAs)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You use average cost adjustments to change a style's or SKU’s average cost for a store, group of stores, jurisdiction or entire chain. Performing an average cost adjustment considers and affects all inventory, regardless of its inventory status.</p>
+                <p>Adjust the average cost by entering the value for the new targeted average cost. You can also enter a cost adjustment amount and have the system calculate the new average cost. Average Cost Adjustments are created using the main location hierarchy. This allows ACAs to be created for multiple locations at one time; all locations in the location hierarchy chosen are affected, and there is no need for separate location adjustments.</p>
+                <ul>
+                    <li>If you enter a <b>new average cost for a style</b>, the cost adjustment applies to each SKU belonging to your style so its new average cost becomes the average cost you enter.</li>
+                    <li>If you enter a <b>new average cost for a SKU</b>, the cost adjustment applies to your SKU so that its new average cost becomes the average cost you enter.</li>
+                    <li>If you enter a <b>cost adjustment amount</b>, the amount you enter is added to the total on hand cost and the result divided by the number of units on hand to obtain the new average cost.</li>
+                </ul>
+                <p>Average cost adjustments can be created at the Style/Location, Style/Chain, Style/Jurisdiction, SKU/Location, SKU/Chain and SKU/Jurisdiction levels. The average cost merchandising and location levels defined in <b>EDM</b> &gt; <b>Parameters</b> &gt; <b>System</b> &gt; <a href="../EDM-Parameters/Infobase.htm" style="font-weight: bold;">Infobase</a> control the level of average cost adjustments you are allowed to create.</p>
+                <h3 style="margin-top: 2pt;">ACAs for pseudo styles</h3>
+                <p>To do an average cost adjustment for a pseudo style, use a <a href="#User-Def">user-defined adjustment</a>. With UDAs, you manually determine the adjustment value for each location that results in a target average cost.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

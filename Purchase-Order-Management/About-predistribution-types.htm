@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>About predistribution types<MadCap:concept term="POM" /></h1>
+        <p>The predistribution type determines how vendors pack goods and where they ship them. Predistribution controls when and where on&#8209;order and allocated quantities are updated. When you create a blanket PO, the predistribution default is  bulk. You do not send the vendor any allocations on a blanket PO, but only a bulk quantity for each style. When you create release POs, you specify the allocation to vendors for how to pack and ship the merchandise.</p>
+        <h3>Blanket PO predistribution types</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Bulk</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Blanket POs must have  a bulk predistribution.</p>
+                <p>A Bulk PO has bulk quantities for one receiving location only.</p>
+                <p>The vendor is responsible for reserving an order quantity per SKU for the receiving location in the header of a bulk blanket PO.</p>
+                <p>When you send a bulk blanket PO, <MadCap:variable name="AR.Merchandising" /> updates the on&#8209;order and allocated quantities for the receiving location on the PO header.</p>
+                <p>For merchandise ordered on a blanket PO, the allocation is usually done when a release is created and passed to Allocation &amp; Replenishment. The allocations are then released to the warehousing system the allocated quantities for each store are updated.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3>Release PO predistribution types</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Bulk</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A Bulk PO has bulk quantities for one receiving location only.</p>
+                <p>The vendor is responsible for shipping an order quantity per SKU to the receiving location in the Header of a Bulk Release PO.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Pack by store crossdock</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A pack by store crossdock PO has bulk quantities for one receiving location only.</p>
+                <p>Allocation &amp; Replenishment creates a distribution document for breakdown by store. <MadCap:variable name="AR.Merchandising" /> updates the on&#8209;order quantities for the receiving location. Allocation &amp; Replenishment updates the allocated quantities for each store. Both the Bulk PO and the allocations are sent to the vendor.</p>
+                <p>The vendor packs the ordered SKUs by store location according to the allocations listing and ships the merchandise to the receiving location in the PO header. The receiving location receives the merchandise and ships it to the stores.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Pack by store dropship</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>With the pack by store dropship predistribution type, a purchase order is written by style per store. The vendor packs the SKUs by location and ships the merchandise directly to the locations. When the release PO is sent against the blanket PO, on&#8209;order and allocated quantities are updated from the original receiving location, which is usually the warehouse, to the receiving locations, which are usually the stores.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <div class="example-skinny">
+            <h3>Predistribution example</h3>
+            <p>You create a release PO for a warehouse, and the vendor ships all merchandise to the central location (bulk predistribution).</p>
+            <p>You create a release PO for a store or group of stores, and the vendor packs the ordered items by the store breakdown on the PO and ships the merchandise directly to the stores (pack by store dropship predistribution).</p>
+            <p>&#160;</p>
+        </div>
+    </body>
+</html>

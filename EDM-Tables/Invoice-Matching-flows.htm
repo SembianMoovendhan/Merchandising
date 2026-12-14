@@ -1,0 +1,612 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Invoice Matching flows<MadCap:concept term="EDM" /></h1>
+        <p>A flow is a series of automated invoice matching procedures. Each flow has a code. These codes are assigned to IMAT Parameter sets, which are assigned to vendors. When any automated invoice matching procedure is performed for a vendor, Invoice Matching follows the action sequence for the flow code assigned to the vendor.</p>
+        <p>Invoice Matching has these invoice matching flows</p>
+        <ul style="list-style-type: circle;">
+            <li>Conservative</li>
+            <li>Better total discounts</li>
+            <li>Match by PO.</li>
+        </ul>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot> To view invoice matching flows</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Navigation Bar</b>, select <b>Vendor</b> &gt; <b>Invoice Matching Flow</b>.<br /><img src="Images/EDM_IMFlow.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" /></li>
+                    <li>Select the <b>Matching Flow Option</b> you want to view.<br /></li>
+                </ol>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="434px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Matching Flow Option</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Unique code for flow</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Description of flow</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Matching Process</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Action for Invoice Matching. These processes should be entered in the Matching Process field in the order in which they are to be performed.</p>
+                                <p>0: Manual Matching. Assigned to all flows</p>
+                                <p>1: Startup. Aassigned to all flows</p>
+                                <p>2: Match 1 Invoice to 1 or all Receipts for corresponding POs. Assigned to all flows</p>
+                                <p>4: Match 1 Invoice to 1 or all Receipts for corresponding vendor. Assigned to flows 1 and 2 only.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Matching Result</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Outcome of matching process</p>
+                                <p>10: In progress/not applicable</p>
+                                <p>100: No match found - no receipts exist</p>
+                                <p>200: No match found - PO number invalid or not specified</p>
+                                <p>250: No match found - PO currency does not match invoice currency</p>
+                                <p>300: No match found - no receipts for PO exist</p>
+                                <p>500: No match found - receipt amount &lt; &gt; invoice amount</p>
+                                <p>600: More than one receipt is a potential match</p>
+                                <p>700: PO cost discounts &lt; &gt; invoice cost discounts</p>
+                                <p>750: PO cost discounts &gt; invoice cost discounts, total discounts equal</p>
+                                <p>800: PO cost discounts &lt; invoice cost discounts, total discounts equal </p>
+                                <p>900: PO cost discounts &gt; invoice cost discounts, total PO discounts &gt; total invoice discounts</p>
+                                <p>1000: PO cost discounts &lt; invoice cost discounts, total PO discounts &gt; total invoice discounts</p>
+                                <p>1100: PO cost discounts &gt; invoice cost discounts, total PO discounts &lt; total invoice discounts</p>
+                                <p>1200: PO cost discounts &lt; invoice cost discounts, total PO discounts &lt; total invoice discounts</p>
+                                <p>1600: Tax calculated &lt;&gt; tax on invoice, if matching on tax</p>
+                                <p>1800: Vendor mismatch</p>
+                                <p>2000: Match found</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Auto Handling Option</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Way that each matching result is handled by Invoice Matching</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot> Conservative matching flow</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="72px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="415px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Process</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Result</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Autohandling Option</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">2 – Match 1 invoice to 1 or all receipts for corresponding PO(s)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review (if matching on tax)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">600 – Match attempted but not found</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">4 – Match 1 invoice to 1 or all receipts for corresponding vendor</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">250</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">300</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">500</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">700</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">750</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">800</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">900</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1800</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">2000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">600 – Match attempted but not found</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">250</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">500</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">700</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">750</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">800</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">900</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review (if matching on tax)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">2000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Better total discounts matching flow</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="84px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="63px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="406px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Process</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Result</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Autohandling Option</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">2 – Match 1 invoice to 1 or all receipts for corresponding PO(s)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review (if matching on tax)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">600 – Match attempted but not found</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">4 – Match 1 invoice to 1 or all receipts for corresponding vendor</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">250</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">300</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">4 – Match 1 invoice to 1 or all receipts for corresponding vendor</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">500</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">600 – Match attempted but not found</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">700</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">750</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100 – Replace invoice discounts with PO discounts</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">800</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">320 – Issue a discount correction cost adjustment</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">900</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100 – Replace invoice discounts with PO discounts</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">100 – Replace invoice discounts with PO discounts</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">320 – Issue a discount correction cost adjustment</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">320 – Issue a discount correction cost adjustment</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1800</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">2000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">500 – Accept match</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">600 – Match attempted but not found</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">250</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">500</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">600 – Match attempted but not found</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">700</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">750</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">100 – Replace invoice discounts with PO discounts</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">800</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">320 – Issue a discount correction cost adjustment</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">900</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">100 – Replace invoice discounts with PO discounts</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100 – Replace invoice discounts with PO discounts</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">320 – Issue a discount correction cost adjustment</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">320 – Issue a discount correction cost adjustment</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review (if matching on tax)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">2000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">500 – Accept match</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Match by PO matching flow</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="84px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="404px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Process</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Result</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Autohandling Option</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">2 – Match 1 invoice to 1 or all receipts for corresponding PO(s)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review (if matching on tax)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">600 – Match attempted but not found</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">600 - Match attempted but not found</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">250</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">300</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">600 - Match attempted but not found</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">500</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">600 - Match attempted but not found</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">700</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">750</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100 - Replace invoice discounts with PO discounts</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">800</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">320 - Issue a discount correction cost adjustment</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">900</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100 - Replace invoice discounts with PO discounts</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">100 - Replace invoice discounts with PO discounts</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">320 - Issue a discount correction cost adjustment</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">320 - Issue a discount correction cost adjustment</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1800</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">2000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">500 - Accept match</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">250</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">500</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">700</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">750</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">800</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">900</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1100</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1 – Hold for Review (if matching on tax)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">2000</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">1 – Hold for Review</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

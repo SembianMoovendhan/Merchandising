@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head><title>Setting release quantities to remaining on order</title>
+    </head>
+    <body>
+        <h1>Setting release quantities to remaining on order<MadCap:concept term="POM" /></h1>
+        <p>In Enterprise Data Management the <a href="../EDM-Parameters/General-PO-parameters.htm#Update_blanket_PO_ordered_units_if_release_PO_modified">Update blanket PO ordered units if release PO modified</a> parameter affects how <MadCap:variable name="AR.Merchandising" /> updates ordered units on blanket POs and whether to update the ordered units on a blanket PO if a release PO drawing against the blanket is modified. If this parameter is not selected, you can have <MadCap:variable name="AR.Merchandising" /> set the on order units to the remaining on order units from the blanket PO if the status of the modified release PO is New, Preliminary, Submitted or Open.</p>
+        <p>If this parameter is selected, you can have <MadCap:variable name="AR.Merchandising" /> set the on order units to the remaining on order units from the blanket PO if the status of the modified release PO is New, Preliminary or Submitted, but not if its status is Open.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;"><i>Default On Order</i> is set in the Details window for bulk and crossdock POs, and in the Line Shipments window for dropship POs.<br />If there are Line details on the release dropship PO, you can't select to default the remaining on order units on the blanket PO. You must first remove the quantities in Line Details from the release PO and then default the remaining on order units.</p>
+        <p>If  <a href="../EDM-Parameters/General-PO-parameters.htm#Update_blanket_PO_ordered_units_if_release_PO_modified">Update blanket PO ordered units if release PO modified</a> is selected, two additional options control whether the blanket PO is updated if units are increased or decreased.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Canceling a release PO does not affect the blanket PO. Only Open POs are affected by these two additional options.</p>
+        <p>When you create a pack by store dropship release PO, you automatically set the style/color/size totals in LineShipments to equal the amount of the remaining on-order quantities on the blanket PO. <MadCap:variable name="AR.Merchandising" /> ensures that when you make the location breakdown, the sum of the location quantities on the Release Dropship PO won't exceed the remaining on-order quantities on the blanket PO for the PO line.</p>
+        <p>When you create a pack by store bulk or crossdock release PO, you can automatically set the style/color/size totals in Details to the amount of the remaining on-order quantities on the blanket PO.</p>
+        <ul>
+            <li>If the PO line is a regular style, the total units for each size in Line Shipments, or Details for  bulk or crossdock POs, is set to equal the remaining on-order units for the style/color/size for the PO line on the blanket. The style/color/size/ERD Total Units to Order in Line Shipments, or Details for bulk or crossdock POs, is set to equal the sum of the style/color/size/ERD total units for all sizes in Line shipments.</li>
+            <li>If the PO line is a pseudo style, the total units for the one size in Line Shipments, or Details for  bulk or crossdock POs, is set to equal the remaining on order units for the pseudo style for that PO line on the blanket. The style/color/ERD Total Units to Order in Shipments, or Details for  bulk or crossdock POs, is set to equal the Remaining On-Order units for the pseudo style from the blanket PO for that PO line.</li>
+            <li>If the PO line is a pack, the Total Units to Order in Line Shipments, or Details for  bulk or crossdock POs, for the line/ERD will be set to equal the remaining on order units of the pack from the blanket PO for that PO line. The total units for each size in Line Shipments is not set.</li>
+        </ul>
+        <p>&#160;</p>
+    </body>
+</html>

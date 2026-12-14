@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>4012 – PM Internal – PCM Update Locations<MadCap:concept term="Pipe" /></h1>
+        <p>This segment updates PCM documents with changes to locations that may be required because of creating a new pricing group. When new locations are added to or removed from pricing groups. they are added as entries in the location_update_queue database table. When this segment runs, a reference is added to the location in ib_price so that prices are correctly sent to stores. </p>
+        <p><span class="note">Note</span>: This segment applies only if Pricing by Instruction is not enabled.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 270px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 323px;" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ApplicationID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Application ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Value used by segment for security purposes.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CompanyID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Company ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Value used by segment for connectivity purposes to control the company the segment can access.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Company the segment is installed for</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Task ProdID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Task Prod ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Tells common process that runs scheduled tasks to system update locations.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">STSPCMScheduledTasks.STSPCMUpdateLocations</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Schedule this segment before all other PCM segments. Run it daily in off business hours if you are using pricing groups because it locks a large number of tables.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>NA</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>NA</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping Document<MadCap:keyword term="Segment 4012 - PM Internal – PCM Update Locations" /></MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None available at this time.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If this segment is not run after a location is added or removed from a pricing group, and orders or inventory update ib_on_order or ib_inventory, the segment may fail without an error message. If this occurs, delete the old entries from location_update_queue to resolve the issue. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

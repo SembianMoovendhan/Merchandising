@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1><a name="top"></a>Loading PLU Profiles using EDM &amp; PROD import<MadCap:concept term="PLU" /></h1>
+        <p>You can load links between the PLU Profiles and attribute sets using a Pipeline job instead of manually entering the information in the Profile Linking table.</p>
+        <ol>
+            <li>Create an Excel spreadsheet that contains these fields for every Attribute Code/PLU Collection Code/Attribute Set Code/PLU Profile Code combination:<ol><li>the letters MP (for merchandise profiles)</li><li>the letter A (for add)</li><li>the merchandise group code</li><li>the attribute code</li><li>the PLU collection code</li><li>the attribute set code</li><li>the PLU profile code</li></ol></li>
+            <li>Save the spreadsheet as a text (tab delimited) file.</li>
+            <li>Rename the file so that it has a <span class="_Override" style="font-style: italic;">.go</span> extension instead of the <span class="_Override" style="font-style: italic;">.txt</span> extension.</li>
+            <li>Load the file on the Pipeline server in the folder specified in the parameters for the <a href="../Job-Management/16001-Text-file-import-tables.htm">Text File to EDM and PROD Import Tables - Import</a> Pipeline segment. Go into MapEditor and select the segment.</li>
+            <li>Run the Pipeline segment <a href="../Job-Management/16001-Text-file-import-tables.htm">Text File to EDM and PROD Import Tables - Import</a>.</li>
+            <li>Check the folder where the file was loaded to see it contains a file with an <span class="_Override" style="font-style: italic;">.ERR</span> extension. If so, correct any errors.</li>
+            <li>Run the Pipeline segment <a href="../Job-Management/17000-Import-master-entities.htm">EDM and PROD import tables to EDM and PROD</a>. After the segment runs, the PLU profiles are loaded.</li>
+        </ol>
+        <p>&#160;</p>
+    </body>
+</html>

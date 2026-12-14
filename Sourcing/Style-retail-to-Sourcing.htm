@@ -1,0 +1,234 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Interfacing style’s retail to Sourcing<MadCap:concept term="Sref" /></h1>
+        <p>If a style’s status is less than Received, price changes are done in Sourcing and sent to <MadCap:variable name="AR.Merchandising" />. When the style’s status is Received, modifications to retail are done in Merchandising using Prince Change and interfaced to Sourcing. To ensure data integrity, do not make price changes in Sourcing when the style’s status is Received. If a price change is made in Sourcing, it is sent to Merchandising and it will be processed. Similarly, do not change retails in Merchandising for styles whose status is less than Received.</p>
+        <p>Sourcing notifies Merchandising if one of these retails is modified in Sourcing for a style that has been sent to Merchandising:</p>
+        <ul>
+            <li>Style’s current retail (<MadCap:variable name="AR.Merchandising" /> - style’s current valuation retail - chain, home jurisdiction)</li>
+            <li>Style’s original retail (<MadCap:variable name="AR.Merchandising" /> - style’s original valuation retail - chain, home jurisdiction)</li>
+            <li>A price change document is created if the style’s status is Ordered or Received.</li>
+        </ul>
+        <p>Changes made to these retails as a result of a permanent price change at the chain level for the home jurisdiction are sent to Sourcing:</p>
+        <ul>
+            <li>Style’s current valuation retail</li>
+            <li>Style/color’s current valuation retail</li>
+            <li>Style’s original valuation retail</li>
+            <li>Style/color’s original valuation retail.</li>
+        </ul>
+        <h2>Style updates from Merchandising to Sourcing<MadCap:concept term="Sref" /></h2>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style retail </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td colspan="3" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Sourcing – Style</td>
+                            <td colspan="6" class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising – Product - Style</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Grouping Level</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Retail Style code style_retail.retail_style_no</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Current Retail Style_pricing.Current_Retail Collection_Detail_Pricing.Target_Retail</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Dollar</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Current retail </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Numeric <br />Valid range: <br />0 - 999,999,999.99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Send the current retail for the home jurisdiction</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Original Retail Style_pricing.Org_Retail</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Dollar</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Original Retail</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Numeric <br />Valid range: <br />0 - 999,999,999.99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Send the Original retail for the home jurisdiction</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style/color retail </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td colspan="3" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Sourcing - Style</td>
+                            <td colspan="6" class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising – Product - Style</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Grouping Level</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Retail Style code style_retail.retail_style_no</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Style Color Style_pricing.StyleColor</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">FK <br />6 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Color code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">FK <br />3 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Current Retail Style_pricing.Current_Retail Collection_Detail_Pricing.Target_Retail</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Dollar</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Current retail</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Numeric <p class="TableTextS">Valid range:<br />0 - 999,999,999.99</p></td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Send the current retail for the home jurisdiction</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Original Retail Style_pricing.Org_Retail</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Dollar</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Original Retail</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Numeric <br />Valid range: <br />0 - 999,999,999.99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Send the Original retail for the home jurisdiction</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style merchandising group </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td colspan="3" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Sourcing</td>
+                            <td colspan="6" class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising – Product - Style</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Grouping Level</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Retail Style No style_retail.retail_style_no</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">STS Hierarchy style.style_display</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">FK <br />20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Hierarchy Group code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">FK <br />20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

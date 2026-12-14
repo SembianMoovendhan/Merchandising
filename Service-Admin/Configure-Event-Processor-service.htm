@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="Before you can configure alarms or notification rules, configure the Event Processor service by adding the name of the SMTP server to use for email alerts." />
+    </head>
+    <body>
+        <h1>Configuring the Event Processor service<MadCap:concept term="SA" /></h1>
+        <p>Before you can configure alarms or notification rules, configure the Event Processor service by adding the name of the SMTP server to use for email alerts.</p>
+        <p>To set the name of the SMTP server:</p>
+        <ol>
+            <li>In a text editor, open the file <b>NsbSystem.Monitoring.EventProcessor.exe.config.</b></li>
+            <li>To set the name of the SMTP server, do one of these:<ul><li>Uncomment the <b>&lt;system.net&gt;</b> section near the end of the file.</li><li>If it is not there, add it and set the value of the host attribute in the network element. For example:<p>&lt;system.net&gt;<br />			&lt;mailSettings&gt;<br />&lt;smtp&gt;<br />					&lt;network host="your.smtp.server" /&gt;<br />&lt;/smtp&gt;<br />			&lt;/mailSettings&gt;<br />&lt;/system.net&gt;</p></li></ul></li>
+            <li>Save and close the file.</li>
+            <li>Restart the Event Processor service.</li>
+        </ol>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,283 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="For each SKU/location whose need (DQ calculated for individual SKU/location quantities) &amp;gt; 0, A&amp;amp;R calculates Pack Location quantities using this process." />
+    </head>
+    <body>
+        <h1>Calculating pack location quantities<MadCap:concept term="A&amp;R" /></h1>
+        <h3>Phase 1 and 2: <a href="Calculate-pack-location-quantity-overview.htm#1." style="font-weight: normal;">Give one pack to every location</a> and <a href="Calculate-pack-location-quantity-overview.htm#2." style="font-weight: normal;">allocate remaining packs</a></h3>
+        <p>For each SKU/location whose need (DQ calculated for individual SKU/location quantities) &gt; 0, A&amp;R calculates Pack Location quantities using this process.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Determine eligible packs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>Determine the eligible packs for the location.</li>
+                </ol>
+                <h4>Conditions for eligible packs</h4>
+                <ul>
+                    <li>There is at least 1 pack available for allocation. This restriction is ignored if quantities available to distribute are not known, such as vendor orders or when distribution determines the ordered quantities for purchase order.</li>
+                    <li>Pack contains at least one SKU with a need.</li>
+                    <li>All SKUs in the pack are eligible for the location.</li>
+                </ul>
+                <ol start="2">
+                    <li>For all eligible packs, group related SKUs. Groups are used to determine a location’s total related need used in Ratio Difference calculation (below). A related SKU is any SKU in the same pack. If a SKU is in multiple packs then other unique SKUs from related packs will also be included in the group.</li>
+                </ol>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p>Pack A: S<br />Pack B: M<br />Pack C: M, L <br />Pack D: XL<br />Pack E: S, M</p>
+                    <p>Groups of related SKUs (intersection of the same SKUs): </p>
+                    <p>Group 1 includes S, M, L</p>
+                    <p>Group 2 includes XL</p>
+                    <p>For each group of related SKUs, determine the remaining location need.</p>
+                </div>
+                <ol start="3">
+                    <li>For each eligible pack, determine:</li>
+                </ol>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Ratio difference</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <h4>Ratio difference calculation</h4>
+                        <p style="font-style: italic;">		Ratio difference = sum (X)÷ N</p>
+                        <p>		where</p>
+                        <p>		X = abs (S-P) (ratio for every SKU in the pack)</p>
+                        <p>		S = % contribution of SKU need to related SKU total need</p>
+                        <p>		In phase 1, S is calculated as:</p>
+                        <p style="font-style: italic;">		SKU need % contribution = SKU Location Need ÷ Total Need for Related SKUs</p>
+                        <p>		After each subsequent pass where the algorithm starts to assign 1 pack at a time to a location, SKU need % contribution is calculated as: 		<i>Remaining SKU need % contribution = Remaining SKU Location Need ÷ Remaining Total Need for Related SKUs.</i><br />See <a href="#need">Step 3</a> for the remaining need calculation.</p>
+                        <p>		Need is the DQ as calculated as part of the SKU Location Quantity calculation</p>
+                        <p>		P = % contribution of the SKU quantity to its total pack quantity calculated as:  <i>min(SKU Location Need, SKU units in a pack) ÷ total units in pack</i><![CDATA[  ]]></p>
+                        <p>		where</p>
+                        <p><span class="_Override" style="font-style: italic;">		min</span> extracts the lower of the two values</p>
+                        <p>		N = total remaining need * total units in pack</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Location overflow percent</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>For every style-color in the pack, determine the pack’s overflow percent:</p>
+                        <p style="font-style: italic;">Location overflow = (A - B) ÷ B</p>
+                        <p>where</p>
+                        <p>A = total units allocated for the style-color + total units for the style-color in the candidate pack</p>
+                        <p>B = Initial total unit need for the style-color, that is Sum (style-color DQ in SKU Location Quantities) </p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>SKU overflow units or percent</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>In each pack, calculate the SKU Unit or Percent Overflow based on document parameters, and determine what the largest overflow in the pack is.</p>
+                        <h4>SKU units overflow</h4>
+                        <p>For every SKU in the pack, determine largest SKU unit overflow: <i>SKU units in pack - SKU Location Need</i></p>
+                        <h4>SKU percent overflow</h4>
+                        <p>For every SKU in the pack, determine largest SKU percent overflow: <i>(SKU units in pack - SKU Location Need) ÷ Initial SKU unit need</i> </p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Pack error</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>Pack Error calculation:  <i>Pack Error = SUM(X)</i></p>
+                        <p>where </p>
+                        <p>X = SKU location need - SKU units in pack</p>
+                        <p>If X is less than 0, that is, SKU need is less than SKU units in a pack, results are not included in the pack's pack error.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Determine the best pack</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>For each SKU/location A&amp;R determines the best pack to be allocated. It sorts packs in this order. If one measure is identical for two packs, it moves to the next measurement.</p>
+                <table style="width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Sort order</th>
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Better pack has</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Ratio difference</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows"> lowest ratio difference</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Overflow SKU&#160;units</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">lowest overflow</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Overflow SKU&#160;percent</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">lowest overflow</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Location overflow</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">lowest overflow</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Pack error</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">lowest error</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Pack available</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">less available</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Pack total units</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">lowest pack units</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>Allocates 1 pack quantity of the best pack to each location based on lowest ratio differences.</p>
+                <p>In the case of equal measurements, allocates 1 pack from the best pack as determined by the sort order. </p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If <i>Minimum 1 Pack per Location</i> is selected, a location can exceed its SKU need  to receive its required1 pack.</p>
+                <p>If there are no eligible packs that can be assigned to a location, the location is removed from further processing.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. For the location that receives the pack, set its pack SQ/DC and recalculate remaining need<a name="need"></a></MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>For the location that received the pack, set its pack SQ/DQ and recalculate its remaining need.</p>
+                <ol>
+                    <li>Set the Pack SQ for that Pack/Location to SQ = SQ + 1.</li>
+                    <li>Set the Pack DQ for that Pack/Location to DQ = DQ + 1.<br />For step 1, SQ and DQ start at 0. For step 2, SQ and DQ increase 1 pack at a time after each pass.<br />Pack SQ and DQ are set to the same value, but the Pack DQ can be modified on the Pack Location Quantities screen.</li>
+                </ol>
+                <ol MadCap:continue="true">
+                    <li>Decrement the available count for the pack by 1 unless you are generating vendor orders or determining order quantities for POM.</li>
+                    <li>Reset Remaining SKU Location Need = remaining SKU location need - total number of units allocated in a pack for the SKU/location.</li>
+                    <li>Reset Remaining Location Total Need = remaining location total need - total number units allocated in a pack for the location.</li>
+                    <li>If location needs are met (remaining location total need = 0), remove the location from further processing.</li>
+                    <li>If this is Step1, proceed with the next location, because each location in Step1 is allowed only one pack. When all locations are processed for Step 1, start with Step 2.</li>
+                </ol>
+                <ol MadCap:continue="true">
+                    <li>If this is Phase 2,<ul><li>If after each pass, there are still remaining SKU needs and packs that can be allocated to a location that don,t cause it to exceed its SKU needs + tolerance amounts, A&amp;R proceeds with Step 1 for the location.</li><li>Continue with Step 2 processing until all SKU/location needs are met, or tolerance amounts are reached for each location, or no pack available quantities remain.</li><li>Remove a location from Step 2 processing when it can no longer be allocated any pack because all packs will cause it to exceed its SKU need + tolerance amounts.</li><li> When all locations have been processed in Phase 2, A&amp;R runs Phase 3 if SKU/Location needs still remain and tolerance amounts have not been reached and loose units are available for the SKUs in the packs.</li></ul></li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3>About the tolerances applied</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Allow Location Total Need to Exceed By</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If <i>Allow Location Total Need to Exceed By</i> is set to a value &gt; = 0, A&amp;R won't allocate any pack that causes the style/color/location need to be exceeded by more than X%.</p>
+                <p>where:</p>
+                <p>X% 	is defined by user in the document, WH pick schedule or vendor order schedule.<br />If X% is between 0 and 1, 1 unit is the allowable overflow.</p>
+                <p>Need 	is the style/color/location DQ from SKU/Location Quantities screen. </p>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p>For example</p>
+                    <p>If style/color/location DQ = 30 units and X is 50%, then this location is allowed an overflow of 15 units for the style/color, provided that doing so does not exceed other tolerance parameters.</p>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Allow SKU&#160;Location Total Need to Exceed By</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If <i>Allow SKU Location Total Need to Exceed By</i> is set to a value &gt; = 0% or &gt; = 0 units, A&amp;R won't allocate any pack that causes the SKU/location need to be exceeded by X% or X units.</p>
+                <p>where:</p>
+                <p>X 	is defined by user in the document, WH pick schedule or vendor order schedule. <br />If X% is between 0 and 1, 1 unit is the allowable overflow unit.</p>
+                <p>Need	 is the SKU/location DQ from SKU/Location Quantities screen.</p>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p>For example:</p>
+                    <p>If SKU/location DQ = 10 units and X is 10%, this location is allowed an overflow of 1 unit for that SK if doing so does not exceed other tolerance parameters.</p>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Apply Pack Size Threshold</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If <i>Apply Pack Size Threshold</i> is set to &gt;= 0%, A&amp;R allocates only if the SKU/location's remaining need is &gt;= X % of the SKU pack size for that same SKU </p>
+                <p>where  </p>
+                <p>Pack %	 is defined by user in the document, WH pick schedule or vendor order schedule. If the % of the SKU pack size is between 0 and 1, 1 unit is allowed.</p>
+                <p>If you set this parameter to 0%, it means there is no threshold; you can always round to the next pack as long as there is a SKU/location remaining need, and other tolerances are not exceeded.</p>
+                <p>If you set this parameter to 100%, it means that the SKU/location remaining need must equal 100% of the pack. </p>
+                <p>The Pack Size Threshold % is applied against each  SKU multiple  defined in the pack. </p>
+                <p>For a multi-SKU pack, the remaining SKU/location needs must fill X% of each SKU multiple of the pack.</p>
+                <p>For example, if pack A is defined as 10sm and the Pack Size Threshold is set to 50%, the remaining SKU need must be at least 5 units to fill at least 50% of 10 units in order for that SKU/Location to be allocated pack A. Moreover, the pack can only be allocated if the other tolerance parameters are not exceeded.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3>Phase 3: Fill remaining needs with loose units</h3>
+        <p>A&amp;R fills any remaining SKU/Location need with loose units according to the tolerance rules. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Calculate the remaining total need</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>For each location, A&amp;R calculates the remaining total need. </p>
+                <p><i>Remaining Location Total Need = sum (SKU by SKU difference between the Location Total Need and total pack units  allocated to the location)</i>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Allocate loose items </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A&amp;R allocates the desired loose item to the location with the highest Remaining Total Need. </p>
+                <ol>
+                    <li>Sorts the locations by their Remaining Total Need from highest to lowest. </li>
+                    <li>Allocates 1 SKU unit against the SKU that has the highest remaining need for that location. </li>
+                    <li>If that SKU is not available, A&amp;R proceeds with the next highest remaining SKU need for that location.</li>
+                    <li>Sets the SKU/Location SQ for that Loose Item to SQ = SQ + 1.</li>
+                    <li>Sets the SKU/Location DQ for that Loose Item to DQ = DQ + 1.</li>
+                    <li>Decrements the available count for the loose SKU allocated (not required if generating vendor orders or determining order quantities for POM).</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Recalculate remaining total need for the location </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p style="font-style: italic;">Remaining Location Total Need = SKU by SKU difference between location total need and total pack units + total loose units allocated to the location.</p>
+                <p>If the Remaining Location Total Need = 0 or all the SKU needs for the location are at their allowable tolerance amounts, the location is removed from further processing.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>4. Repeat until completed</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Repeat above process starting with Step 2 until no more loose units remain, or location needs have been met, or location tolerance amounts are reached. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3>About the tolerances applied</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Allow Location Total Need to Exceed By</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If <span class="_Override" style="font-weight: bold;">Allow Location Total Need to Exceed By</span> is selected and X % is &gt;=0 %, A&amp;R cannot allocate any loose units that cause that style/color/location need to be overallocated by more than X %.</p>
+                <p>where</p>
+                <p>X% is defined in the document, WH pick schedule, wholesale or vendor order schedule. If X% is between 0 and 1, 1 unit is the allowable overflow.</p>
+                <p>Need	 is the style/color/location DQ from SKU/Location Quantities screen. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Allow SKU&#160;Location Need to Exceed By</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If <span class="_Override" style="font-weight: bold;">Allow SKU Location Need to Exceed By</span> is selected and X is &gt;=0% or &gt;=0 units, A&amp;R won't allocate any loose units that cause the SKU/location need (SKU/location DQ from SKU/Location Quantities) to be overallocated by more than X% or X units. </p>
+                <p>where</p>
+                <p>X% is defined in the document, WH pick schedule, wholesale or vendor order schedule.</p>
+                <p>Need is the SKU/location DQ from SKU/Location Quantities screen. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

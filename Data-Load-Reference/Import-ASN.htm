@@ -1,0 +1,466 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/SimpleBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing ASNs<MadCap:concept term="DL" /></h1>
+        <p>To import an ASN:</p>
+        <ol>
+            <li>Create a tab-delimited text file that conforms to the file layout.</li>
+            <li>Run Pipeline segment 16031 - Text File to IM Import Tables. This segment loads the ASN text file into ASN import tables. </li>
+            <li>Run Pipeline segment 19010 IM Import to IM - ASN Import. This segment loads the ASNs from the ASN import tables into IM, creating the actual ASN document and potentially auto-generate PO receipts off the ASNs.</li>
+        </ol>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">You can <a href="Import-ASN-using-XML.htm">import ASNs using an XML file</a> and the <a href="../Job-Management/Merchandising-Import-XML.htm">Merchandising.Import XML Documents</a> Services Administration job.</p>
+        <h3><a name="Import_layout"></a>File layout</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Header</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A document break is recognized when a different Shipment Reference No./ Vendor Code / Vendor Interchange ID Qualifier / Vendor Interchange ID Code combination is encountered.</p>
+                <table style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/SimpleBold.css');" class="TableStyle-SimpleBold" cellspacing="0">
+                    <col class="TableStyle-SimpleBold-Column-Column1" style="width: 70px;" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" style="width: 140px;" />
+                    <thead>
+                        <tr class="TableStyle-SimpleBold-Head-Header1">
+                            <td class="TableStyle-SimpleBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">Notes</td>
+                            <td class="TableStyle-SimpleBold-HeadD-Regular-Header1">Notes for 856 mapping</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">01</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Record Type </td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Yes</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">H</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">‘H’eader.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">02</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Action Type  </td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Yes</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">A</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">‘A’dd is the only action supported.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">03</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Shipment Reference No.</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Yes</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">30 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">The vendor’s Shipment Reference No. Shipment Reference Numbers are unique by vendor, i.e. 2 vendors can use the same Shipment Reference No.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">BSN02</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">04</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Vendor Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">20 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if Vendor Interchange ID Qualifier and Code are not provided. The vendor must support EDI 856 transaction.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">REF02, REF01 TYPE: “IA” at order level</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">05</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Vendor Interchange ID Qualifier</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">2 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if Vendor Code is not provided. If Vendor Interchange ID Qualifier is provided, Vendor Interchange ID Code must also be provided.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">ISA06</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">06</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Vendor Interchange ID Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">15 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if Vendor Code is not provided. If Vendor Interchange ID Qualifier is provided, Vendor Interchange ID Code must also be provided.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">ISA07</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">07</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Expected Receipt Date</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Date</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">If not specified, will default to the current date. Date format: mm/dd/yyyy</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">DTM02, DTM01: TYPE “017”</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">08</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Weight</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Decimal 15,3</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if Unit Weight Code specified. Must be greater than 0.000.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">TD107</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">09</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Unit Weight Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">10 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if Weight specified.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">TD108</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">10</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No. Of Containers</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Small Int</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if Container Type Code specified. Must be positive.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">TD102</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">11</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Container Type Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">3 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if ‘Number of Containers’ is specified. If specified, must be set to an existing, active Container Type Code.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">TD101</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">12</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Ship Date</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Date</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Date format: mm/dd/yyyy</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">DTM02, DTM01: TYPE “011”</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">13</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Ship Via Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">2 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">If specified, must be set to an existing, active Ship Via Code in the Ship Via table.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">TD501</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">14</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Carrier Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">4 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">If specified, must be set to a existing, active Carrier Code in the Carrier table.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">TD503 for TD502 TYPE: 92</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">15</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Pro Bill No.</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">30 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Carrier’s Reference Number.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">REF02, REF01 TYPE: “CN”</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyB-Column1-Row1">16</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">BOL </td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">20 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">Number assigned by the vendor to reference the packing list that is received along with the merchandise.</td>
+                            <td class="TableStyle-SimpleBold-BodyA-Regular-Row1">REF02, REF01 TYPE: “BM”</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Detail Record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>At least one detail record must exist for a header record.</p>
+                <table style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/SimpleBold.css');" class="TableStyle-SimpleBold" cellspacing="0">
+                    <col style="width: 70px;" class="TableStyle-SimpleBold-Column-Column1" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col style="width: 140px;" class="TableStyle-SimpleBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-SimpleBold-Head-Header1">
+                            <td class="TableStyle-SimpleBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">Notes</td>
+                            <td class="TableStyle-SimpleBold-HeadD-Regular-Header1">Notes for 856 mapping</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">01</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Record Type</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Yes</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">D</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">‘D’etail.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">02</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Action Type</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Yes</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">A</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">‘A’dd is the only action supported at this time.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">03</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Shipment Reference No.</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Yes</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">30 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">The vendor’s Shipment Reference Number. Shipment Reference Numbers are unique by vendor, i.e. 2 vendors can use the same Shipment Reference Number.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">BSN02</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">04</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Vendor Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">20 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if Vendor Interchange ID Qualifier and Code are not provided. The vendor must support EDI 856 transaction.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">REF02, REF01 TYPE: “IA” at order level</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">05</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Vendor Interchange ID Qualifier</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">2 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if Vendor Code is not provided. If Vendor Interchange ID Qualifier is provided, Vendor Interchange ID Code must also be provided.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">ISA06</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">06</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Vendor Interchange ID Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">15 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if Vendor Code is not provided. If Vendor Interchange ID Qualifier is provided, Vendor Interchange ID Code must also be provided.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">ISA07</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">07</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Purchase Order No.</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">20 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if Blanket Purchase Order No. and Release No. not specified.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">PRF01</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">08</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Blanket Purchase Order No.</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">20 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if Purchase Order No. not specified. If Blanket Purchase Order No. is provided, Release No. must also be provided.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">PRF01</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">09</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Release No.</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Small Int</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if Purchase Order No. not specified. If Blanket Purchase Order No. is provided, Release No. must also be provided.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">PRF02</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">10</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Ship To Location Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">20 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">
+                                <p class="TableText">In the case of a Bulk or Crossdock PO, the warehouse to which the vendor will ship the merchandise. </p>
+                                <p class="TableText">In the case of a Drop Ship PO, the store to which the vendor will ship the merchandise.</p>
+                            </td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">N102 , N101 TYPE “ST” or “BS” at shipment level</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">11</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Selling Location Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">20 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if the Purchase Order is of type Crossdock, otherwise should not be specified.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">N102 , N101 TYPE “BY”</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">12</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Carton No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">20 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Must be padded with leading zero if your carton number is less than 20 AN to conform with the carton no mask.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">MAN02, MAN TYPE “GM”</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">13</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">UPC No.</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">14 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if neither Style Code nor Vendor Style Code are supplied.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">LIN** for LIN type “UP or “EA”</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">14</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Style Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">20 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">
+                                <p class="TableText">Buyer Style Code.</p>
+                                <p class="TableText">Required if neither UPC No. nor Vendor Style Code are supplied.</p>
+                            </td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">LIN** for LIN type “IT”</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">15</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Vendor Style Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">40 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Required if neither UPC No. nor Style Code are supplied. </td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">LIN** for LIN type “VA”</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">16</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Color Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">3 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">
+                                <p class="TableText">Buyer Color Code.</p>
+                                <p class="TableText">Required if UPC No. not supplied and style is colored.</p>
+                            </td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">LIN** for LIN type “BO”</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">17</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Size Code</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">17 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">
+                                <p class="TableText">Buyer Size Code. </p>
+                                <p class="TableText">Required if UPC No. not supplied, style is sized, and Primary Size Label not supplied.</p>
+                            </td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">LIN** for LIN type “IZ”</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">18</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Primary Size Label</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">8 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">
+                                <p class="TableText">Buyer Primary Size Label. </p>
+                                <p class="TableText">Required if UPC No. not supplied, style is sized, and Size Code not supplied.</p>
+                            </td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">19</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Secondary Size Label</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">8 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">
+                                <p class="TableText">Buyer Secondary Size Label. </p>
+                                <p class="TableText">Required if UPC No. not supplied, style is 2 dimensional, and Size Code not supplied.</p>
+                            </td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">20</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Units Shipped</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Yes</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Int</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">Must be greater than or equal to zero.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">SN102</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyB-Column1-Row1">21</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">Pack Code</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">No</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">20 AN</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">Required if neither UPC No. nor Style Code nor Vendor Style Code are supplied.</td>
+                            <td class="TableStyle-SimpleBold-BodyA-Regular-Row1">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Sample file</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table style="width: 100%;mc-table-style: url('../Resources/TableStylesheets/SimpleBold.css');" class="TableStyle-SimpleBold" cellspacing="0">
+                    <col class="TableStyle-SimpleBold-Column-Column1" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-SimpleBold-Head-Header1">
+                            <td class="TableStyle-SimpleBold-HeadE-Column1-Header1">01</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">02</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">03</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">04</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">05</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">06</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">07</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">08</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">09</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">10</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">11</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">12</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">13</td>
+                            <td class="TableStyle-SimpleBold-HeadF-Regular-Header1">14 - 19</td>
+                            <td class="TableStyle-SimpleBold-HeadD-Regular-Header1">20</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">H</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">A</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">PO104766-001</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">100003</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">04/30/2014</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">10</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">G</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">06/18/2014</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyB-Column1-Row1">D</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">A</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">PO104766-001</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">100003</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">104766</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">0011</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">400000089416</td>
+                            <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">&#160;</td>
+                            <td class="TableStyle-SimpleBold-BodyA-Regular-Row1">18</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

@@ -1,0 +1,222 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Automated matching<MadCap:concept term="IMAT" /></h1>
+        <p>Automated matching is a quick way to reconcile  terms on one or more invoices with terms on receipts. <MadCap:variable name="AR.Merchandising" /> searches the database for matches. When a match is found, the results are posted and the matching status is updated.</p>
+        <p>Automated matching matches the invoice to one or more receipts by first matching net total amounts on the invoice with those on potential receipts within the allowed tolerance. If there is no net amount to match on, a match is attempted against the gross total amounts. If automated matching doesn't find a match for an invoice, you can use <a href="Manually-match-invoices.htm">manual matching</a> to make adjustments to the invoice or receipt, or <a href="Issue-debit-and-credit-memos.htm">issue a debit or credit memo</a>.</p>
+        <h3>To create a matching process</h3>
+        <ol>
+            <li>On the <b>Navigation bar</b>, select <b>Matching Process</b>.</li>
+            <li>Select <b>Document</b> &gt; <b>New</b> to open the Matching Process Maintenance screen.</li>
+            <li>At the prompt, click <b>OK</b>.</li>
+            <li>Select a GL Posting Date.</li>
+            <li>In the <b>Description</b> field enter a description of the matching process.</li>
+            <li>On the <b>Table</b> menu, select <b>Query</b>, set the search criteria to retrieve the invoices you want to match to receipts, and click <b>OK</b> or <b>Retrieve All</b>.</li>
+            <li>Save the process. It is assigned a process number and a status of Outstanding.</li>
+        </ol>
+        <h3>To run a saved process</h3>
+        <ol>
+            <li>On the <b>Navigation bar</b>, select <b>Matching Process</b>.</li>
+            <li>Select <b>Table</b> &gt; <b>Query</b> and set search criteria to retrieve a list of processes already entered in the system.</li>
+            <li>Click <b>OK</b>.</li>
+            <li>Double-click the process you want to run.</li>
+            <li>Select <b>Table</b> &gt; <b>Execute</b> &gt; <b>Yes</b>.</li>
+        </ol>
+        <p>After you run the process, it appears as Completed in the Matching Process Worklist with a start and end date/time. When a match is accepted as final, the number of invoices listed in <span class="CharGUI">Invoice Quantity</span> is the same as the number listed in <span class="CharGUI">Invoice Quantity Matched</span>.</p>
+        <p>
+            <img src="Images/MatchingProcessMaint.png" style="width: 403.2px;height: 185.4173px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 0.9993286px;margin-bottom: 0.9993744px;mc-thumbnail: inherit;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="427px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Process number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Auto-generated number based on date/time created (mmddyyyyhhmmss)</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">GL Posting Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Date to post the process to the general ledger</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Description of process</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">User name</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Name of the user requesting matching</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Start date/time</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Time and date added to each invoice when  matching starts</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">End date/time</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Time and date added to each affected when matching ends</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Status</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Outstanding: matching has not run</p>
+                        <p>Executing: matching is running</p>
+                        <p>Completed: matching has run and a match status designated</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Matching process</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Automated Matching</p>
+                        <p>Manual Matching</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Total invoices</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Number of invoices included in matching</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Total invoices matched</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Number of invoices matched</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">Process Details</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Invoice Number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">ID numbers of invoices to include</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Vendor Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Vendor codes for invoices</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Vendor</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Name associated with each vendor code</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Tax Valid</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If Match on Tax is enabled, shows whether sales tax calculated corresponds to amount of sales tax on vendor's invoice</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Gross Amount Payable</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Gross amount payable before taxes and discounts are applied for items on receipt</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Match Cost Discount</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Cost discount amount to match on invoice</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Match Net Amount</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Net amount from invoice to match against</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Currency Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Vendor's currency if it differs from your home currency</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Match Flow</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Matching flow option </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Matching Process Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Code for type of matching process</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Matching Process</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Matching method for this process</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Matching Result Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Code for results of matching process</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Matching Result</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Final outcome of matching process</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Autohandle Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Most recent autohandle option applied to invoice</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Autohandle</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Autohandle used when the process was run</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Exceptions</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Whether an invoice meets criteria is used to match it to a receipt. If Exceptions is True, the match fails, if False, it succeeds.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>About the Matching Process worklist</h3>
+        <p>The Matching Process worklist displays the matching processes that have been run, the type of matching performed and their status.</p>
+        <p>
+            <img src="Images/MatchingProcess.png" style="width: 499.2px;height: 211.8394px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 0.9993286px;margin-bottom: 1.000092px;mc-thumbnail: inherit;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="434px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Process Number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Automatically generated number based on date/time created (mmddyyyyhhmmss)</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Description of process number</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Status</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Outstanding: matching has not run</p>
+                        <p>Executing : matching is running</p>
+                        <p>Completed: matching has run and a match status designated</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Matching Process</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Matching method used</p>
+                        <p>Automated Matching</p>
+                        <p>Manual Matching</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">User Name</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">User requesting automated matching</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Invoice Quantity</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Number of invoices included</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Start Date/Time</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Time and date record added to each invoice when matching starts</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">End Date/Time</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Time and date record added to each invoice when matching ends</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Invoice Quantity Matched</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Number of invoices matched</td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>&#160;</h4>
+    </body>
+</html>

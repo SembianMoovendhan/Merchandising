@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Groups criteria<MadCap:concept term="POM" /></h1>
+        <p>By default, each query criterion you create for numerical fields is categorized as a groups criterion. The Groups Criteria tab displays a blank icon if no groups criteria exist.</p>
+        <p>To move a group criterion to the Detail Criteria tab, click <b>On Detail</b>.</p>
+        <p>To change the sequence of group criteria, use the arrow keys.</p>
+        <p>Groups criteria can be grouped using the brackets columns. Click the first (open) bracket column in front of the first criterion to be grouped and then click the last (close) bracket column at the end of the last criterion to be grouped. You can use a maximum of three sets of brackets.</p>
+        <p>Group query criteria are applied on a group-of-records basis after the data has been retrieved. Group” are defined depending on the fields selected in your view. For example, in Sales Audit, if your view has only fields for store number and transaction amount, there is one group per store. If your view has fields for store, date and transaction amount, there is a group for every store/date combination. Querying retrieves all records in the database and reports the data only if the sum of those records meets your criteria.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If you have group criteria in your query, the number of rows in your output changes if you add or remove columns in your view because the groupings change.</p>
+        <h3>Sales Audit example</h3>
+        <p>Using the example in <a href="Detail-criteria.htm">detail criteria</a>, a view has the fields Store # and Transaction Amount. With the criterion of transaction amount <span class="_Override" style="font-weight: bold;">&gt; $10</span> (that is, greater than $10) in the Groups Criteria tab, querying selects records based on <span class="_Override" style="font-weight: bold;">total transactions by store</span> and return these results.</p>
+        <table class="TableStyle-PatternedRows" style="width: 255px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+            <col width="96px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="159px" class="TableStyle-PatternedRows-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Store</td>
+                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Transaction Amount</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">1</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">$40.00</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">2</td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">$40.00</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>If the view has fields for Store Number, Transaction Date and Transaction Amount, and you  group on store/date combination, the output is:</p>
+        <table class="TableStyle-PatternedRows" style="width: 415px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+            <col width="96px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="141px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="178px" class="TableStyle-PatternedRows-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Store</td>
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Transaction Date</td>
+                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Transaction Amount</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">1</td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">January 1</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">$20.00</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">1</td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">January 2</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">$20.00</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">2</td>
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">January 1</td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">$30.00</td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Groups Criteria includes all transactions, so some transactions not included in Detail Criteria are included if you select Groups Criteria.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The same query can return different output depending on what fields are in your view if you use Groups Criteria.</p>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,220 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>16020 - Text File To MA Hist Component Import<MadCap:concept term="Pipe" /></h1>
+        <p>This segment loads history from input text files into the history by component tables in MA. These component loads are supported:</p>
+        <ul>
+            <li>SKU History by week/location/component/price status/transaction reason</li>
+            <li>Style Color History by week/location/component/price status/transaction reason</li>
+            <li>Style History by week/location/component/price status/transaction reason</li>
+            <li>Merchandise Group History by week/location/component/price status/transaction reason</li>
+        </ul>
+        <p>For a description of the import file layouts see the <span class="_Override" style="font-style: italic;">Merchandising Data Load Reference Manual</span>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Modifiable with Pipeline Admin.</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">AddReplaceValues</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Values will be replaced in the hist_cmp_* tables</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Whether to Add to or Replace the data in the history component table if the data to be posted for an Entity Level: SKU, Style Color, Style or Merchandise Group, Merch Year Week, Location, Component, History Component already exists in the history component table. <br />Values: A (Add), R (Replace).</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">R</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">AllowMultiUpcSku</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Allow Multiple UPCs per SKU</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Whether the history of multiple UPCs for the same SKU/location/week is allowed. Applicable only to the SKU level import files. Not applicable to the Style Color level, Style level and Merchandise Group level import files. Values: 0 (not allowed), 1 (allowed).</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">DefaultCurrencyProvided</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Default currency provided in the import files</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Whether the import file contains data in the Home currency, Local currency, or both currencies. Applicable to the Style Color level, Style level and Merchandise Group level import files. Not Applicable to the SKU level import files. Values: Home, Local, Both.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Home</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">FieldsExpectedPerGroupRecord</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Number of fields expected per Group record</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">The number of tab delimited fields expected in the Merchandise Group level import file provided. Values: 1-20.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">14</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">FieldsExpectedPerSKURecord</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Number of fields expected per SKURecord</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">The number of tab delimited fields expected in the SKU level import file. Values: 1-20.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">7</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">FieldsExpectedPerStyleColorRecord</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Number of fields expected per Style Color record</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">The number of tab delimited fields expected in the Style Color level import file. Values: 1-20.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">15</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">FieldsExpectedPerStyleRecord</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Number of fields expected per Style record</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">The number of tab delimited fields expected in the Style level import file. Values: 1-20.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">14</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ImportPath</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Import directory</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>The location of the import files.</p>
+                                <p>C:\Nsb Interface\MA_Startup\GOFiles\CMP</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">MaxErrorsAllowed</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Maximum number of errors allowed</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p>Stops processing the import file after the specified number of errors is reached.</p>
+                                <p>Valid values: 0 to 999,999,999 and -1 (will not stop processing when errors are found).</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Run this segment after segment 5005.</p>
+                <p>Run this segment before these segments: 11060 - MA Internal - Summarize History Component at SKU Level, 11061 - MA Internal - Summarize History Component at Style Color Level, 11062 - MA Internal - Summarize History Component at Style Level and 11063 - MA Internal - Summarize History Component at Merchandise Group Level.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>MA posts parameters in the post_parameter table. The segment checks this parameter for the latest week posted by loading beginning inventory (segment 5005).</p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1"><span class="CharGUI">Parameter ID </span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><span class="CharGUI">Parameter label</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1"><span class="CharGUI">Description</span>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">308</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">live merchandising_year_week</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Live week.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment loads MA history by component, Price Status and Reason Data from input text files found in the location specified by the segment parameter <i>Import directory</i>. </p>
+                <p>Name the text files as shown here, based on the level (SKU, style color, style or group) of information in the import file:</p>
+                <ul>
+                    <li>STSMVSkuHistCmp.<span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span>.GO</li>
+                    <li>STSMVStyleColorHistCmp.<span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span>.GO</li>
+                    <li>STSMVStyleHistCmp.<span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span>.GO</li>
+                    <li>STSMVGroupHistCmp.<span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span>.GO</li>
+                </ul>
+                <p>For example, a file named STSMVSKUHistCmp.20061231235959.GO must contain records of type SKU History By Week / Location / Component Type / Price Status; a file named STSMVGroupHistCmp.20061231235959.GO must contain records of type Merch Group History by Week / Location / Component Type / Price Status.</p>
+                <p>After segment 16020 has completed, run one of these segments to populate the MA database with the summary information required:</p>
+                <ul>
+                    <li>11060 - MA Internal - Summarize History Component at SKU Level</li>
+                    <li>11061 - MA Internal - Summarize History Component at Style Color Level</li>
+                    <li>11062 - MA Internal - Summarize History Component at Style Level</li>
+                    <li>11063 - MA Internal - Summarize History Component at Merchandise Group Level</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">http://merchweb/requirements/pipeline/docs/41/MAHistoryImport.doc</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: none;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink" style="text-decoration: none;"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">MA History Load </MadCap:conditionalText></span><span class="Hyperlink">MAHistoryImport.doc</span>
+            </MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>To check if the segment ran successfully, open the Manager.log file on the Pipeline application server. </p>
+                <p>There are two phases to the text file import.</p>
+                <p>In the first phase, the system validates the format of the import file. If an error is found (for example, the Merch YearWeek is not in the correct format), .ErrorDesc and .Reprocess files will be created in a subdirectory called ResultImportFile, in the location specified by the <span class="CharGUI">Import directory</span> segment parameter. </p>
+                <p>To reprocess the failed transactions, fix the errors in the .Reprocess file, rename the file extension to .GO and then copy the .GO file to the location specified by the <span class="CharGUI">Import directory</span> segment parameter. Then rerun segment 16020.</p>
+                <p>In the second phase, when records are inserted into the database, .ErrorDesc and .Reprocess files will be created in a subdirectory called ResultImportTable, in the location specified by the <span class="CharGUI">Import directory</span> segment parameter. </p>
+                <p>To reprocess the failed transactions, fix the errors in the .Reprocess file, rename the file as described in the Non-queue Segment Description (above) and then copy the .GO file to the location specified by the <span class="CharGUI">Import directory </span>segment parameter. Then rerun segment 16020.</p>
+                <h4>Possible errors</h4>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Reason</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">History provided for weeks &gt;= … - deleting... </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">The client can only provide history for weeks up to the week prior to the live week (specified by post parameter 308). If the history of any merchandise year week &gt;= live week is provided, it will be deleted from the import code table and it won’t be loaded into the MA system. The segment will continue after logging this error.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>&#160;</p>
+                <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Error logs are located in the directory defined by the segment parameter "Path".</MadCap:conditionalText>
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

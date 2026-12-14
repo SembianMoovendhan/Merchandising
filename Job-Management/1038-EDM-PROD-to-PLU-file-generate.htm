@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>1038 - EDM &amp; PROD to Price Lookup File Generate (CRS)<MadCap:concept term="Pipe" /></h1>
+        <p>This segment generates PLU files for CRS stores.</p>
+        <p>Segment 1038 is a non-queued segment, so should any error occur, it can be rerun. When rerun, all the previously generated PLU files will be regenerated and data is appended to any existing PLU.CHG files. If the previously generated files have not been removed, they will be appended to, duplicating the data they contain.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>This parameter can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p>Parameter Name</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p>Description</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p>Default Value</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Mutually Exclusive Segments</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">To ensure data integrity, prevents segment 1038 from running when the listed segment is already running. Note: the segments listed must be separated by commas.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">1006, 1007, 1536, 1537</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Segment 1038 cannot be run in parallel with Segments 1006 or 1536.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Column Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Example </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">main_directory</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">c:\sts_plu\files</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Directory in which the PLU files are placed. Due to a CRS restriction, all PLU files must be named PLU.CHG. This means it is not possible to write the PLU files for all locations to the same folder. Instead, a folder is created for each location, named after the locationCode, and the associated PLU.CHG file is stored within that folder.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">transmission_log_directory</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">c:\sts_plu\log</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Directory in which the CRSFileGen.Log and CRSQuery.Log files are stored.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">error_log_directory</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">c:\sts_plu\error</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Directory in which the CRSFileGen.Err log is stored.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The database parameters are not accessible from the Pipeline Administrator application. They are accessible from the Aptos Merchandising solution, Enterprise Data Management component, PLU Parameters dialog.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Output files</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">File Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&lt;locationCode&gt;\PLU.CHG</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>A PLU.CHG file is created for every location and then stored in a folder named using the location code. If a PLU.CHG file already exists in that folder, then the new data is appended to the existing file. This means that, after the file has been successfully sent to the location, the client is responsible for removing it from the location folder.</p>
+                                <p>If no price changes or regenerate needs to be processed, the log file will state "Execution of PLU File Generator completed successfully." However no PLU.CHG file will be generated.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CRSFileGen.Log</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">This log file tracks the steps the Segment runs through while generating the PLU files. Its content is not restricted to the last time the routine was run, as it contains the results of all previous runs.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CRSQuery.Log</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">This file contains the SQL run during the last run. When troubleshooting, it is possible to run the file contents to help find a problem. It is safe to run the file multiple times, as it does not contain the SQL used to generate the output files.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">CRSFileGen.Err</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">This file contains the errors from the last run.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,296 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Examples of store profile calculations for calculate min profile - store, and calculate max profile - store." />
+    </head>
+    <body>
+        <h1>Store profile calculations<MadCap:concept term="A&amp;R" /></h1>
+        <h3>Calculate min profile - Store</h3>
+        <p><span class="_Override" style="font-style: italic;">X</span><span class="_Override" style="font-family: 'Times New Roman';font-style: italic;font-size: 80%;vertical-align: sub;">t+1</span><span class="_Override" style="font-style: italic;"> + X</span><span class="_Override" style="font-family: 'Times New Roman';font-style: italic;font-size: 80%;vertical-align: sub;"> t+2</span><span class="_Override" style="font-style: italic;">+ ….X </span><span class="_Override" style="font-family: 'Times New Roman';font-style: italic;font-size: 80%;vertical-align: sub;">t+n </span>
+        </p>
+        <p>where</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="53px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="499px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">X </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">forecast sales for item/store/week </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">t </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">t+1 is the current week; t+2 is the next week</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">n</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p>If Generate method is Lead times, total calculated min coverage weeks</p>
+                        <p>If Generate method is WOS, min coverage weeks defined for the store</p>
+                        <p class="TableText">If coverage weeks includes partial week, sum of X completed weeks + X% of the partial week where X% is the decimal remainder of the coverage weeks calculation.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Calculate max profile - Store</h3>
+        <p>(X<span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;">t+1</span> + X<span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;"> t+2 </span>+ ….X <span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;">t+n </span><span class="_Override" style="font-family: 'Times New Roman';">)</span><span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;"></span><span class="_Override" style="font-family: 'Times New Roman';">+ ((</span>Y<span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;">t+1</span> + Y<span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;"> t+2 </span>+ ….Y<span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;">t+n </span><span class="_Override" style="font-family: 'Times New Roman';">)</span><span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;"></span><span class="_Override" style="font-family: 'Times New Roman';">* Z)</span></p>
+        <p><span class="_Override" style="font-style: italic;">where</span>:<span class="_Override" style="font-family: 'Times New Roman';font-size: 12pt;line-height: 14pt;"></span></p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="53px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="499px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">X </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">forecast sales for item/store/week </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Y</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">forecast safety stock for item/store/week</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Z</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">safety stock percentage as defined by parameter</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">t </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">t+1 is the current week; t+2 is the next week</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">n </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p>If generate method is lead times, total calculated max coverage weeks</p>
+                        <p>If generate method is WOS, max coverage weeks defined for the store</p>
+                        <p class="TableText">If coverage weeks includes partial week, sum of X completed weeks + X% of the partial week where X% is the decimal remainder of the coverage weeks calculation.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Example</h3>
+        <ul>
+            <li>4 weeks min coverage period</li>
+            <li>6 weeks max coverage period</li>
+            <li>current week is 11</li>
+            <li>safety stock % is 50</li>
+        </ul>
+        <h4>Location min calculation</h4>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="132px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="82px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="99px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Wk 11</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Wk 12</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Wk 13</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Wk 14</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Total for coverage</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Forecast Min</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">Forecast sales</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">5</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">55</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">55</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>Location max calculation</h4>
+        <table style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col width="68px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="83px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="81px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Wk 11</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Wk 12</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Wk 13</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Wk 14</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Wk 15</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Wk 16</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Total for coverage</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Forecast Max</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Forecast sales</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">5</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">65</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">65</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Safety Stock</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">1.3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">2.6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">1.0</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">1.3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">.6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">.8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">7.6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">7.6 * 50% = 3.8</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">Total</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">72.6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">69</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

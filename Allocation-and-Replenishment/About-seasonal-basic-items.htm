@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="A seasonal basic is an item to forecast for a short period of time at a specific time of year, for example, artificial Christmas trees." />
+    </head>
+    <body>
+        <h1>About seasonal basic items<MadCap:concept term="A&amp;R" /></h1>
+        <p>You can define items as seasonal basics. A seasonal basic is an item to forecast for a short period of time at a chosen time of year. For example, artificial Christmas trees are seasonal basic items because they are always sold at the same time each year.</p>
+        <p>If you create a seasonal basic at the parent level, you can create exceptions by defining items as non-seasonal basics. For example, if you create a seasonal basic for a department, its children inherit its value. If you create one of its children with its own value, its value takes precedence over the parent value.</p>
+        <p>When you select a seasonal basic item for forecasting, sales forecasting extracts the weeks of sales history that are greater than or equal to the Season Start Week and less than or equal to the Season End Week. Weeks outside of this period are ignored.</p>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>A seasonal basic period is defined for item X:</p>
+            <ul>
+                <li>season basic start week: 30</li>
+                <li>seasonal basic end week: 40</li>
+            </ul>
+            <p>No year is defined because the same weeks are forecast every year and history from those weeks only is extracted.</p>
+            <ul>
+                <li>number of future weeks to forecast: 5</li>
+                <li>number of past weeks to extract: 5</li>
+            </ul>
+        </div>
+        <p><span class="_Override" style="font-weight: bold;">Scenario 1: Current week = 35/2004</span>
+        </p>
+        <ul>
+            <li>Forecasting forecasts future sales for weeks 35/2004, 36/2004, 37/2004, 38/2004 and 39/2004.</li>
+            <li>Forecasting extracts past sales from weeks 30/2004, 31/2004, 32/2004, 33/2004 and 34/2004.</li>
+        </ul>
+        <p><span class="_Override" style="font-weight: bold;">Scenario 2: Current week = 39/2004</span>
+        </p>
+        <ul>
+            <li>Forecasting forecasts forecast future sales for weeks 39/2004 and 40/2004</li>
+            <li>Forecasting extracts past sales from weeks 30/2004, 31/2004, 32/2004, 33/2004 and 34/2004.</li>
+        </ul>
+        <p><span class="_Override" style="font-weight: bold;">Scenario 3: Current week = 32/2004</span>
+        </p>
+        <ul>
+            <li>Forecasting forecasts future sales for weeks 32/2004, 33/2004, 34/2004, 35/2004 and 36/2004.</li>
+            <li>Forecasting extracts past sales from weeks 38/2003, 39/2003, 40/2003, 30/2004 and 31/2004.</li>
+        </ul>
+        <p>When extracting sales for past X weeks, sales forecasting goes back to the prior year to extract the weeks if there are not enough weeks from the current year.</p>
+        <p>When generating sales for future weeks, sales forecasting generates a sales forecast only for weeks that are after or the same as Season Start Week and before or the same as Season End Week.</p>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>Season start week: 48.</p>
+            <p>Season end week: 4.</p>
+            <p>Current week: 35/2004.</p>
+            <p>Weeks to forecast: Week 48, Week 49, Week 50, Week 51, Week 52, Week 1, Week 2, Week 3 and Week 4.</p>
+            <p>All other weeks are set to null.</p>
+        </div>
+        <p>&#160;</p>
+    </body>
+</html>

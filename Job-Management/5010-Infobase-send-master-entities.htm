@@ -1,0 +1,163 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>5010 - Infobase To MA – Send Master Entities<MadCap:concept term="Pipe" /></h1>
+        <p>This segment retrieves style details and IB activity dates from Infobase and places them in MA.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">BatchSize</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Batch Size</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Number of records that can be retrieved from Infobase and written to MA in one transaction</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">20000</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CleanupRepQeue</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Cleanup Processed IB Replication Queue Entries</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Whether to clean up processed IB replication queue entries. <br />1 = Yes; 0 = No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CRMInstalled</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">CRM Installed Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Whether CRM is installed.<br />1 = Yes; 0 = No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">SAInstalled</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">SA Installed Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Whether Sales Audit is installed.<br />1 = Yes; 0 = No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>This segment must be scheduled after segment 1005 EDM &amp; PROD To MA.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>These parameters are set up in the parameter pipeline table in Merchandising:</p>
+                <p>Parameter ID 7 (Last processed ib_replication_queue_id for MA): the value of this parameter is set to 0 during setup and is used in segment 5010 internally and updated by the segment automatically; it should never be updated manually.</p>
+                <p>Parameter ID 8 (Use IB Replication Queue Flag): the value of this parameter should be set to 1 if the client wants to run segment 5010 to send style details and IB activity dates from IB to MA. By default this parameter is set to 0, which prevents segment 5010 from running.</p>
+                <p>Parameter ID 9 (Cleanup CORE Replication Queue Flag): if this parameter is set to 1, when segment 5010 runs, it will clean up all the style detail entries in the CORE replication queue that have been processed by segment 1005 EDM &amp; PROD to MA, segment 1003 EDM &amp; PROD to Sales Audit (if it’s being used) and segment 1004 EDM &amp; PROD to Customer Info Mgmt (if it’s being used).</p>
+                <p>If this parameter is set to 1, segment 5010 also moves all the IB activity date entries in CORE replication queue that haven’t been processed by segment 1005 EDM &amp; PROD to MA from the CORE replication queue to the IB replication queue. </p>
+                <p>If this parameter is set to 0, segment 5010 does nothing to CORE replication queue. </p>
+                <p>At startup, this parameter is set to 1; when segment 5010 runs initially, this parameter is updated to 0 by the segment, which means the cleanup of CORE replication queue only needs to be done once. Once the parameter is set to 0, if the client still needs to run segment 5010 to clean up the CORE replication queue with style details and IB activity dates, this parameter should be manually set to 1.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">This pipeline dll should be installed on the pipeline server locally, so segment 5010 can run: STSPLIBToMA.dll</p>
+                <p>The new table IB replication queue should be created in Merchandising.</p>
+                <p>Changes should be made in Infobase to log style details and IB activity dates to IB replication queue instead of CORE replication queue.</p>
+                <p>The segment runs in 4 steps:</p>
+                <p>If the segment parameter <span class="CharGUI">Cleanup Processed IB Replication Queue Entries</span> is set to 1, it cleans up all the entries that have been processed in the IB replication queue</p>
+                <p>If the <span class="CharGUI">Cleanup CORE Replication Queue Flag</span> (parameter ID 9 in parameter pipeline table in Merchandising) is set to 1, it cleans up the processed style details from CORE replication queue and it moves the unprocessed IB activity dates from the CORE replication queue to the IB replication queue.</p>
+                <p>If the segment parameter <span class="CharGUI">Process previous errors</span> is set to 1, it reprocesses all the IB replication queue entries that were rejected in previous runs of the segment.</p>
+                <p>It goes through the new entries in IB replication queue, retrieves style details and IB activity dates from Infobase and sends them to MA.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping Document</MadCap:conditionalText>
+        </h3>
+        <p style="font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="Hyperlink" style="line-height: 13pt;"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">http://merchweb/requirements/pipeline/docs/30/IBToMA.DOC</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">IBToMA.DOC</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>After the segment runs, the Pipeline Manager Log (i.e. manager.log) should be checked.</p>
+                <h4>Possible errors</h4>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1" style="text-align: left;">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Reason</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows" style="text-align: left;">The Infobase replication queue is empty. The segment has been terminated.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">There’s no update of style details and IB activity dates logged to IB replication queue; nothing is to be processed.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows" style="text-align: left;">Error updating MA with the data between IB replication queue IDs |1 and |2. Please contact NSB. The database error is:</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">An error occurred when the segment tries to update MA with Merch data. The database connection to MA might be down. The value of segment parameter Batch Size might be too high. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows" style="text-align: left;">Error updating Merchandising with the data between IB replication queue IDs |1 and |2. Please contact NSB. The database error is:</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">An error occurred when the segment tried to update Merchandising. The database connection to Merchandising might be down. The value of segment parameter Batch Size might be too high. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows" style="text-align: left;">Error cleaning up IB replication queue. Please contact NSB. The database error is:</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">An error occurred when the segment tried to clean up the processed entries from the IB replication queue. The database connection to Merchandising might be down.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows" style="text-align: left;">Error cleaning up CORE replication queue. Please contact NSB. The database error is:</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">An error occurred when the segment tried to clean up the processed style details from the CORE replication queue. The database connection to Merchandising might be down.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows" style="text-align: left;">Error moving CORE replication queue data to IB replication queue. Please contact NSB. The database error is:</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">An error occurred when the segment tried to move the unprocessed IB activity dates from CORE replication queue to IB replication queue. The database connection to Merchandising might be down.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows" style="text-align: left;">The feature to use IB Replication Queue isn't active; the segment has been terminated.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Use IB Replication Queue Flag (parameter ID 8 in parameter pipeline table in Merchandising) is still set to 0.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows" style="text-align: left;">Error updating the Cleanup CRQ flag. Please contact NSB. The database error is:</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">An error occurred when the segment tries to set the Cleanup CRQ flag (parameter ID 9 in parameter pipeline table in Merchandising) from 1 to 0. The database connection to Merch might be down.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

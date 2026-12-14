@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="Create warehouse review settings for when to automatically distribute merchandise to your stores. Set default values for how to update distribution documents automatically generated when a warehouse review is performed." />
+    </head>
+    <body>
+        <h1>Creating warehouse pick schedules<MadCap:concept term="A&amp;R" /></h1>
+        <p>You can create warehouse review settings for when to automatically distribute merchandise to your stores. Set default values for how to update distribution documents that are automatically generated when a warehouse review is performed. </p>
+        <p>Warehouse review parameters control the locations and merchandise to be automatically reviewed, and how often and on which day. When these settings are inherited from a higher level, other than enterprise in the merchandise hierarchy, the level is displayed.</p>
+        <h3>Rules for selecting SKU/locations for review</h3>
+        <ul>
+            <li>If a warehouse pick review is initiated from the Server Monitor, A&amp;R selects pick review schedules whose next scheduled run date is the current system date. A&amp;R generates a warehouse pick for each eligible SKU belonging to the merchandise code in the schedule.</li>
+            <li>If the schedule includes a SKU that belongs to a comparable set, only the primary SKU is analyzed but its set’s inventory is used in the analysis. The primary SKU must be eligible for the location that it is being distributed to.</li>
+            <li>SKU/location must be active and eligible to trigger pick review calculation.</li>
+            <li>Only SKU/Locations linked to the warehouse can trigger a pick review calculation. This means that a location can be replenished only from the warehouse for which a schedule was created, if the location is mapped to that warehouse in Warehouse Lead Time mapping.</li>
+            <li>Only SKUs whose style’s Replenishable parameter is <span class="CharGUI">Yes</span> and <span class="CharGUI">PO pre-distribution type </span>is <span class="CharGUI">Bulk</span> can trigger a pick review calculation. </li>
+            <li>If a SKU/location’s <span class="CharGUI">Suspend distribution to store</span> parameter is <span class="CharGUI">Yes</span> and the current system date is in the <span class="CharGUI">From/To effective suspension date</span>, a pick review calculation for the SKU/location will not be triggered.</li>
+            <li>Min/max profiles for a SKU/Location selected for review must exist. If they do not, a pick review calculation is not triggered for the SKU/location.</li>
+            <li>If warehouse available on-hand &lt;=0 for the SKU being reviewed, a pick review calculation for the SKU/location is not triggered.</li>
+            <li>The location being distributed to must be replenishable.</li>
+        </ul>
+        <h3>Rules for generating a distribution document</h3>
+        <ul>
+            <li>All styles must belong to the same warehouse and merchandise group.</li>
+            <li>One distribution document is generated for each style that was analyzed, for schedules whose parameter <span class="CharGUI">Group distribution by</span> is set to <span class="CharGUI">Per Style</span>. </li>
+            <li>If two or more schedules being reviewed on the same day include the same merchandise group and differ only in the location selection and review cycle, A&amp;R generates one distribution per style that includes all locations.</li>
+        </ul>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;"><i>Differ only in location selection</i> means that all of the schedules share a common distribution description, employee position, group distribution by selection, distribution message selection (optional), distribution attribute selection (optional), and distribution custom property selection (optional).</p>
+        <h3>Examples</h3>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>Group ABC at locations 1 to 5 is scheduled for review every Monday (7 day cycle).</p>
+            <p>Group ABC at locations 6 to 10 is scheduled for review every 2<span class="_Override">nd</span> Monday (14 day cycle)</p>
+            <p>On those Mondays when all of stores 1 to 10 are reviewed, A&amp;R generates only one distribution to stores 1 to 10 for each ABC style requiring replenishment.</p>
+            <p>If two or more schedules due for review on the same day include the same merchandise group and any of distribution description, employee position, group distribution by selection, distribution message selection (if any), distribution attribute selection (if any), and distribution custom property selection (if any) differs, generate a separate distribution per style for the locations on each unique schedule detail.</p>
+        </div>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>Group ABC at locations 1 to 5 is scheduled for review every Monday (7 day cycle).</p>
+            <p>Group ABC at locations 6 to 10 is scheduled for review every 2<span class="_Override">nd</span> Monday (14 day cycle).</p>
+            <p>Group ABC at locations 11 to 15 is scheduled for review on Monday &amp; Friday of each week.</p>
+            <p>The schedules for locations 1 to 5 and 6 to 10 are identical in all respects except for the locations included and the cycle period. The schedule for locations 11 to 15 also includes AR distribution message 123.</p>
+            <p>On those Mondays when all of stores 1 to 15 are reviewed A&amp;R generates one distribution to stores 1 to 10 for each ABC style requiring replenishment. It will generate a separate distribution for stores 11 to 15 for each ABC style requiring replenishment and will attach AR distribution message 123 to each of those distributions.</p>
+            <p>For each schedule whose parameter <span class="CharGUI">Group distribution by</span> is <span class="CharGUI">All styles</span>, one distribution document that includes all styles analyzed for that schedule is generated. For example, if you create schedule(s) at the department level then a distribution document per department is created.</p>
+            <p>All styles must belong to the same warehouse and merchandise group/</p>
+            <p>If two or more schedules due for review on a day include the same merchandise group and only the location selection and review cycle differ on each schedule, A&amp;R generates one distribution that includes all locations.</p>
+        </div>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>Group ABC at locations 1 to 5 is scheduled for review every Monday (7 day cycle).</p>
+            <p>Group ABC at locations 6 to 10 is scheduled for review every 2<span class="_Override">nd</span> Monday (14 day cycle)</p>
+            <p>On each Monday when all of stores 1 to 10 are reviewed, A&amp;R generates one distribution to stores 1 to 10.</p>
+            <p>If two or more schedules due for review on the same day include the same merchandise group and any of distribution description, employee position, ‘group distribution by’ selection, distribution message selection (if any), distribution attribute selection (if any), and distribution custom property selection (if any) differs, A&amp;R generates a separate distribution for the locations on each unique schedule detail.</p>
+        </div>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>Group ABC at locations 1 to 5 is scheduled for review every Monday (7 day cycle).</p>
+            <p>Group ABC at locations 6 to 10 is scheduled for review every 2<span class="_Override">nd</span> Monday (14 day cycle).</p>
+            <p>Group ABC at locations 11 to 15 is scheduled for review on Monday &amp; Friday of each week.</p>
+            <p>The schedules for locations 1 to 5 and 6 to 10 are identical in all respects except for the locations included and the cycle period. The schedule for locations 11 to 15 also includes AR distribution message 123.</p>
+            <p>On each Monday when all of stores 1 to 15 are reviewed, A&amp;R generates one distribution to stores 1 to 10. It will generate a separate distribution to stores 11 to 15 and attach AR distribution message 123 to each of those distributions. </p>
+            <p>If you create lower level exceptions, redefine all locations at the lower exception level. </p>
+        </div>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>Department 1 for locations 1, 2, 3, 4 and 5 is scheduled for review every Wednesday.</p>
+            <p>You want to schedule Sub-Class 1A (a child of Department 1), locations 3, 4 and 5 on Tuesday and locations 1 and 2 on Wednesday.</p>
+            <p>You need to set up three schedules: </p>
+            <p><span class="_Override" style="font-weight: bold;">Wednesday</span>: Department 1 for Stores 1, 2, 3, 4 and 5</p>
+            <p><span class="_Override" style="font-weight: bold;">Tuesday</span>: Sub-Class 1A for Stores 3, 4 and 5</p>
+            <p><span class="_Override" style="font-weight: bold;">Wednesday</span>: Sub-Class 1A for Stores 1 and 2.</p>
+        </div>
+    </body>
+</html>

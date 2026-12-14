@@ -1,0 +1,235 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>5005 - Infobase to MA - Post Beginning Inventory<MadCap:concept term="Pipe" /></h1>
+        <p>This segment is run once at startup to set the on hand tables in MA. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>This parameter can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">preSegmentsCheck</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Mutually Exclusive Segments</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Prevents segment 5005 from running at the same time as segment 1030 EDM &amp; PROD to MA &amp; SL (Style Reclassification), to protect data integrity. Lists the segment number (1030) of the Style Reclassification segment as parameter value.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">1030 + (1000000 * (@company - 1))</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment is executed to set the on hand tables in MA at startup. It must be run before the beginning of inventory, history load and regular daily posting segments, which can be run in any order.</p>
+                <p>History load segments: 16021 to 160028; 11021 to 11028 and 11031 to 11038.</p>
+                <h4>Regular Daily posting segments</h4>
+                <ul>
+                    <li>5100 - Infobase to MA - Post Flash</li>
+                    <li>5101 - Infobase to MA - Post History</li>
+                    <li>5102 - Infobase to MA - Post Component</li>
+                    <li>5103 - Infobase to MA - Post On Hand</li>
+                    <li>5104 - Infobase to MA - Post On Order Allocation</li>
+                    <li>5105 - Infobase to MA - Initialize</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>MA keeps the posting parameters in the post_parameter table and uses these parameters.</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="434px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter ID</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Parameter Label</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">sku last history on_hand week</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">styleclr last history on_hand week</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">7</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">style last history on_hand week</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">group last history on_hand week</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">300</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">last_ib_inventory_binv_sku</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">304</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Log File for Beg Inventory Sku</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">305</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Log File for Beg Inventory Style</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">306</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Log File for Beg Inventory Styleclr</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">307</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Log File for Beg Inventory Group</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">308</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">live merchandising_year_week</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">309</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">BInv on_hand has been posted</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>The Posting steps used by this segment are from 300 to 337 in post_sql. An application has been created in order to view/update the SQL by post_sql.posting_step: RetrieveSQL_ADO.exe.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment sets all the on hand tables for these dimensions (hist_oh_sku/styleclr/style/group_loc/chn_wk/pd/yr/li): </p>
+                <ul>
+                    <li>merchandise hierarchy item (*): sku, style color, style and group; </li>
+                    <li>merchandise location hierarchy(**): location and chain </li>
+                    <li>time dimension (***): week, period, year and life</li>
+                </ul>
+                <p>The previous posting is completed: if any transactions remain in the work tables post_oh_work_*_*** this stored procedure runs: post_hist_oh_*_$sp.</p>
+                <p>The beginning of inventory transactions is retrieved (transaction type 590) from the source database (ib_inventory table) and populates the post_binv_*_sum tables.</p>
+                <p>The adjustments that need to be applied are calculated by running the post_binv_*_adj_hist_$sp procedure. This retrieves all the rows that are in the on hand history tables for the last history week (LiveWeek –1), multiplies the units, retail and cost values by –1 and enters these adjusted rows in the post_binv_*_adj table.</p>
+                <h4>Flags in the post_parameter table that are updated from a ‘N’ to a ‘Y’</h4>
+                <ul>
+                    <li>316 BInv_Sku_Hist_Adj_Done</li>
+                    <li>317 BInv_Style_Hist_Adj_Done</li>
+                    <li>318 BInv_StyleClr_Hist_Adj_Done</li>
+                    <li>319 BInv_Group_Hist_Adj_Done</li>
+                </ul>
+                <p>The post_binv_*_adj_$sp procedure populates the post_binv_*_adj table with the adjustments that will be posted to the history tables. The entries in the post_binv_*_sum table are deleted as insert/updates are performed on the post_binv_*_adj table.</p>
+                <p>The post_binv_*_$sp procedure updates or inserts beginning inventory adjustments in the on hand history tables. The entries in the post_binv_*_adj table are deleted as inserts/updates are performed on the on hand history tables.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Advise clients to go live (EOW live week -1) on the last day of the week. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping Document<MadCap:keyword term="Segment 5005 - Infobase to MA – Post Beginning Inventory:mapping document" /></MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Some documentation is available on:</MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="Hyperlink" style="line-height: 13pt;"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">http://merchweb/requirements/ma/beginv/</MadCap:conditionalText></span>.</MadCap:conditionalText>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">beginv/</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Navigate to any of:</MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Overview</MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Processing rules</MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Tables</MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Log errors and resolution</MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">DTS tasks</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The log file name is built as follows: the path and the beginning of the log file name is kept in post_parameter.parameter_ID 304 to 307 and a timestamp is added to this prefix.</p>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Reason</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Error with Calendar tables. Missing past date information in calendar_date table... </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Transaction_date –7 doesn't exist in the Merchandising database. – OR - Week –1 doesn't exist in the calendar date in Merchandising Analytics databases.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Err Beginning of Inventory transactions are not all the same day...Please remove transactions that are not the beginning of week day, from ib_inventory...</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Transaction date from ib_inventory is not unique for all transaction_type_code 590. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Err there are no data in ib inventory table with transaction type code 590, greater than ib inventory ID .XXX.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">No transactions 590 exist in ib_inventory. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Error with post_parameters. Value in parameter_ID 1, 4, 7, and 10 must be greater than or equal to the value in parameter_ID 308.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Regular posting occurred before Beginning of Inventory ran. These transactions should not be part of the History load but should go to a date greater than the live date. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Error, The beginning of Inventory transactions date is not equal to the live date in MV ... + CStr(Time) </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Transaction date from ib_inventory is not equal to BOW of Live week in MA.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Error, The beginning of Inventory transactions date is not equal to the live date -1 in MV ... + CStr(Time).</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Transaction date from ib_inventory is not equal to EOW of (Live week – 1) in MA</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>Errors are reported at the end of running the segment. These errors involve transactions that didn’t make it out of the interface sum or adjustment tables. If this occurs, the package can be run again in the event that a task failed. If, after running the package again, the entries are still in the sum or adjustment table there is likely a problem with the row that was rejected.</p>
+                <p>Things to check:</p>
+                <ul>
+                    <li>Make sure that all master data for this row that exists in Merchandising also exists in MerchantView. </li>
+                    <li>Make sure the data types are compatible between Merchandising and MerchantView. </li>
+                </ul>
+                <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">If the segment fails, search the Manager log in the Pipeline folder on the Pipeline server for error messages.</MadCap:conditionalText>
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

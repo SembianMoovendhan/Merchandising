@@ -1,0 +1,274 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Define the rounding rules that are used to determine when to round a distribution quantity to the next order multiple or distribution multiple." />
+    </head>
+    <body>
+        <h1>Working with multiple rounding rules<MadCap:concept term="A&amp;R" /></h1>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Multiple types</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A multiple is the same as a single SKU pack. Multiples are defined by style in Product Management and apply to all distribution methods:</p>
+                <p><span class="_Override" style="font-weight: bold;">Order Multiple</span>: a style can be ordered only in multiples of X units.</p>
+                <p><span class="_Override" style="font-weight: bold;">Distribution Multiple</span>: a style can be shipped only in multiples of X units. </p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Multiple rules are not applied if a SKU belongs to a pack and packs are being distributed. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Setting document level multiples</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>On a document by document basis, you choose whether to round SKU/location quantities to a multiple. Setting the document’s distribution/order multiple to a value &gt; 1 to apply rounding. For how to set document level rounding, see <a href="Create-dist-from-To-Do.htm">Creating a distribution from the To Do Worklist</a> or <a href="Create-user-initiated-distro.htm">Creating user-initiated distributions</a>.</p>
+                <p>If the document source is ASN, PO Receipt, WH Pick (system or user initiated), or a Bulk PO whose available quantities are known, the multiple defaults to the style's distribution multiple defined in Product.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Distribution multiples are applied only to Store locations.</p>
+                <p>If the document source is Dropship PO, Crossdock PO, Vendor Order (system or user initiated), or a Bulk PO whose available quantities are not known, the multiple defaults to the style's order multiple defined in Product.</p>
+                <p>You can override the default only for the distribution multiple. The order multiple is displayed, but it cannot be modified in A&amp;R. POM, Sourcing, and Assortment Planning apply order multiple rules based on the order multiple defined for the style in Product. </p>
+                <p>The multiple value on the distribution document is displayed if the document contains style/colors that all have been defined with the same multiple. If the multiples for the styles on a document are different, the individual style multiple as defined in Product will be applied, and the document level multiple field will be disabled. This is also true if distributing styles that belong to a comparable set. If the style that belongs to the comparable set has different multiples, the document level multiple field is disabled, and the individual style multiple as defined in Product is applied.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Setting distribution document multiple rounding % </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>On a document by document basis, if you have chosen that multiples will be applied, then you also define the rounding percentage that determines whether to round a distributed quantity down or up to the next multiple.</p>
+                <p>If the document source is ASN, PO Receipt, WH Pick (system or user initiated), or a Bulk PO whose available quantities are known, the default is the lowest level distribution multiple rounding % defined in the A&amp;R Balancing Rules. </p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Distribution multiple rounding is only applied to locations of type Store. </p>
+                <p>If the document source is Dropship PO, Crossdock PO, Vendor Order (system or user initiated), or a Bulk PO whose available quantities are not known, the default is the lowest level order multiple rounding % defined in the A&amp;R Balancing Rules. </p>
+                <p>If balancing rules are not defined, the default is 50%, and you can modify it. </p>
+                <p>The rounding % value on the distribution document is displayed if the distribution contains style/colors that all have been defined with the same rounding %. If the rounding percentages for the styles on the distribution document differ, the individual style rounding percent as defined in Table Maintenance will be applied and the document level rounding % field is disabled.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Applying the distribution multiple</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If the document source is ASN, PO Receipt, WH Pick (system or user initiated), or a Bulk PO whose available quantities are known, the distribution multiple is applied like this:</p>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">A = (Rounding % * distribution multiple)<br />B = INT(Orig. qty. ÷ distribution multiple)<br />C = B * distribution multiple<br />D = Orig. qty. - C<br />E = (B +1) * distribution multiple<br />F = E - Orig. qty.<br />If D &gt;= A, Final qty = Orig. qty. + F<br />If D &lt; A, Final qty = Orig. qty. - F<br /><br /></div>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="70px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="75px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="84px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-family: Tahoma;font-weight: bold;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #262626;text-decoration: none;">Multiple</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-family: Tahoma;font-weight: bold;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #262626;text-decoration: none;">Rounding %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-family: Tahoma;font-weight: bold;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #262626;text-decoration: none;">(A)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-family: Tahoma;font-weight: bold;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #262626;text-decoration: none;">Orig. Qty.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-family: Tahoma;font-weight: bold;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #262626;text-decoration: none;">(B)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-family: Tahoma;font-weight: bold;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #262626;text-decoration: none;">Completed Multiple (C)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-family: Tahoma;font-weight: bold;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #262626;text-decoration: none;">Loose units (D)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-family: Tahoma;font-weight: bold;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #262626;text-decoration: none;">Next Multiple (E)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-family: Tahoma;font-weight: bold;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #262626;text-decoration: none;">Diff. Qty. (F)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-family: Tahoma;font-weight: bold;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #262626;text-decoration: none;">Final Qty.</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">12</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">50% </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">139</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">11</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">132</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">7</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">144</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">5</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">144</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">12</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">75%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">9</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">139</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">11</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">132</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">7</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">144</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">7</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">132</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">12</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">50%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">0</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">0</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">12</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">12</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">12</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">75% </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">9</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">0</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">0</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">12</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">0</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-weight: normal;font-style: normal;letter-spacing: 0em;text-decoration: none;font-family: Arial;">The adjusted quantity is then added to the SQ or DQ depending on the distribution method.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Applying distribution multiple rounding %</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If the style/colors on the distribution document have the same distribution multiple rounding %, the distribution multiple rounding % defined for the distribution document is used and the same rounding % is used on all items on the distribution. If the distribution multiple rounding % for the style/colors on the distribution document differ, the distribution multiple rounding % defined for the SKU’s style in A&amp;R Balancing Rules is used. </p>
+                <p>If distribution method is Plans, Actual Selling or Assortment,  each SKU/Location's SQ and DQ is rounded to the distribution multiple as part of the calculation of SKU/location quantities. When you display the SKU Location Quantities screen only the Location's SQ is rounded to the multiple. The SQ displayed in the Method Detail screen is not affected. </p>
+                <p>If the distribution method is SKU Min/Max, each SKU/Location's DQ is rounded to the distributed multiple. Since this method only has SKU location details, the SKU/location SQ will remain as is and only the DQ will be modified to the multiple. </p>
+                <p>If the distribution method is Manual, you must ensure the DQ for each SKU/Location rounds to the distribution multiple. </p>
+                <p>If you override any of the SKU/Location DQs after <MadCap:variable name="AR.A&amp;R short" /> calculates it, make sure that the SKU/Location's DQ rounds to the distribution multiple. Regardless of the method you are using, an error message is displayed if the DQ units are not compliant with the distribution multiple.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Applying order multiples</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If the document source is Dropship PO, Crossdock PO, Vendor Order (system or user initiated), Wholesale Order (system or user initiated) or a Bulk PO whose available quantities are NOT known, the order multiple is applied like this:</p>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">Let A = (Order Multiple Rounding Rule * Order Multiple) <br />Let B = INT (Original Qty / Order Multiple)<br />Let C = B * Order Multiple<br />Let D= Original Qty - C <br />Let E = (B+1) * Order Multiple<br />Let F = E - Original Qty<br />If D &gt;= A then let Adjusted Qty = F (add units to the Original Qty)<br />If D &lt; A then let Adjusted Qty = -D (remove units from the Original Qty)<br /></div>
+                <p>For example, if Style A’s order multiple = 6 and Style B’s order multiple = 12, then all SKU/Location quantities referencing Style A will be rounded to a multiple of 6 and all SKU/Location quantities referencing Style B will be rounded to a multiple of 12. </p>
+                <p>The adjusted quantity is then added to the SQ and/or DQ depending on the distribution method.</p>
+                <ul style="list-style-type: circle;">
+                    <li>If the distribution method = Plans, Actual Selling, or Assortment, then the order multiple is applied against each SKU/location's SQ and DQ.</li>
+                    <li>If distribution method = SKU Min/Max, then the order multiple is applied against each SKU/location's DQ. The SQ is not affected.</li>
+                    <li>If distribution method is Manual, then system does not execute any calculations and it is up to you to ensure that your SKU/locations’ DQs round to the order multiple. </li>
+                </ul>
+                <p>If you override any of the SKU/Location DQs after system has calculated them, you have to ensure that this quantity rounds to the order multiple. You will get an error message when those units are not compliant with the distribution multiple.</p>
+                <h3>How multiple rounding % is applied</h3>
+                <p>If the style/colors on the distribution document have the same order multiple rounding %, the order multiple rounding % defined for the distribution document is used the same rounding % is used for all items on the distribution.</p>
+                <p>If the style/colors on the distribution document have different order multiple rounding %s, the order multiple rounding % defined for the SKU’s style in A&amp;R Balancing Rules is used.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Creating exceptions</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>To create an exception for a merchandise group or style, select a different Balancing Rule and enter the corresponding Order Multiple Rounding % and Distribution Multiple Rounding %. The Inherits From column will be cleared for this detail line.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

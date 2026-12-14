@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="Set the parameters that control how to pack orders and how  A&amp;R calculates pack/location quantities to fill individual SKU/location needs. If you set more than one tolerance parameter, all parameters must be met before a pack can be allocated." />
+    </head>
+    <body>
+        <h1>Setting pack tolerance parameters<MadCap:concept term="A&amp;R" /></h1>
+        <p>Set the parameters that control how to pack orders and how  A&amp;R calculates pack/location quantities to fill individual SKU/location needs. If you set more than one tolerance parameter, all parameters must be met before a pack can be allocated.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Limit maximum pack definitions per location</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can edit this on a per document basis through <b>Table</b> &gt; <b>Distribution Options</b>. For scheduled warehouse picks, wholesale and vendor orders, you can edit it per schedule.</p>
+                <p>If you select this parameter and a SKU is available in more than one pack, the parameter controls the maximum number of different pack configurations that can be distributed to a location. For example, if a SKU comes in packs A, B and C, A&amp;R can determine that it needs a combination of more than one of these packs to best fit a location’s individual SKU need. To minimize the overhead that this can cause a warehouse or a vendor, you can control how many pack configurations can be assigned to a location.</p>
+                <p>If you set this parameter to 1, a location can receive units from only one pack configuration. If set to 2, a location can receive units from 2 different pack configurations. If you clear <i>Limit Pack Definitions per Location</i>  there is no maximum.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Using this parameter does not prevent a location from receiving packs and loose items for the same SKU.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Allow location total need to exceed by</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can edit this on a per document basis through <b>Table</b> &gt; <b>Distribution Options</b>. For scheduled warehouse picks, wholesale and vendor orders, you can edit it per schedule.</p>
+                <p>If selected, a style/color location can exceed its determined need for that style/color location to fit the best available pack definition. You set the amount by which need can be exceeded as a percentage. When this parameter is applied, A&amp;R cannot suggest pack quantities that will cause that style/color location to exceed its total need by the defined percentage.</p>
+                <p>For example, if the tolerance is set to 25% and total need is 10 units, A&amp;R cannot suggest pack quantities that  cause the style/color location to exceed its total need by 3 units (25%), or a total of 13 units (25% of 10 = 2.5 rounded to 3 units).</p>
+                <p>If you do not want to over allocate for any SKU/location, set this value to 0%. Clearing the checkbox and leaving this parameter blank lets A&amp;R over allocate as long as other tolerance parameters are kept.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Allow SKU location need to exceed by</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can edit this on a per document basis through <b>Table</b> &gt; <b>Distribution Options</b>. For scheduled warehouse picks, wholesale and vendor orders, you can edit it per schedule.</p>
+                <p>You can set this value in units or percentage. You set the number of units or the percentage by which a SKU/location can exceed the SKU DQ for the location to fit the best available pack definition. When applied, A&amp;R cannot suggest pack quantities that cause that location to exceed its SKU DQ by X% or by N units. If you do not want to overallocate for any SKU/location, set this value to 0% or 0 units. Clearing the checkbox and leaving this parameter blank lets A&amp;R overallocate as long as other tolerance parameters are kept.</p>
+                <p><span class="note">Note</span>: It is important to set these parameters so that A&amp;R can calculate valid pack quantities to avoid over allocating your distributions.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Apply pack size threshold</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can edit this on a per document basis through <b>Table</b> &gt; <b>Distribution Options</b>. For scheduled warehouse picks, wholesale and vendor orders, you can edit it per schedule.</p>
+                <p>When you enable this parameter you set the percentage of a pack that the unfilled need of a SKU location must represent before a pack is allocated to the SKU/Location. Set this parameter to 0% if you always want to allocate packs to fill SKU/location remaining need. Set it to 100% if the remaining need must fill 100% of a pack.</p>
+                <p>This value is applied against all size multiples in a pack. For example, your pack is defined as 10s and 5m and you have set the pack size threshold to 50%. When this parameter is applied, remaining need for sm must be 5 units, and for m, 3 units before the pack is allocated.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Forcing a pack to a location</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>At the system level, you set the parameter, <i>Minimum 1 pack per location</i>, that controls whether A&amp;R forces 1 pack quantity to all locations regardless of the location’s need. If you select this parameter A&amp;R allocates a pack to all locations before it rounds the actual SKU/location need to pack quantities. This means that if a location has 0 SKU need, and this parameter is selected, the location gets 1 pack. If you distribute multiple packs on the same distribution, you specify which packs are forced.</p>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot><a name="Minimum_1_pack_per_location"></a>Minimum 1 pack per location</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>Applies if you distribute using Plans, Actual Selling, Assortment or SKU Min/Max. Can be edited on a per document  basis through <b>Table</b> &gt; <b>Distribution Options</b>. Defaults to the EDM parameter setting.</p>
+                        <p>When this check box is selected, you must select at least one pack. If the distribution contains only one pack, it is selected automatically and the selection cannot be edited.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Scheduled vendor orders</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>System Level only. This parameter controls whether scheduled vendor orders generate vendor orders for packs or loose items. It is ignored for SKUs that are not linked to packs as those SKUs are always be ordered as loose.</p>
+                        <ul>
+                            <li>Style/Color only: Vendor Order process orders SKUs in loose units only, ignoring packs that the SKU belongs to. </li>
+                            <li>Style/Color and Packs: during the Vendor Order process,A&amp;R attempts to first fill the location need with the available pack definitions and fill any remaining need with loose units.</li>
+                            <li>Packs only: during the Vendor Order Process, after the individual SKU/location quantities are determined, A&amp;R tries to fill the location needs using the best pack definitions available, if the SKUs are linked to active pack codes. </li>
+                        </ul>
+                        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If a distribution document contains one or more packs, and if the packs contain a style that is also defined with a style order multiple or a style distribution multiple, all multiple rounding rules are ignored for that style only. </p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

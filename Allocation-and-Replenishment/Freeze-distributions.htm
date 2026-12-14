@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Shortly before WMS is expected to receive the merchandise, it sends A&amp;amp;R a distribution document freeze notification. " />
+    </head>
+    <body>
+        <h1>Freezing distributions<MadCap:concept term="A&amp;R" /></h1>
+        <p style="font-weight: normal;font-style: normal;letter-spacing: 0em;text-decoration: none;font-family: Arial;">Shortly before WMS is expected to receive the merchandise, it sends A&amp;R a distribution document freeze notification. </p>
+        <p style="font-weight: normal; font-style: normal; letter-spacing: 0em; text-decoration: none; font-family: Arial;">Types of freeze notifications</p>
+        <ul>
+            <li>Header freeze notification (optional). This is a memo only field. Freeze validation is always performed at the detail line level.</li>
+            <li>Detail line freeze notification</li>
+        </ul>
+        <p>The Freeze notification informs you that WMS is preparing to work on or has started to work on the distribution, and to not make any modifications to the distribution lines or SKU/location quantities associated with the lines.</p>
+        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">If you use Aptos WMS</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WMS can send a freeze notification at the header level before sending freeze notification at the line level. Therefore it is possible to have a distribution header in frozen status but all of its lines in an unfrozen status. If Aptos WMS sends a detail line freeze notification, <MadCap:variable name="AR.A&amp;R short" /> sets the header and detail line status to <i>Frozen</i>.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p>If you use a third party WMS</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Third party interfaces currently send only line level freeze notifications. When the first detail line is set to frozen status, the header status is automatically updated to <i>Frozen</i>.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">If you distribute without a WMS</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">The header and all lines are set to frozen at the same time when the pick list is printed in A&amp;R. Because there is no interface with a WMS system and therefore no freeze notification from WMS, A&amp;R sets the status to <i>Frozen</i>.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>If you have WMS installed, either by Aptos or a third party, distribution document lines and their associated SKU/location quantities that are Frozen cannot be modified in POM or A&amp;R. Lines with a Frozen status can be modified only if the modification is initiated by WMS. </p>
+        <p>If you do not have a WMS installed and you use A&amp;R to generate picks and store shipments, the distribution document lines and their associated frozen SKU/location quantities cannot be modified in POM. However, lines with a Frozen status can be modified in A&amp;R.</p>
+    </body>
+</html>

@@ -1,0 +1,286 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Steps to take to prepare for a physical inventory, including creating or editing count import definitions." />
+    </head>
+    <body>
+        <h1>Preparing for an inventory count<MadCap:concept term="Admin" /></h1>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Gather this information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>To prepare for an inventory count, find out these details:</p>
+                <ul style="list-style-type: circle;">
+                    <li>merchandise to count</li>
+                    <li>locations where the count will occur</li>
+                    <li>valuation date</li>
+                    <li>count date</li>
+                    <li>count update type</li>
+                    <li>formats to use for importing count files.</li>
+                </ul>
+                <p>You require this information to create inventory control documents (ICDs) in Inventory Management. See <MadCap:xref href="Create-ICD.htm#top" style="font-weight: normal;">Creating inventory control documents</MadCap:xref> for more about ICDs.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Make sure updates to styles and current retail are in effect</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Any styles that are to be counted must be included in the merchandise hierarchy on or before the count date.</p>
+                <p>Make sure that any permanent retail price changes to be in effect on or before the count date are in effect on or before the effective date.</p>
+                <p>You add and update styles in Product Management.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Verify the book inventory</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>In Inventory Management verify these items so that the book inventory is as accurate as possible before you calculate and evaluate shrinkage.</p>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>PO and Unsolicited Receipts</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>If the status of these is Received, no action is required. The items have updated on hand quantities and can be included in the count. If goods have arrived in the warehouse or receiving store and are to be counted, change their status to Received so that they are not double counted.</p>
+                        <p>See <a href="../Inventory-Management/PO-receipts.htm">PO receipts</a> and <a href="../Inventory-Management/Unsolicited-receipts.htm">unsolicited receipts</a> in Inventory Management for more information.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Store Shipments</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>If the status is Sent because the goods have not yet arrived in the receiving store, no action is necessary. If goods have arrived in the receiving store and will be counted, change their status to Received so that they are not double counted.</p>
+                        <p>See <a href="../Inventory-Management/About-store-shipment-receipts.htm">about store shipment receipts</a> in Inventory Management for more information.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>RTVs</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>If the status is Returned, no action is necessary. If the status is Requested because authorization has not yet come from the vendor, include these units in the count file or adjust the count before you run a preliminary shrink report.</p>
+                        <p>See <a href="../Inventory-Management/RTV.htm">RTVs</a> in Inventory Management for more information.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Shrinkage and User-Defined Adjustments</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>If the status is Submitted, no action is required. If the status is Preliminary, do not include them.</p>
+                        <p>See <a href="../Inventory-Management/UDA-workflow.htm">UDA workflows</a> in Inventory Management for more information.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Transfers</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>If the status is Received, no action is necessary. If the status is Sent because the goods have not yet arrived in the receiving store, no action is necessary. However, if the goods arrive in the receiving store prior to the inventory date, do not be count them until they are received in Inventory Management.</p>
+                        <p>See <a href="../Inventory-Management/IMRD-transfers.htm">IM transfers</a> in Inventory Management for more information.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><a name="On_hand_inventory_report"></a>4. Run an on hand inventory report</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Create a view in Query Designer that shows on hand inventory by status. This captures pre-count values that would otherwise be lost, and helps find areas where inventory might be overlooked or adjustments need to be made. Posting the count clears Unavailable – Discrepancy and Unavailable – Pending Shrink. The report retains a record of these values.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Posting the count does not clear user defined Unavailable statuses.</p>
+                <p>Prior to the count and or after posting, some user-defined Unavailable inventory statuses can require adjustment to prevent them resulting in a negative number of units with Available status. The report helps find these potential adjustments. See <MadCap:xref href="Calculating-shrink.htm#top" style="font-weight: normal;">Calculating preliminary shrink and adjusting counts</MadCap:xref> for an example of this kind of adjustment.</p>
+                <p>If unavailable goods are physically absent from a count location, they can still be part of its inventory. For example, items with the status Unavailable – Out for Repair must be included in the count even though they are in a repair shop. The report helps you  identify such items.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>5. Optionally create or edit count import definitions</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If your company uses a third party to count merchandise, they can use different formats for count files. In that case, you create or modify count import definitions before you import count information into the system.</p>
+                <p>File formats for importing inventory counts are defined in Enterprise Data Management. A file format identifies the fields in the file and the order in which they appear. There are two file formats, fixed and delimited.</p>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>About fixed formats</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>A fixed format means that fields in the file are in a specific order and that each field occupies a fixed number of positions in the record. For example, the location code can always be in positions 1 to 4 of a record, UPC is always in positions 5 to 18, and units counted of the UPC will are in positions 19 to 23.</p>
+                        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                            <col width="434px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                            <thead>
+                                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                        <p class="TableHeading">Field</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                        <p class="TableHeading">Description</p>
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                        <p class="FieldName">Code</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                        <p class="TableText">Required. An identifier assigned to the definition. Alphanumeric, can be up to 8 characters.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                        <p class="FieldName">Description</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                        <p class="TableText">Text describing the format so that a user knows which one to select.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                        <p class="FieldName">Import type</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                        <p class="TableText">Fixed or Delimited, as selected when creating the count import definition.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                        <p class="FieldName">Active</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                        <p class="TableText">If selected the entry is active. Default is selected.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                        <p class="FieldName">Type</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                        <p class="TableText">The field whose location within the record is being specified. Fields are entered in the order they appear in the file. Options are:</p>
+                                        <p>Cost: For regular styles, the cost per unit counted. For pseudo styles, the total cost counted.</p>
+                                        <p>Location: Location code of the store or warehouse the count is being done for.</p>
+                                        <p>Retail: For regular styles, the retail per unit counted. For pseudo styles, the total retail counted.</p>
+                                        <p>UPC: numeric code that uniquely identifies the merchandise at the style/color/size level.</p>
+                                        <p>Units: Number of units counted of the UPC at the location.</p>
+                                        <p>Zone: Area in the location being counted, such as front of store, window display, or stockroom. </p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                        <p class="FieldName">Start Position</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                        <p class="TableText">Position number of the first character of the associated field.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                        <p class="FieldName">Length</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                        <p class="TableText">Number of characters the field will take in the record.</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3>To define a fixed file format</h3>
+                        <ol>
+                            <li>In <b>Enterprise Data Management</b> select <b>General</b> &gt; <b>Inventory</b> &gt; <b>Count Import</b>.</li>
+                            <li>Click <b>Document</b> &gt; <b>New</b>.</li>
+                            <li>In <b>Import type</b> select <b>Fixed</b> &gt; <b>OK</b>.</li>
+                            <li>Enter a reference <b>Code</b> and <b>Description</b> for the file format.</li>
+                            <li>In <b>Type</b> select the first field that will appear in the record, and enter its <b>Start Position</b> and <b>Length</b>.</li>
+                            <li>Repeat for each field in the record.</li>
+                        </ol>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>About delimited formats</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>A delimited format means that the fields in the file are in a specific order but each field can be a different length in each record. To separate fields without knowing how long each field will be, you specify a delimiter, such as a comma, to signify the end of the field.</p>
+                        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If a location code contains leading zeros (such as the 5&#8209;digit code 00237), the leading zeros must be included in both the field and the import definition.</p>
+                        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                            <col width="434px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                            <thead>
+                                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                        <p class="TableHeading">Field</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                        <p class="TableHeading">Description</p>
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                        <p class="FieldName">Code</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                        <p class="TableText">Required. Identifier assigned to the definition. Alphanumeric, can be up to 8 characters.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                        <p class="FieldName">Description</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                        <p class="TableText">Text describing the format</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                        <p class="FieldName">Import type</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                        <p class="TableText">Fixed or Delimited, as selected when creating the count import definition.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                        <p class="FieldName">Active</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                        <p class="TableText">If selected the entry is active. Default is selected.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                        <p class="FieldName">Type</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                        <p class="TableText">Fields are entered in the order they appear in the file.</p>
+                                        <p><b>Cost</b>: For regular styles, the cost per unit counted. For pseudo styles, the total cost counted.</p>
+                                        <p><b>Location</b>: Location code of the store or warehouse the count is being done for.</p>
+                                        <p><b>Retail</b>: For regular styles, the retail per unit counted. For pseudo styles, the total retail counted.</p>
+                                        <p><b>UPC</b>: numeric code that uniquely identifies the merchandise at the style/color/size level.</p>
+                                        <p><b>Units</b>: Number of units counted of the UPC at the location.</p>
+                                        <p><b>Zone</b>: Area in the location being counted, such as front of store, window display, or stockroom.</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3>To define a delimited file format</h3>
+                        <ol>
+                            <li>In <b>Enterprise Data Management</b>, select <b>General</b> &gt; <b>Inventory</b> &gt; <b>Count Import</b>.</li>
+                            <li>Click <b>Document</b> &gt; <b>New</b>.</li>
+                            <li>In <b>Import type</b>, select <b>Delimited</b> &gt; <b>OK</b>.</li>
+                            <li>Enter a reference <b>Code</b> and <b>Description</b> for the file format.</li>
+                            <li>Select a <b>Delimiter</b> to use as a separator between fields in each record.</li>
+                            <li>For <b>Type</b> select the fields in the order they will appear in the record.</li>
+                        </ol>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

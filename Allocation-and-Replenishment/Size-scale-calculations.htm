@@ -1,0 +1,381 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="About size scale calculations, with examples." />
+    </head>
+    <body>
+        <h1>Size scale calculations<MadCap:concept term="A&amp;R" /></h1>
+        <ul>
+            <li>If <span class="CharGUI" style="font-weight: bold;">Scale type</span> = <span class="CharGUI" style="font-weight: bold;">Color/Size</span> and the SKU belongs to a comparable set and it is the primary color, the sales history for the entire set is extracted.</li>
+            <li>If <span class="CharGUI" style="font-weight: bold;">Scale type</span> = <span class="CharGUI" style="font-weight: bold;">Color/Size </span>and the style includes the primary color of a comparable set, and the colors for the comparable set cross styles, sales history for the entire set is extracted.</li>
+            <li>If <span class="CharGUI" style="font-weight: bold;">Scale type</span> = <span class="CharGUI" style="font-weight: bold;">Color/Size </span>and the style has secondary colors that belong to a comparable set, sales of the secondary colors are excluded from the style’s totals. Totals for secondary colors in a comparable set are included in the totals for style that has the primary color.</li>
+            <li>Total sales will not equal regular sales + markdown sales if all price statuses in <MadCap:variable name="AR.Merchandising" /> are not mapped to markdown or regular. </li>
+        </ul>
+        <h3>Calculations used to generate size scales from history</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>If Scale type = Group</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Calculate or create scale for each merchandise group/size category as:</p>
+                <h4>If location scale then</h4>
+                <ul>
+                    <li>Let A = Total, regular or markdown net sales (according to the <span class="CharGUI">Price point</span> option in the schedule) for merchandise group/location/size from week X to week Y </li>
+                    <li>Let B = Total, regular or markdown net sales (according to the <span class="CharGUI">Price point</span> option in the schedule) for merchandise group/location/all sizes in size category from week X to week Y</li>
+                    <li><span class="_Override" style="font-style: italic;">Scale = (A </span><span class="_Override" style="font-family: Symbol;font-style: italic;">¸ </span><span class="_Override" style="font-style: italic;">B)</span>
+                    </li>
+                </ul>
+                <h4>If chain scale then</h4>
+                <ul>
+                    <li>Let A = Total, regular or markdown net sales (according to the <span class="CharGUI">Price point</span> option in the schedule) for merchandise group/size from week X to week Y </li>
+                    <li>Let B = Total, regular or markdown net sales (according to the <span class="CharGUI">Price point</span> option in the schedule) for merchandise group/all sizes in size category from week X to week Y</li>
+                    <li><span class="_Override" style="font-style: italic;">Scale = (A </span><span class="_Override" style="font-family: Symbol;font-style: italic;">¸ </span><span class="_Override" style="font-style: italic;">B)</span>
+                    </li>
+                </ul>
+                <p style="margin-left: 0.5in;text-indent: 0px;">where:</p>
+                <p style="margin-left: 0.5in;text-indent: 0px;">Week X/Y = range of weeks defined by user</p>
+                <h4>Example: Generate scales at the merchandise group level for a location</h4>
+                <p>Create a merchandise group level size scale for class ABC / ladies shoes at location X, based on class ABC’s sales history over the past 10 weeks at that location.</p>
+                <p>(Total sales over last 10 weeks (size 5-A of group ABC in size category ‘ladies shoes) / Total Sales over last 10 wks (all sizes of group ABC in size category ‘ladies shoes’)) = 4% at store X</p>
+                <p>(Total Sales over last 10 weeks (size 5-B of group ABC in size category ‘ladies shoes’) / Total Sales over last 10 weeks (all sizes of group ABC in size category ‘ladies shoes’)) = 5% at store X </p>
+                <p>And so on, giving the result tabulated below. The sum of all percents must equal 100.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="58px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="58px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="58px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="58px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="58px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="58px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="58px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" style="text-align: center;">
+                                <p class="TableHeading">Size</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">5</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">7</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">8</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">9</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">10</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                                <p class="FieldName">A</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">4 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">6 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">5 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">5 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">5 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">5 %</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;">
+                                <p class="FieldName">B</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">5 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">5 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">5 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">5 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">5 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">5 %</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows" style="text-align: center;">
+                                <p class="FieldName">C</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">10 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">10 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">5%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">5 %</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">5 %</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>If <span class="CharGUI">Scale type</span> = <span class="CharGUI">Style</span></MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Calculate a scale for each size assigned to style as:</p>
+                <h4>If <span class="CharGUI">location</span> scale then</h4>
+                <ul>
+                    <li>Let A = Total, regular or markdown net sales (according to the <span class="CharGUI">Price point</span> option in the schedule) for style/location/size from week X to week Y </li>
+                    <li>Let B Total, regular or markdown net sales (according to the <span class="CharGUI">Price point</span> option in the schedule) for style/location from week X to week Y</li>
+                    <li><span class="_Override" style="font-style: italic;">Scale = (A </span><span class="_Override" style="font-family: Symbol;font-style: italic;">¸ </span><span class="_Override" style="font-style: italic;">B)</span>
+                    </li>
+                </ul>
+                <h4>If <span class="CharGUI">chain</span> scale then</h4>
+                <ul>
+                    <li>Let A = Total, regular or markdown net sales (according to the <span class="CharGUI">Price point</span> option in the schedule) for style/size from week X to week Y </li>
+                    <li>Let B = Total, regular or markdown net sales (according to the <span class="CharGUI">Price point</span> option in the schedule) for style from week X to week Y</li>
+                    <li><span class="_Override" style="font-style: italic;">Scale = (A </span><span class="_Override" style="font-family: Symbol;font-style: italic;">¸ </span><span class="_Override" style="font-style: italic;">B)</span>
+                    </li>
+                </ul>
+                <p style="margin-left: 0.5in;text-indent: 0px;">where:</p>
+                <p style="margin-left: 0.5in;text-indent: 0px;">Week X/Y = range of weeks defined by user</p>
+                <h4>Example: Generate scales at the style level for a location</h4>
+                <p>Style 101-1, a ladies shoe, is available in sizes 5-A to 9-B only.</p>
+                <p>Create a style level size scale for style 101-1 at location X based on the style’s sales history over the past 10 weeks at that location.</p>
+                <p>(Total Sales over last 10 weeks (size 5-A of style 101-1) / Total Sales over last 10 weeks (all sizes of style 101-1)) = 5% at store X </p>
+                <p>(Total Sales over last 10 weeks (size 5-B of style 101-1) / Total Sales over last 10 weeks (all sizes of style 101)) = 6% at store X </p>
+                <p>And so on, giving the result tabulated below. The sum of all percents must equal 100.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="72px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" style="text-align: center;">
+                                <p class="TableHeading">Size</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">5</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">7</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">8</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">9</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                                <p class="FieldName">A</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">5%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">6%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">10%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">12%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">11%</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;">
+                                <p class="FieldName">B</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">4%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">8%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">11%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">10%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">7%</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows" style="text-align: center;">
+                                <p class="FieldName">C</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">3%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">4%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">3%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">2%</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>If Scale type = Color/Size</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Calculate a scale for each color/size assigned to style</p>
+                <h4>If location scale then:</h4>
+                <ul>
+                    <li>Let A = Total, regular or markdown sales (according to the <span class="CharGUI">Price point</span> option in the schedule) for style/location/color/size from week X to week Y </li>
+                    <li>Let B = Total, regular or markdown sales (according to the <span class="CharGUI">Price point</span> option in the schedule) for style/location from week X to week Y</li>
+                    <li><span class="_Override" style="font-style: italic;">Scale = (A </span><span class="_Override" style="font-family: Symbol;font-style: italic;">¸ </span><span class="_Override" style="font-style: italic;">B)</span>
+                    </li>
+                </ul>
+                <h4>If chain scale then</h4>
+                <ul>
+                    <li>Let A = Total, regular or markdown sales (according to the <span class="CharGUI">Price point</span> option in the schedule) for style/color/size from week X to week Y </li>
+                    <li>Let B = Total, regular or markdown sales (according to the <span class="CharGUI">Price point</span> option in the schedule) for style from week X to week Y</li>
+                    <li><span class="_Override" style="font-style: italic;">Scale = (A </span><span class="_Override" style="font-family: Symbol;font-style: italic;">¸ </span><span class="_Override" style="font-style: italic;">B) </span>
+                    </li>
+                </ul>
+                <p style="margin-left: 0.5in;text-indent: 0px;">where:</p>
+                <p style="margin-left: 0.5in;text-indent: 0px;">Week X/Y = range of weeks defined by user</p>
+                <h4>Example: Generate color/size scales for a style for a location</h4>
+                <p>Style 101-1, a ladies shoe, is available in the colors black and navy and in sizes 5-A to 7-B only.</p>
+                <p>Create a color/size scale for style 101-1 at location X based on the style sales history over the past 10 weeks at that location.</p>
+                <p>(Total Sales over last 10 weeks (style 101-1 / black / 5-A) / Total Sales over last 10 weeks (style 101-1 / all colors / all sizes)) = 5% at location X </p>
+                <p>(Total Sales over last 10 weeks (style 101-1 / black / 5-B) / Total Sales over last 10 weeks (style 101-1 / all colors / all sizes)) = 7% at location X </p>
+                <p>And so on, giving the result tabulated below. The sum of all percents must equal 100</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="62px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="62px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="62px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="62px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="62px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="62px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="62px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" style="text-align: center;">
+                                <p class="TableHeading">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">5A</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">6A</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">7A</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">5B</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">6B</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1" style="text-align: center;">
+                                <p class="TableHeading">7B</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                                <p class="FieldName">Black</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">5%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">7%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">10%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">10%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">10%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                                <p class="TableText">10%</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows" style="text-align: center;">
+                                <p class="FieldName">Navy</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">5%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">3%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">10%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">10%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">5%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows" style="text-align: center;">
+                                <p class="TableText">15%</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

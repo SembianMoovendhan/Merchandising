@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>About interface rejects<MadCap:concept term="Inventory Management" /></h1>
+        <p>Interface (I/F) rejects are transactions that do not meet user-selected or user-defined conditions. They are therefore prevented from sending  inventory information to Merchandising.</p>
+        <p>These conditions are set so that transactions are held back in Sales Audit rather than being rejected in the receiving module (for example, Sales Audit verifying that a UPC is on file in the Merchandising database before posting to the interface file). I/F rejects are part of the sales audit totals if they are not also sales audit rejects, which means that they are not transactions for which the processed data violates conditions defined in <MadCap:variable name="AR.Merchandising" />, but do not post to the appropriate interface file until they are corrected.</p>
+        <h2>Reasons for interface rejects</h2>
+        <table style="width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" class="TableStyle-PatternedRows" cellspacing="0">
+            <col class="TableStyle-PatternedRows-Column-Regular" />
+            <col class="TableStyle-PatternedRows-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows"><span class="_Override" style="font-weight: bold;">Stock Control validation failed</span>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">business rule violations where you can’t force the transaction through by using the Override option.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows"><span class="_Override" style="font-weight: bold;">Stock Control issue detected</span>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                        <p>business rule violations where you can force the transaction through by using the Override option. It’s used for transfer receive and store shipment receipt where the item received was not indicated as previously sent.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows"><span class="_Override" style="font-weight: bold;">External system process error</span>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">non-business rule violations that occur when there are rejections due to system problems, for example, the server is down.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows"><span class="_Override" style="font-weight: bold;">Stock Control pre-validation failed</span>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">when more than one document is referenced in the same transaction, which is incorrect for INS/IC transactions.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows"><span class="_Override" style="font-weight: bold;">Stock control validation failed selectively</span>
+                    </td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                        <p>applies only to physical inventory counts. If a portion of the transaction is correct, it is posted to Merchandising and the lines that cannot be processed are rejected. Resubmit the lines as part of a new transaction after you correct them.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h2>Adding an interface rejection reason</h2>
+        <p>You  can define your own interface rejection reasons in addition to those that are part of Sales Audit. We recommend you discuss this with your Sales Audit product specialist and if it is decided a custom interface rejection reason is required, refer to the<span class="_Override" style="font-style: italic;"> Sales Audit </span> for instructions.</p>
+        <h2>Viewing your Interface Rejects</h2>
+        <p>This window displays  I/F reject reasons and transactions. The data in the details section of the Interface Rejects view corresponds to the interface rejection reason you select.</p>
+        <ol>
+            <li>Click <b>Sales Audit</b>.</li>
+            <li>On the <b>Guided Audit</b> view double-click a cell in the <b>I/F Reject</b> column or the column heading to see the Interface Rejects view.</li>
+        </ol>
+        <p>
+            <img src="Images/14_13.png" style="width: 427.4669px;height: 316.5331px;margin-right: 3.399841px;margin-bottom: 5.100494px;mc-thumbnail: hover;" />
+        </p>
+        <table class="TableStyle-PatternedRows" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="436px" class="TableStyle-PatternedRows-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <td colspan="2" class="TableStyle-PatternedRows-HeadD-Regular-Header1">Interface Rejects fields</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Interface rejection reasons</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Reason transaction was rejected</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Store</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number identifying store with interface reject</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Reg.</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number of the register at which rejected transaction was rung up</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Sales Date</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date transaction was rung up at register.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Trans. No.</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number for transaction with interface reject</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Cashier</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number for employee who rang up transaction at register</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Object-Action</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Object is the type of transaction line, for example, Transfer. Action is what happened to the object, for example, received.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Interface</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Type of Inventory Management transaction.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Failed Validation</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Why transaction was rejected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Reference No.</td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Document number of rejected transaction.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The rest of the fields and buttons vary according to which Interface Reject reason is selected in the header. See <MadCap:xref href="Correct-rejects.htm">Correcting Interface Rejects</MadCap:xref>.</p>
+        <p> </p>
+    </body>
+</html>

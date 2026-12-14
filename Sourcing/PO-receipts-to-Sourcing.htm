@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Interfacing PO receipts to Sourcing<MadCap:concept term="Sref" /></h1>
+        <p>When a PO receipt for a bulk PO that was created in Sourcing is received in Merchandising, the PO receipt is sent to Sourcing. If the received units are changed in Merchandising after the PO receipt is received, the modified received units are sent to Sourcing. </p>
+        <p>	PO receipt cancel and reinstate are not interfaced to Sourcing. These actions are allowed only if you use Aptos Invoice Matching. Instead, if a PO receipt is canceled, a modification of the PO receipt is sent to Sourcing. When you cancel a PO Receipt, Merchandising publishes these entries for each of the SKU details in the PO Receipt:</p>
+        <ul>
+            <li>Entity code: 11 (PO Receipt Detail) </li>
+            <li>Replication action: SD (Sourcing Delete Received) </li>
+            <li>Entity id: PO Receipt Detail ID </li>
+            <li>Other entity id: SKU ID</li>
+            <li>Other entity key: PO Receipt No </li>
+            <li>Changed Units: Units received * -1 </li>
+            <li>Replication data: PO No, PO line no, In house UPC no, Units damaged * -1, style code, color code, size code </li>
+        </ul>
+        <p>This transaction is equivalent to deleting all the details in the PO Receipt. When a PO receipt is reinstated the replication queue is not updated. It is not necessary because Cancel sets the units to zero.</p>
+        <p>&#160;</p>
+        <h4>PO Receipts from Merchandising to Sourcing</h4>
+        <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td colspan="3" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Sourcing - Receiving</td>
+                    <td colspan="6" class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising – IM – PO Receipts</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Grouping Level</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Receiving No ReceivingHeader. ReceivingNo</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">18 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Po Receipt no</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Sourcing generates new Receiving No and references the Aptos Receipt No in the comments</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Receiving comment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Comment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Set = ‘Created by Interface,MeW receipt no=’ + Merch po receipt no </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Date ReceivingHeader. ReceivingDte</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Date received</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Not interfaced.Set by Sourcing= @today</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Shipment No ReceivingHeader. ShipmentNo</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">18 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Grouping Label</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Shipment Number associated with the invoice  matched for this receipt.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Comments ReceivingHeader. ReceivingComments</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Text</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set by Sourcing='Created by Interface, last MeW receipt no = ' + Po Receipt no</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Warehouse ReceivingDetail.Whrse_No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">2 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Location</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Not interfaced. Sourcing sets it = PO header warehouse no</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Line ReceivingDetail. ReceivingLineNo</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Sequential number assigned by Sourcing</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PO ‘-‘ po line number ReceivingDetail. PO_No ‘-‘ .PO_LineNo</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Po &amp; PO Line number From PO document</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">VenFabric/Model/Color</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">UPC or Pack Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">20 AN if WMS not installed <p class="TableTextS">14 AN if WMS is installed</p></td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">SKUs are interfaced between the two systems using UPCs instead of style/color/size. <p>This will either be a SKU UPC or PACK UPC. If pack UPC then PO line is for a style/pack. If SKU UPC, then PO line is for a style/color. A pack UPC is equivalent to a pack code.</p></td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

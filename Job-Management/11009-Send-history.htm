@@ -1,0 +1,494 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>11009 - MA to Merch Planning - Send History<MadCap:concept term="Pipe" /></h1>
+        <p>This segment produces a text file called <span class="_Override" style="font-style: italic;">post.dat</span> used by Planning. This segment provides a way to post client data actual or plans, to Merchandise Planning. </p>
+        <p>The data for this file is extracted from multiple tables in Merchandising. Clients have a standard set of export levels and export elements, which can be customized by Aptos through a user interface designed for this purpose. <span class="_Override" style="font-family: 'Times New Roman';"><MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">A link to the document describing this user interface can be found under </MadCap:conditionalText></span><span class="_Override" style="font-family: 'Times New Roman';font-style: italic;">Mapping Documents</span><span class="_Override" style="font-family: 'Times New Roman';"> for this segment.</span></p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">This segment is dependent on the parameters set by the Export Planning Utility, which defines the scope of exported data. The wrong combination of these parameters results in no data being exported. See <MadCap:xref href="Planning-Export-Utility.htm">Planning Export Utility</MadCap:xref> for information.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Default values are intended as examples only. Values can change from client to client.</p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p>Parameter name</p>
+                                <p>Display name</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">exportElements</p>
+                                <p class="FieldName">Export Elements</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Comma delimited list of element numbers to export. If all the elements are to be exported this parameter must be empty. This parameter is set to its default value (NULL) after the segment is run.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                                <p>Default: 1,7,13,19,25,31,44,50.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">exportLevelIDs</p>
+                                <p class="FieldName">Export Level IDs</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Comma delimited list of export level IDs to export. This parameter is only set if you want to specify a list of export level IDs. After the segment is run this parameter is set to its default value (NULL). If all the level IDs are to be exported this parameter must be left empty.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                                <p>Default value: 1, 2, 3, 4, 5.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">locationAffix</p>
+                                <p class="FieldName">Location Affix</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Merchandising and location hierarchy group codes must be concatenated together for the alias in the planning export output file. The location hierarchy group code can be either a prefix or a suffix. If location hierarchy group code is a prefix, set the parameter to ‘L’ , if it is a suffix set it to ‘R’ (default).</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">locationsToExclude</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>All locations except for the location codes that are listed here will be exported. </p>
+                                <p>When this segment is run the parameter is not set to NULL.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                                <p>Default: 150, 250.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">locationsToInclude</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Only the locations with the location codes specified here will be exported.</p>
+                                <p>When this segment is run the parameter is not set to NULL.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                                <p>Default: 100, 200, 300, 400.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">merchLocationSeparator</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>The merchandising and location hierarchy group codes must be concatenated either as a prefix or a suffix. The value of this parameter is the characters separating the merchandising and location hierarchy group codes.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">merchModuleId</p>
+                                <p class="FieldName">Module ID</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Connection broker module name. This should be a module that will allow for a connection to the Merchandising database via connection broker.</p>
+                                <p>Can be modified in Pipeline Administration.</p>
+                                <p>Default: EDM.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">mvPlanningExportPath</p>
+                                <p class="FieldName">Planning Export Path</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Drive and Path to mapped folder on remote Planning Server. In the example, the “I:” drive is mapped to the server and the path is “I:\batch”. “Batch” directory is the standard directory in every company for Planning export. This segment writes text files to the remote Planning server using this parameter.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                                <p>Default: i:\batch</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">mvPlanningExportWorkingFolder</p>
+                                <p class="FieldName">Planning Export Working Folder</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Working folder in the Planning Server. The working folder contains the files that are generated by the segment. These files will have the date-time stamp along with a two-character suffix indicating the file content, for example, 0309160428HT.dat. This folder must be created in ..\batch directory in the path provided by the parameter mvPlanningExportPath: </p>
+                                <p>Example: i:\batch\MevWork (default).</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">mvPlanningExportDataFolder</p>
+                                <p class="FieldName">Planning Export Data Folder</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Data folder in the Planning Server. During the runtime of the segment, the date-time stamped file indicated above will be copied to this folder and renamed to post.dat. This folder must be created in ..\batch directory in the path provided by the parameter mvPlanningExportPath: </p>
+                                <p>Example i:\batch\Intrans (default).</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">mvPlanningExportBatchSize</p>
+                                <p class="FieldName">Planning Export Batch size</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>This parameter is no longer used.The size of the batch to be processed is now determined per export level and is set in the MA database. This feature is described below in database requirements for this segment.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                                <p>Default: 500.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">mvPlanningExportRangeOfPeriods</p>
+                                <p class="FieldName">Planning Export Range of Periods</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Periods of history to extract and send to Planning. Can't be modified in Pipeline Administration. Default: r199902-200112,l9, t.</p>
+                                <p>If only changes are being sent this parameter is set to ‘C’. Use this syntax when defining this parameter: </p>
+                                <h4>To send a range of periods: ryyyypp-yyyypp </h4>Example: r199905-200311 <p>Data for the period range 5th period of 1999 to the 11th period of 2003 will be exported. </p><p>To send the last x number of periods use the syntax <span class="_Override" style="font-style: italic;">Lx </span>(where x is between 1-9)</p></td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Example: L4 </p>
+                                <p>Data for the last 4 periods will be exported. </p>
+                                <p>To send the current period use T. </p>
+                                <p>To send the current on hand for use as next period’s BOP OH, use N.  </p>
+                                <p>All parameters can be sent in a comma-delimited string. </p>
+                                <p>Example: If the current period is 200405 and you want to send history from the beginning of 2002 up to a specific period in 2003, as well as history for the last 3 periods and the current period, your entry is: R200201-200306, L3, T </p>
+                                <p>If you are sending changes only, set the parameter to ‘C’. If this parameter is set to ‘C’ the parameter mvPlanningExportRangeofWeek must also be set to ‘C’. </p>
+                                <p><span class="note">Note</span>: Do not set this parameter to ‘C’ if the segment has never been successfully run at the client site. Set it to the desired range the first time it is run, then once it has been successfully run, it can be set to ‘C’.<br />If your merchandising system allows backdated transactions, you must set this parameter to accommodate them. Planning supports backdating transactions posted up to 9 months previously. If you choose to backdate transactions, you will incur processing overhead for all transactions for the full range of months chosen.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">mvPlanningExportRangeOfWeeks</p>
+                                <p class="FieldName">Planning Export Range of Weeks</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>The weeks of history to be extracted and sent to Planning. Can't be modified in Pipeline Administration. Default: r199902-200152,l9, t.</p>
+                                <p>If sending only changes, this parameter is set to ‘C’. Use this syntax when defining this parameter: </p>
+                                <p>To send a range of weeks: ryyyyww-yyyyww </p>
+                                <p>Example: r199905-200311 </p>
+                                <p>Data for the period range 5<span class="_Override" style="font-size: 80%;vertical-align: super;">th</span> week of 1999 to the 11<span class="_Override" style="font-size: 80%;vertical-align: super;">th</span> week of 2003 will be exported </p>
+                                <p>To send the last x number of periods use the syntax <span class="_Override" style="font-style: italic;">Lx </span>(where x is between 1-9)  </p>
+                                <p>Example: L4 </p>
+                                <p>Data for the last 4 weeks will be exported. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>To send the current period use T.  </p>
+                                <p>To send the current on hand for use as next period’s BOW OH, use N. </p>
+                                <p>All parameters can be sent in a comma-delimited string. </p>
+                                <p>Example: If the current week is 200419 and you want to send history from the beginning of 2002 to a specific week in 2003 and the last 3 weeks plus the current week, enter: R200201-200306, L3, T </p>
+                                <p>If you are sending changes only, the parameter must be set to ‘C’. If it is set to ‘C’, mvPlanningExportRangeofPeriodsmust also be set to ‘C’.</p>
+                                <p><span class="note">Note</span>: Do not set this parameter to ‘C’ if the segment has never been successfully run at the client site. Set it to the desired range the first time it is run, then once the segment has been successfully run it can be set to ‘C’.<br /><br />If your merchandising system allows backdated transactions, you must set this parameter to accommodate them. Planning supports backdating transactions posted up to 9 weeks previously. If you choose to backdate transactions, you will incur processing overhead for all transactions for the full range of weeks chosen.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">mvPlanningExportmvFactQLastQID</p>
+                                <p class="FieldName">Planning Export Last Queue ID</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>If only the changes in History Transactions are being exported to Planning, this parameter will contain the last queue ID that was exported. The next time the DTS package for History Transactions is run, the queue will begin with this ID. After the segment runs this parameter will be updated automatically.</p>
+                                <p>This parameter must be set to 0 (default( until the first successful run of the segment.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">mvPlanningShowZeroes</p>
+                                <p class="FieldName">Planning Show Zeroes</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>1 = true and 0 = false (default).</p>
+                                <p>To print zeroes in the output file set this parameter to true.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">planElementGroupCode</p>
+                                <p class="FieldName">Plan Element Group Code</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>The unique code from the plan_element_group table defining the element groups. Weekly (W) (default) and Daily (D) are the standard element groups. More rows can be added for a client in the plan_element_group table and assigned a unique 1 character code.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">planByDivision</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>If planning by division, this value must be set to 1 (true). This parameter is set to 0 (false) for the majority of clients since most don’t plan by division (default). If this value is set to true, the parameters that follow must also be set.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">planDivLevelID</p>
+                                <p class="FieldName">Plan Division Level ID</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Level ID if location hierarchy that represents division.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                                <p>Default: 5.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">SendInactiveStyles</p>
+                                <p class="FieldName">Send History for Inactive Styles</p>
+                            </td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Whether history and modifications to inactive styles will be sent to Planning.</p>
+                                <p>If set to 0 (False), history is not sent for an inactive style even if there has been activity against it. This may result in balancing issues between Planning and SL, IB, BI and MA. If master entities (header flags, descriptions, colors, sizes) are modified for an inactive style, the Pipeline segment will check whether the style exists in Planning and if it does, the modifications will flow through to Planning even if the style is inactive. </p>
+                                <p>If set to 1 (True), (default) the Active flag is ignored. All styles and history are sent at all times. This ensures that Planning and Merch (SL, IB, MA, BI) are in balance.</p>
+                                <p>Can't be modified in Pipeline Administration.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows" />
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Segment 26000 or 26010, if used, must be run after this segment. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>There are no Pipeline parameters stored in the source or destination database for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>In the plan_exp_level table, there is a column set for the batch size for each level. Depending on the performance of the segment, Aptos can set values for each of the levels via a database editor such as Query Analyzer.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment produces a text file for History Transactions. This file can be found in MevWork folder with the timestamp and the suffix HT.dat.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping Document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Additional MA tables are involved in this segment. For details see</MadCap:conditionalText> <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="_Override" style="font-style: italic;"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">Database Requirements for History Transactions</MadCap:conditionalText></span><span class="_Override" style="font-style: italic;text-decoration: underline;"> </span><span class="Hyperlink">merchweb/Modules/MA/Docs/planexpreqHTransDB.htm</span></MadCap:conditionalText></p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">planexpreqHTransDB.htm</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">The output file layout description can be found at: </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="_Override" style="font-style: italic;"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">Output File Requirements for History Transactions</MadCap:conditionalText></span><span class="Hyperlink">\\cmcentral\merchweb\designdocs\ma\planexpreqHTransText_files</span>
+            </MadCap:conditionalText>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">planexpreqHTransText.htm</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Some additional documentation is available: </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="_Override" style="font-style: italic;"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">History Transactions Requirements</MadCap:conditionalText></span><span class="Hyperlink">\\cmcentral\merchweb\designdocs\ma\planexpreqHTransText_files</span>
+            </MadCap:conditionalText>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">planexpreqHTrans.htm</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">A brief description of the segment can be found at: </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="_Override" style="font-style: italic;"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">History Transactions Documentation</MadCap:conditionalText></span> <span class="Hyperlink">\\cmcentral\merchweb/Modules/MA/Docs/planexpUserDocHistoryTransactions.htm</span></MadCap:conditionalText>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">planexpUserDocHistoryTransactions.htm</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">All clients have a standard set of export levels and export elements, however these can be customized by Epicor through a user interface designed for this purpose. Further details regarding this tool can be found at:  </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="_Override" style="font-style: italic;"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">Export to Planning User Interface Documentation</MadCap:conditionalText></span> <span class="Hyperlink">\\cmcentral\merchweb\designdocs\ma\planexpUserDoc_files/planexp/UserDocUI.htm</span> </MadCap:conditionalText>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">planexpUserDocUI.htm</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Errors may be related to parameter settings. For troubleshooting purposes there is a log file produced in the Working Folder (MevWork): HTLOG.dat. Most of the errors that can occur for this segment are database-related and details concerning the nature of the error are indicated when the error occurs. A few of the possible errors and their meanings follow. Since this segment is completely parameter-driven the errors that occur can vary.</p>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Reason</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">ERROR: Plan Element Group ID: &lt;1&gt; is invalid. Must be an integer.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>The parameter planElementGroupCode is invalid or the result of this statement not being an integer.</p>
+                                <p>select plan_element_group_ID from plan_element_group</p>
+                                <p>where upper(plan_element_group_code) =&lt; planElementGroupCode &gt;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">ERROR: Plan by Division has a none numeric value. Please check the segment parameters. Plan by Division must be 1 or 0.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The parameter planByDivision must contain a numeric value of either 1 or 0.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">ERROR: Location Affix must be R,r, L or l.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The parameter locationAffix must be R or L. It is not case-sensitive.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">ERROR: Plan by Division Hierarchy Level ID must be Numeric. Please check the segment parameters</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The parameter planDivLevelID has an invalid entry. See parameter description for more information.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">ERROR: Invalid format in parameter_value FROM pipeline parameters.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The syntax for the values defined for the mvPlanningExportRangeOfPeriods or mvPlanningExportRangeOfWeeks parameters is not valid. See the descriptions for these parameters for more information.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">ERROR: There are no values in mv_fact_queue_table</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">This is not necessarily an error. If the only the changes are being sent to Planning and there were no changes made since the last successful run of this segment, this table could be empty. If there were changes, however, and the table is empty, run the EDM &amp; PROD to MA and Infobase to MA segments to bring the changes over.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">ERROR: Database type is not Oracle or SQL</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Currently this segment only supports Oracle or SQLServer database types. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">ERROR: Merchandising calendar doesn't have enough rows to determine the range of weeks to select for on order values.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Error occurs if the statement below gives no result: </p>
+                                <p style="margin-top: 0pt;margin-bottom: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">SELECT relative_week FROM view_calendar_merchandising_wk_oo_rel </p>
+                                <p style="margin-top: 0pt;margin-bottom: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">WHERE merchandising_year_wk = (select (merchandising_year *100)+ merchandising_week from calendar_date where calendar_date = TRUNC(sysdate))</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">ERROR: The above sql statement returns more than one row or, contains invalid values other than W or P for period_indictor</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">In the log file, there will be an SQL statement printed above this error message. This indicates that period_indicator from plan_exp_element_ind for a plan_element_ID does not return ‘W’ or ‘P’. These are the only allowed values; if another character is returned in the result set, this must be changed in the MA database in plan_exp_element_ind table.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>If there is no output file produced, the easiest way to debug is to run the SQL statements from the HTLOG.dat file on the MA database and see which table is missing the required data.</p>
+                <p>A sample log file is pictured below. The parameters that are read from the segment parameters and the SQL statements that are used to extract date are shown in this file each time the segment is run, as well as the start and end time of the segment. </p>
+                <table class="TableStyle-PatternedRows" style="width: 673px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="673px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>start time : 11/10/2003 2:56:07 PM</p>
+                                <p>Current Week from Database: 200335</p>
+                                <p>Locations to be Included:  </p>
+                                <p>Locations to be Excluded:  </p>
+                                <p>Parameters for weeks: R200201-200352</p>
+                                <p>Parameters for periods: R200201-200312</p>
+                                <p>Show Zeros? 0</p>
+                                <p>Batch Size: 1000</p>
+                                <p>Last Queue ID: 1475</p>
+                                <p>Planning By Division: 0</p>
+                                <p>Location Affix: R</p>
+                                <p>Merchandising/Location Separator: -</p>
+                                <p>Plan By Division Level ID: 0</p>
+                                <p>Plan Element Group Code: W</p>
+                                <p>MV Fact Queue ID: 1475</p>
+                                <p>Export Levels:  </p>
+                                <p>Export Elements: </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">SELECT plan_exp_level_ID, plan_exp_level_label, merchandise_field_name, location_field_name, time_period_field_name, period_indicator, additional_from_clause, additional_where_clause, batch_column_name, batch_size, export_flag, distinct_list_sql, list_table_name, list_table_where_clause FROM plan_exp_level where export_flag = 1 ORDER BY plan_exp_level_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">select a.plan_element_ID from plan_exp_element_level a, plan_element_group_list b  Where plan_exp_level_ID = 1  and a.plan_element_ID = b.plan_element_ID and b.plan_element_group_ID = 2 order by plan_exp_level_ID, a.plan_element_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">SELECT plan_element_ID, plan_element_number, plan_element_label, plan_exp_table_group_ID, export_flag, sql_statement, use_previous_period_flag, units_flag, plan_version_code FROM plan_element WHERE plan_element_ID = 4AND export_flag = 1ORDER BY plan_exp_table_group_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">SELECT plan_exp_table_ID, plan_exp_table_name, plan_exp_table_group_ID, plan_exp_level_ID, build_list_sql FROM plan_exp_table WHERE plan_exp_table_group_ID = 2 AND plan_exp_level_ID = 1 ORDER BY plan_exp_level_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">SELECT hierarchy_group_code, merchandising_year_wk, sum(x.on_hand_units)  FROM hist_oh_group_chn_wk x, hierarchy_group h WHERE h.hierarchy_group_ID =  x.hierarchy_group_ID AND (h.hierarchy_group_ID BETWEEN 10000092 AND 10000945) AND  (( merchandising_year_wk BETWEEN 200152 AND 200351 )) GROUP BY hierarchy_group_code, merchandising_year_wk</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">select a.plan_element_ID from plan_exp_element_level a, plan_element_group_list b  Where plan_exp_level_ID = 2  and a.plan_element_ID = b.plan_element_ID and b.plan_element_group_ID = 2 order by plan_exp_level_ID, a.plan_element_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">SELECT plan_element_ID, plan_element_number, plan_element_label, plan_exp_table_group_ID, export_flag, sql_statement, use_previous_period_flag, units_flag, plan_version_code FROM plan_element WHERE plan_element_ID = 4AND export_flag = 1ORDER BY plan_exp_table_group_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">SELECT plan_exp_table_ID, plan_exp_table_name, plan_exp_table_group_ID, plan_exp_level_ID, build_list_sql FROM plan_exp_table WHERE plan_exp_table_group_ID = 2 AND plan_exp_level_ID = 2 ORDER BY plan_exp_level_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">SELECT hierarchy_group_code, merchandising_year_wk, location_code, sum(x.on_hand_units)  FROM hist_oh_group_loc_wk x, hierarchy_group h, location l  WHERE h.hierarchy_group_ID = x.hierarchy_group_ID and l.location_ID =  x.location_ID AND (h.hierarchy_group_ID BETWEEN 10000092 AND 10000945) AND  (( merchandising_year_wk BETWEEN 200152 AND 200351 )) GROUP BY hierarchy_group_code, merchandising_year_wk, location_code</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">select a.plan_element_ID from plan_exp_element_level a, plan_element_group_list b  Where plan_exp_level_ID = 3  and a.plan_element_ID = b.plan_element_ID and b.plan_element_group_ID = 2 order by plan_exp_level_ID, a.plan_element_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">SELECT plan_element_ID, plan_element_number, plan_element_label, plan_exp_table_group_ID, export_flag, sql_statement, use_previous_period_flag, units_flag, plan_version_code FROM plan_element WHERE plan_element_ID = 1009AND export_flag = 1ORDER BY plan_exp_table_group_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">SELECT plan_element_ID, plan_element_number, plan_element_label, plan_exp_table_group_ID, export_flag, sql_statement, use_previous_period_flag, units_flag, plan_version_code FROM plan_element WHERE plan_element_ID = 1010AND export_flag = 1ORDER BY plan_exp_table_group_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">SELECT plan_element_ID, plan_element_number, plan_element_label, plan_exp_table_group_ID, export_flag, sql_statement, use_previous_period_flag, units_flag, plan_version_code FROM plan_element WHERE plan_element_ID = 1011AND export_flag = 1ORDER BY plan_exp_table_group_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">SELECT plan_element_ID, plan_element_number, plan_element_label, plan_exp_table_group_ID, export_flag, sql_statement, use_previous_period_flag, units_flag, plan_version_code FROM plan_element WHERE plan_element_ID = 1012AND export_flag = 1ORDER BY plan_exp_table_group_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">SELECT plan_element_ID, plan_element_number, plan_element_label, plan_exp_table_group_ID, export_flag, sql_statement, use_previous_period_flag, units_flag, plan_version_code FROM plan_element WHERE plan_element_ID = 1013AND export_flag = 1ORDER BY plan_exp_table_group_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">SELECT plan_element_ID, plan_element_number, plan_element_label, plan_exp_table_group_ID, export_flag, sql_statement, use_previous_period_flag, units_flag, plan_version_code FROM plan_element WHERE plan_element_ID = 1014AND export_flag = 1ORDER BY plan_exp_table_group_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">SELECT plan_exp_table_ID, plan_exp_table_name, plan_exp_table_group_ID, plan_exp_level_ID, build_list_sql FROM plan_exp_table WHERE plan_exp_table_group_ID = 1 AND plan_exp_level_ID = 3 ORDER BY plan_exp_level_ID</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">SELECT hierarchy_group_code, merchandising_year_pd, (select count( distinct x.location_ID)  from hist_oh_group_loc_wk x, location l where  x.location_ID = l.location_ID and l.location_status_ID = 3) , (select count( distinct x.location_ID)  from hist_oh_group_loc_wk x, location l where  x.location_ID = l.location_ID and l.location_status_ID = 2) , (select count( distinct x.location_ID)  from hist_oh_group_loc_wk x, location l where  x.location_ID = l.location_ID and l.location_status_ID = 4), (select count( distinct x.location_ID)  from hist_oh_group_loc_wk x, location l where  x.location_ID = l.location_ID and l.location_status_ID = 5), (select count( distinct x.location_ID)  from hist_oh_group_loc_wk x, location l where  x.location_ID = l.location_ID and l.location_status_ID = 5), (select count( distinct x.location_ID)  from hist_oh_group_loc_wk x, location l where  x.location_ID = l.location_ID and l.location_type=4)  FROM hist_group_chn_pd x, hierarchy_group h WHERE h.hierarchy_group_ID =  x.hierarchy_group_ID AND (h.hierarchy_group_ID BETWEEN 10000092 AND 10000945) AND  (( merchandising_year_pd BETWEEN 200201 AND 200312 )) GROUP BY hierarchy_group_code, merchandising_year_pd</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">select a.plan_element_ID from plan_exp_element_level a, plan_element_group_list b  Where plan_exp_level_ID = 4  and a.plan_element_ID = b.plan_element_ID and b.plan_element_group_ID = 2 order by plan_exp_level_ID, a.plan_element_IDWARNING : There are no records in plan_Exp_Element_Level table for plan_exp_level_ID 4HLQID:1475Text File copied to post.dat successfully.Lines printed : 15115end time : 11/10/2003 2:56:41 PM</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

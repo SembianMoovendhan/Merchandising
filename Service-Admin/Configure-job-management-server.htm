@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="Configuration is required to post events from processes, applications, and services. The Aptos Retail .Net process automatically posts events when they run, but you need to do additional configuration to post events for Job Management server jobs." />
+    </head>
+    <body>
+        <h1>Configuring the Job Management Server<MadCap:concept term="SA" /></h1>
+        <p>Configuration is required to post events from processes, applications, and services. The Aptos Retail .Net process automatically posts events when they run, but you need to do additional configuration to post events for Job Management server jobs.</p>
+        <h3>Copy additional files to the SRMain folder</h3>
+        <p>Put a copy of each of these files in the same folder as SRMain.exe:</p>
+        <ul>
+            <li>foundation.config</li>
+            <li>NsbSystem.Base.dll</li>
+            <li>NsbSystem.Diagnostics.Listener.dll</li>
+            <li>servers.config</li>
+        </ul>
+        <p>You can get these files from the Services\Foundation 8.3 folder on the application server.</p>
+        <h3>To register NsbSystem.Base with COM</h3>
+        <p>Run this command in the command line (ensure that you open the Command Prompt as Administrator):</p>
+        <p>C:\Windows\Microsoft.NET\Framework\v2.0.50727\regasm.exe "C:\Program Files\NSB\SmartLook Server 5.1\NsbSystem.Base.dll"</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Adjust the path to NsbSystem.Base.dll based on the location of SRMain.exe.</p>
+        <h3>To create SRMain.exe.config</h3>
+        <p>Create a file called SRMain.exe.config in the same folder as SRMain.exe and paste this text into it:</p>
+        <div class="code">
+            <p>&lt;?xml version="1.0" encoding="utf-8"?&gt;</p>
+            <p>    &lt;configuration&gt;</p>
+            <p>    &lt;system.diagnostics&gt;</p>
+            <p>        &lt;trace autoflush="true" indentsize="3"&gt;</p>
+            <p>            &lt;listeners&gt;</p>
+            <p>                &lt;add name="SharedTraceListener" type="NsbSystem.Diagnostics.SharedTraceListener, NsbSystem.Diagnostics.Listener, Version=83.0.0.0, Culture=neutral,PublicKeyToken=1331f3ffc3b4733e" initializeData="SRMain.log" /&gt;</p>
+            <p>            &lt;/listeners&gt;</p>
+            <p>        &lt;/trace&gt;</p>
+            <p>        &lt;switches&gt;</p>
+            <p>            &lt;add name="AddTimeStamp" value="1" /&gt;</p>
+            <p>            &lt;add name="EnableAll" value="0" /&gt;</p>
+            <p>            &lt;add name="Error" value="1" /&gt;</p>
+            <p>            &lt;add name="EventPoster" value="0" /&gt;</p>
+            <p>        &lt;/switches&gt;</p>
+            <p>    &lt;/system.diagnostics&gt;</p>
+            <p>    &lt;appSettings&gt;</p>
+            <p>        &lt;add key="EnableErrorLogging" value="SRMainError.log" /&gt;</p>
+            <p>        &lt;add key="FoundationConfigFile" value="foundation.config" /&gt;</p>
+            <p>        &lt;add key="IncludeStackInTrace" value="true" /&gt;</p>
+            <p>    &lt;/appSettings&gt;</p>
+            <p>    &lt;/configuration&gt;</p>
+        </div>
+        <p>&#160;</p>
+    </body>
+</html>

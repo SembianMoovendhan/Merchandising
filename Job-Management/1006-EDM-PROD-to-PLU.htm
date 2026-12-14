@@ -1,0 +1,304 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>1006 - EDM &amp; PROD to Price Lookup<MadCap:concept term="Pipe" /></h1>
+        <p>This segment generates the PLU files containing the item and pricing information that will later be sent down to POS via Polling. This segment exports data in the format required by the POS applications Triversity (ID 1) and PC Register (ID 3). For exporting PLU files to Store (ID 6), see segment 1007.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Modifiable with Pipeline Admin.</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Disable File Regenerate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Controls the behaviour of entity 913 (PLU File Regenerate). If set to 0, the segment runs normally. If set to 1, the entity is disabled and PLU File Regenerate can be run separately if segment 1536 – EDM and PROD to Price Lookup – File Regenerate, is installed.</p>
+                                <p>Default: 0.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Yes</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Enforce Style Code Limit </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Whether PLU validates style code lengths &gt; 10 when the Item and Style PLU files are generated.</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Set to 1 (True) to have PLU reject style code lengths &gt; 10 and not send them to POS. <br />Set to 0 (False) to have style code lengths &gt; 10 added to the PLU files and sent to POS.</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Applicable only to the Store register type and if location has been flagged for either OIM, ES or Tax by Size. Requires Store POS version that has been upgraded to support style code lengths &gt; 10.</p>
+                                <p>Default: 1.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Yes</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Mutually Exclusive Segments</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">To ensure data integrity, prevents segment 1006 from running if any of the listed segments is already running. Note that segments listed must be separated by commas.</p>
+                                <p style="margin-top: 0pt; margin-bottom: 0pt;">Default: 1536, 1038, 1007, 1537.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">No</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Send Concatenated Item Description </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Set to 0 (False) to send the item description based on the style's PLU description as defined in Style Maintenance. Set to 1 (True) to send the item description based on a concatenation of the style code + style color short description + size code. Applicable only to the Store register type and if the location has been flagged for Enterprise Selling.</p>
+                                <p>Default: 0.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Yes</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Send formatted phone number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p>0: phone number will be downloaded unformatted (default). <br />For example, 5144260822.</p>
+                                <p>1: phone number will be sent exactly as entered. For example, (514) 426-0822</p>
+                                <p>Applies to phone numbers included in the store, vendor and facility PLU files.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">No</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Scheduling requirements for the segment differ if a store within the enterprise uses an Offline IM application at POS, i.e., if a store uses Store Inventory Tracking or Triversity NSB Open In-Store (also known as: NOI, Intelligent Non-Sale, Interactive Non-Sales or INS). See below for details.</p>
+                <p>Because the segment generates files containing pricing information required by POS, schedule the segment to run at least once after these Price Management segments are run, as they have can have an effect on the effective retail of items the next day:</p>
+                <ul>
+                    <li>Segment 4000 – PM Internal - Issue Documents</li>
+                    <li>Segment 4002 – PM Internal - Make Promotional PCs Effective</li>
+                    <li>Segment 4003 – PM Internal - Make Permanent PCs Effective</li>
+                    <li>Segment 4004 – PM Internal - Complete Promotional PCs</li>
+                    <li>Segment 4008 – PM Internal - Issue Deal Document</li>
+                    <li>Segment 4009 – PM Internal - Complete Deal Document</li>
+                    <li>Segment 4010 – PM Internal - Delete Completed &amp; Cancelled Deal Documents</li>
+                    <li>Segment 4011 – PM Internal - Update PC Totals</li>
+                </ul>
+                <p>Normally, the Price Management segments are scheduled to run once in a single job, after hours. When there are no stores within the enterprise that run an Offline IM application at POS, segment EDM &amp; PROD to PLU is normally scheduled to run as part of the Price Management job, after the Price Management segments. The job is scheduled to finish before the Polling session(s) that will download the generated PLU files to the stores. The Price Management segments and segment EDM &amp; PROD to PLU can be scheduled to run more often, however, if the enterprise uses trickle polling to download PLU files to POS throughout the day.</p>
+                <p>If a store within the enterprise uses an Offline IM application, the segment should be scheduled in a single job with these segments, in the order listed. </p>
+                <ul>
+                    <li>Segment 53002 – Offline IM to IM, Outbound Transfers</li>
+                    <li>Segment 3012 – IM To Offline IM File </li>
+                    <li>Segment 58003 – Offline IM File Internal - Prepare IM Files</li>
+                    <li>Segment 2000 – POM To Offline IM File</li>
+                    <li>Segment 58002 – Offline IM File Internal - Prepare POM Files</li>
+                    <li>Segment 1006 – EDM &amp; PROD to PLU</li>
+                    <li>Segment 1032 – EDM &amp; PROD to Offline IM File</li>
+                    <li>Segment 1033 – EDM &amp; PROD to Offline IM File, Master Data</li>
+                    <li>Segment 58001 – Offline IM File Internal - Prepare EDM &amp; PROD Files</li>
+                    <li>Segment 58007 – Offline IM File Internal - Prepare Descriptor Files</li>
+                    <li>Segment 58008 – Offline IM File Internal - Submit Descriptor Files</li>
+                    <li>Segment 58004 – Offline IM File Internal - Submit EDM &amp; PROD Files</li>
+                    <li>Segment 58005 – Offline IM File Internal - Submit POM Files</li>
+                    <li>Segment 58006 – Offline IM File Internal - Submit IM Files</li>
+                </ul>
+                <p>The job should be scheduled to run regularly throughout the day and after hours (and at least once after the Price Management segments and before the Polling session(s) that will download the generated PLU files to the stores). </p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Segment 1006 - EDM &amp; PROD to PLU does not need to be run as part of this job if there are no stores within the enterprise running Offline IM application - Store Inventory Tracking at POS, nor do segments 1032 – EDM &amp; PROD to Offline IM File and 1033 – EDM &amp; PROD to Offline IM File, Master Data need to be scheduled as part of this job if there are no stores within the enterprise running Offline IM application - Triversity NSB Open In-Store. Complete instructions for Offline IM scheduling can be found in: <span class="_Override" style="font-style: italic;">Merchandising Job Management Reference Manual</span>.</p>
+                <p>Polling must be configured to deliver the files generated by this segment to the respective stores. The polling configuration requirements for a store differ greatly based on </p>
+                <ul>
+                    <li>whether the store uses Store PLU, Triversity PLU, or PC Register PLU</li>
+                    <li>whether the enterprise uses BSC Polling to deliver Triversity PLU files to its stores, and </li>
+                    <li>whether any stores within the enterprise use Offline IM application - Store Inventory Tracking. </li>
+                </ul>
+                <p>For more details, see <span class="_Override" style="font-style: italic;">Queue Segment Description</span> for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PLU parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Prior to running this segment, PLU-related parameters must be defined using the PLU Parameters dialog (accessed from the Enterprise Data module, <span class="CharGUI">Parameters</span> &gt; <span class="CharGUI">PLU</span>). See the <span class="_Override" style="font-style: italic;">Price Look-Up User Guide, </span>“Set the PLU parameters”, for a detailed description of the parameters. Refer to the guide for additional information on how to set-up and customize PLU for customer-specific needs.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>EDM, PROD, and PM publish events (rows) to the core replication queue, and segment EDM &amp; PROD to PLU processes the events relevant to the PLU applications running at POS. For each event in the core replication queue, the segment calls the same method on Merchandising object STSPLUDispatcher providing it different parameters. That component then retrieves the data related to the event and accumulates it in memory with that of the other events processed by the run of the segment. When a segment has processed all the new events in the core replication queue that are relevant to PLU, it takes the data that has been accumulated in memory and calls a component that persists it to files (this is done by a component called from the post batch script). Files are generated for each store that does not have a status of closed and that uses a PLU application at POS (i.e., a store whose Generate PLU flag is set to true). </p>
+                <h3>Entity actions processed by the segment</h3>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Entity</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Action</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Assigned Location Attribute Set (511)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Update (U)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Assigned Style Attribute Set (512)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Update (U)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Color (61)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Insert (I) / Delete (D) / POS Update (PU)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Deal (930)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Insert (I) / Update (U) </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Item Group (941)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Insert (I) / Update (U) / Delete (D)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Location (101)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Insert (I) / Update (U) / Delete (D) / Master Data (MD) / POS Insert (PI) / POS Update (PU) / POS Delete (PD) / Regenerate PLU (RP)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Main Merchandise Hierarchy Group (203)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Insert (I) / Update (U) / Delete (D)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Merchandising Assignment Plu (910)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Update (U)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Merchandise Vendor (401)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">POS Insert (PI) / POS Update (PU) / POS Delete (PD) </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Plu Price Change (915)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Insert (I)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Plu File Regenerate (913)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Insert (I)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Register Type (912)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Insert (I)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Style Assignment Plu (911)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Insert (I) / Update (U) / Delete (D)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Style Color Location (312)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Insert (I) / Update (U) / Delete (D)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Style Location (313)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Insert (I) / Update (U) / Delete (D)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Resend Style (925)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Insert (I)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Size Master (331)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Insert (I) / Update (U) / Delete (D)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Style (301)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Update (U) / POS Update (PU) / Delete (D) / Insert (I)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Style Color (311)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Insert (I) / Update (U) / Delete (D)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Style Vendor (421)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Insert (I) / Update (U)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Style Pricing Group (314)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Insert (I) / Update (U) / Delete (D)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Style Pricing Group Color (315)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Insert (I) / Update (U) / Delete (D)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">UPC (361)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Insert (I) / Delete (D)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Hierarchy Group Description (272)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Insert (I) / Update (U) / Delete (D)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Style Retail (316)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Insert (I) / Update (U)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Style Color Retail (317)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Insert (I) / Update (U) / Delete (D)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Style Size (321)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Insert (I)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Hierarchy characteristic level (810)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Insert (I) / Update (U) / Delete (D)</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Any changes made in the hierarchy characteristic level trigger a full download of PLU department group information. The PLU dept files will also be downloaded as a result of changes to the PLU department group.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>The PLU files for a store are generated in a subfolder of the PLU directory specified in the PLU parameters, specified in the parameter_price_lookup table. The PLU directory contains a subfolder for every store for which a file is generated. The subfolders are named using the convention: location_ID, concatenated with an underscore, concatenated with the location_name. A subfolder named “Polling” also exists in the PLU directory. This is an example of the directory structure in which the files are generated, where the PLU directory specified in the PLU parameters is “C:\sts_plu\files”:</p>
+                <p>
+                    <img src="Images/Segment 1006.png" style="width: 236.159px;height: 208.6387px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000092px;margin-bottom: 1.000076px;mc-thumbnail: none;" />
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">No document presently exists that maps Merchandising data to the content of the pricing files generated for PLU.</MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">This document maps Merchandising data to the content of the enterprise and product files generated for the Coalition Store Inventory Tracking application: </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">\\AMERICAS\SHARE\DEV\Projects\Features\0001- INS-SIT Integration\MAP-EDM and Product to Stock Data Mapping.doc</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">MAP-EDM and Product to Stock Data Mapping.doc</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The segment accumulates data in memory and waits until it has processed all the new events in the core replication queue that are relevant to PLU before persisting the data to file. In the event that the segment terminates abnormally (for example, a crash), it is necessary to roll back the last queue item for the segment in the Pipeline Repository database and run the segment again. This will regenerate most of the required data, however it may also be necessary to use the PLU functions in Merchandising to regenerate PLU data for a location for the entire enterprise or specific hierarchy groups. </p>
+                <p>Use this SQL command roll back the last queue item. The target DB is the PipelineRepository.</p>
+                <div class="code">update last_queue_item</div>
+                <div class="code">set last_sequence_id = &lt; last queue item id &gt;</div>
+                <div class="code">where segment_id = 1006 </div>
+                <p>The last queue item ID is the CORE replication queue ID to which the user would like to roll back. Check the segment history in Pipeline Administrator to determine the ID. This operation can be repeated if necessary.</p>
+                <h4>Error queues and logs</h4>
+                <p>Most PLU errors are due to missing or incomplete profile linking for all Collection/ Merchandise Group/Attribute Set combinations. These combinations should be verified in Merchandising before running segment 1006.</p>
+                <p>All business rule violations encountered during the PLU file building process are written to the Pipeline Error Queue (visible from the Pipeline Administrator application). After every run, review the error queue. If an error is displayed, fix the problem in Merchandising, and then manually resubmit or delete the errors in the queue using Pipeline Administrator or rerun the segment.</p>
+                <p>In addition to the Pipeline error queue, this segment will also update an error log. The error log contains additional information relating to failures and is located in the folder specified for the Error log parameter in the PLU Parameters dialog (accessed from the EDM module, Parameters &gt; PLU).</p>
+                <p>The Pipeline Manager log can also be reviewed for overall technical failures.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

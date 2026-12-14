@@ -1,0 +1,1479 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing invoices<MadCap:concept term="DL" /></h1>
+        <ol>
+            <li>Create a tab-delimited text file that conforms to the <a href="#Import_layout">file layout</a>.</li>
+            <li>Run segment 16008: Text File to Invoice Matching Import Tables. This segment loads the invoice text file into IMAT import tables.</li>
+            <li>Run segment 22000: IMAT Import to Invoice Matching. This segment loads the invoices from the IMAT import tables into Invoice Matching and creates the invoice document.</li>
+        </ol>
+        <p>For information about running Pipeline segments, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>.</p>
+        <h3><a name="Import_layout"></a>File layout</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Header</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 1073px;" class="TableStyle-PatternedRowsBold" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 364px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 206px;" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field Name</th>
+                            <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</th>
+                            <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mandatory</th>
+                            <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</th>
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>Entity</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>String</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <ul>
+                                    <li>
+                                        <p rowspan="1" colspan="1">"Invoice"</p>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Must be the first field in the line.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>Action</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>String</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <ul>
+                                    <li>
+                                        <p rowspan="1" colspan="1">"add" </p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">"update" </p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">"addupdate" </p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">"delete"</p>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Must be the second field in the line.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>EntityAction</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>String</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <ul>
+                                    <li>
+                                        <p rowspan="1" colspan="1">(blank)</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">Post</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">Reopen</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">HoldForReview</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">ClearHoldForReview</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">VoidRelease</p>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Must be the third field in the line.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>VendorCode</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>string</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>The VendorCode should always be the first Invoice field in the line, as vendor defaults get loaded when this is set.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>InvoiceNumber</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>string</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>TransactionType</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>short</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <ul>
+                                    <li>
+                                        <p rowspan="1" colspan="1">20: Invoice</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">21: RTV Debit Memo</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">22: Debit Memo</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">23: Credit Memo</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">24: Invoice Correction</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">25: Cheque Received From Vendor</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">26: Discount Debit Memo</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">27: Discount Credit Memo</p>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>PaymentStatusCode</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>short</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <ul>
+                                    <li>
+                                        <p rowspan="1" colspan="1">1: Unpaid</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">2: Paid Via Letter of Credit</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">3: Paid Via Manual Cheque</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">4: Paid Via System Cheque</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">5: Vendor Cheque Offset</p>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>InvoiceDate</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>DateTime</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Date of invoice. This date will be used in the invoice object to get the appropriate currency conversion rate.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>TermsCode</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>string</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>DueDate</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>DateTime</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Date by which invoice should be paid</p>
+                                <p>When creating an invoice, this is mandatory if TermsCode not provided.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>DiscountDate</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>DateTime</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>ExchangeRate</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>double</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Defaults to the vendor currency’s exchange rate if not provided.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>CurrencyCode</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>string</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Defaults to the vendor’s currency if not provided.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>PaymentReferenceNumber</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>string</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Optional and only set when payment status &gt;=2 (Paid via letter of credit)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>GLCompanyNo</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>byte</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p>RemitToVendorCode</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p>string</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>Identifies the supplier to whom the cheque will eventually be issued.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Due date and discount date can be calculated based on terms entered. If only Terms are given then we calculate the due and discount date. If Terms, Due Date and Discount date are all entered then the Due/Discount date isn't  recalculated. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Reference</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+                <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                <thead>
+                    <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                        <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field Name</th>
+                        <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</th>
+                        <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mandatory</th>
+                        <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</th>
+                        <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                            <p>Entity</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                            <p>String</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                            <p>Yes</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">"Invoice\Reference"</td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                            <p>Must be the first field in the line.</p>
+                        </td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                            <p>Action</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                            <p>String</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                            <p>Yes</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                            <ul>
+                                <li>
+                                    <p rowspan="1" colspan="1">"unchanged"</p>
+                                </li>
+                                <li>
+                                    <p rowspan="1" colspan="1">"add"</p>
+                                </li>
+                                <li>
+                                    <p rowspan="1" colspan="1">"update"</p>
+                                </li>
+                                <li>
+                                    <p rowspan="1" colspan="1">"addupdate"</p>
+                                </li>
+                                <li>
+                                    <p rowspan="1" colspan="1">"delete"</p>
+                                </li>
+                            </ul>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                            <p>Must be the second field in the line.</p>
+                        </td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                            <p>ReferenceType</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                            <p>short</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                            <p>Yes</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                            <p>&#160;</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                            <p>Must exist in Invoice Matching Reference Types list.</p>
+                            <p>Note: 0-6 are predefined:</p>
+                            <ul>
+                                <li>
+                                    <p>0 = Not Available</p>
+                                </li>
+                                <li>
+                                    <p>1 = Purchase Order Number</p>
+                                </li>
+                                <li>
+                                    <p>2 = ASN Number</p>
+                                </li>
+                                <li>
+                                    <p>3 = Supplier Credit&#160;</p>
+                                </li>
+                                <li>
+                                    <p>4 = Supplier Invoice</p>
+                                </li>
+                                <li>
+                                    <p>5 = Supplier Cheque</p>
+                                </li>
+                                <li>
+                                    <p>6 = Return Authorization Number</p>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                            <p>ReferenceNumber</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                            <p>string</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                            <p>&#160;</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                            <p>&#160;</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                            <p>Document/reference value</p>
+                        </td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                            <p>LocationCode</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                            <p>string</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                            <p>&#160;</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                            <p>&#160;</p>
+                        </td>
+                        <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                            <p>If the reference type = 1: PO and ReferenceNumber is a valid PO number, then it will automatically be set to the location on the PO; else it is an optional field.</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <MadCap:dropDownBody>&#160;</MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Discounts – cash discounts </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Discounts – Cash discounts (not based on terms) SAC must be type A.</p>
+                <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field Name</th>
+                            <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</th>
+                            <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mandatory</th>
+                            <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</th>
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>Entity</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>String</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">"Invoice\Discount"</td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Must be the first field in the line.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>Action</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>String</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <ul>
+                                    <li>
+                                        <p rowspan="1" colspan="1">"unchanged"</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1"> "add" </p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">"update" </p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">"addupdate"</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1"> "delete"</p>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Must be the second field in the line.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>SequenceNumber</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>int</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>DiscountApplicabilityGroup</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>short</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <ul>
+                                    <li>
+                                        <p rowspan="1" colspan="1">Min: 1</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">Max: 9</p>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>DiscountCode</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>string</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>CalculationMethod</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>short</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <ul>
+                                    <li>
+                                        <p rowspan="1" colspan="1">1: Percent</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">2: Amount</p>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>BaseCalculationOn</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>short</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <ul>
+                                    <li>
+                                        <p rowspan="1" colspan="1">1: Gross Cost</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">2: Net Cost</p>
+                                    </li>
+                                    <li>
+                                        <p rowspan="1" colspan="1">3: Balance</p>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>ReflectInDiscountCostFlag</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>bool</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>ReflectInNetCostFlag</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>bool</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p>SubjectToTermsFlag</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>bool</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Yes</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p>DiscountValue</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p>double</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>&#160;</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">For discounts, trade discounts must be provided before cash discounts, or the invoice will be rejected.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Discounts – discounts </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Discounts – Discounts (used if discount applicable to terms supplied in header) ITD.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="54px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="69px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="397px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="185px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Notes</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes for 810</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Entity Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ID </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Invoice discounts.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03 </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Discount Applicability Group</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 N </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">Values 1-9.</p>
+                                <p class="TableText">Indicates to which invoice charges to apply the discount in question.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">N/A</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Sequence Number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">2 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">Preserves sequence in order to apply discounts correctly when affecting net.</p>
+                                <p class="TableText">Discount #1 = Sequence 1</p>
+                                <p class="TableText">Discount #2 = Sequence 2</p>
+                                <p class="TableText">Discount #3 = Sequence 3 ….</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">last in sequence</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Discount Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Must exist in system. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">08=Basic Discount offered</p>
+                                <p class="TableText">14=Previously agreed upon</p>
+                                <p class="TableText">will map to discount type specified in system. For example: Cash</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">% or Amount</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">1=Percent</p>
+                                <p class="TableText">2=Amount.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If ITD03 Percent present, then use ITD, if not use ITD08 amount. Only one or the other is acceptable.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Discount Value</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">N </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">The % or Amount in supplier currency. Percent value: 999.99 inclusive; Amount value: 999 999 999.99 inclusive.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Percent=ITD03</p>
+                                <p class="TableText">Amount=ITD08</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Base calculation on</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">1=Gross Cost</p>
+                                <p class="TableText">2=Net Cost</p>
+                                <p class="TableText">3=Balance.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">3=Balance</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Reflect Discount in Cost</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Whether the discount amount will be deducted from the net discountable amount.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">“N”</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Reflect in Net Cost </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">Whether the discount amount is to be deducted from the cost of the items to which it applies or accounted for separately.</p>
+                                <p class="TableText">If reflect in net cost = ‘Y’ then subject to terms must be ‘N’, or the invoice will be rejected.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">“N”</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Subject to Terms</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Whether the discount in question may be lost if the invoice is not paid by its due date.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">“Y”</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">12</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Invoice Number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">22 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">BIG02</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Charges (subledger)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="54px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="69px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="397px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="185px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Notes</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes for 810</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Entity Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">IS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Invoice changes (subledger).</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">GL distribution type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">1= Amount To Be Matched</p>
+                                <p class="TableText">3=ITC (Input Tax Credit Receivable)</p>
+                                <p class="TableText">7= Invoice Charges Not Requiring Matching (freight, insurance, etc)</p>
+                                <p class="TableText">8=Memo Items.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Charge Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">30 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Must be an existing cost factor code in EDM. Required when distribution type is not 1 or 3.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">SAC01 must be type C, SAC02 charge code linked to account #</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Discount Applicability Group</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 = Discountable Item, –1 = Reversal Discountable Item.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Gross Amount Foreign</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">N </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">Required when Net Amount Foreign not given and GL distribution type is not 3. Defaults to 0 when GL distribution type is 3.</p>
+                                <p class="TableText">Gross Amount Foreign in invoice currency associated with the account in question. Maximum value: 999 999 999.99 inclusive.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">SAC05 when SAC06 =3</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Net Amount Foreign</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Required when GL distribution type is 3.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Tax Type Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">5 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Only used when GL distribution type = 3; set to the value in the GL distribution set detail’s Tax Type value.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Invoice Number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">22 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">BIG02</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <blockquote>
+                    <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If both Gross Amount Foreign and Net Amount Foreign given the Gross Amount Foreign is used. For GL distribution type 3 (ITC) the Net Amount Foreign is applied.<br /><br />In the input file, one subledger can have many subsequent subledger tax overrides; a subledger record should be followed by all of its subsequent subledger tax override records, if any.<br /><br />The invoice subledger for GL distribution type 1 (Amount To Be Matched) may only be provided if no invoice detail records are provided – if both are provided, the invoice will be rejected by the invoice import interface.<br /><br />ITCs can be provided by the vendor in the summary SAC segment. Any taxes from detail SACs must be added to summary SACs before providing the value as an ITC, since ITCs are the tax for the entire invoice (by tax type).<br /><br />ITC records are required. If the client does not provide an ITC record for a particular tax type, we will assume the vendor is not charging them that tax. Note that ideally though, the client would have provided an ITC record with a net amount foreign of 0 in this case.</p>
+                </blockquote>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Charge (subledger) tax override</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="54px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="69px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="397px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="185px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Notes</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes for 810</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Entity Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">CT</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Invoice charge (subledger) tax override.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Invoice Number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">22 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">BIG02</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">GL distribution type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">2 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Must match the GL distribution type of the corresponding invoice charge record; Can only be 1 or 7.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Charge Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">30 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Must match the charge code of the corresponding invoice charge record.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">SAC01 must be type C, SAC02 charge code linked to account #</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Tax Type Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">5 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Set to the Tax Type defined for the invoice’s vendor’s jurisdiction</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Tax Rate Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">6 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">It is a valid tax rate code for the tax type defined. </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h4>Notes</h4>
+                <p>Subledger Tax records are optional. It should be provided, if the vendor charges tax and if the subledger entry for taxes (ITC) that the vendor has charged are known to be different than the tax the system will expect to have been charged based on jurisdiction tax setup and jurisdiction tax exception setup.</p>
+                <p>The invoice subledger tax override record for GL distribution type 1 (Amount To Be Matched) may only be provided if no invoice detail records are provided – if both are provided, the invoice will be rejected by the invoice import interface; if invoice detail records are provided, then tax overrides for GL distribution type 1 can only be provided at detail tax override level.</p>
+                <p>Tax Rate Code is the only modifiable column of the subledger tax record. The IMAT business object automatically retrieves and calculates the subledger taxes on the action “GetTaxDefaults”, if a subledger tax override is provided by the import file, it will override the Tax Rate Code of the corresponding subledger tax in the invoice document – this is basically a modification to the system-calculated tax that will be compared with the ITCs. These modifications to the system-calculated tax are allowed for flexibility (in case the incorrect jurisdiction taxes or incorrect jurisdiction tax exceptions are set up), but only minor modifications are allowed – the tax rate code must still be valid for the jurisdiction.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Item detail</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="54px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="69px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="397px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="185px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Notes</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Mapped Segment</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Entity Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">II </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Invoice item detail.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Int</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">This column is not used currently and should be blank.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">UPC</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">14 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Must exist in PROD.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">qualifier “UP” or “EN”</p>
+                                <p class="TableText">Actual UPC IT107,09,11 etc</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Vendor Style</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">40 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Does <span class="_Override" style="font-weight: bold;">not </span>need to exist in PROD.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Qualifier “VA”</p>
+                                <p class="TableText">Style IT107,09,11 etc</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Style Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Does <span class="_Override" style="font-weight: bold;">not </span>need to exist in PROD.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Qualifier “IT”</p>
+                                <p class="TableText">Style IT107,09,11 etc</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Does <span class="_Override" style="font-weight: bold;">not </span>need to exist in PROD.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Qualifier “CA”</p>
+                                <p class="TableText">Style IT107,09,11 etc</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Color Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Does <span class="_Override" style="font-weight: bold;">not </span>need to exist in PROD.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Qualifier “BO” or “VE” if “BO” present then use “BO” color IT107,09,11 etc </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Size Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">16 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Does <span class="_Override" style="font-weight: bold;">not </span>need to exist in PROD.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Qualifier “IZ” or “SZ” or “SM” if “SZ” present then use “SZ”</p>
+                                <p class="TableText">actual size at Style IT107,09,11 etc if “BO” present use </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Units</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">7 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">May not be zero.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">IT102</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Gross Price</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">N </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Required when Net Amount not given. Gross price in invoice currency. Maximum value: 999 999 999.99 inclusive.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">IT104</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">12</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Net Price</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">N </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Required when Gross Amount not given. Net price in invoice currency. Maximum value: 999 999 999.99 inclusive.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">13</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Invoice Number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">22 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">BIG02</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h4>Notes</h4>
+                <p>If UPC supplied then Vendor style, color description and size description will be loaded up. If UPC not supplied then one of Style Code, Vendor style code or Pack Code must be supplied, and color description and size code can optionally be provided in this case.</p>
+                <p>In the input file, a detail can have many subsequent detail tax overrides; a detail record should be followed by all of its subsequent detail tax override records (if there’s any).</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Detail tax override</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="54px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="69px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="397px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="185px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Notes</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes for 810</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Entity Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">DT </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Invoice detail tax override.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Invoice Number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">22 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">BIG02</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">UPC</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">14 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Must match the UPC of the corresponding invoice detail record.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">qualifier “UP” or “EN”</p>
+                                <p class="TableText">Actual UPC IT107,09,11 etc</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Vendor Style</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">40 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Must match the Vendor Style of the corresponding invoice detail record.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Qualifier “VA”</p>
+                                <p class="TableText">Style IT107,09,11 etc</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Style Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Must match the Style Code of the corresponding invoice detail record.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Qualifier “IT”</p>
+                                <p class="TableText">Style IT107,09,11 etc</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Must match the Pack Code of the corresponding invoice detail record.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Qualifier “CA”</p>
+                                <p class="TableText">Style IT107,09,11 etc</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Color Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Must match the Color Description of the corresponding invoice detail record.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Qualifier “BO” or “VE” if “BO” present then use “BO” color IT107,09,11 etc </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Size Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">16 AN </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Must match the Size Code of the corresponding invoice detail record.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Qualifier “IZ” or “SZ” or “SM” if “SZ” present then use “SZ”</p>
+                                <p class="TableText">actual size at Style IT107,09,11 etc if “BO” present use </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Tax Type Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">5 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Set to the valid tax defined for the invoice’s vendor’s jurisdiction.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Tax Type Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">6 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Set to the valid tax rate code that is applicable to tax type (e.g. standard, special, exempt).</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Detail Tax records are optional. It should be provided by the vendor, if the tax is charged by the vendor and the tax charged for the invoice item is different than the tax the system will expect to have been charged based on jurisdiction tax setup and jurisdiction tax exception setup.<br /><br />Tax Rate Code is the only modifiable column of the detail tax record. The IMAT business object automatically retrieves and calculates the detail taxes on the action “GetTaxDefaults”, if a subledger tax override is provided by the import file, it will override the Tax Rate Code of the corresponding subledger tax in the invoice document – this is basically a modification to the system-calculated tax that will be compared with the ITCs. These modifications to the system-calculated tax are allowed for flexibility (in case the incorrect jurisdiction taxes or incorrect jurisdiction tax exceptions are set up), but only minor modifications are allowed – the tax rate code must still be valid for the jurisdiction.<br /><br />Detail Taxes can be provided by the vendor in detail SAC segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Message</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Not supported in EDI</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="54px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="69px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="580px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Entity Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">IM</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Invoice message.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">‘A’dd.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Message Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must exist in system as an Invoice Matching message type. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Message</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">255 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must adhere to the maximum length restriction on the message type.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Invoice Number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">22 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

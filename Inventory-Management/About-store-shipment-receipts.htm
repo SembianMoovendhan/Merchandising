@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>About store shipment receipts<MadCap:concept term="Inventory Management" /></h1>
+        <p>You use store shipment receipts at the store to confirm receipt of merchandise from the warehouse. One Store Shipment can contain units from many different distributions. Store shipments are created in Warehouse Management or an external distribution system. After a shipment is sent, the store shipment information from the distribution system is added to Inventory Management store shipments with a status of Sent.</p>
+        <p>In Enterprise Data Management, if you have the Inventory Management &gt; <a href="../EDM-Parameters/IM-inbound.htm">Auto receive store shipments</a> enabled, for all locations IM automatically sets the received units to equal to the shipped units, changes the status of the document to Received, and updates the status of the items on the shipment to Available for the receiving location.</p>
+        <p>If <a href="../EDM-Parameters/IM-inbound.htm">auto receive store shipments</a> is not enabled, the document retains its Sent status, and the units on the shipment are considered Unavailable - In Transit. After the Store Shipment Receipts are entered and the document status is changed to Received at the store, the units on the Store Shipment are considered Available.</p>
+        <p>Each location also has an auto receive store shipments parameter so that store shipments can be automatically received on a location-by-location basis. If the <a href="../EDM-Parameters/IM-inbound.htm">auto-receive store shipments</a> parameter for Inventory Management is selected in Enterprise Data Management, all locations are auto-receive. If the parameter is not selected, each location's auto-receive store shipments setting is used.</p>
+        <p>
+            <img src="Images/IM_StoreShip.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">When you need to move pseudo style inventory between two locations,  you can use a 2-sided UDA. Use it to adjust total units, total retail and total cost dollars for pseudo styles. See <MadCap:xref href="Create-UDAs.htm">Cost and Units adjustments</MadCap:xref> for more information.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">	When posting a store shipment sent transaction (IB trans code 300), the average cost of the sending location will be used to post the transaction cost for both the sending and receiving location. <br /><br />When posting a store shipment confirmation (IB trans code 305), the system will use the transaction cost from the original store shipment transaction. The costs are not recalculated based on the latest average cost. <br /><br />When posting unit discrepancy transactions (IB trans code 309), the system will use the transaction cost from the original store shipment transaction. The costs are not recalculated based on the latest average cost.<br /><br />For  how the average cost is calculated see <a href="../Admin/Transaction-scenarios.htm#Average_cost_calculation">average cost calculation</a>.</p>
+        <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+            <col width="207px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="543px" class="TableStyle-PatternedRows-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Store Shipment no.</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Assigned to the shipment in the distribution system, for example Warehouse Management.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Date created</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date the Store Shipment was added in Inventory Management.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Last activity date</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows" style="font-size: 11pt;">Date the Store Shipment document was last modified.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Received by</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows" style="font-size: 11pt;">Employee who checked in the shipment.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Weight</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows" style="font-size: 11pt;">How much the shipment weighs, and measurement type.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">From location</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows" style="font-size: 11pt;">Number and name of warehouse sending the shipment.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">To location</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows" style="font-size: 11pt;">Number and name of store the shipment is sent to.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Exp. Receipt date</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Expected receipt date is the approximate date the store will receive the shipment. Equal to date shipped plus number of expected in transit days set in Warehouse Management by store.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Date shipped</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date warehouse shipped the items to the store.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Date received</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date merchandise is physically received by the store. Default is current date.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Status</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                        <p style="font-size: 11pt;">Status of the Store Shipment document.</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-weight: normal;font-style: normal;letter-spacing: 0em;text-decoration: none;font-size: 11pt;font-family: Arial;"><span class="_Override" style="font-weight: bold;">Sent</span>: shipment is sent from warehouse but is not received by store. </p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-weight: normal;font-style: normal;letter-spacing: 0em;text-decoration: none;font-size: 11pt;font-family: Arial;"><span class="_Override" style="font-weight: bold;">Received</span>: shipment is received by store.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">External system</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Where shipment is created, typically Warehouse Management.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Batch totals: Qty. received</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Total units being received on the document. When the document is saved, the batch total number is compared to the sum of the detail units. If they are not the same, you are prompted verify the details are correct. Damaged information is posted based on details entered, not the batch totals.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">From Location / From Location Name</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Optional. Location’s inventory quantity is reduced when posting inventory movement in <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup>. Otherwise, inventory at the From location entered in the Store Shipment header is reduced. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Dist. no.</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Reference number sent to Inventory Management by Warehouse Management or by external warehouse system.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Carton</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number of the carton the item was packed in.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Sent Units</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number of units of the item the warehouse shipped.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Received Units</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Required. Number of units received in this shipment for the style/color/size combination.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Discrepancy Units</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Difference between units sent and units entered as received.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style Code</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Internal reference number for the item being received.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Description</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows" style="font-size: 11pt;">Text describing the style being received.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Color</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows" style="font-size: 11pt;">Code of color of the style being received.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Color Description</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows" style="font-size: 11pt;">Text describing the color of the style being received.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Size Code</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows" style="font-size: 11pt;">Size descriptions for primary size and if applicable, secondary size of the style. For example, a range of widths associated with a shoe size.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor Code</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows" style="font-size: 11pt;">Number of vendor the item was received from.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows" style="font-size: 11pt;">Name of vendor from the item was received from.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor Style</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows" style="font-size: 11pt;">Vendor’s reference number for style being received.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Merchandise Group Code</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows" style="font-size: 11pt;">Style’s Merchandising Group (lowest level in the merchandising hierarchy).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Merchandise Group Label</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows" style="font-size: 11pt;">Description of Merchandising Group the style belongs to.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">UPC</td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Unique numeric code that identifies merchandise at the style/color/size level.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

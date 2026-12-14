@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>UPC parameters<MadCap:concept term="EDM" /></h1>
+        <p>The parameters you select define the mask for automatically generated UPCs.</p>
+        <p>
+            <img src="Images/mr-system-parameters.jpg" style="width: 450.5597px;height: 318.7191px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000092px;margin-bottom: 1.000092px;mc-thumbnail: inherit;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="435px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Merchandise group code mask</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Read only. Derived from the levels created in the Merchandise hierarchy.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Vendor mask</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Read only. Displays the mask defined in the General tab of System Parameters.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Style mask</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Read only. Displays the mask defined in the General tab of System Parameters.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Vendor UPC</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="FieldName" style="text-align: left;">Controls whether the vendor UPC must be a valid vendor UPC number. If not selected invalid vendor UPCs are rejected. If selected invalid vendor UPCs are accepted.</p>
+                        <p>Applies only to new vendor UPCs.</p>
+                        <p>This is required when clients import data from systems that do not have the same vendor UPC validation rules. It lets users enter or import any vendor UPC number.</p>
+                        <p>Merchandising validates the vendor UPC and determines whether it's valid based on these rules:</p>
+                        <p>UPC number must be numbers only (no alpha).</p>
+                        <p>UPC number must pass check digit validation.</p>
+                        <p>UPC number must be unique.</p>
+                        <p>12-digit vendor UPCs can't begin with a 4 because these represent inhouse UPCs.</p>
+                        <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">ISBN 10 digit isn't supported.</div>
+                        <p>These rules apply based on the length of the vendor UPC.</p>
+                        <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                            <thead>
+                                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Length</th>
+                                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Rule</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                        <p>12-digit</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                        <p>Can't start with a 4.</p>
+                                        <p>Is an 11 digit UCC company prefix &amp; item number combination, followed by the check digit.</p>
+                                        <p>Uses mod 10 check digit calculation.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                        <p>13-digit</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                        <p>Single digit prefix = 1 to 9 inclusive followed by an 11 digit UCC company prefix &amp; item number combination, followed by the check digit.</p>
+                                        <p>ISBN 13 check digit calculation - this is the same as the 13-digit upc number and generates the same check digit - 13 digit ISBN can't contain x.</p>
+                                        <p>Uses mod 10 check digit calculation.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                        <p>14-digit</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                        <p>Single digit prefix = 0 to 9 inclusive</p>
+                                        <p>Followed by a 12 digit UCC company prefix &amp; item number combination, followed by the check digit.</p>
+                                        <p>Uses mod 10 check digit calculation.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                        <p class="FieldName">&#160;</p>
+                                    </td>
+                                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                        <p class="FieldName">&#160;</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">In-house UPC format</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="FieldName" style="text-align: left;">Select to generate an EAN-13 inhouse UPC  based on a style's inhouse UPC setting. If not selected the current behavior for generating in-house UPC applies, based on the style setting.</p>
+                        <p>The value set here is used as a default when creating a new Merchandising group. Any change in this setting applies to new SKUs created. Existing UPCs are not removed.</p>
+                        <p class="FieldName" style="text-align: left;">Default: not selected.</p>
+                        <p>EAN-13 barcodes have 13 digits. The first 2 or 3 digits are the country code, the next 5 to 7 digits are the manufacturer code, the next 3 to 5 digits are the product code, and the last digit is the checksum digit.</p>
+                        <p class="FieldName" style="text-align: left;">
+                            <img src="Images/mr-ean-barcode.jpg" />
+                        </p>
+                        <p>The prefix number for these codes are purchased by a retailer so they can attach an EAN-13 barcode to products, which makes them unique throughout the world when sold. UK merchants require this because they sell their products as a concession in multiple retailers, and must have unique barcodes.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">In-house UPC</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Can be modified only if no UPC numbers are generated. A 12-digit code  based on a mask that can include up to 5 selections from the merchandise group code mask, vendor mask and/or style mask.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Source</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Required. Can be modified if no in-house UPC numbers are  generated yet. Source field for the in-house UPC mask. </p>
+                        <ul>
+                            <li>Merchandise</li>
+                            <li>Style</li>
+                            <li>Vendor</li>
+                            <li>None (default).</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Start position</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Optional. Position of the first number of the segment in the Source field. Numeric: 1 to 20. Default: 0.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">End position</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Optional. Position of the last number of the segment in the Source field. Must be equal to or greater than the Start position. Numeric: 1 to 20. Default: 0.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Z range from \ To</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Range of numbers, controlled by the number of Zs in the mask, that can be used to generate in-house UPC numbers.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Internal check digit required</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Select to embed an internal check digit in the UPC number. The check digit occupies the final position in the completed UPC number and reduces the number of positions in the mask range to 10, from 11. Default: not selected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">UPC mask</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Automatically displayed after you define the UPC mask.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>19010 - IM Import Tables to IM - ASN Import<MadCap:concept term="Pipe" /></h1>
+        <p>This segment loads ASNs from import ASN tables into the ASN tables in IM. It creates ASN documents in IM. For a complete description of the import process, see <MadCap:xref href="16031-Import-ASNs.htm">Segment 16031 - Text File to IM Import Tables - Import ASNs</MadCap:xref>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Modifiable with Pipeline Admin.</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Cleanup Import ASN SP</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">The procedure that will cleanup imp_asn and imp_asn_sku.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">dbo.purge_imp_asn_$sp</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Error Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">The path to the error report. Should be set to the folder on the application server where the ASN Import error log will be saved.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">C:\Nsb Interface\ASN_Import\ErrorReport</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Import ASN Batch SP</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">The procedure that will import ASNs by batch. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">dbo.import_asn_batch_$sp</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Import ASN SP</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">The procedure that will create the ASN Import batches.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">dbo.import_asn_$sp</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p style="margin-top: 2pt;">Run this segment after segment 16031. This segment works only if the ASN data has been loaded in the import ASN tables.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p style="margin-top: 2pt;">None.<MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Refer to the mapping document.</MadCap:conditionalText></p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p style="margin-top: 2pt;">To check if the segment ran with any errors, open the Manager.log file on the Pipeline application server. This information is logged:</p>
+                <p style="margin-top: 1pt;margin-bottom: 0pt;">If the segment doesn't execute because of an installation problem</p>
+                <p style="margin-top: 0pt;margin-bottom: 1pt;">If a job does not complete, the log file displays the first error found in job_error for incomplete jobs (of type 10).</p>
+                <p>The next place to look for import process errors is in the report specified by the <span class="CharGUI">Error Path</span> segment parameter (see above). This report logs information on:</p>
+                <p>Jobs that did not complete because of, for example, deadlocks or business rule violations. If error messages are incomplete in the report then the job_error table can be queried in order to get the complete error message from SQL Server.</p>
+                <p>Rows from the import tables that did not pass the validation step. For example:<br />job_id 180 INVALID UPC NUMBER</p>
+                <h3>Resubmitting</h3>
+                <p>If you encounter errors, use the reports to correct the problem and then resubmit.</p>
+                <p style="margin-top: 1pt;margin-bottom: 0pt;">For deadlock errors, rerun the segment and then delete the information in the job_error table.</p>
+                <h4>For all other errors</h4>
+                <ol>
+                    <li>Run the procedure: EXEC resubmit_import_asn_error_$sp. </li>
+                    <li>Rerun the segment.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

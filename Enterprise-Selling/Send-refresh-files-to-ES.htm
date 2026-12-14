@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="Run this job after the completion of the Sales Posting job and WH Pick job, if applicable, so that ES is sent the latest on hand information." />
+    </head>
+    <body>
+        <h1><a name="top"></a>Send refresh files to ES<MadCap:concept term="ES" /></h1>
+        <p>One scheduled job creates all the files. You schedule the time when the nightly job takes place. Merchandising generates the files and saves them to a designated folder on the Enterprise Selling Server. Run this job after the completion of the Sales Posting job and WH Pick job, if applicable, so that ES is sent the latest on hand information.</p>
+        <p>Before you export the refresh files, set the ES Refresh File <a href="ES-EDM.htm#Destination_folder">destination folder</a> to an accessible folder on the Enterprise Selling server. The <a href="ES-EDM.htm#Destination_folder">destination folder</a> is the location the refresh files are saved in. </p>
+        <h3>Files that Enterprise Selling requires to be sent every night</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="CharGUI">Export Outlet Refresh</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Merchandising exports all locations of types that are defined in Merchandising, whether the locations are active or inactive, and whether <a href="ES-merchandise-hierarchies.htm#Allow_ES_customer_order">Allow ES customer order</a> is enabled for the location on not. Enterprise Selling filters the locations that are not eligible. If Enterprise Selling is installed and <a href="ES-merchandise-hierarchies.htm#Allow_ES_customer_order">Allow ES customer order</a> is not enabled for a location, Merchandising assumes that the location cannot be used to fill customer orders. </p>
+                <p>The Export Outlet Refresh file uses an Outlet ID. This field is the concatenation of a Location Group Code + Location Code. The location group code is the hierarchy group that the location belongs to. It must be from the location hierarchy level defined in ES Location Group Level Identifier. There is no delimiter between the two codes. For example, if the ES Location Group Level Identifier is set to Region, the Outlet ID is the Region Code + Location Code. If location 001 belongs to Region EA (East Coast), its Outlet ID is set to EA001. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="CharGUI">Export SKU Refresh</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Merchandising exports SKUs whose status is Received in the Enterprise, regardless of SKU type and whether they are active or inactive. Enterprise Selling filters SKUs not eligible for customers orders. Pseudo styles are included, but their ES flag is  set to False because warehouse management and transfers do not support pseudo styles. This file includes a SKU ID and UPC. The SKU ID is the database identifier linked to a style/color/size code. The UPC is the last UPC Code that was assigned to the SKU. </p>
+                <p>If ES is installed and a style does not have <a href="ES-merchandise-hierarchies.htm#Allow_ES_customer_order">Allow ES customer order</a> enabled, <MadCap:variable name="AR.Merchandising" /> uses the value defined for the style’s parent hierarchy group. If <a href="ES-merchandise-hierarchies.htm#Allow_ES_customer_order">Allow ES customer order</a> is not set for any of the style’s parents,  the style cannot be used to fill customer orders.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="CharGUI">Export Outlet SKU Cross Reference</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Merchandising exports the on hand for every SKU/Location where the SKU’s style’s status is Received. Enterprise Selling filters SKUs not eligible for customers orders. For each SKU/Location, the OH is set as: </p>
+                <p>If location type is Store, OH = current OH in Avail status + OH in Reserve</p>
+                <p>If location type is WH, OH = current OH in Avail status + OH in Reserve minus any units that have been allocated and not yet shipped.</p>
+                <p>Allocated units are units that are received in the warehouse and reserved for allocation. They do not include units that are  pre-allocated against a PO/ASN that has yet to be received in warehouse inventory. For example, if location type is Store, and there are 9 units in Available inventory and 1 unit in Reserved inventory, the nightly feed sets the OH to 10 units (9 + 1).</p>
+                <p>If warehouse OH for a SKU is put away in packs, OH includes the SKU inventory that is put away both as loose and in packs. If order fulfillment is for a SKU that warehouse management has only in packs, warehouse management breaks the pack to fulfill the customer order. This sends a break pack transaction to Merchandising that alleviates the pack quantities in IB for the broken pack.</p>
+                <p>The threshold value is also sent to ES as part of this file. If ES is installed and the threshold is not set for a style,  the value defined for its parent hierarchy group is used. If the parameter is not set for any of the style's parents, 0 is used as the style’s threshold. ES uses this value and the OH value to determine what OH is available for customer orders. For example, if a SKU/Location’s Threshold is 5 units and OH is 12 units, the OH for ES is 7 units.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Merchandising sends the Threshold and OH as two values. Enterprise Selling calculates its OH from them. </p>
+                <p>The Outlet ID in this file is the concatenation of a Location Group Code + Location Code. The location group code is the hierarchy group that the location belongs to and must be from the location hierarchy level defined in ES Location Group Level Identifier. There is no delimiter between Location Group Code and Location Code.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="CharGUI">Export Outlet Group Refresh</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Merchandising exports location groups that belong to the location hierarchy level selected as the grouping identifier for ES. This file does not contain any reference to location codes. For example, if Region is the grouping identifier, this file contains all the region groups.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><span class="CharGUI">Export Outlet Group Cross Reference</span>
+                </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Merchandising exports all locations  regardless of the location type, and for each location indicates its location group identifier. Locations are included whether they are active or inactive and regardless of their <a href="ES-merchandise-hierarchies.htm#Allow_ES_customer_order">Allow ES customer order</a> setting. Enterprise Selling filters locations that are not eligible. This file includes the Outlet ID, which is the concatenation of a Location Group Code + Location Code. The location group code is the hierarchy group that the location belongs to and must be from the location hierarchy level defined in ES Location Group Level Identifier. There is no delimiter between Location Group Code and Location Code. </p>
+                <p>If ES Location Group Level Identifier is set to Region, this file lists all locations and the region each location belongs to.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

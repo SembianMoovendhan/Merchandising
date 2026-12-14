@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>5101 - Infobase to MA - Post History<MadCap:concept term="Pipe" /></h1>
+        <p>This segment posts the range of transactions that have been moved to MA. It is part of a posting cycle initiated by segment 5105 - Infobase to MA - Initialize, and it must complete before a new range of transactions can be posted. For additional information, see <MadCap:xref href="5105-Infobase-initialize.htm">Segment 5105 - Infobase to MA - Initialize</MadCap:xref>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Segment 5005 - Infobase to MA - Post Beginning Inventory, must have been run once at startup before this segment or the posting cycle is run. </li>
+                    <li>The posting cycle is run after Segment 5105 - Infobase to MA - Initialize. This segment can run at any time in the posting cycle.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database prerequisites</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>MA database must be at release 4.3 or later.</li>
+                    <li>The partitioning of the MA history tables must be completed as described in the Pipeline installation documents. </li>
+                    <li>SQL server 2005 or later<MadCap:conditionalText MadCap:conditions="JobManagement.Internal">; Oracle 10g</MadCap:conditionalText></li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">These components must be installed:</p>
+                <ul>
+                    <li MadCap:conditions="JobManagement.Internal">Nsb.MAPosting.dll </li>
+                </ul>
+                <p>This segment posts new transactions from work tables to the history tables in MA in two main steps: the first populates History work tables; the second step updates the actual History tables with the transactions from the work tables. </p>
+                <p>In the first step, the system creates jobs with types 210 (sku), 220 (Style-color), 230 (style), 240 (group), 231 and 241 (both cost factor) corresponding to which work tables the job will populate. Once the job of populating the work tables is finished, the system checks for incomplete jobs. If an error occurs while the work tables are being populated or validated, the segment fails and an error is logged.</p>
+                <p>In the second step, the system creates jobs with types 10210 (sku), 10220 (style-color), 10230 (style), 10240 (group) corresponding to which work table the job will use as its source of data. After all the History tables have been updated with new transactions. the system checks for incomplete jobs. If an error occurs while the system is preparing the files to post to History, or while the posting is being validated, the segment will fail and an error will be logged.</p>
+                <p>When there are no errors, the history posting flag in the posting_parameter table is updated to 1.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None available.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Trace can be turned on in two ways: </p>
+                <ul>
+                    <li>Turning on job_params.debug_flag for a job type linked to the posting of history turns tracing on for all jobs linked to the specified job type. The job types specific to the posting of history for phase 1 are: 210, 220, 230, 231, 240, 241 and for phase 2: 10210, 10220, 10230, 10240.</li>
+                    <li>Turning on job_header.debug_flag for a specific job_id. Once the flag is turned ON, the process starts tracing steps in the job_debug table.</li>
+                </ul>
+                <p>Check for errors in:</p>
+                <ul>
+                    <li>job_header: after completing the processing, a failed job will have an end_time = null and a completed_flag = 0.</li>
+                    <li>Pipeline Manager.log: at the end of the posting process, if there are incomplete jobs in job_header, the Pipeline Manager.log will display a segment failure and log the first error that resides in the job_error table.</li>
+                    <li>job_info: shows the stored procedures that are executed for each job type. </li>
+                    <li>job_error: errors are listed along with the procedure from which the error originated and the line at which it occurred.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

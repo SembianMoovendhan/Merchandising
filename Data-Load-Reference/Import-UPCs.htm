@@ -1,0 +1,272 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing UPCs<MadCap:concept term="DL" /></h1>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" style="width: 67px;" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mod</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record Type </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">UP </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">UPCs. </p>
+                        <p class="TableText">A UPC of type ‘V’endor (Style) or ‘I’n-house (Style) identifies a particular SKU (a style/color/size combination).</p>
+                        <p class="TableText">A UPC of type ‘P’ack identifies a pack.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A<MadCap:conditionalText>/M/D</MadCap:conditionalText></td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">‘A’dd/’M’od/’D’el.</p>
+                        <p class="TableText">When adding a UPC of type ‘V’endor (Style) or ‘I’n-house (Style) for a style that comes in colors and/or sizes, then if the UPC’s color and/or size has not already been assigned to the style, it will be.</p>
+                        <p class="TableText">When deleting a UPC of type ‘V’endor (Style) or ‘I’n-house (Style) from a style that comes in colors and/or sizes, the UPC will be deleted but it’s color and size will remain assigned to the style.</p>
+                        <p class="TableText">When deleting a UPC of type ‘V’endor (Style) or ‘I’n-house (Style), fields UPC number, UPC type, vendor code, and vendor style code must always be provided, field color code must be provided if the style is of type color/size or color/no size, and field nrf size code or fields size category and size code must be provided if the style is of type color size or no color/size. </p>
+                        <p class="TableText">
+                            <MadCap:conditionalText>When deleting a UPC of type ‘P’ack, only fields UPC number, UPC type, and pack code need be provided.</MadCap:conditionalText>
+                        </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Vendor Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <MadCap:conditionalText>20 AN</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required for a UPC of type ‘V’endor (Style) or ‘I’n-house (Style) and its style is not a pseudo style, ignored otherwise. The combination of the vendor code and vendor style code is used to identify the UPC’s style, therefore if specified, the combination of the vendor and vendor style code must be one that has already been assigned to a style in PROD (or will be once a preceding record in the file is processed). If <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">Size Grid Linked To Style</a> is true, a UPC’s style must be assigned a size grid before the UPC can be added to the system.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Vendor Style Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <MadCap:conditionalText>40 AN</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Required for a UPC of type ‘V’endor (Style) or ‘I’n-house (Style) and its style is not a pseudo style, ignored otherwise. The combination of the vendor code and vendor style code is used to identify the UPC’s style, therefore if specified, the combination of the vendor and vendor style code must be one that has already been assigned to a style in PROD (or will be once a preceding record in the file is processed). If <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">Size Grid Linked To Style</a> is true, a UPC’s style must be assigned a size grid before the UPC can be added to the system.</p>
+                        <p class="TableText">Note that because this field is required for a UPC of type ‘V’endor (Style) or ‘I’n-house (Style), it is not possible to provide UPC records for pseudo styles (as pseudo styles can’t be assigned vendor style codes).</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Color Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <MadCap:conditionalText>3 AN</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required for a UPC of type ‘V’endor (Style) or ‘I’n-house (Style) if the UPC’s style is of type color/size or color/no size - ignored otherwise. Identifies the UPC’s color. If specified, must be a valid color in PROD; if the color has not already been assigned to the UPC’s style, it must also be active in PROD. If the color specified has not already been assigned to the UPC’s style, it will be.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Style Color Short Description </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <MadCap:conditionalText>8 AN</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Ignored unless the UPC is of type ‘V’endor (Style) or ‘I’n-house (Style) and the UPC’s style is of type color/size or color/no size. If these conditions are met, then if not specified, defaults to the color’s short description in the color master table.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Color Long Description </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <MadCap:conditionalText>20 AN</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Ignored unless the UPC is of type ‘V’endor (Style) or ‘I’n-house (Style) and the UPC’s style is of type color/size or color/no size. If these conditions are met, then if not specified, defaults to the color’s long description in the color master table.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Style Color Fashion Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <MadCap:conditionalText>Y/N</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Ignored unless the UPC is of type ‘V’endor (Style) or ‘I’n-house (Style) and the UPC’s style is of type color/size or color/no size. If these conditions are met, then if not specified, defaults to the value of the style’s fashion flag.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Color Re-Order Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <MadCap:conditionalText>Y/N</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Ignored unless the UPC is of type ‘V’endor (Style) or ‘I’n-house (Style) and the UPC’s style is of type color/size or color/no size. If these conditions are met, then if not specified, defaults to the value of the style’s reorder flag.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">NRF Size Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <MadCap:conditionalText>Integer </MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">If the UPC is of type ‘V’endor (Style) or ‘I’n-house (Style) and the UPC’s style is of type color/size or no color/size, then either the NRF size code or the combination of size category and size code must be specified to identify the size – ignored otherwise. If supplied, must be a valid NRF code in PROD; if the size has not already been assigned to the UPC’s style, the size category for the size must also be active in PROD. If <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">Size Grid Linked To Style</a> is true, the size must be part of the size grid assigned to the UPC’s style. If <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">Size Grid Linked To Style</a> is false, then if the size specified has not already been assigned to the UPC’s style, it will be – because of this, keep in mind that all sizes assigned to a style must belong to the same category.</p>
+                        <p class="TableText">Between 1 and 99999 inclusive.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">11</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Size Category Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <MadCap:conditionalText>8 AN</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If the UPC is of type ‘V’endor (Style) or ‘I’n-house (Style) and the UPC’s style is of type color/size or no color/size, then either the NRF size code or the combination of size category and size code must be specified to identify the size – ignored otherwise. If the UPC is of type ‘V’endor (Style) or ‘I’n-house (Style) and the UPC’s style is of type color/size or no color/size and size category code is specified, size code must also be specified. If supplied, must be a valid size category in PROD; if the size has not already been assigned to the UPC’s style, the size category for the size must also be active in PROD. If <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">Size Grid Linked To Style</a> is true, the size must be part of the size grid assigned to the UPC’s style. If <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">Size Grid Linked To Style</a> is false, then if the size specified has not already been assigned to the UPC’s style, it will be – because of this, keep in mind that all sizes assigned to a style must belong to the same category.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">12</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Size Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <MadCap:conditionalText>17 AN</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If the UPC is of type ‘V’endor (Style) or ‘I’n-house (Style) and the UPC’s style is of type color/size or no color/size, then either the NRF size code or the combination of size category and size code must be specified to identify the size – ignored otherwise. If the UPC is of type ‘V’endor (Style) or ‘I’n-house (Style) and the UPC’s style is of type color/size or no color/size and size code is specified, size category code must also be specified. If supplied, must be a valid size code in PROD for the size category code specified; if the size has not already been assigned to the UPC’s style, the size category for the size must also be active in PROD. If <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">Size Grid Linked To Style</a> is true, the size must be part of the size grid assigned to the UPC’s style. If <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">Size Grid Linked To Style</a> is false, then if the size specified has not already been assigned to the UPC’s style, it will be – because of this, keep in mind that all sizes assigned to a style must be of the same category.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">13</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Size Ticket Label Override</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <MadCap:conditionalText>17 AN</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Ignored unless the UPC is of type ‘V’endor (Style) or ‘I’n-house (Style) and the UPC’s style is of type color/size or no color/size.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">14</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Style Size Re-Order Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <MadCap:conditionalText>Y/N</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Ignored unless the UPC is of type ‘V’endor (Style) or ‘I’n-house (Style) and the UPC’s style is of type color/size or no color/size. If these conditions are met, then if not specified, defaults to what is defined at the style level.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">15</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">UPC Number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <MadCap:conditionalText>14 AN</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">A UPC of type ‘V’endor (Style) or Pack must be an 8, 12, 13, or 14 digit number (including leading zeros). Any leading zeros that are part of the vendor or pack UPC number must be specified (but do not left pad the value with zeros if they are not part of the UPC number, as they will be assumed to be part of the UPC number). A UPC of type ‘V’endor (Style) or Pack can’t start with 0 if it is 8 or 13 digits long and can’t start with 4 if it is 12 digits long.</p>
+                        <p class="TableText">In-house UPCs can be &lt;= 14 digits long.</p>
+                        <p class="TableText">UPC numbers must be unique.</p>
+                        <p class="TableText">An unlimited number of Vendor UPCs and In house UPCs can be assigned to a SKU.</p>
+                        <p class="TableText">A Vendor UPC’s checkdigit will only be validated if the ValidateVendorUPCCheckDigit parameter is true. See the section below “Vendor UPC Check Digit Calculations” for details on how to calculate a Vendor UPC’s check digit.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">16</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">UPC Type </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">1 AN</p>
+                        <p class="TableText">
+                            <MadCap:conditionalText>V/I/P</MadCap:conditionalText>
+                        </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">‘V’endor (Style)/‘I’n-house (Style)/‘P’ack.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">17</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Activation Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <MadCap:conditionalText>Date</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Required if the UPC is of type ‘V’endor (Style) or ‘P’ack, ignored otherwise.</p>
+                        <p class="TableText">Date format: mm/dd/yyyy.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">18</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pack Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <MadCap:conditionalText>20 AN</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required for a UPC of type ‘P’ack, ignored otherwise. Must be a valid pack in PROD.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">19</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">In-house UPC First Part Length</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <MadCap:conditionalText>Integer </MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Required for a UPC of type ‘I’n-house (Style), ignored otherwise. </p>
+                        <p class="TableText">The in-house UPC mask defined in the EDM system parameters combines the number 4, a meaningful prefix (defined from portions of the merchandise group code, vendor code, and style code), a sequentially assigned suffix, and an internal check digit. If specified, the value of this field must match the length of the meaningful prefix part of the in-house UPC mask in EDM + 1 (to account for the number 4 that prefaces all in-house UPCs), otherwise errors will occur when in-house UPCs are generated post startup. In other words, the value of this field is the same for all in-house UPC records specified, and is governed by the EDM in-house UPC system parameter setup.</p>
+                        <p class="TableText">This field is included in the record layout for backwards compatibility reasons only.</p>
+                        <p class="TableText">Between 1 and 9 inclusive.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Style Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <MadCap:conditionalText>20 AN</MadCap:conditionalText>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Required if vendor code and vendor style are not provided; used for UPCs of pseudo styles.</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">
+            <p>Successfully processed UPC ‘A’dd records generate the creation SKUs (style/color/size). </p>
+            <p>In addition to generating SKUs and loading the actual UPCs included in the import file, the UPC load will in addition auto-generate In-house UPCs for all SKUS created by the UPC load <span class="_Override" style="font-weight: bold;">ONLY</span> if their style’s ‘generate in-house UPC’ flag is set to true <span class="_Override" style="font-weight: bold;">AND</span> style status &gt;= Ordered <span class="_Override" style="font-weight: bold;">AND</span> below requirements are met: </p>
+            <p style="margin-left: 0.5in;text-indent: -24px;">Pipeline Segment 17000 Parameter StartupStyle = True, then at startup:</p>
+            <p style="margin-left: 0.75in;text-indent: -24px;">if importing vendor UPCs (record type = vendor), then inhouse UPCs will be system-generated for each SKU that is added by the Vendor UPC load if the style flag for ‘generate inhouse UPC flag’ = True and Style status =&gt; Ordered. This rule has no dependency on the StartupStyle pipeline parameter. The only dependency is on the style flag for ‘Generate Inhouse UPC’.</p>
+            <p style="margin-left: 0.75in;text-indent: -24px;">if importing a inhouse UPC (i.e. record type = inhouse), then inhouse UPCs will NOT be system-generated since it is being imported. In this case, the setting for the style’s ‘Inhouse UPC flag’ is ignored.</p>
+            <p style="margin-left: 0.5in;text-indent: -24px;">Pipeline Segment 17000 Parameter StartupStyle = False, then</p>
+            <p style="margin-left: 0.75in;text-indent: -24px;">If importing vendor UPCs (record type = vendor), then inhouse UPCs will be system-generated for each SKU that is added by the Vendor UPC load if the style flag for ‘generate inhouse UPC flag’ = True and Style status =&gt; Ordered. This rule has no dependency on the StartupStyle pipeline parameter. The only dependency is on the style flag for ‘Generate Inhouse UPC’.</p>
+            <p style="margin-left: 0.75in;text-indent: -24px;">For on-going UPC loads, if importing a inhouse UPC (i.e. record type = inhouse), then inhouse UPCs will be system-generated if their style’s ‘In-house UPC’ flag is set to true.</p>
+            <p>Vendor UPC Check Digit Calculations are performed.</p>
+        </div>
+        <p>&#160;</p>
+    </body>
+</html>

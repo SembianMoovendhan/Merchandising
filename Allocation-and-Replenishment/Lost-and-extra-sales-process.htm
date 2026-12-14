@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="Lost sales are the number of units for a SKU/location/week that could have sold if the item was not out of stock in that week. Extra sales are the number of units for a SKU/location/week that sold because of a promotional event for for that week." />
+    </head>
+    <body>
+        <h1>Lost and extra sales workflow<MadCap:concept term="A&amp;R" /></h1>
+        <ol>
+            <li><MadCap:variable name="AR.A&amp;R short" /> determines the SKUs/locations to review by selecting the eligible SKU/locations that belong to each schedule where the schedule’s next run date = current system date.<ol><li>Location must be of type <i>store</i>.</li><li>Style status must be <i>received</i>.</li><li>Style must be active. </li></ol></li>
+            <li><MadCap:variable name="AR.A&amp;R short" /> determines the weeks to review. Lost &amp; extra sales is reviewed for last X weeks where X = no. of prior weeks as defined by schedule parameter starting with current week – 1. For example, if current week = 50 and number of prior weeks = 2, then weeks 48 and 49 are reviewed for lost &amp; extra sales.</li>
+            <li>Calculate out-of-stock days. For each SKU/location/week, A&amp;R calculates the available end-of-day on hand for each day in the specified week and sets out-of-stock days to the number of days that available on hand is less than or equal to zero for the specified week.</li>
+            <li>Calculate expected sales for each SKU/location week for which it was determined that a promotional event or out-of-stock condition exists. <MadCap:variable name="AR.A&amp;R short" /> calculates how many sales should have been made that week based on the projected seasonal pattern indicated by the seasonal indices. For each SKU/location/week, A&amp;R:<ol><li>Verify the number of past weeks to review.</li><li>Extract and sum (net sales + lost sales – extra sales) for the last x weeks.</li><li>Extract and sum seasonal indices for the last x weeks.</li><li>Divide the sum of last x weeks’ sales by the sum of last x seasonal indices. This indicates that over the last x weeks, y% of annual sales occurred resulting in z sales.</li><li>Multiply the results by the seasonal index for observation point to indicate the number of units expected to sell in that week. </li></ol></li>
+            <li>Calculate lost sales. For each SKU/location/week, <MadCap:variable name="AR.A&amp;R short" /> verifies if there is an out-of-stock condition (that is, out-of-stock days calculated in the previous step is greater than zero). If out-of-stock days is greater than zero:<ol><li>Calculate how many sales should have been made that week using seasonal indices.</li><li>Compare net sales to expected sales for that week.</li><li>If net sales is less than expected sales, set lost sales to the difference, indicating that fewer units were sold than were expected.</li></ol></li>
+            <li>Calculate extra sales. For each SKU/location/week <MadCap:variable name="AR.A&amp;R short" /> verifies if a promotional event is defined for the week. If a promotional event exists:<ol><li>Calculate how many sales should have been made for that week using seasonal indices.</li><li>Compare net sales to expected sales for that week.</li><li>If net sales is greater than expected sales, set extra sales to the difference. This means more sales than what were expected.</li></ol></li>
+            <li>Update the Process Error Log with an entry for any item where extra and lost sales could not be calculated.</li>
+        </ol>
+    </body>
+</html>

@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>5105 - Infobase to MA - Initialize<MadCap:concept term="Pipe" /></h1>
+        <p>This segment replaces initiates a new posting cycle and moves the transactions from Merch to MA database. </p>
+        <p>The current version of Posting from Infobase to MA supports only MSSQL databases. It is divided into five areas, each with its own Pipeline segment. The segments use a .NET assembly called Nsb.MAPosting.dll that contains classes associated with a specific area: History Posting, On Hand Posting, Component Posting, Flash Posting and On-Order Allocation Posting. </p>
+        <p>Each class of the assembly creates jobs of different types in the job_header table. Each job is associated with a specific job type and a procedure name that will perform a portion of the posting process at execution. The jobs are queued and the .NET class creates threads that will execute the jobs in parallel until the job queue is empty. </p>
+        <p>The job_header table contains information such as batch sizes and id ranges that the stored procedure uses while performing its tasks. Each posting process follows a pattern that has two main phases: the first posts data to work tables; the second posts data from the work tables to the actual MA tables. Each posting step maintains four work tables to store transactions at four different levels: sku, style-color, style, and hierarchy group. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Segment 5005 - Infobase to MA - Post Beginning Inventory, must have been run once at startup before this segment or the posting cycle is run. </p>
+                <p>This segment is run after segment 3100 - IM to Infobase - Sales Posting. It precedes the posting cycle, which contains these segments:</p>
+                <ul>
+                    <li>5100 - Infobase to MA - Post Flash</li>
+                    <li>5101 - Infobase to MA - Post History</li>
+                    <li>5102 - Infobase to MA - Post Component</li>
+                    <li>5103 - Infobase to MA - Post On Hand</li>
+                    <li>5104 - Infobase to MA - Post On Order Allocation</li>
+                </ul>
+                <p>However, in order for segment 5105 to begin a new posting cycle, all the segments in a previous posting cycle must have been successfully completed. </p>
+                <p>We suggest that to ensure all segments in the posting cycle run in the same calendar period, and to avoid errors that occur when periods are crossed during the execution of Segment 5103, the posting cycle be kicked off shortly after midnight on days when it runs. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database prerequisites</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>MA database must be at release 4.3 or later.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">These components must be installed:</p>
+                <ul>
+                    <li MadCap:conditions="JobManagement.Internal">Nsb.MAPosting.dll </li>
+                </ul>
+                <p>This segment pulls new data from Infobase that will be posted by the segments in the posting cycle. It populates four main work tables in MA that correspond to actual tables in Infobase; ib_inventory, ib_allocation, ib_on_order, and ib_cost_factor_discount. The other segments will use the work tables in MA as their source of new data. </p>
+                <p>There are three steps in Initialization. The first step reruns any incomplete Initialize jobs from the previous posting cycle and attempts to reprocess them. If reprocessing fails, an error is logged. </p>
+                <p>If all previously run Initialize jobs were successful, it checks to make sure that all 5 segments for the previous posting cycle were completed successfully; if they were not, it fails and an error is logged. </p>
+                <p>If all 5 segments completed successfully, it adds a new row to posting_parameter and sets the flag to 0 for each of the 5 posting steps.</p>
+                <p>If the actual posting crosses to a new week/period/year, it creates new partitions.</p>
+                <p>If there are any errors during the running of this step, the segment fails and an error is logged. </p>
+                <p>The second step creates jobs with job types 50, 51, 52 and 53 corresponding to the 4 work tables, places the jobs in a queue and processes them. The system transfers all records that have been added to these Infobase tables since the last time this segment was run:</p>
+                <ul>
+                    <li>Max ib_inventory_id </li>
+                    <li>Max ib_cost_factor_discount_id </li>
+                    <li>Max ib_allocation_id </li>
+                    <li>Max ib_on_order_id </li>
+                </ul>
+                <p>The system verifies that all jobs have run to completion. If any error occurs at any time during execution of step 2, the segment fails and an error message is logged. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None available.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If the segment fails, restart it. <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">does not complete, follow this procedure:</MadCap:conditionalText></p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">To find out if a row was inserted in posting_parameter:</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">	SELECT MAX(id) FROM posting_parameter</MadCap:conditionalText>
+                </p>
+                <p>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">SELECT * FROM posting_parameter </MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">	WHERE id = &lt;MAX id just retrieved&gt;</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">	AND init_posting_flag	= 0</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">	AND cmp_posting_flag	= 0</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">	AND flsh_posting_flag = 0</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">	AND hist_posting_flag = 0</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">	AND oh_posting_flag	= 0</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">	AND oo_all_posting_flag = 0)</MadCap:conditionalText>
+                </p>
+                <p>&#160;</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">If a row is returned, indicates that a row was inserted for this new posting process but the segment failed before reaching the end.</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">Determine whether rows related to this posting process were created in the job_header table :</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden"><span class="_Override" style="font-size: 10pt;line-height: 12pt;">SELECT  * FROM job_header WHERE job_id &gt;= &lt;starting_job_id just retrieved&gt; ORDER BY job_id</span>
+                    </MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">If no rows returned, go to step 3.<br />If any row(s) are returned, this posting process had started to move transactions from Merch IB to temporary tables in MA. In this case:</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">if all the rows just returned have the completed_flag set to 1 then it means only the last part is missing and this part of the current posting process can be completed by running the statement:</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">EXEC validate_wrk_ib_$sp</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">Don't do step #3 and #4. In order to complete the current posting process run these segments, which are part of the scheduled job from Pipeline Administrator: 5100, 5101, 5102, 5103, 5104.</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">if some jobs have the completed_flag set to 0, re-start this posting process by running this SQL and continuing to step #3: </MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden"><span class="_Override" style="font-family: 'Courier New';font-size: 10pt;line-height: 12pt;">DELETE job_header where job_id job_id &gt;= &lt;starting_job_id just retrieved&gt;</span> </MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">Delete this row in posting parameter:</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden"><span class="_Override" style="font-family: 'Courier New';font-size: 9pt;line-height: 11pt;">DELETE posting_parameter WHERE id = &lt;the MAX id retrieved previously&gt;</span>
+                    </MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">DELETE the content of the work tables:</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">	TRUNCATE TABLE wrk_ib_inventory</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">	TRUNCATE TABLE wrk_ib_cost_factor_discount</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">	TRUNCATE TABLE wrk_ib_allocation</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">	TRUNCATE TABLE wrk_ib_on_order</MadCap:conditionalText>
+                </p>
+                <p>
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.Hidden">Re-start the job containing Segment 5105 from Pipeline Administrator.</MadCap:conditionalText>
+                </p>
+                <p>Trace can be turned on in two ways: </p>
+                <ul>
+                    <li>Turning on the job_params.debug_flag starts trace for all the jobs currently running for the specified job type linked to the posting process. The job types specific to initialization are 50, 51, 52, 53. </li>
+                    <li>Turning on job_header.debug_flag for a specific job_id. Once the flag is turned ON, the process starts tracing steps in the job_debug table.</li>
+                </ul>
+                <p>job_info shows the stored procedures that are run for each job type. </p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">After the segment completes without errors, you can truncate the debug table if you had trace turned on and set the debug flag = 0. </p>
+                <p>Table posting_parameter in MA keeps track of each posting cycle; it's very useful for monitoring, tracing and troubleshooting each posting cycle.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

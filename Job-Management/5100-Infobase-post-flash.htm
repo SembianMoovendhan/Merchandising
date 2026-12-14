@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>5100 - Infobase to MA - Post Flash<MadCap:concept term="Pipe" /></h1>
+        <p>This segment posts the range of transactions that have been moved to the Flash tables in MA. It is part of a posting cycle initiated by segment 5105 - Infobase to MA - Initialize, and it must complete before a new range of transactions can be posted. For additional information, see <MadCap:xref href="5105-Infobase-initialize.htm">Segment 5105 - Infobase to MA - Initialize</MadCap:xref>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Segment 5005 - Infobase to MA - Post Beginning Inventory, must have been run once at startup before this segment or the posting cycle is run. </li>
+                    <li>This segment is part of the posting cycle which is run after Segment 5105 - Infobase to MA - Initialize. This segment can run at any time in the posting cycle.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database prerequisite</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>MA database must be at release 4.3 or later; SQL Server 2005 or higher<MadCap:conditionalText MadCap:conditions="JobManagement.Internal">; Oracle 10g</MadCap:conditionalText> is required.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">These components must be installed:</p>
+                <ul>
+                    <li MadCap:conditions="JobManagement.Internal">Nsb.MAPosting.dll </li>
+                </ul>
+                <p>This segment works in two phases, first populating Flash work tables, then updating the actual Flash tables. </p>
+                <p>During the first phase, the stored procedures create rows in the job_header table for type 530 and 540 corresponding to the work tables the job will populate; type 530 works at the style level, and type 540, at the group level. </p>
+                <p>If an error occurs while the work tables are being populated or validated, the segment fails and an error is logged.</p>
+                <p>During the second phase, the stored procedures create jobs with type 10530 (style level) and 10540 (group level) corresponding to the work table the job will use as its source of data. If an error occurs while the system is preparing the data to post to Flash Sales, or while the posting is being validated, the segment will fail and an error will be logged. </p>
+                <p>If there are no errors, the flash posting flag in the posting_parameter table is updated to 1.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None available.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Trace can be turned on in two ways: </p>
+                <ul>
+                    <li style="margin-bottom: 0pt;">for all the jobs currently running for one of the job types linked to the posting of Flash via job_params.debug_flag. The job types specific to the posting of flash for phase 1 are: 530, 540 and for phase 2: 10530, 10540.</li>
+                    <li style="margin-top: 0pt;">for a specific job_id via job_header.debug_flag. Once the flag is turned ON then the process starts tracing steps in the job_debug table.</li>
+                </ul>
+                <p>Check for errors in:</p>
+                <ul>
+                    <li style="margin-bottom: 0pt;">job_header: after completing the processing, a failed job will have an end_time = null and a completed_flag = 0.</li>
+                    <li style="margin-top: 0pt;margin-bottom: 0pt;">Pipeline Manager.log: at the end of the posting process, if there are incomplete jobs in job_header, the Pipeline Manager.log will display a segment failure and log the first error that resides in the job_error table.</li>
+                    <li style="margin-top: 0pt;">job_info shows the stored procedures that are executed for each job type. </li>
+                    <li style="margin-top: 0pt;margin-bottom: 0pt;">job_error: the errors will be listed with the procedure name from which the error originated and the line at which it occurred.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

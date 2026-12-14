@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="With the store packs method (or pack by store grade) you can create distributions for location grades rather than for locations and provide packing instructions to your vendors without them needing to know what stores the merchandise will be shipped to." />
+    </head>
+    <body>
+        <h1>About distribute using store packs<MadCap:concept term="A&amp;R" /></h1>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If you use <MadCap:popup><MadCap:popupHead>distributions without WMS</MadCap:popupHead><MadCap:popupBody>This parameter is set during installation</MadCap:popupBody></MadCap:popup>, store packs are not available and none of the information about store packs appears.</p>
+        <p>With the store packs method (or pack by store grade) you can create distributions for location grades rather than for locations and provide packing instructions to your vendors without them needing to know what stores the merchandise will be shipped to. </p>
+        <h3>Overview of creating store packs</h3>
+        <ol>
+            <li>Determine the store pack definition based on ordered quantities and the volume grades of locations at the time the order is created.</li>
+            <li>Confirm which store pack a location is to receive closer to the expected receipt date or at receipt time. </li>
+        </ol>
+        <p>This is useful if there is significant lead time between the order and receipt dates of your merchandise. It lets you react to a location’s need at receipt time even though the vendor has pre-packed the goods for the warehouse.</p>
+        <p>Because store packs are based on volume grades, a vendor packages an assortment of SKUs into a pack that is allocated to a location based on that location's grade. For example, locations graded as A get the A store pack, and locations graded as B get the B store pack, so that locations with the same volume grade get the same SKU quantities. The number of grades indicates the number of store pack configurations. The number of locations in each grade controls how many of each store pack configuration are required.</p>
+        <p>At any time before receipt time you can re-evaluate each location's grade without changing the contents of a store pack, and reassign store packs based on the location’s new grade. If, after re-grading, there are more locations than store packs available for that grade, you must manually modify the distribution; you cannot allocate more store packs than are available. </p>
+        <p>Store pack distributions are based on Bulk POs created in POM or Sourcing. Lines in the PO can be flagged for store packs provided that the line references a loose item, not a pack. You can select the PO lines from the A&amp;R To Do list, or select the Store Pack PO lines from the PO and navigate directly from POM to A&amp;R. If you choose to create the distribution from the A&amp;R To Do Worklist, all PO lines for a PO that are flagged as Store Packs and that have the same expected receipt date will be added to the same distribution.</p>
+        <p>You define the locations for the distributions, including new or projected locations that may not be open at order time but will be receiving a store pack at receipt time. </p>
+        <h3>Location grading methods</h3>
+        <ul style="list-style-type: circle;">
+            <li>Grade using Plans</li>
+            <li>Grade using Actual Selling</li>
+            <li>Grade using a Ranking Group.</li>
+            <li>You can override the calculated grades. </li>
+        </ul>
+        <p>After you grade the locations, the units are distributed by style/color/grade.<br />You choose the instruction from:</p>
+        <ul style="list-style-type: circle;">
+            <li>Amount</li>
+            <li>Minimum</li>
+            <li>Maximum.</li>
+        </ul>
+        <p>You can apply the instruction <a href="Prorate-using-weights.htm">Prorate using weights</a> to all locations that do not have an instruction applied to them.</p>
+        <p>After the distributed quantities are determined at the style/color/grade level, each style/color/grade quantity is broken down to SKU/grade by using one of these size scale options. </p>
+        <ul>
+            <li>Proportion available: Default. A size scale is automatically calculated for each style/color based on the size breakdown of the ordered units.</li>
+            <li>Manually entered size scales. You enter the breakdown for each style/color.</li>
+            <li>Predefined chain level size scales: The system determines the lowest level chain size scale that exists for each style/color. It first checks color/size, then style then merchandise group. If merchandise group is the lowest level defined, it must be linked to the same size category that the style/color is assigned to. If there is no chain level size scale defined at any level for the style color, the system will break the sizes equally. If the distribution document includes a style/color that belongs to a comparable set, then the lowest level scale for the primary style/color is always applied.</li>
+        </ul>
+        <p>Each location in a grade is assigned the same number of SKU units. </p>
+        <p>You can modify and maintain the distribution quantities by SKU/grade until WMS freezes  the distribution. You can’t modify distribution quantities by SKU/Location.</p>
+        <p>Although you can’t assign different units to different locations within the same grade, if WMS determines the vendor did not ship as ordered after the receiving process, and the differences between the ordered and received units are minor, WMS sends a distribution unit adjustment against the specific SKU/location. In this case A&amp;R allow a location's SKU DQ to differ from another location's SKU DQ, for locations of the same grade. </p>
+        <p>Any remainder SKU units that cannot be prorated equally among the locations of the same grade remain in reserve.</p>
+        <p>We recommend using store packs only for initial orders and where size selling is not important.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">For information about Volume Grading calculations, see <a href="Volume-grade-groups.htm">Volume Grade Groups</a>.</p>
+        <p>&#160;</p>
+        <p>&#160;</p>
+        <p>&#160;</p>
+        <p>&#160;</p>
+    </body>
+</html>

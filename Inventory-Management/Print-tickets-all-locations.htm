@@ -1,0 +1,770 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Printing tickets for all locations<MadCap:concept term="Inventory Management;WIM" /></h1>
+        <p>Printing tickets for all locations is typically done by the Head Office. Generating tickets for all locations can be done automatically based on parameters in Enterprise Data, or manually in Ticket Printing. Generating tickets creates tickets with the information required by the ticket printing machine to print tickets in the format and quantity required.</p>
+        <p>First, generate the tickets by selecting the information you want to include on them. Then, print the tickets.</p>
+        <h2>1. Generating tickets for all locations</h2>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To generate tickets for all locations</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can automatically generate tickets for all locations based on PO or PO Receipt quantities. This is defined on a PO-by-PO basis by the buyer inputting the purchase order. You can also manually generate tickets for all locations.</p>
+                <p>If tickets are automatically generated based on purchase orders, they are generated when the PO status becomes Open.</p>
+                <p>If tickets are automatically generated based on PO receipts, they are generated when the status of the PO Receipt is Received.</p>
+                <p>Tickets can also be automatically generated based on ASNs (if it is an EDI order), Unsolicited Receipts and Price Changes. This is defined by parameters in Enterprise Data.</p>
+                <p>For ASNs, tickets are generated when the ASN is loaded.</p>
+                <p>For Unsolicited Receipts, tickets are generated with the status of the Unsolicited Receipt document becomes Received.</p>
+                <p>For Price Changes, tickets are generated when the Price Change status becomes Open.</p>
+                <p>
+                    <img src="Images/Ticket_Printing.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <p>You can also manually generate tickets by style for all locations.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To generate tickets manually for all locations by style</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Use this method to manually generate tickets for all locations for specific styles, for example, for clients who print tickets at the main office only. You can set up filtering criteria to narrow your search so that you select a specific style or styles, a specific vendor, color code, UPC number, and so on.</p>
+                <p>For each style, you can select to generate tickets based on on hand or on hand and on order quantities.</p>
+                <p>
+                    <img src="Images/GenerateTicketsAllLocationsStyle.png" style="width: 465.7363px;height: 319.8163px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 0.9856873px;margin-bottom: 0.985672px;mc-thumbnail: hover;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="139px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="413px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows" style="text-align: left;">Selection Criteria</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Highlight the method to use to select the styles to generate tickets for. Scanning using a hand held device is supported for the UPC Number criteria.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows" style="text-align: left;">Methods</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Select List or Range.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows" style="text-align: left;">Enter List of Values/Enter Range Values/Choose One Option</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Based on the combination of selection criteria and method chosen, enter a list or range of values, select one or many values, or enter a date.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows" style="text-align: left;">Not Equal</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Select whether to choose values not equal to those specified.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows" style="text-align: left;">Match Upper/Lower Case</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Select whether to match the upper and lower case characters in your selection to those in your files.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows" style="text-align: left;">Current Selection</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Displays options selected so far.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>If you change your mind or made a mistake, you can click Clear All to remove all current selection criteria. After you enter your selection criteria click Submit to retrieve the styles that meet your criteria.
+By default, details are displayed in ascending order based on the style code. If you want to see the information in a different order, click a column header to sort column details numerically. When you click on a column header the first time, details are sorted in descending order and a (-) displays in the column header. When you click on the same column a second time, details are re-sequenced in ascending order and a (+) displays in the column header.</p>
+                <p style="margin-top: 6pt;">By default, details are displayed in ascending order based on the style code. If you want to see the information in a different order, click a column header to sort column details numerically. When you click on a column header the first time, details are sorted in descending order and a (-) displays in the column header. When you click on the same column a second time, details are re-sequenced in ascending order and a (+) displays in the column header.</p>
+                <h3>To generate tickets for all locations by style</h3>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="435px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style identification number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Description of the style</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Status of the style: New, Preliminary, Ordered or Received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Identification number of vendor supplying thestyle.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor Name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Name of vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Ticket Format</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Format of ticket assigned to style set at time of style creation.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">On Hand</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Quantity on hand of SKU.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">On Order</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Quantity on order of SKU.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h4>Style All Locations detail</h4>
+                <p>Select <b>Detail</b> to displays line details.</p>
+                <p>
+                    <img src="Images/GenerateTicketsAllLocationsStyleDetail.png" style="width: 412.5245px;height: 205.1645px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.000076px;mc-thumbnail: hover;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="435px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style identification number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Description of style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The identification number of vendor supplying style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Name of vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Status of style: New, Preliminary, Ordered or Received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Create date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date style was first saved.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor style</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Vendor's style number for style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Location Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Identification number of location receiving style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location Name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Name of location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Ticket Format</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Format of the ticket assigned to styleset at the time of style creation.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Quantity</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number of tickets to print for style/location. Default is on-hand.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Original Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Original retail price for style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Current Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Current retail price of style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">On Hand</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Quantity on hand of style. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">On Order</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Quantity on order of style.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>When generating tickets by style for all locations, Merchandising uses the default of on hand for generating tickets. However, you can generate a ticket quantity that is based on either on order or both on hand and on order by selecting/deselecting the appropriate check boxes. The only restriction to doing so is that the quantity cannot be changed at printing time. If you need to change the print quantity, you must generate the tickets again. This will overlay the previous quantity generated.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To generate tickets for all locations by style</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>Enter your selection criteria and then click <span class="CharGUI" style="font-weight: bold;">Add</span> after each.</li>
+                    <li>Click <b>Submit</b> to select styles meeting your criteria.</li>
+                    <li>To view information about one style, highlight the style line and then click <span class="CharGUI" style="font-weight: bold;">Detail</span>.</li>
+                    <li>You can then filter by column; use the list in a column to select the specific detail you want to view.</li>
+                    <li>You can change how you want the tickets generated; based on either on hand (the default) and/or on order quantities. Select the appropriate line and column and make the appropriate change. </li>
+                    <li>Highlight the style or styles you want to generate tickets for (or click <span class="CharGUI" style="font-weight: bold;">Select All</span>) <span class="CharGUI">&gt;</span><span class="CharGUI" style="font-weight: bold;">Generate Tickets</span>.</li>
+                    <li>To view or generate tickets for all styles, click <span class="CharGUI">Select All</span> and then click either <span class="CharGUI">Detail</span> or <span class="CharGUI">Generate Tickets</span>. Once tickets have been generated, the message <span class="CharGUI">Ticket Generation was successful</span> displays.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h2>2. Print the tickets</h2>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To print tickets for all locations</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>After you generate tickets, you can print them. When you select tickets to print, you select them the way you generated them. For example, if you generate tickets by purchase order, you print the tickets by purchase order.</p>
+                <p>When you print tickets for all locations, you print the price tickets for every location on the purchase order, rather than printing the tickets for your specific location.</p>
+                <p>The Printed status field for a style changes to Yes when all locations have been printed.</p>
+                <p>To select all tickets from ticket files already generated, bypass the selection criteria and simply click <b>Submit</b>. This retrieves both generated and printed documents. Or, you can enter selection criteria as described below to choose specific generated ticket files.</p>
+                <p>
+                    <img src="Images/PrintTicketsAllLocationsPOCriteria.png" style="width: 466.2845px;height: 321.4618px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 0.9993439px;mc-thumbnail: hover;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="436px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Selection Criteria</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Highlight the method you want to use to narrow down which ticket files to print.</p>
+                                <p>Scanning using a hand held device is supported for the UPC Number criteria.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Methods</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Select List or Range.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Enter List of Values/Enter Range Values/Choose One Option</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Based on the combination of selection criteria and method chosen, enter either a list or range of values, select one or many values, or enter a date.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Not Equal</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Select whether to choose values not equal to those specified above.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Match Upper/Lower Case</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Select whether to match the upper and lower case characters in your selection to those in your files.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Current Selection</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Displays all options selected so far.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>If you change your mind or made a mistake, you can click <b>Clear All</b> to remove all current selection criteria. Afterall your selection criteria have been entered, click <b>Submit</b> so that the system will retrieve all styles that meet your criteria and display them in the worklist.</p>
+                <h4>Working with the worklist</h4>
+                <p>The worklist displays all the documents that meet your criteria. </p>
+                <p>By default, details are displayed in ascending order based on the document number or item code. If you want to see the information in a different order, click on a column header to sort column details numerically. When you click on a column header the first time, details are sorted in descending order and a (-) displays in the column header. When you click on the same column a second time, details are re-sequenced in ascending order and a (+) displays in the column header.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To print tickets by purchase order</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/PrintTicketsAllLocationsPO.png" style="width: 508.5245px;height: 207.3591px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.000076px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="435px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">PO No.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The PO document identification number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The PO description; from the PO document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The status of the document; Preliminary, Submitted, Open or Canceled.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">PO Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The type of PO document; Standalone, Blanket or Release.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Predistribution Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The PO predistribution type; either Bulk, Pack by store dropship, Pack by store crossdock or Bulk pre-allocated.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The identification number of the vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor Name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The name of the vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Expected Receipt Date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The date the buyer expects the goods to arrive at the receiving location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Ticket Count</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">The number of tickets generated for the PO.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>PO details</h3>
+                <p>
+                    <img src="Images/PrintTicketsAllLocationsPODetail.png" style="width: 402.1027px;height: 221.6217px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000092px;margin-bottom: 1.000092px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="435px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">PO No.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The PO document identification number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The PO description.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The status of the PO.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The code and name of the vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">PO type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The type of PO document; Standalone, Blanket or Release.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Buyer</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The responsibility position assigned to your user preferences.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Predistribution</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The PO predistribution type: Bulk, Pack by store dropship, Pack by store crossdock or Bulk pre-allocated.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Expected receipt date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The date the buyer expects the goods to arrive at the receiving location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Order date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The date the purchase order was placed.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Location code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The identification number of the location receiving this style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Name of the location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The style identification number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The description of the style. Appears in the location’s language.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Ticket Format</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The format of ticket assigned to this SKU.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Quantity</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">The number of tickets to be printed for this SKU.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To print tickets by price change</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/PrintTicketsAllLocationsPC.png" style="width: 509.6218px;height: 175.5427px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000092px;margin-bottom: 0.9993591px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="137px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="415px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Document No.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Price Change identification number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Description of the price change</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Status of the price change document: Preliminary, Submitted, Issued, Effective or Completed.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Type of price change document; Marked Down, Marked Down Canceled, Marked Up, Marked Up Canceled.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Approval Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Approval status of the price change: Not Approved, Pending Approval, Approval, Approval Rejected, Rejected.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Category</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Category of pricing document, selected when price change was created. Controls the price change type, the resulting price status, whether it can be overridden, and if price exceptions can be overridden.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Price Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Resulting status default for the price change, defined in Pricing. Can be marked down, marked down canceled, marked up, marked up canceled, and so on.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Effective From Date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date the price change takes effect.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">On Hand</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Select to print tickets for on hand quantity.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">On Order</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Select to print tickets for on order quantity. Default is selected automatically but can be changed.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>When tickets for price changes are printed, the quantity printed will be the default quantity of on hand + on order, or the value chosen above. (To change the default value, select the desired check box – either On Hand or On Order). The item's price from the document is used on printed tickets.</p>
+                <h3>Price change details</h3>
+                <p>
+                    <img src="Images/PrintTicketsAllLocationsPCDetail.png" style="width: 401.0055px;height: 183.7709px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000031px;margin-bottom: 0.9993591px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="435px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Document No</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The Price Change document identification number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The description of the price change; from the price change document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Document Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The status of the price change document; either New, Preliminary, Submitted, Issued, Effective, Canceled, Completed, or No data.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">From date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The date the price change is to take effect.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Document Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The type of price change document; Marked Down, Marked Down Canceled, Marked Up, Marked Up Canceled.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Total number of tickets</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The total number of tickets to be printed.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The identification number of the location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Location Name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The name of the location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Ticket Format</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The format of ticket assigned. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Quantity</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The number of tickets to be printed for this location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">On Hand</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If checked, tickets will be printed for the on hand quantity.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">On Order</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">If checked, tickets will be printed for the on order quantity. </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To print tickets by style</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/PrintTicketsAllLocationsStyle.png" style="width: 509.6218px;height: 207.9082px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000092px;margin-bottom: 1.000076px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="436px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The style identification number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The description of the style. Appears in the default language.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The status of the style; either New, Preliminary, Ordered or Received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The identification number of the vendor supplying this style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor Name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The name of the vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor Style</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The vendor style number of this style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Ticket Format</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The print format of the ticket assigned to this style. This is the only field that can be modified.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Ticket Count</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">The number of tickets to be printed for this style for the location.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Style details</h3>
+                <p>
+                    <img src="Images/PrintTicketsAllLocationsStyleDetail2.png" style="width: 413.6218px;height: 213.9418px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000092px;margin-bottom: 1.000092px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="436px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The style identification number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The description of the style. Appears in the default language.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The identification number of the vendor supplying this style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The name of the vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The status of the style; either New, Preliminary, Ordered or Received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Create date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The date the style was first saved.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor style</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The vendor style number of this style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Location Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The identification number of the location receiving this style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location Name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The name of the location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Ticket Format</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The print format of the ticket assigned to this style. This is the only field that can be modified.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Quantity</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The number of tickets to be printed for this style for the location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Original Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The original retail price for this style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Current Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">The current retail price for this style.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To print tickets by location/PO</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/PrintTicketsAllLocationsLocation.png" style="width: 508.5245px;height: 176.0899px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.000076px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="436px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Identification number of the location receiving this style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Location Name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Name of the location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Format Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Ticket format code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Format Name</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Ticket format description.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Ticket Count</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Number of tickets to be printed.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Location/PO details</h3>
+                <p>
+                    <img src="Images/PrintTicketsAllLocationsPODetail2.png" style="width: 500.8445px;height: 307.7472px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.000092px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="436px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">PO Number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">PO document identification number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">PO description; from the PO document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">PO Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Status of the PO document; Preliminary, Submitted, Open or Canceled.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">PO Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Type of PO document; Standalone, Blanket or Release.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Predistribution Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">PO predistribution type; either Bulk, Pack by store dropship, Pack by store crossdock or Bulk pre-allocated.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Identification number of the vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Expected Receipt Date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date the buyer expects the goods to arrive at the receiving location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Ticket Count</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Number of tickets generated for the PO.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To print tickets for all locations by purchase order</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If you want to print tickets already generated, bypass the selection criteria and simply click Submit. Otherwise, enter your selection criteria, click Add after each and then click Submit to select purchase orders meeting your criteria.</p>
+                <p>To view information about one purchase order, highlight the purchase order line and click Detail.</p>
+                <ul>
+                    <li>You can then filter by column; use the list in a column to select the specific detail you want to view</li>
+                    <li>If you need to change the ticket format for a line, click Change Ticket Format, select the new format and then click OK</li>
+                    <li>Click Save to save any changes made to the detail information</li>
+                    <li>Highlight the line or lines you want to print tickets for (or click Select All) &gt;Print Tickets.</li>
+                </ul>
+                <p>To view or print tickets for all purchase orders, click <b>Select All</b> and either <b>Detail</b> or <b>Print Tickets</b>.</p>
+                <p>When you display all POs, you can make any changes required. When finished, click <b>Save</b> &gt; <b>Print Tickets</b>.</p>
+                <p>Before printing, check that the correct ticket stock is in the printer and then click <b>OK</b>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

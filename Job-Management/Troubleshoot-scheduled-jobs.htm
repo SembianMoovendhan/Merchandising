@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Troubleshooting scheduled jobs<MadCap:concept term="Pipe" /></h1>
+        <p>Options for viewing errors</p>
+        <ul>
+            <li>You can view Server Manager errors in Server Manager.</li>
+            <li>Major job errors are logged to the Windows Event Viewer. This is enabled by default.</li>
+            <li>For troubleshooting purposes, you can enable a trace file and view the result using a text editor.</li>
+            <li>If the Server Manager and the Windows Event log do not provide enough detail to troubleshoot the problem use the tracing option.</li>
+        </ul>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Server Manager errors</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This section lists the basic errors that for running any job scheduled through Server Manager, their cause and solutions. To view these errors, use the Server Management, Execution History, Last Execution Trace or Last Execution Error options, available from the Navigation Bar on the job Details page.</p>
+                <p>
+                    <img src="Images/DetailsNavBar.png" style="width: 525.6538px;height: 128.8522px;margin-left: 1.008px;margin-top: 1.00008px;margin-right: 10.75967px;margin-bottom: 1.000801px;mc-thumbnail: hover;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Message</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cause</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Solution</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Could not authenticate user.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Username and/or password are invalid.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">In the Server Manager, enter a username and password in the Job Info tab.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Server encountered an internal error. For more information, turn on customErrors in the server's .config file.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Ensure that the application’s config file and the config file of each service have this entry before the <span class="CharGUI">&lt;/system.runtime.remoting&gt;</span> closing tag: // <span class="CharGUI">&lt;customErrors mode="on" /&gt; </span></p>
+                                <p>If required for detailed troubleshooting, this parameter can be turned off temporarily. However, if the value of the parameter is changed, the server must be rebooted. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The type initializer for "NsbSystem.Configuration.FoundationFactory" threw an exception.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The <span class="CharGUI">foundation.config</span> file was not found.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Verify the path of <span class="CharGUI">foundation.config</span> in the application .config file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">No such host is known.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows"><span class="CharGUI">foundation.config</span> has an invalid entry for one or more servers.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Ensure the URL is correct for all Class entries in the <span class="CharGUI">foundation.config</span> file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">An error occurred during authentication: 'Error validating security data: invalid ApplicationID/CompanyID combination.'.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows"><span class="CharGUI">ObjectFactory.config</span> file either invalid, or cannot be found.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Verify the location of the <span class="CharGUI">ObjectFactory.config</span> file. Check that all entries contain valid data.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">failed to create the type 'Nsb.*.*.*' from the assembly 'Nsb.*.* Version=x.x.x.x, Culture=neutral, PublicKeyToken=xxxxxxxxxxxxxxxx'</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Assembly is either not signed or there is an incorrect version of the assembly.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Obtain the latest versions of all assemblies from Aptos Retail.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Error in the application.</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Unspecified error</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Look in the trace file for more detailed information.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Viewing Windows Event Viewer errors</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Errors logged using the EnableErrorLogging option in the job’s configuration file can be displayed using the Windows Event Viewer. To view these errors, launch the Event Viewer (click Administrative Tools, Event Viewer), expand Windows Logs and then click Application. Look for error messages from  Source: NsbSystem.ServiceManager.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Viewing Trace Files </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The job’s trace file can be viewed by opening the file with a Windows text editor, such as NotePad. The file location is specified in the job configuration file, using the SharedTraceListener key. For details on how to enable tracing, see <MadCap:xref href="About-job-config-files.htm">Job Configuration files</MadCap:xref>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

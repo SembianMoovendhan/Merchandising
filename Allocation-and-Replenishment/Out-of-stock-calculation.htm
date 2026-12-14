@@ -1,0 +1,294 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="How out of stock is calculated, with an example." />
+    </head>
+    <body>
+        <h1>Out-of-stock calculation<MadCap:concept term="A&amp;R" /></h1>
+        <p>Calculate on hand for each day for the observation week.</p>
+        <p style="text-indent: 24px;"><span class="_Override" style="font-style: italic;">C</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">(1…7)</span><span class="_Override" style="font-style: italic;"> = A – (X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t-1</span><span class="_Override" style="font-style: italic;"> + X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t-2</span><span class="_Override" style="font-style: italic;"> …X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t-n</span><span class="_Override" style="font-style: italic;">) </span>
+        </p>
+        <p>Set out-of-stock days to the number of days in the specified week where on hand less than or equal to 0.</p>
+        <p>Where:</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="47px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="372px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">A</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">is current on hand where inventory status is available.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">C</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">is the on hand for each day in the observation week.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">X</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">inventory change transactions per day.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">t</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">is the current system date.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">n</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">is the observation date from the observation week.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Example out of stock calculation</h3>
+        <p>Review week 3 which is defined as Feb. 1-7 in the merchandising calendar. <MadCap:variable name="AR.A&amp;R short" /> calculates the on hand for each day in fiscal week 3. The current date is February 10 and current on hand is 100.</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="132px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="115px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="125px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="109px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" style="text-align: center;">
+                        <p class="TableHeading">Fiscal Week</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">Date</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">Change in Inventory (B)</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">Daily on hand A - B</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">Out of Stock</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">Feb 10 </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">100</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;">
+                        <p class="FieldName">4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">Feb 9</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">90</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">Feb 8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">70</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;" colspan="2">
+                        <p class="FieldName"><span class="Highlight">Observation Week</span>
+                        </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">Feb 7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">60</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;">
+                        <p class="FieldName">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">Feb 6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">40</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">Feb 5</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">20</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;">
+                        <p class="FieldName">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">Feb 4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">Feb 3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">0</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">y</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: center;">
+                        <p class="FieldName">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">Feb 2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">0</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">0</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">y</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: center;">
+                        <p class="FieldName">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">Feb 1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">0</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">0</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">y</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows" style="text-align: center;">
+                        <p class="FieldName">Out-of-stock days for wk 3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">3</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

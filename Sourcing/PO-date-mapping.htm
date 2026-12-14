@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Interfacing PO date mapping<MadCap:concept term="Sref" /></h1>
+        <table width="100%" class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Merchandising date</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Possible values in Sourcing</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Order Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">PO Date </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">No parameter required.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Create Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Date the PO is created on the system in Merchandising. System set to the current date when PO is first saved in Merchandising.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Expected Receipt Date (ERD)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>ETA</p>
+                        <p>In Warehouse Date</p>
+                        <p>This field is system-set and is not based on a system parameter.</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">In POM, ERD is the date the goods will be received. This is the date that is used to update on-order.<p>An ETA date (estimated time of arrival) is when the merchandise is expected to arrive at port or in another holding facility before it arrives at the warehouse. </p><p>The In Warehouse Date is the date to when the merchandise is physically expected to arrive at the warehouse. </p></td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PO Header: First Expected Receipt Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Set by Merchandising</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">In POM, on a multiple shipment PO, this represents the earliest expected receipt date on the PO.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PO Header: Last Expected Receipt Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Set by Merchandising</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">In POM, on a multiple shipment PO, this represents the latest expected receipt date on the PO.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">System Cancel Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">From <a href="../EDM-Parameters/Sourcing-interface.htm#System_cancel_date">system cancel date</a> in EDM parameters, with these options:<p>Latest ETA Date<br />Ship Date<br />In Warehouse Date<br />Merchandising Default.</p></td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If parameter = Latest ETA, then this will be the latest ETA date that Sourcing has sent where date type code = ETA. &#160;<p>If ETA date has not been sent, then the system cancel date will be set to the Merchandising default</p></td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">From Delivery Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">From <a href="../EDM-Parameters/Sourcing-interface.htm#From_delivery_date">from delivery date</a> in EDM&#160;parameters, with these options:<br />Earliest ETA Date<br />In Warehouse Date<br />Merchandising Default.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">In POM, mandatory if Aptos WMS is installed. Used by Aptos WMS.<p>If parameter = Earliest ETA, then this will be the earliest ETA date that Sourcing has sent where date type code = ETA. </p><p>If ETA date has not been sent, then this will be set to the Merchandising default.</p><p>&#160;</p></td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">To Delivery Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">From <a href="../EDM-Parameters/Sourcing-interface.htm#To_delivery_date">to delivery date</a> in EDM&#160;parameters, with these options:<br />Latest ETA Date<br />In Warehouse Date<br />Merchandising Default.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">In POM, mandatory if Aptos WMS is installed. Used by Aptos WMS.<p>If parameter = Latest ETA, then this will be the latest ETA date that Sourcing has sent where date type code = ETA. </p><p>If ETA date has not been sent, then this field will be set to the Merchandising default. </p></td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">User-Defined Date Code = ETD</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ETD</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">In Sourcing, ETD date is the date the goods are expected to leave the vendor/factory. ETD must be mapped to a user defined date called ETD.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">User-Defined Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Ship Date<br />In Warehouse Date.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">In POM, you can set up user defined dates and define these dates for each shipment date. The user defined dates are at the detail (shipment/line/location) level.<p>Ship date and In Warehouse Date are Sourcing PO header dates (will be the same for all details) while ETA and ETD are shipment level dates. </p><p>If In Warehouse Date is moved to the PO detail level in a future release, the user may want to map the In Warehouse Date to the ERD date which implies that ETA date may need to be mapped to a user defined date.</p><p>User can map one Sourcing date to a user defined date - a Sourcing date cannot be mapped to 2 user defined dates.</p></td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Update order quantities from total distributed controls whether the PO order quantity is automatically updated to reflect the stores’ total need and quantities designated on the distribution as reserve quantities are ignored." />
+    </head>
+    <body>
+        <h1>Updating order quantities from total distributed<MadCap:concept term="A&amp;R" /></h1>
+        <p>The distribution header setting <i>Update order quantities from total distributed</i> controls whether the PO order quantity is automatically updated to reflect the stores’ total need and quantities designated on the distribution as reserve quantities are ignored. You apply this setting on a per document basis.</p>
+        <p><span class="note">Note</span>: If you enable this setting, do not set Reserve %, because it resets the available to exclude reserve quantities.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Examples of POs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>In both examples, the distribution documents are updated to set to reserve = 0, and available units are set to = distributed units.</p>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p>You create a PO for style ABC in sizes S, M, and L. You enter a total ordered quantity for the style/color of 1,000 units, not the style/color/size. A distribution is created to determine each location’s need and the ordered quantities for each size. A&amp;R determines the total distributed quantity for the style/color to be 800 units and initially puts the balance of 200 units into reserve.</p>
+                    <table class="TableStyle-PatternedRowsBold" style="width: 372px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                        <col width="132px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                    <p class="TableHeading">&#160;</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">S</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">M</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">L</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                    <p class="TableHeading">Total</p>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="FieldName">Total Stores’ Need</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">200</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">400</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">200</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">800</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                    <p class="FieldName">Balance (Reserve)</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">50</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">100</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">50</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                    <p class="TableText">200</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>If you select <i>Update ordered quantities from total distributed</i>, when the quantities are released to POM, the style/color total ordered quantity on the PO document is modified from 1000 to 800 and the size ordered quantities are set to S:200, M:400, L:200. The reserve quantities are ignored and are not ordered.</p>
+                </div>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p>You create a PO for style ABC S, M, and L and enter ordered quantity by size as S:250, M:500, L:250 for a style/color total ordered quantity of 1000. A distribution is created to determine each location’s need. A&amp;R determines the total distributed quantity for the style/color is 800 units and puts the balance of 200 units into reserve.</p>
+                    <table class="TableStyle-PatternedRowsBold" style="width: 372px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                        <col width="132px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                    <p class="TableHeading">&#160;</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">S</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">M</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                    <p class="TableHeading">L</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                    <p class="TableHeading">Total</p>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                    <p class="FieldName">Total Stores’ Need</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">200</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">400</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                    <p class="TableText">200</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p class="TableText">800</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                    <p class="FieldName">Balance (Reserve)</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">50</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">100</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                    <p class="TableText">50</p>
+                                </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                    <p class="TableText">200</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="font-style: normal;">If you select <i>Update ordered quantities from total distributed</i>, when the quantities are released to POM, the style/color total ordered quantity on the PO document changes from 1000 to 800 and the size ordered quantities change to S:200, M:400, L:200. The reserve quantities are ignored and not ordered. </p>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Examples of Bulk and Crossdock POs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If you do not select <i>Update ordered quantities from total distributed</i> on a Bulk or Crossdock PO, when the quantities are released to POM:</p>
+                <ul>
+                    <li>the PO line/expected receipt date/SKU  = sum of the SKU’s total distributed units + SKU’s total reserve units</li>
+                    <li>if the PO is for style/color, the PO line/expected receipt date is set to = sum of the style/color’s total distributed units + style/ color’s total reserve units</li>
+                    <li>if the PO is for style/pack, the PO line/expected receipt date is set to = sum of the style/pack’s total distributed units + style/pack’s total reserve units.</li>
+                </ul>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p>If you do not select <i>Update ordered quantities from total distributed</i>, <MadCap:variable name="AR.Merchandising" /> calculates order quantity from the sum of the reserve units and the distributed units when quantities are released to POM. Distributed units remain unchanged. </p>
+                    <p>You create a PO specifying 500 units.</p>
+                    <p>In A&amp;R, a distribution determining store need is created as:</p>
+                    <ul>
+                        <li style="margin-top: 1pt;">Available = 500</li>
+                        <li style="margin-top: 1pt;">Distributed = 400 (store need)</li>
+                        <li style="margin-top: 1pt;">Reserve = 100</li>
+                    </ul>
+                    <p style="margin-top: 1pt;">When PO quantities are released to POM, the PO ordered quantity remains 500 because you did not select <i>Update ordered quantities from total distributed</i>, and the Distribution totals remain the same.</p>
+                    <ul>
+                        <li style="margin-top: 1pt;">Available = 500 (no change)</li>
+                        <li style="margin-top: 1pt;">Distributed = 400 (store need)</li>
+                        <li style="margin-top: 1pt;">Reserve = 100 (no change)</li>
+                    </ul>
+                </div>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <p>If you don’t specify style/color/size quantities or style/color quantities to use as a maximum for determining store need, the available totals in the distribution document are updated to equal the distributed totals when the ordered quantities are released to POM. </p>
+                    <p>You create a PO specifying no style/color and size units. In A&amp;R, a distribution determining store need is created as:</p>
+                    <ul>
+                        <li style="margin-top: 1pt;">Available = null</li>
+                        <li style="margin-top: 1pt;">Distributed = 400 (store need)</li>
+                        <li style="margin-top: 1pt;">Reserve = 0 (In this scenario there will never be reserve since there was no maximum.)</li>
+                    </ul>
+                    <p style="margin-top: 1pt;">When PO quantities are released to POM, the PO ordered quantity is updated to 400 regardless of flag setting, and the Distribution is updated as:</p>
+                    <ul>
+                        <li style="margin-top: 1pt;">Available = 400</li>
+                        <li style="margin-top: 1pt;">Distributed = 400</li>
+                        <li style="margin-top: 1pt;">Reserve =0</li>
+                    </ul>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Example of Dropship POs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If you do not select <i>Update ordered quantities from total distributed</i>  on a Dropship PO, when quantities are released to POM:</p>
+                <ul>
+                    <li>The PO line/expected receipt date/location/SKU is  set to = sum of the SKU’s total distributed units + reserve units.</li>
+                    <li>If the PO is for style/color, the PO line/expected receipt date is set to = sum of the style/color’s total distributed units + reserve units.</li>
+                    <li>If the PO is for style/pack, the PO line/expected receipt date is set to = sum of the style/pack’s total distributed units + reserve units.</li>
+                </ul>
+                <p>If you do not select  <i>Update ordered quantities from total distributed</i>, distribution totals are not changed. The reserve and available amounts remain unchanged. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If you have multiple style/colors on one distribution, and there is no need for one of the style/colors, when the distribution is released to POM, the style/color order quantity is updated to zero if you select <i>Update ordered quantities from total distributed</i>. If this happens, delete the style/color from the PO as every line on an open PO must have an order quantity &gt; 0. <br /><br />For a release PO, if you don’t specify style/color/size quantities or style/color quantities to use as a maximum for determining store need, the quantities released to POM can exceed the quantities available on the blanket PO. If this happens, an error message appears that the release quantities can’t exceed the blanket quantities.</p>
+    </body>
+</html>

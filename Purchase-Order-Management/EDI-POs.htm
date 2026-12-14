@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1><a name="top"></a>Sending EDI POs<MadCap:concept term="POM" /></h1>
+        <p>Any PO type or distribution type can be an EDI PO. You can send EDI POs to vendors manually or as scheduled jobs in the Foundation Job Scheduler or Pipeline.</p>
+        <p>If a vendor is defined in Enterprise Data Management as having EDI capability, you can send any open POs whose EDI status is Pending Send or Pending Resend  to the vendor by EDI. You can submit EDI purchase orders for transmission from the Worklist, or from the header of an individual PO.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>About Vendor UPCs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Vendor UPCs identify the merchandise ordered on an EDI PO. They are provided by the vendor, are a unique reference to the SKU of the item, and can be manually assigned to every SKU for a style. One SKU can have an unlimited number of UPCs.</p>
+                <p>You can't send an EDI PO unless every SKU on the PO is linked to a Vendor UPC defined in Product Management. When you submit an EDI PO, you'll receive an error message for any SKUs that are missing UPCs, if the Vendor UPC flag is selected in Enterprise Data Management Vendor Maintenance. </p>
+                <p>To add missing Vendor UPCs to a style, select <b>Actions</b> &gt; <b>Style</b> <b>Maintenance</b>. Modify the style in the <b>Lines</b> window. Until the vendor UPCs are assigned the PO’s status will not change to <span class="CharGUI">Open</span>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To manually send  EDI POs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>When you send an EDI&#160;PO, an  XML file containing the information for EDI transmission to the vendor is created, and the EDI status is set to Sent or Resent.</p>
+                <ol>
+                    <li>In an EDI PO with a status of Open, navigate to the Header.</li>
+                    <li>On the <b>Table</b> &gt; <b>Actions</b> menu, select <b>PO Export</b>.</li>
+                    <li>Click <b>Yes</b> at the confirmation prompt.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To manually send EDI POs from the Worklist</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>In the <b>Worklist</b> window select the purchase orders to send.</li>
+                    <li>On the <b>Table</b> &gt; <b>Actions</b> menu, select <b>PO Export</b>, or right-click and choose <b>PO Export</b> &gt; <b>Yes</b>.</li>
+                    <li>Click <b>Yes</b> at the confirmation prompt.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To send EDI POs as scheduled jobs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>All POs whose status is Open and EDI status is Pending Send or Pending Resend are automatically processed when the PO Export job is run through the Job Scheduler in Services Admin or Pipeline.</p>
+                <p>If you run an export as a Services Admin scheduled job, an XML file is created. If you run an export through Pipeline, a text file containing the PO information is created. The method you choose is decided by your organization based on your vendors’ requirements. In both cases, the EDI status is set to Sent or Resent.</p>
+                <p>For how to run scheduled jobs through Service Administration see <a href="../Service-Admin/Schedule-jobs.htm">Scheduling jobs</a>.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If the Pipeline parameter InHouseOrVendorUPC for <a href="../Job-Management/2005-POM-to-EDI.htm">Segment 2005 - POM to EDI Text File</a> is set to <b>V</b> (for Vendor UPC), all SKUs on the EDI PO must have a vendor UPC or the segment rejects the PO.<br /><br />If the Pipeline parameter InHouseOrVendorUPC for <a href="../Job-Management/2005-POM-to-EDI.htm">Segment 2005 - POM to EDI Text File</a> is set to <span class="CharGUI">U</span> (for In-house UPC), and a SKU on the EDI PO is missing a vendor UPC, the segment processes the EDI PO. The PO is added to an EDI file because the parameter In-house UPCs is sent to the vendor by EDI.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To change an EDI export status</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>After exports are processed, their EDI Export status is set to Sent or Resent. To reprocess them, you must reset their status. </p>
+                <p>On the PO header, select <b>Table</b> &gt; <b>Actions</b> &gt; <b>Send/Resend</b>, or choose the POs whose status needs to be changed from the PO Worklist and select <b>Table</b> &gt; <b>Actions</b> &gt; <b>Send/Resend</b> &gt; <b>Yes</b>.</p>
+                <p>The status of the POs you select is reset, and they are reprocessed the next time the PO export job is run. To export them right away, highlight the POs  and click <b>Table</b> &gt; <b>Actions</b> &gt; <b>PO Export</b>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

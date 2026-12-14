@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="A&amp;amp;R calculates the number of SKU units in each store pack for a grade. This value defaults to the calculated SKU SQ per Location." />
+    </head>
+    <body>
+        <h1>Calculating the DQ<MadCap:concept term="A&amp;R" /></h1>
+        <p>A&amp;R calculates the number of SKU units in each store pack for a grade. This value defaults to the calculated SKU SQ per Location. You can override the value. The DQ value can differ from the SQ value due to balancing and size substitution rules. If a SKU is over-allocated, A&amp;R reduces the grade's SKU DQ to bring the SKU totals (available versus distributed), back into balance. The actual SKU SQ is untouched. Only the resulting SKU DQ is adjusted down. A SKU distribution is balanced when SKU Total Available = SKU Total Distributed.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">SKU Available to Distribute = SKU Available Quantity - the SKU units pre-designated for reserve (as determined by the Reserve %). </p>
+        <p>When an overallocated SKU is balanced, you can apply size substitution. In this case, A&amp;R attempts to substitute an alternative SKU for which quantity is still available to distribute for the overallocated SKU. For example, if Grade A is short-shipped in size Small because it is over-allocated and if there are still units available to distribute in Medium, A&amp;R assigns one more Medium to the short-shipped grade, so that the total number of units awarded to the Grade at the style/color/grade level is respected.</p>
+        <p>You can modify the DQ if <i>Update store pack to receive only</i> is not selected. If you override a DQ, it is up to you to ensure that the distribution is in balance.</p>
+        <h3>How A&amp;R calculates DQ</h3>
+        <ol>
+            <li>For each SKU whose total SQ across all grades is less than or equal to the Available Quantity, set the SKU DQ to the corresponding SKU SQ.</li>
+            <li>If the quantity available by SKU is not known, set the SKU DQ to the corresponding SKU SQ and do not do any balancing or size substitution steps.</li>
+        </ol>
+        <h3>How A&amp;R calculates DQ for over-allocated SKUs</h3>
+        <p>To calculate the DQ for each over-allocated SKU, where the total SQ across all grades is greater than the available quantity</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Set the SKU DQ to the corresponding SKU SQ</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Set the SKU&#160;DQ to the corresponding SKU&#160;SQ.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Create list of over-allocated SKUs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>SKU details are sorted in this order:</p>
+                <ul>
+                    <li>by SKU/grade's achieved % need, ranked highest to lowest.</li>
+                    <li>by SQ, ranked highest to lowest SQ or lowest to highest SQ, based on setting of document parameter <span class="CharGUI">Remove size units from lowest or highest SQ</span>.</li>
+                    <li>by Grade ID, ranked worst to best. This is necessary only when there is a tie because of grades having the same achieved % need and SQ</li>
+                </ul>
+                <p>where</p>
+                <p style="font-style: italic;">SKU/Grade's Achieved % Need = Current SQ + Effective Inventory ÷ Original SQ</p>
+                <ul>
+                    <li>Achieved % Need: percent of the desired SKU need a SKU/location is receiving.</li>
+                    <li>Current SQ: final SQ <MadCap:variable name="AR.A&amp;R short" /> generated for the SKU/grade after SQ size adjustments, if any, are applied. This is set to the result of <a href="Change-SKU-location-quantities.htm">Maintaining the calculated SQ per location</a>.</li>
+                    <li>Original SQ: desired SKU need for that grade. This is the original rounded SQ that is generated after <MadCap:variable name="AR.A&amp;R short" /> applies the size scale against the SQ and before any SQ size adjustments were made to the SKU/grade.</li>
+                </ul>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">For store pack distributions, <i>Consider effective inventory by size</i> must be set to False. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Reduce the SKU&#160;DQ for over-allocated SKUs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>For each SKU in the over-allocated list, reduce the SKU DQ.</p>
+                <ol>
+                    <li>Subtract one unit at a time from the DQ starting with the first detail in the list.</li>
+                    <li>After each unit is subtracted, compare Total DQ for SKU to Total Available for the SKU. If the Total DQ for the SKU is less than or equal to Total Available for the SKU, the SKU is no longer over-allocated and is removed from the over-allocated list.</li>
+                    <li>If the Total DQ for the SKU is still greater than the Total Available for the SKU, subtract 1 unit from the next detail in the list.</li>
+                    <li>If one unit has been subtracted from each detail in the list, re-sort the details and restart the process at step 1.</li>
+                    <li>Repeat this process for each over-allocated list until no over-allocated SKUs remain.</li>
+                    <li>When all SKUs are in balance and Apply Size Substitution = True, go to step 4.</li>
+                    <li>When all SKUs are in balance and Apply Size Substitution = False, setsthe final DQ to the results of this process.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>4. List details of underallocated SKUs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If the document parameter <i>Apply Size Substitution</i> is selected, a list is created of details that are under-allocated for any SKU of the same style/color.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The list includes only details for style/color/grades adjusted down for at least one size due to an over-allocated SKU, because size substitution is applied only to those details.</p>
+                <h4>Order in list</h4>
+                <ul>
+                    <li>By SKU/Grade's Achieved % Need, ranked lowest to highest.</li>
+                    <li>By SQ, ranked highest to lowest SQ or lowest to highest SQ, based on value of document parameter <span class="CharGUI">Add size units to lowest or highest SQ</span>.</li>
+                    <li>By Grade ID, ranked best to worst. This is only when there is a tie when grades have the same achieved % need and SQ. </li>
+                    <li>In random order if all above sorts still result in a tie.</li>
+                </ul>
+                <p>where:</p>
+                <p style="font-style: italic;">SKU/Grade's Achieved % Need = Current SQ + Effective Inventory) + Original SQ</p>
+                <p>Effective Inventory: 0 for all sizes. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>5. For each SKU on the under-allocated list, increase the SKU DQ</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>From a SKU that has quantity available, add one unit to the DQ starting with the first detail in the list. </li>
+                    <li>After each unit is added, compare the style/color/grade DQ to the style/color/grade SQ. If they are the same, remove the details for this style/color/grade from the list, because it is fully allocated.</li>
+                    <li>If there are no more available units for the SKU from which units are being allocated, checks for another SKU with available units.</li>
+                    <li>If there are still units remaining to distribute and there are style/color/grades that have not reached their total SQ, add 1 unit to the next detail in the list.</li>
+                    <li>When one unit has been added to each detail in the list, re-sort the details and starts the process at step 1.</li>
+                    <li>This process is repeated until there are no longer any under-allocated SKUs, or no more available units or all details have reached their total SQ. </li>
+                </ol>
+                <h4>If you manually modify the DQ and:</h4>
+                <ul>
+                    <li>the Document Status is not New or Preliminary and</li>
+                    <li><i><a href="../EDM-Parameters/General-AR-parameters.htm">Enforce Reserve % when Adjusting Distribution</a></i> is not selected, and</li>
+                    <li>reserve % is greater than 0</li>
+                    <li>the sum of the SKU DQ across all grades cannot exceed SKU Available Quantity - units pre-designated for Reserve (as determined by the Reserve %). </li>
+                </ul>
+                <h4>If you manually modify the DQ and:</h4>
+                <ul>
+                    <li>the Document Status is not New or Preliminary and</li>
+                    <li>the parameter <i><a href="../EDM-Parameters/General-AR-parameters.htm">Enforce Reserve % when Adjusting Distribution</a></i> is selected and</li>
+                    <li>reserve % is greater than 0</li>
+                    <li>the sum of the SKU DQ across all grades cannot exceed the Total Available Quantity for that SKU. In this scenario, the DQ can exceed Available Quantity - Reserve %, as long as it does not exceed the Total Available Quantity for that SKU.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>6. Set the SKU/Grade Total SQ and SKU/Grade Total DQ</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p style="font-style: italic;">SKU/Grade Total SQ = SKU SQ per Location * number of locations in the grade</p>
+                <p style="font-style: italic;">SKU/Grade Total DQ = SKU DQ per Location * number of locations in that grade</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

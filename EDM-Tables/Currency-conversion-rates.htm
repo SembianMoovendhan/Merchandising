@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="4" MadCap:lastHeight="1409" MadCap:lastWidth="1060">
+    <head>
+        
+    </head>
+    <body>
+        <h1>About currency conversion rates<MadCap:concept term="EDM" /></h1>
+        <p>Each currency in the Currency table must have two types of conversion rate defined for it.</p>
+        <ul>
+            <li><b>Purchasing conversions</b> convert foreign order costs to your domestic currency. Purchasing conversion rates are used by Purchase Order Management, Inventory Management, and Invoice Matching.</li>
+            <li><b>Pricing conversions</b> convert domestic retail prices to foreign retail prices for your foreign locations. Pricing conversion rates are used by Enterprise Data Management, Product Management, Price Management, and Inventory Management.</li>
+        </ul>
+        <p>Your domestic currency is the currency of your home sales jurisdiction.</p>
+        <p>When you add a currency code to the Currency table, two rows are automatically added to the Currency Conversion table, in the Pricing and the Purchasing grid, with a default conversion rate of 1.000000. There must always be a conversion rate of each type in effect for each currency.</p>
+        <p>If the value of the currency differs from the value of your domestic currency, you modify these default rates. You can enter each new rate as either a <i>Domestic Equivalent</i> or a <i>Currency per Domestic</i> value. When you enter one value, the other is calculated automatically.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The first conversion rate of each type defined for a currency will have a default <span class="CharGUI">effective from</span> date one year prior to the current date. There must always be one rate of each type for each currency that is at least one year old.</p>
+        <p>You can enter more than one pricing or purchasing conversion rate per currency. The system ensures that only one rate of each type is active at a time by automatically setting the <span class="CharGUI">effective to</span> date for each conversion rate to the day before the <span class="CharGUI">effective from</span> date of the next rate to take effect.</p>
+        <p>If no other conversion rate of this type in the table has a later <span class="CharGUI">effective from</span> date, then the <span class="CharGUI">effective to</span> date of this rate will remain <span class="CharGUI">Null</span> and the rate stays in effect permanently. Only one conversion rate of each type can have a Null <span class="CharGUI">effective to</span> date.</p>
+        <p>You can remove conversion rates for a currency as long as there is at least one rate in the table with an <span class="CharGUI">effective from</span> date at least one year old.</p>
+        <p>When you delete a currency code from the Currency table, all corresponding conversion rates are automatically deleted from the Currency Conversion table.</p>
+        <p>Adding, modifying or deleting a currency conversion rate is logged to the EDM Audit Trail.</p>
+        <p>
+            <img src="Images/CurrencyConversions.png" style="width: 544.6387px;height: 289.2787px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.000076px;" />
+        </p>
+    </body>
+</html>

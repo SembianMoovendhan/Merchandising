@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>1007 - EDM &amp; PROD to Price Lookup (Store)<MadCap:concept term="Pipe" /></h1>
+        <p>This segment generates the PLU files containing the item and pricing information that will later be sent down to POS via Polling. This segment exports data in the format required by the Store (ID 6) POS application.</p>
+        <p>For exporting PLU files to Triversity (ID 1) and PC Register (ID 3), see segment 1006.</p>
+        <p>For detailed information on the Store PLU register file layouts, see the <span class="_Override" style="font-style: italic;">IDMD</span>.<span class="_Override" style="font-style: italic;">PLU_ Download_to_STORE(segment_1007)</span> document, available on request from Aptos.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter  Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Modifiable with Pipeline Admin.</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Disable File Regenerate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Controls how PLU files are regenerated. If set to 0, PLU file regenerate requests are handled by segment 1007. If set to 1, the PLU File Regenerate can only be run using segment 1537 – EDM &amp; PROD to PLU – File Regenerate Only (Store).</p>
+                                <p>Default: 0.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Yes</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Enforce Style Code Limit </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Indicates whether PLU will validate style code lengths &gt; 10 when the Item and Style PLU files are generated.</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Set to 1 (True) to have PLU reject style code lengths &gt; 10 and not send them to POS. <br />Set to 0 (False) to have style code lengths &gt; 10 added to the PLU files and sent to POS.</p>
+                                <p>Applicable only to the Store register type and if location has been flagged for OIM or Allow Customer Order, or Tax by Size. Requires Store POS version that has been upgraded to support style code lengths &gt; 10.</p>
+                                <p>Default: 1.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Yes</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Item description type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Indicates whether the style color short description is sent instead of the style PLU description (default).</p>
+                                <p>If set to 1 (True), and the segment parameter to send concatenated style/color/size is off, the item DCN file will include the style color short description in the item description field.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Mutually Exclusive Segments</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">To ensure data integrity, prevents segment 1007 from running if any of the listed segments is already running. Note that segments listed must be separated by commas.</p>
+                                <p style="margin-top: 0pt; margin-bottom: 0pt;">Default: 1536, 1038. 1537, 1006.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">No</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">POS<br />AllowErrors</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Whether to process records after an error in POS instead of POS rejecting the entire PLU file.</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Sets AllowErrors (in the [runtime] section of the header of the data connect file generated by PLU) to FALSE or TRUE.</p>
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">Recommendation is to leave at 0 (False). Should only be set to 1 (True) after discussion with the POS implementation team and the customer. <span class="CharGUI">0 </span>(False); <span class="CharGUI">1</span> (True).</p>
+                                <p>Default: 0.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">No</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Send Concatenated Item Description </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Set to 0 (False) to send the item description based on the style's PLU description as defined in Style Maintenance. Set to <span class="CharGUI">1</span> (True) to send the item description based on a concatenation of the style code + style color short description + size code. Applicable only to the Store register type and if the location has been flagged for Enterprise Selling.</p>
+                                <p>Default: 0.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Yes</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Send formatted phone number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p>If set to <span class="CharGUI">0</span>, the phone and fax numbers will be downloaded unformatted. For example, 5144260822.</p>
+                                <p>If set to <span class="CharGUI">1</span>, the phone and fax numbers will be sent exactly as entered by the user. For example, (514) 426-0822</p>
+                                <p>This parameter applies to the phone and fax numbers included in the store, vendor and facility PLU files.</p>
+                                <p>Default: 0.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">No</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Scheduling requirements for the segment differ if a store within the enterprise uses an Offline IM application at POS, i.e., if a store uses Store Inventory Tracking. See below for details.</p>
+                <p>Because the segment generates files containing pricing information required by PLU applications running at POS, schedule the segment to run at least once after these Price Management segments are run, as they can have an effect on the item’s retail price:</p>
+                <ul>
+                    <li>Segment 4000 - PM Internal - Issue Documents</li>
+                    <li>Segment 4002 - PM Internal - Make Promotional PCs Effective</li>
+                    <li>Segment 4003 - PM Internal - Make Permanent PCs Effective</li>
+                    <li>Segment 4004 - PM Internal - Complete Promotional PCs</li>
+                    <li>Segment 4008 - PM Internal - Issue Deal Document</li>
+                    <li>Segment 4009 - PM Internal - Complete Deal Document</li>
+                    <li>Segment 4010 - PM Internal - Delete Completed &amp; Cancelled Deal Documents</li>
+                    <li>Segment 4011 - PM Internal - Update PC Totals</li>
+                </ul>
+                <p>Normally, the Price Management segments are scheduled to run once in a single job, after hours. When there are no stores within the enterprise that run an Offline IM application at POS, segment 1007 is normally scheduled to run as part of the Price Management job, after the Price Management segments. The job is scheduled to finish before the Polling session(s) that will download the generated PLU files to the stores. The Price Management segments and segment 1007 can be scheduled to run more often, if the enterprise uses trickle polling to download PLU files to POS throughout the day.</p>
+                <p>If a store within the enterprise uses an Offline IM application, the segment should be scheduled in a single job with these segments, in the order listed. </p>
+                <ul>
+                    <li>Segment 53002 – Offline IM to IM, Outbound Transfers</li>
+                    <li>Segment 3012 – IM To Offline IM File </li>
+                    <li>Segment 58003 – Offline IM File Internal - Prepare IM Files</li>
+                    <li>Segment 2000 – POM To Offline IM File</li>
+                    <li>Segment 58002 – Offline IM File Internal - Prepare POM Files</li>
+                    <li>Segment 1007 – EDM &amp; PROD to Price Look-up (Store)</li>
+                    <li>Segment 58001 – Offline IM File Internal - Prepare EDM &amp; PROD Files</li>
+                    <li>Segment 58007 – Offline IM File Internal - Prepare Descriptor Files</li>
+                    <li>Segment 58008 – Offline IM File Internal - Submit Descriptor Files</li>
+                    <li>Segment 58004 – Offline IM File Internal - Submit EDM &amp; PROD Files</li>
+                    <li>Segment 58005 – Offline IM File Internal - Submit POM Files</li>
+                    <li>Segment 58006 – Offline IM File Internal - Submit IM Files</li>
+                </ul>
+                <p>The job should be scheduled to run regularly throughout the day and after hours (and at least once after the Price Management segments and before the Polling session(s) that will download the generated PLU files to the stores). </p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Segment 1007 does not need to be run as part of this job if there are no stores within the enterprise running Offline IM application - Store Inventory Tracking at POS. Instructions for Offline IM scheduling can be found in the <span class="_Override" style="font-style: italic;">Merchandising Job Management Reference Manual</span>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PLU parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Prior to running this segment, PLU-related parameters must be defined using the PLU Parameters dialog (accessed from the Enterprise Data module, <span class="CharGUI">Parameters</span> &gt; <span class="CharGUI">PLU</span>). See the <span class="_Override" style="font-style: italic;">Price Look-Up User Guide, </span>“Set the PLU parameters”, for a detailed description of the parameters. Refer to the guide for additional information on how to set-up and customize PLU for customer-specific needs.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The PLU files for a store are generated in a subfolder of the PLU directory specified in the PLU parameters (see above). The PLU directory contains a subfolder for every store for which a file is generated. The subfolders are named using the convention: location ID, concatenated with an underscore, concatenated with the location name. A subfolder named “Polling” also exists in the PLU directory. This is an example of the directory structure in which the files are generated, where the PLU directory specified in the PLU parameters is “C:\sts_plu\files”:</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">No document presently exists that maps Merchandising data to the content of the pricing files generated for PLU.</MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">This document maps Merchandising data to the content of the enterprise and product files generated for the Coalition Store Inventory Tracking application:</MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">\\AMERICAS\SHARE\DEV\Projects\Features\0001- INS-SIT Integration\MAP-EDM and Product to Stock Data Mapping.doc</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">MAP-EDM and Product to Stock Data Mapping.doc</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Most PLU errors are due to missing or incomplete profile linking for all Collection/ Merchandise Group/Attribute Set combinations. These combinations should be verified in Merchandising before running segment 1007.</p>
+                <p>All business rule violations encountered during the PLU file building process are written to the Pipeline Error Queue (visible from the Pipeline Administrator application). After every run, review the error queue. If an error is displayed, fix the problem in Merchandising, and then rerun the segment.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The error queue is display only and cannot be used to resubmit errors. Rerunning the segment will delete the error queue and reprocess the data.</p>
+                <p>If required, an additional log may be enabled via the PlPost.exe.config file (located in the [<span class="_Override" style="font-style: italic;">PIPELINEINSTALLPATH</span>]\Framework\Local folder). The information will be logged to the file specified in the &lt;listeners&gt; <span class="CharGUI">initializeData</span> field (by default, PLPostExeTrace.txt). </p>
+                <p>To enable it, change these switches from <span class="CharGUI">0</span> to <span class="CharGUI">1</span>:</p>
+                <div class="code">&lt;switches&gt; </div>
+                <div class="code" style="text-indent: 0.5in;">&lt;add name="PipelineMethods" value="1" /&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">&lt;add name="PipelineMessages" value="1" /&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">&lt;add name="PipelineErrors" value="1" /&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">&lt;add name="Db" value="1"/&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">&lt;add name="AddTimeStamp" value="1" /&gt;</div>
+                <div class="code">&lt;/switches&gt;</div>
+                <p>The Pipeline Manager log can also be reviewed for overall technical failures.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

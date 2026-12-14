@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>32000 - RTP Internal - System Cancel and Delete RTP Documents<MadCap:concept term="Pipe" /></h1>
+        <p>This segment deletes RTP documents, which are tickets that have been completely printed and non-printed tickets for which no activity has occurred for a parameter-defined period of time, to prevent these tables from becoming too large if users don’t manually delete tickets that have been printed.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Log error path name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Path on the Pipeline server where a log file will be created if the segment runs into errors.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">C:\NSB Interface\TP</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Run this segment only for clients that use Ticket Printing. </p>
+                <p>Schedule the segment to run regularly once a week.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Column1-Header1" colspan="2">Parameters from the Merchandising database parameter_system table used by the segment</th>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Column name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">tkt_days_to_keep_printed_tkts</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">tkt_days_to_keep_non_print_tkt</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">30</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">tkt_cleanup_batch_size</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">30</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment deletes rows in the rtp_generated_header and rtp_generated_detail tables according to the value of the database parameters listed previously. This task prevents these tables from becoming too large if users don’t want to manually delete tickets that have been printed. There is a delete trigger in the rtp_generated_detail table that will also delete rtp_format_tag_value table.</p>
+                <h4>Business rules implemented</h4>
+                <p>Non-printed tickets will be deleted if they were generated and no activity occurred on the document within the number of days allowed.</p>
+                <p>Printed tickets will be deleted if they are flagged as having been printed completely (i.e., all the detail tickets related to a document have been printed and all activity related to the document occurred within the number of days allowed.)</p>
+                <p>If any errors occur during the delete of one batch, a log file will be created at the path defined by parameter “Path” and error messages will be recorded for each error that occurred during the execution of the segment. The segment won’t stop if errors occur. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>No troubleshooting information is available for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

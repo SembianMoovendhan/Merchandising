@@ -1,0 +1,875 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Interfacing vendors to Merchandising<MadCap:concept term="Sref" /></h1>
+        <p>Sourcing sends a vendor to Merchandising when a style is on a PO and the PO is sent to Merchandising. Required Merchandising vendor information that is not available in Sourcing is set to predefined defaults in Merchandising. </p>
+        <h3>Information to Merchandising when a vendor is created</h3>
+        <ul>
+            <li>Vendor information such as number, name and terms</li>
+            <li>Vendor address</li>
+            <li>Vendor contact.</li>
+            <li>Vendor address: Address3 in Sourcing maps to the City and Province/State in Merchandising. Comma is the delimiter. </li>
+        </ul>
+        <p>Do any edits to vendors in Sourcing, except for fields that are not available in Sourcing. There is no vendor interface from Merchandising to Sourcing. </p>
+        <h3>Vendor information that is maintained only in Merchandising</h3>
+        <ul>
+            <li>Vendor discount</li>
+            <li>Vendor attributes</li>
+            <li>Vendor EDI information</li>
+            <li>Vendor manufacturer IDs</li>
+            <li>Vendor IMAT parameters.</li>
+        </ul>
+        <p>Merchandising is notified of any vendor information that is added or modified in Sourcing. If a vendor is deleted in Sourcing, Merchandising is not  notified.</p>
+        <p>If you have Aptos Invoice Matching installed, you manually modify these vendor parameters in EDM &gt; Vendor before you load or create invoices in IMAT, because their values are not available in Sourcing:</p>
+        <ul>
+            <li>GL Distribution Set</li>
+            <li>Parameter Set</li>
+            <li>Invoice Reference Set</li>
+            <li>Remit to Vendor.</li>
+        </ul>
+        <p>When you query for the vendor worklist in EDM, you can query on Invoice Matching Defaults and retrieve vendors where at least one of the Invoice Matching fields are not defined.</p>
+        <p>If the criteria includes Invoice Matching Default defined = No, <MadCap:variable name="AR.Merchandising" /> retrieves vendors where at one or more of these fields are not defined:</p>
+        <ul>
+            <li>GL Distribution Set</li>
+            <li>Parameter Set</li>
+            <li>Invoice Reference Set</li>
+            <li>Remit to Vendor.</li>
+        </ul>
+        <p>If criteria is Invoice Matching Default defined = Yes, <MadCap:variable name="AR.Merchandising" /> retrieves vendors where all those fields are defined.</p>
+        <h3>Vendor from Sourcing to Merchandising</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Vendor</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td colspan="3" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Merchandising – EDM</td>
+                            <td colspan="6" class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeadingS">Sourcing – CORE Tables - Vendor</p>
+                                <p class="TableHeadingS">&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Grouping Level</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Vendor code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Vendor No Vendor.vendor_no</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">6 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">50 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Vendor name Vendor.vendor_name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">30 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If vendor name is not input Merchandising set it = 'n/a’</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Alternate vendor code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Jurisdiction code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">FK <br />20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Merchandising sets it to null</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Country</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">FK <br />3 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Country Vendor.country_cd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">3 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If vendor is created, it does not update this country field (in the General tab) if that vendor is  assigned a jurisdiction. The country in the Vendor Address tab continues to be updated from Sourcing.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Currency</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">FK <br />3 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Currency Vendor.currencies_cd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">3 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Terms</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">FK <br />15 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Buying terms </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The vendor 'Terms' field are updated from Sourcing on the initial vendor creation. It is set to ‘Standard’ when the vendor is first created, however any subsequent modifications to vendor will NOT update this field as this field is only maintained in Merchandising. ‘Standard’ must be pre-defined in Merchandising.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">FOB </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Shipping terms ShippingTerms.Shipping_terms_Desc</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableTextS">FK </p>
+                                <p class="TableTextS">3 AN</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Ship via</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Ship via</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set by Sourcing to Null; no interface of Master Ship via to Sourcing exists.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Preferred carrier </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">4 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Set by Sourcing to Null; no interface of Master Carrier to Sourcing exists.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Import Flag </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set by Merchandising = False</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Vendor UPC</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Vendor UPC is not implemented the same way in Merchandising and Sourcing. For instance a vendor UPC is not unique in Sourcing unlike Merchandising.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Set by Merchandising to False. Sourcing does not interface vendor UPC to Merchandising. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">RTV options</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableTextS">Enumeration 1-Permitted </p>
+                                <p class="TableTextS">2-RTV From any store </p>
+                                <p class="TableTextS">3- RTV from W/H</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If Null, Merchandising sets it to IM parameter value</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">RTV acknowledgment required </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A flag to determine if RTV acknowledgment from the vendor is required.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Set by Merchandising to False</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ASN auto receive </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Determines if IM should auto-generate a receipt transaction for the quantities specified in the vendor’s ASN when it is communicated to the retailer.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Set by Merchandising to False</p>
+                                <p class="TableTextS" style="font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 9.5pt;letter-spacing: 0em;color: #000000;text-decoration: none;">&#160;</p>
+                                <p>As of Merchandising 5.0.0 SP 3, this field is no longer used. Replaced with the <span class="CharGUI">Auto generate PO Receipt from ASN</span> field, described below.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Allow direct shipments to customer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Used if module Order Management is included.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Active</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Active Vendor.Vendor_active_YN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Vendor Interchange ID qualifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Enumeration 01 – DUNS# 02 – SCAC 08 – UCC EDI<br />12 – Telephone number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Vendor Interchange ID code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">15 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableTextS">Depending on the Qualifier indicated above, this must be entered: 2101 – 9 digit DUNS# for code </p>
+                                <p class="TableTextS">02 – maximum 15 digit code </p>
+                                <p class="TableTextS">08 – 10 digit code <br />12 – 10 digit code (area code + tel. # format 5552129999)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Retail Interchange ID qualifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">01 – DUNS # 09 – DUNS # + 4 digit store # 92 – Store #</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">IF NULL, value set up in System Parameters will be used as default.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Retail Interchange ID code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Send Location ID qualifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Enumeration 01 – DUNS # 09 – DUNS # + 4 digit store # 92 – Store #</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">IF NULL, value set up in System Parameters will be used as default.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Send Location ID Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Depending on the Qualifier entered above, this must be entered: </p>
+                                <p>01 – 9 digit DUNS </p>
+                                <p># 09 – 9 digit DUNS # (9 digits are entered for the DUNS#. The 4 digit location number is added at the time that the EDI flat file is being built) </p>
+                                <p>92 – no entry required.</p>
+                                <p>If NULL, value set up in System Parameters are used as default.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Receive Location ID qualifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">2 AN =‘92’</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If NULL, value set up in System Parameters will be used as default.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">EDI 850 DTM cancel after</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Indicates if the PO header cancel date will be sent via EDI with the PO.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If NULL, value set up in System Parameters will be used as default.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EDI 850 DTM Delivery required</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Indicates if the PO header expected receipt date is sent via EDI with the PO.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If NULL, value set up in System Parameters will be used as default.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">EDI 850 DTM Effective</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Indicates if the terms as of date will be sent via EDI with the PO.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If NULL, value set up in System Parameters will be used as default.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EDI 850 CTP Segment MSR</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">(Manufacturer’s Suggested Retail) flag. Indicates if the compare at retail for the style will be sent via EDI with the PO.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If NULL, value set up in System Parameters will be used as default.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">EDI 850 CTP Segment RES</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Indicates if the current retail for the style/color/location will be sent via EDI with the PO.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If NULL, value set up in System Parameters will be used as default.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">GL Distribution set </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Identifies the default GL acc to which IMAT will post invoices and specifies which charge prompts shall apply to invoice entry for this vendor.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required in Merchandising if the IMAT module is active, but not on the feed from Sourcing. If not set, defaults to NULL.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">IMAT Parameter Set </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Identifies all vendor specific IMAT parameters.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required in Merchandising if the IMAT module is active, but not on the feed from Sourcing. If not set, defaults to NULL.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Invoice Reference Set</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Each reference type belonging to the selected reference set code shall apply to invoice entry for this vendor.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required in Merchandising if the IMAT module is active, but not on the feed from Sourcing. If not set, defaults to NULL.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Remit to vendor </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Identifies the code of the vendor to whom invoices will be paid.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If not set, and IMAT is installed, vendor code listed above will be used. If not set, and IMAT is not installed, defaults to NULL. Required in Merchandising if the IMAT module is active, but not on the feed from Sourcing </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Allow Customer Shipment</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Minimum on-order cost for Bulk and Crossdock orders</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">When a PO (of type Bulk or Crossdock) is Submitted in POM, the submit is successful only if the on-order net cost dollar of the whole PO meets this minimum amount defined for the vendor. The amount must be entered in the vendor’s currency. If no value is provided, then there is not a minimum amount for the orders and POM will not do the verification.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The amount entered will be in the Vendor’s currency. If nothing is entered, then there is not a minimum amount for the orders and POM will not need to do the verification.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Minimum on-order cost for Dropship orders</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">When a PO (of type Dropship) is submitted in POM, it is successfully submitted only if the on-order net cost dollar of the whole PO meets this minimum amount defined for the vendor.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The amount must be entered in the vendor’s currency. If no value is provided, then there is not a minimum amount for the orders and POM will not do the verification.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">FOB city Vendor.FOBCity</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">FK <br />10 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Agent Vendor.Agent_Cd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">FK <br />2 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Warehouse Vendor.Whse_No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">FK <br />2 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Manufacturing country Vendor.Country_Cd_MFG</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">FK <br />3 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableTextS">PO creation criteria </p>
+                                <p class="TableTextS">&#160;</p>
+                                <p class="TableTextS">&#160;</p>
+                                <p class="TableTextS">&#160;</p>
+                                <p class="TableTextS">&#160;</p>
+                                <p class="TableTextS">&#160;</p>
+                                <p class="TableTextS">&#160;</p>
+                                <p class="TableTextS">&#160;</p>
+                                <p class="TableTextS">Vendor.Po_Creation_group_Method</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Enumeration • Style1/2/color <br />• Style1/2/color with instoreMth <br />• Style1/2 <br />• Style1/2 with InStoreMth<br />• Style1 <br />• Style1 with InStoreMth • All Styles • All Styles with InStoreMth</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Letter of Credit Terms Vendor.Vendor_LC_Term</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Store Pack</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Indicates whether a vendor will support store pack POs.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set by Sourcing</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Interface to Wholesale</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Indicates whether the Vendor will support wholesale orders </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If field value is not provided by Sourcing (i.e. null), then Merch will set this value to False</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Auto generate PO Receipt from ASN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Enumeration<br />1-Preliminary<br />2-Shipped<br />3-Received</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Determines the PO Receipt status of the PO receipt that is automatically generated from an ASN for this vendor.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If field value is not provided by Sourcing, then Merch will set this value to 1.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Track in-transit</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Determines if a PO Receipt generated from an ASN will track in-transit inventory</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">If field value is not provided by Sourcing, then Merch will set this value to False</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Vendor address </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td colspan="3" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Merchandising – EDM</td>
+                            <td colspan="6" class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Sourcing – CORE Tables - Vendor</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Grouping Level</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Vendor code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">FK</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Vendor No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">6 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Address type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">FK</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">* system defined Address types like ‘Main’, 'Billing’, ‘Shipping’, ‘Billing and Shipping’, ‘Return’, ‘Receiving’ exist in Address type master table. User can add more types.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Address Name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">60 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Vendor.vendor_name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">30 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Address Line 1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">50 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Address 1 Vendor.vendor_address1 (1,50)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">60 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Set to first 50 characters</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Address Line 2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">50 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Address 2 Vendor.vendor_address2(1,50)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">60 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set to first 50 characters </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">City</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Address 3 Vendor.vendor_address3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">60 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">** Set by Sourcing</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">State/Province</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Vendor.vendor_address3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">** Set by Sourcing</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Country</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">3 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Vendor.country_Cd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">3 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Zip code/postal code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">15 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Address 4 Vendor.vendor_address4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">60 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set to first 15 characters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">e-mail</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">60 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">E-mail Address Vendor.vendor_email_address</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">60 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>*Every vendor must have at least a Main address. </p>
+                <p>**The first part of Vendor address3 in Sourcing ( up to 20 char) is used for City and the second part of Vendor Address 3 (2 char) is used as State/Province. The 2 parts are separated by a ‘,’. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Vendor contact</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td colspan="3" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Merchandising – EDM</td>
+                            <td colspan="6" class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Sourcing – CORE Tables - Vendor</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Grouping Level</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Vendor code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">FK</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Vendor No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">6 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Contact type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Enumeration<br />1- Fax<br />2- Mobile<br />3- Pager<br />4- Telephone</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">n/a</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">*</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Description 1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">30 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Used to describe the contact type selected, such as office phone</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be unique for the entity. Sourcing sets it to OFFICE FAX or OFFICE PHONE</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Description 2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">30 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Set to “”</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">50 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Vendor/contact</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Fax number or telephone number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Fax, mobile, pager, or phone number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Main flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">O</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Whether contact is the main vendor contact</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Default = false</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>* Sourcing sends 2 entries for every contact: one with contact type = 1 where Description 1 = ‘OFFICE FAX’ and one with contact type =2 and Description 1 = ‘OFFICE PHONE’.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

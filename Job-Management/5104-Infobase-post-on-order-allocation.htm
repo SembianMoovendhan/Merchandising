@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>5104 - Infobase to MA - Post On Order Allocation<MadCap:concept term="Pipe" /></h1>
+        <p>This segment posts the range of transactions that have been moved to MA. It is part of a posting cycle initiated by segment 5105 - Infobase to MA - Initialize, and it must complete before a new range of transactions can be posted. For additional information, see <MadCap:xref href="5105-Infobase-initialize.htm">Segment 5105 - Infobase to MA - Initialize</MadCap:xref>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Segment 5005 - Infobase to MA - Post Beginning Inventory, must have been run once at startup before the posting cycle is run. </li>
+                    <li>The posting cycle is run after Segment 5105 - Infobase to MA - Initialize.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database prerequisites</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>MA database must be at release 4.3 or later.</li>
+                    <li>SQL Server 2005 or later<MadCap:conditionalText MadCap:conditions="JobManagement.Internal">; Oracle 10g</MadCap:conditionalText></li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">These components must be installed:</p>
+                <ul>
+                    <li MadCap:conditions="JobManagement.Internal">Nsb.MAPosting.dll </li>
+                </ul>
+                <p>This segment posts new transactions from work tables to the On Order and Allocation tables in MA in two main steps: the first populates On Order Allocation work tables; the second updates the actual On Order and Allocation tables with the transactions from the work tables. </p>
+                <p>In the first step, jobs are created with type 612 (sku), 622 (style-color), 632 (style), 642 (group) , 613 (sku), 623 (style-color), 633 (style), 643 (group) corresponding to the work table the job will populate. To populate the work tables, jobs 612, 622, 632 and 642 work from ib_on_order; jobs 613, 623, 633 and 643 work from ib_allocation. Once the job of populating the work tables is finished, the system checks for incomplete jobs. If an error occurs at any time during process of building or validating the work tables, the segment fails and an error is logged.</p>
+                <p>In the second step, jobs with type 10612 (sku), 10622 (style-color), 10632 (style) and 10642 (group) are created. These job types are related to the work tables that the job uses as its source of data. After all the On Order tables have been updated with new transactions, the system checks for incomplete jobs. If an error occurs at any time during the process of updating and validating the On order tables, the segment fails and an error is logged.</p>
+                <p>When there are no errors, the on order allocation posting flag in the posting_parameter table is updated to 1.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None available.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Trace can be turned on in two ways: </p>
+                <ul>
+                    <li>Turning on job_params.debug_flag for a job type linked to the posting to the order allocation history tables turns on tracing for all jobs associated with the specified job type. The job types specific to the posting of on hand for phase 1 are: 612, 613, 622, 623, 633, 642, 643 and for phase 2: 10612, 10622, 10632, 10642.</li>
+                    <li>Turning on job_header.debug_flag for a specific job_id. Once the flag is turned ON, the process starts tracing steps in the job_debug table.</li>
+                </ul>
+                <p>Check for errors in:</p>
+                <ul>
+                    <li>job_header: after completing the processing, a failed job will have an end_time = null and a completed_flag = 0.</li>
+                    <li>Pipeline Manager.log: at the end of the posting process, if there are incomplete jobs in job_header, the Pipeline Manager.log will display a segment failure and log the first error that resides in the job_error table.</li>
+                    <li>job_info: shows the stored procedures that are executed for each job type. </li>
+                    <li>job_error: the errors will be listed along with the procedure from which the error originated and the line at which it occurred.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

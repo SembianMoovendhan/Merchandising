@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="Steps for the warehouse review process." />
+    </head>
+    <body>
+        <h1>Warehouse review process<MadCap:concept term="A&amp;R" /></h1>
+        <ol>
+            <li>Create your warehouse pick schedules.</li>
+            <li>For each schedule, set the pack tolerance criteria to use for calculating pack/location quantities. For information about the Pack Tolerance parameters, see <a href="System-calculated-pack-location.htm">Setting Pack Tolerance Parameters</a>. If a SKU belongs to a pack that is in reserve and the style to which the SKU belongs is also assigned a distribution multiple, the pack code and its definition override the distribution multiple rules. In this case, distribution multiple rounding rules are ignored for that SKU when SKU/location quantities are calculated.</li>
+            <li style="font-weight: normal;font-style: normal;letter-spacing: 0em;text-decoration: none;font-family: Arial;">Run the Warehouse Pick process. The Warehouse Pick process reviews each SKU/Location need.</li>
+            <li>After the individual SKU/location quantities are determined, <MadCap:variable name="AR.A&amp;R short" /> calculates the pack/location quantities to fill the location's need, if the SKUs are in packs. Your <a href="Set-pack-tolerance-parameters.htm">pack tolerance parameter</a> determines the maximum number of different pack configurations that can be distributed to a location. For example, if a SKU comes in packs A, B and C, all of which have available quantities in the warehouse inventory, <MadCap:variable name="AR.A&amp;R short" /> can determine that it needs a combination of more than one pack configuration to best fit the location’s SKU needs. You can control how many different pack configurations can be assigned to a location to minimize the picking overhead that this can cause in a warehouse. <ol><li>If the parameter is set to 1, a location can be assigned only one pack configuration. If this parameter is set to 2, a location can be assigned up to 2 pack configurations. </li><li>This parameter does not prevent a location from receiving a combination of packs and loose items.</li></ol></li>
+            <li>If <MadCap:variable name="AR.A&amp;R short" /> cannot fill any or all of the SKU/location needs using the available packs, and if the warehouse inventory includes loose units, <MadCap:variable name="AR.A&amp;R short" /> tries to fill the remaining location need with loose units. The schedule process creates a distribution that includes a distribution line for every pack code distributed and a distribution line for every loose item that will be distributed.</li>
+        </ol>
+        <p>For detailed Pack/Location calculations, see <a href="Pack-Location-Quantities.htm">Calculating Pack/Location Quantities</a>.</p>
+    </body>
+</html>

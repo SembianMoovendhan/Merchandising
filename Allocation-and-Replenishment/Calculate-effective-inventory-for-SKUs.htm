@@ -1,0 +1,565 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="If you consider effective inventory when calculating SKU/location quantities, these are the steps A&amp;R performs for each location." />
+    </head>
+    <body>
+        <h1>Calculating effective inventory for SKUs<MadCap:concept term="A&amp;R" /></h1>
+        <p>If you <a href="Set-SKU-location-quantity-calculations.htm#Consider_effective_inventory_by_size">consider effective inventory</a> when calculating SKU/location quantities, A&amp;R performs these steps for each location.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Step 1: Calculate the total desired inventory</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p> A&amp;R calculates the desired total inventory for the location, that is, the resulting effective inventory for the location, including the current suggested distribution quantities.</p>
+                <ul>
+                    <li>If you're distributing using Plans or Actual Selling:</li>
+                    <li style="margin-left: 0.5in;"><span class="_Override" style="font-style: italic;">Desired Total Inventory = Location current effective inventory + Location Suggested Quantity</span>
+                    </li>
+                    <li>If you're distributing using Assortment:</li>
+                </ul>
+                <p style="margin-left: 0.5in;"><span class="_Override" style="font-style: italic;">Desired Total Inventory = Style/Color/Location current effective inventory + Style/Color/Location Suggested Quantity</span>
+                </p>
+                <ul MadCap:continue="true">
+                    <li>If the item is part of a comparable set:</li>
+                </ul>
+                <p style="margin-left: 0.5in;"><span class="_Override" style="font-style: italic;">location’s effective inventory = sum of the location’s inventory over all items in the comparable set</span>
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Step 2: Calculate the SKU inventory</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A&amp;R calculates  the desired total inventory broken down by SKU. </p>
+                <ul>
+                    <li>If you're distributing using Plans or Actual Selling, the location Total Desired Inventory is broken down to SKU Desired Inventory using the size scale you select. </li>
+                    <li>If you're distributing using Distribute Assortments, the style/color/location Total Desired Inventory is broken down to SKU Desired Inventory using the size scale you select.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Step 3: Round each desired SKU inventory to whole units using standard rounding</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>&#160;</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Step 4: Increase or decrease quantities to reach the total desired inventory</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>In determining the desired inventory by SKU, A&amp;R maintains the total desired inventory as calculated in step 1.</p>
+                <ul>
+                    <li>If you're distributing using Plans or Actual Selling, the total SQ across all SKUs must equal the original location’s desired inventory.</li>
+                    <li>If you're distributing using Assortments, the total SQ across all SKUs must equal the original style/color/location’s desired Inventory.</li>
+                </ul>
+                <p>If the Total SQ across all SKUs is greater than the Total Desired Inventory, this is how A&amp;R removes units.</p>
+                <ul>
+                    <li>Determine the SKU with the highest deviation in error, that is, the difference between the rounded desired inventory and not rounded desired inventory, and remove 1 unit from that SKU.</li>
+                    <li>If the deviation in error is the same between SKUs, A&amp;R randomly picks a SKU to reduce by 1 unit.</li>
+                    <li>If the total SQ across all SKUs equals the location desired inventory or style/color/location desired inventory, the step is completed. Otherwise, this step is repeated for the remaining SKUs.</li>
+                </ul>
+                <p>If the Total SQ across all SKUs is less than the original Desired Inventory, this is how A&amp;R adds units.</p>
+                <ul>
+                    <li>Determine the SKU with the lowest deviation in error, that is, the difference between the rounded desired inventory and not rounded desired inventory), and add 1 unit to that SKU.</li>
+                    <li>If the deviation in error is the same between SKUs, A&amp;R randomly pick a SKU to add a unit to.</li>
+                    <li>If Total SQ across all SKUs equals the location desired inventory or style/color/location desired inventory, this step is completed. Otherwise, A&amp;R repeats this step for the remaining SKUs.</li>
+                </ul>
+                <h4>Example</h4>
+                <p>A store is given an instruction resulting in 24 units, but it currently has 10 units on-hand. The total desired inventory is 34 units. A&amp;R applies the appropriate scale to determine the SKU desired inventory.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="131px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="68px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="68px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="67px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="67px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="67px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">SKU</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">S</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">M</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">L</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">XL</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Total</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">Scale</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">10.87</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">28.18</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">32.26</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">28.69</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">100</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Step 2</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">34 units X scale</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">3.6958</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">9.5812</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">10.9684</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">9.7546</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">34</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Step 3</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">Rounded at 50%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">4</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">10</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">11</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">10</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">35</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Step 4</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">Deviation [3- 2]</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">0.3042</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">0.4188</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">0.0316</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">0.2454</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="FieldName">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">Desired Inventory</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">4</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">9</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">11</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">10</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">34</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Step 5: Determine the balance to distribute</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A&amp;R determines the desired distribution quantities by SKU, which is the balance remaining to distribute to achieve the desired SKU inventory. </p>
+                <p>Desired Distribution Quantities by SKU = Desired SKU Inventory – SKU Effective Inventory.</p>
+                <p>If SKU desired Distribution Quantity &lt; 0, then set the SKU to 0.</p>
+                <p>For each SKU/location whose SQ is greater than 0 and location type = store, round each SKU/location’s SQ and DQ to distribution multiple if document source = ASN, PO Receipt, User-Initiated WH Pick, or Bulk PO whose SKU quantities available is known. </p>
+                <p>If a SKU of a comp set has been defined with a distribution multiple, then for each SKU/Location, <MadCap:variable name="AR.Merchandising" /> rounds the DQ to the distribution multiple using that SKU’s distribution multiple rounding %.</p>
+                <p>If a comp set includes SKUs from different styles with differing distribution multiples, <MadCap:variable name="AR.Merchandising" /> respects the individual distribution multiple and multiple rounding % for each SKU.</p>
+                <p>Apply this distribution multiple</p>
+                <p style="text-indent: 48px;">A = Distribution Multiple Rounding Rule * Distribution Multiple </p>
+                <p style="text-indent: 48px;">B = INT (Original Qty ÷ Distribution Multiple)</p>
+                <p style="text-indent: 48px;">C = B * Distribution Multiple</p>
+                <p style="text-indent: 48px;">D = Original Qty - C</p>
+                <p style="text-indent: 48px;">E = (B + 1) * Distribution Multiple</p>
+                <p style="text-indent: 48px;">F = E - Original Qty</p>
+                <p style="text-indent: 48px;">&#160;</p>
+                <p style="text-indent: 48px;">If D &gt;= A, set Adjusted Qty = F (add units to Original Qty)</p>
+                <p style="text-indent: 48px;">If D &lt; A, set Adjusted Qty = -D (remove units from Original Qty)</p>
+                <p>For each SKU/location whose SQ is greater than 0, round each SKU/Location SQ to order multiple if document source = Crossdock PO, Dropship PO, User-initiated Vendor Order or Bulk PO whose quantity available is not known.</p>
+                <p>Apply order multiple as follows:</p>
+                <p style="text-indent: 48px;">A = Order Multiple Rounding Rule * Order Multiple </p>
+                <p style="text-indent: 48px;">B = INT (Original Qty ÷ Order Multiple)</p>
+                <p style="text-indent: 48px;">C = B * Order Multiple</p>
+                <p style="text-indent: 48px;">D = Original Qty - C</p>
+                <p style="text-indent: 48px;">E = (B + 1) * Order Multiple</p>
+                <p style="text-indent: 48px;">F = E - Original Qty</p>
+                <p style="text-indent: 48px;">&#160;</p>
+                <p style="text-indent: 48px;">If D &gt;= A, set Adjusted Qty = F (add units to Original Qty)</p>
+                <p style="text-indent: 48px;">If D &lt; A, set Adjusted Qty = -D (remove units from Original Qty)</p>
+                <p>Apply Adjusted Qty to SQ. </p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If as part of this step, A&amp;R applied multiples against a SKU/Location quantity, go to step 7. If the SKU belongs to a pack that is being distributed on this distribution, this step is skipped. Go to step 6.</p>
+                <p>For example, assume Total Desired Inventory of 50 units is broken down to this desired SKU inventory.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="164px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Sml</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Med</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Lrg</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Xlrg</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Total</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="TableText">Desired Inventory</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">4</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">9</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">11</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">10</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">34</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="TableText">Effective Inventory</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">5</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">3</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">1</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">1</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">10</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="TableText">Desired Quantity</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">-1</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">10</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">9</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">24</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="TableText">Final Desired Quantity</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">0</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">10</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">9</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">25</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Step 6: Optionally adjust the balance</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If any SKUs’ effective inventory exceeds the desired inventory, as did size Sml in the example in step 5, the remaining sizes are adjusted to balance back to the location’s style/color suggested quantity. This is done by prorating the sizes that received units greater than zero to the original location instruction.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="155px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="43px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="93px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="93px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="93px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="52px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">Sku</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Sml</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Med</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Lrg</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Xlrg</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Total</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="TableText">Desired Quantity</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">0</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">10</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">9</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">25</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="TableText">Prorate remaining SKUs</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">0</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">(6/25) * 24 = 5.76</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">(10/25) * 24 = 9.6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">(9/25) * 24 = 8.64</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">24</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="TableText">Rounded at 50%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">0</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">10</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">9</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">25</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="TableText">Deviation </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">0</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">0.24</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">.40</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">0.36</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="TableText">Final SQ</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">0</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">9</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">9</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">24</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Step 7: Set the SKU/location SQ</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If distribution/order multiple logic was not applied, set to the results of step 6.</p>
+                <p>If distribution/order multiple logic was applied, set to the results of step 5.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Revisedf EI Calculation logic When the Expected Receipt Date Is in the Past</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Previously, when the expected receipt date was in the past, the allocation calculation did not include any effective inventory from in-transit, allocated, or on-order quantities. Only on-hand inventory was considered.</p>
+                <p>Effective inventory (EI) is calculated as:</p>
+                <p class="code">EI = On Hand + In Transit + Allocated + On Order</p>
+                <p>For distribution documents, the following rule applies to the EI calculation:</p>
+                <p>When calculating effective inventory for a SKU, and the method is initiated from the distribution document, include only those allocated units where the expected receipt date (in ib_allocated) is less than than or equal to the location expected receipt date.</p>
+                <p>In previous versions of Merchandising, when the expected receipt date on the PO was earlier than the actual distribution date, the system checked only for in-transit, allocated, or on-order (from a dropship) quantities prior to:</p>
+                <p class="code">PO expected receipt date + warehouse lead time</p>
+                <p>If, as in the example, the PO expected receipt date was three months prior to the current date, it was unlikely that any in-transit, on-order, or allocated quantities existed for that historical period. As a result, more recent transactions were not considered in the EI calculation.</p>
+                <p>With this update, when a user attempts to allocate a PO that has an expected receipt date in the past, the system:</p>
+                <ol>
+                    <li>
+                        <p>Notifies the user that the PO has a past expected receipt date and that the current date will be used for the calculation.</p>
+                    </li>
+                    <li>
+                        <p>Allows the user to:</p>
+                        <ul>
+                            <li>
+                                <p>Cancel the distribution and update the PO, or</p>
+                            </li>
+                        </ul>
+                        <ul>
+                            <li>
+                                <p>Continue with the allocation.</p>
+                            </li>
+                        </ul>
+                    </li>
+                </ol>
+                <p>If the user continues with the allocation, the system then evaluates whether there are any in-transit, on-order (from a dropship PO), or allocated quantities up to:</p>
+                <p class="code">Current date + warehouse lead time</p>
+                <p>These quantities are then considered in the effective inventory calculation.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p style="font-weight: bold;">&#160;</p>
+    </body>
+</html>

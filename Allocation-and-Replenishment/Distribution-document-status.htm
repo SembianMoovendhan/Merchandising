@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="View the distribution status to see where a distribution document is in its life cycle." />
+    </head>
+    <body>
+        <h1>Distribution document status<MadCap:concept term="A&amp;R" /></h1>
+        <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');margin-left: 0;margin-right: auto;" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">New</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">a document that has been started but hasn't been saved</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Preliminary</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">a work in progress document. A distribution document in a preliminary status has no effect on <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> allocated quantities.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Pending</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">a complete distribution that has been submitted for approval (if the approval process is being used). It has had no impact on Infobase allocated up to this point. This status is used only if the approval process is being used.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Rejected</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">a distribution that was submitted for approval has been rejected by the approver. It has not yet had an affect on Infobase allocated. This status is used only if the approval process is being used.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Open</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">a distribution that is complete and ready to be released to other systems. Infobase will be updated with the allocated quantities.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Released</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">a distribution that has been released and is ready for the Warehouse Management System (WMS) to pick up the distribution. It stays in a released status until it is completed or canceled. A&amp;R advises WMS when a distribution document is released.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Completed</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">set by WMS to tell A&amp;R that the distribution is shipped in its entirety.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Canceled</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">a distribution has been canceled by you or by the system for units that have not been shipped. The system sets the document status to canceled if a document is partially shipped by WMS. The distribution has a zero balance allocated in Infobase when its remaining allocated quantities are canceled.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Frozen</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p>applies to the distribution document header and detail lines. If the system parameter indicates that a WMS system is installed, frozen distribution lines and their associated SKU/location quantities cannot be modified from either POM or A&amp;R. Frozen status at the header level is for display only. If a warehousing system is not installed, the header and the line status are set to frozen when the pick list is printed for the line. You can <a href="Freeze-distributions.htm">modify frozen distribution lines</a> from A&amp;R but not from POM.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

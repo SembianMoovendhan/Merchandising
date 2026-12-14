@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>PO cancellation rules<MadCap:concept term="EDM" /></h1>
+        <p>These parameters control how automatic PO cancellation is handled. Some parameters are required if you have Sourcing and Merchandising installed.</p>
+        <p>
+            <img src="Images/PO_Cancel_Rules.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="436px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><a name="Default_system_cancel_date_days"></a>Default system cancel date days</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Can be modified. Default value of the cancellation date on the PO header. The cancellation date is automatically set to this number of days past the expected receipt date. Numeric: 0 to 365. Default: 20 days.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Prevent cancellation of POs that have a corresponding 'Received' PO receipt with 'Preliminary' match status</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Applies if you have Sourcing and Merchandising installed. If selected, automatic cancellation rules do not apply to POs that have a Received PO receipt with Preliminary match status. </p>
+                        <p class="TableText">If not selected, automatic cancellation rules apply to all POs.</p>
+                        <p class="TableText">Default: Not selected.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight"><a name="Automatic_cancellation"></a>Automatic cancellation</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="PO_cancel_days_late"></a>PO cancel days late</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Can be modified. If selected, a purchase order is automatically canceled after a number of days have elapsed after its system cancel date. Default: Not selected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Days</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Can be modified. Required if PO cancel days late is selected. Number of days that must elapse after the cancel date before a PO&#160;is automatically canceled. Numeric: 1 to 365. Default: 10 days.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="PO_cancel_percent_complete"></a>PO cancel percent complete</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Can be modified. If selected, the system will automatically cancel a purchase order is automatically canceled when a percentage of the order is received. Default: Not selected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Percent</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Can be modified. Required if PO cancel percent complete is selected. Percentage of a purchase order that must be received before the PO is automatically canceled. Numeric: 1.00 – 100.00. Default: 100.00 %</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PO cancel calculation level</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified. Required if PO cancel percent complete is selected. Level at which a PO meets the percentage complete criteria. </p>
+                        <ul style="list-style-type: circle;">
+                            <li>Total PO(default)</li>
+                            <li>PO line</li>
+                            <li>Location/SKU.</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Cancel POs that meet both 'days late' and 'percent complete' cancellation criteria</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Can be modified. Optional. Applies if Sourcing and Merchandising are installed. If selected, POs are not automatically canceled unless they meet both sets of criteria. If not selected, POs are automatically canceled if they meet one set of criteria.</p>
+                        <p class="TableText">Default: Not selected.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-DarkRows"><span class="Highlight">Automatic deletion</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><a name="PO_cancel_cleanup_weeks"></a>PO cancel cleanup weeks</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Can be modified. Required. How many weeks elapse after a PO's cancellation date before it is automatically removed from the database. Must be a value between 2 and 999 (inclusive). Default: 5.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">PO preliminary cleanup weeks</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Can be modified. Required. How many weeks that a PO with Preliminary status remains in the database before it is automatically removed. Must be a value between 1 and 999 inclusive. A PO that remains unapproved for this number of weeks past its header order date can be removed. Default: 5 weeks.</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

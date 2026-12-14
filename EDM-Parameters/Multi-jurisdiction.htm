@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Multi-jurisdiction parameters<MadCap:concept term="EDM" /></h1>
+        <p>These settings control whether history is exported to Planning from MA in the home currency or the jurisdiction currency, and whether plans sent to MA from Planning are in the home or location currency. For plans whose value type is cost or retail, MA converts the plan value to the other currency when the plan is posted to MA.</p>
+        <p>
+            <img src="Images/Plan_Param_Multi-Jur.png" style="width: 446.8359px;height: 161.7446px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 71.50031px;margin-bottom: 3.250084px;mc-thumbnail: hover;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="436px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Home currency/Jurisdiction currency </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Currency in which plans are exported to Planning from MA.</p>
+                        <p class="TableText">If  Multiple sales jurisdiction organization is not selected you must set the Planning currency type to Home currency.</p>
+                        <h4>For exporting history at the location level</h4>
+                        <ul style="list-style-type: circle;">
+                            <li>If Multiple sales jurisdiction organization  and Jurisdiction currency are selected, history is sent to Planning in the location’s jurisdiction currency. </li>
+                            <li>If Multiple sales jurisdiction organization and Home currency are selected, history is sent to Planning in the home currency.</li>
+                        </ul>
+                        <h4>For exporting at the chain level</h4>
+                        <ul style="list-style-type: circle;">
+                            <li>If Multiple sales jurisdiction organization and Jurisdiction currency are selected, all the location currency data in the same jurisdiction are summed and sent to Planning. </li>
+                            <li>If Multiple sales jurisdiction organization and Home currency are selected, the chain level history is sent to Planning in the home currency.</li>
+                        </ul>
+                        <h4>If you are exporting past due on order</h4>
+                        <ul>
+                            <li>If Planning currency type is Jurisdiction currency, the past due on order is calculated in the location’s currency. </li>
+                            <li>If Planning currency type is Home currency, the past due on order is calculated in the home currency.</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Location Hierarchy Group Code/Location Hierarchy Group Label</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Based on the Location level selected on the Planning Levels tab. Read only, populated automatically from the Location hierarchy. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Jurisdiction Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Select the jurisdiction code to map the location hierarchy group to. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Jurisdiction Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Read only</td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>Calculating plan values: import store plans from Planning</h4>
+        <ul style="list-style-type: circle;">
+            <li>If Multiple sales jurisdiction organization is not selected, the home currency plan value and the local currency plan value use the plan value sent from Planning.</li>
+            <li>If Multiple sales jurisdiction organization is selected and Plan currency type is  Home currency, the home currency plan value in MA uses the plan value sent from Planning.</li>
+            <li>The local currency plan value is set to home currency plan value / domestic equivalent rate for the location’s currency.</li>
+            <li>If Multiple sales jurisdiction organization is selected and Plan currency type is Jurisdiction currency, the local currency plan value in MA is the plan value sent from Planning.</li>
+            <li>The home currency plan value in MA is the local currency plan value sent from Planning * domestic equivalent rate for the location’s currency</li>
+        </ul>
+        <p>In all cases</p>
+        <ul style="list-style-type: circle;">
+            <li>domestic equivalent rate for the location’s currency = Purchasing rate for cost plan values</li>
+            <li>domestic equivalent rate for the location’s currency = Pricing rate for retail plan values</li>
+        </ul>
+        <h4>Calculating plan values: import chain plans from Planning</h4>
+        <ul style="list-style-type: circle;">
+            <li>If Multiple sales jurisdiction organization is not selected, the home currency chain plan value in MA  the sum of the chain level plan across different divisions for the same merchandise group. The local currency chain plan value is the home currency plan value.</li>
+            <li>If Multiple sales jurisdiction organization is selected and Plan currency type is Home currency, for each jurisdiction, the home currency chain plan value uses the chain plan value sent from Planning for the jurisdiction.</li>
+            <li>The local currency chain plan value uses the home currency plan value / domestic equivalent rate for the jurisdiction's currency</li>
+            <li>If Multiple sales jurisdiction organization is selected and Plan currency type is Jurisdiction currency, for each jurisdiction the local currency plan value in MA uses the chain plan value sent from Planning for the jurisdiction. </li>
+            <li>The home currency plan value in MA is set to local currency plan value sent from Planning * domestic equivalent rate for the location’s currency</li>
+        </ul>
+        <p>In all cases</p>
+        <ul style="list-style-type: circle;">
+            <li>domestic equivalent rate for the location’s currency = Purchasing rate for cost plan values</li>
+            <li>domestic equivalent rate for the location’s currency = Pricing rate for retail plan values</li>
+        </ul>
+        <p>&#160;</p>
+    </body>
+</html>

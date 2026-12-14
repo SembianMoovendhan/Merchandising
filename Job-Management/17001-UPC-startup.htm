@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>17001 - UPC Startup - Text File to Merch Tables<MadCap:concept term="Pipe" /></h1>
+        <p>This segment imports UPCs for startup purposes. Customers not using Sourcing have the option of importing UPCs using segments 16001 and 17000, or of using segment 17001, which is optimized.</p>
+        <p>This segment uses the same UPC file layout as the one used by segments 16001 and 17000 and supports special characters in alphanumeric fields. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 322px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Modifiable with Pipeline Admin.</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Mod52</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Mod 52</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Custom Modification: “Build in-house upc from 6 digit SKU”. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">MomentisFlag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Momentis Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Indicates whether the EDM &amp; PROD import entities are coming from Sourcing (Momentis). </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">F</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">NumberOfThreads</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Number of Threads</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Number of threads to use during the import UPC process. The recommended number is two times the number of processors. For example, if the server has 4 processors, the recommended number of threads is 8. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">2</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Location where the UPC import files (.GO) reside. Two subfolders (\Error and \Completed) are created when the segment is executed.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">StartupStyle</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Startup Style</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>If the style's status is New or Preliminary: When this parameter is set to True, the system sets the style's inhouse UPC flag to no. If the parameter is set False, then the style's inhouse UPC flag is not modified.</p>
+                                <p>If the style's status is Ordered or beyond: The system will not change the style's inhouse UPC flag whether this parameter is set to True or False.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">F</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">ValidateVendorUPCCheckDigit</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Validate Vendor UPC Check Digit</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Indicates whether the UPC check digit should be validated when loading a vendor UPC or vendor Pack UPC. The parameter must be set to F (false) or T (true).</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">T</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Run segments 16001 and 17000 before running 17001 in order to load the required master entities. The assumption is that all the data (for example, styles, colors and sizes) necessary for the UPC data load for startup have already been imported into the appropriate merchandising tables.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Before running this segment, .GO files must exist in the folder specified by the Path parameter. The files must contain only UPC type records, in the format described for segment 16001 (see <MadCap:xref href="16001-Text-file-import-tables.htm">Segment 16001 - Text File To EDM, PROD &amp; POM Import Tables - Import</MadCap:xref>).</p>
+                <p MadCap:conditions="JobManagement.Deleted">The ValidateImportFile utility can be used prior to running the segment to check the format of the import files. See <MadCap:xref href="16001-Text-file-import-tables.htm">ValidateImportFile Utility</MadCap:xref>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Errors generated by the UPC import are found in the <span class="_Override" style="font-style: italic;">path</span>\Error\.ErrorDesc file. For example, if errors are encountered for file Style32.GO, the error log will be named \Error\Style32.ErrorDesc.</p>
+                <p MadCap:conditions="JobManagement.Deleted">When the number of invalid lines is greater than that specified by the <span class="CharGUI">Maximum Number of Errors Allowed per Import File </span>segment parameter, the system stops reading the import file and writes the lines with errors, and all lines still not read, to a .Reprocess file in the \Error subfolder.</p>
+                <p>To reprocess a file, correct the errors, rename the file to .GO, move the file to the folder specified by the <span class="CharGUI">Path</span> segment parameter, and then rerun segment 17001.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

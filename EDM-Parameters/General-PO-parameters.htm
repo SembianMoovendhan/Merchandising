@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>General PO parameters<MadCap:concept term="EDM" /></h1>
+        <p>The parameters you select control  ticket generation, cost updates to style, default receipt date and the messages and addresses to print on POs.</p>
+        <p>
+            <img src="Images/General_PO_Parameters.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="435px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><a name="Generate_tickets_from_warehouse"></a>Generate tickets from warehouse</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Required, can be edited. Whether tickets are automatically generated for the quantities ordered on the PO. The default is displayed on the PO header screen.</p>
+                        <ul style="list-style-type: circle;">
+                            <li>Yes: Always generate tickets</li>
+                            <li>No: Never generate tickets</li>
+                            <li>Prompt: You are prompted to choose whether to generate tickets (default). </li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Update_current_cost"></a>Update current cost</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Required, can be edited. Whether to update a current cost for a style if there is a cost override on a PO. </p>
+                        <ul style="list-style-type: circle;">
+                            <li>Yes: Always update current cost.</li>
+                            <li>No: Never update current cost.</li>
+                            <li>Prompt: Displays an Update Cost for Style check box on the PO line. When the first cost is modified on the PO line. and the check box is selected, the style’s current cost is updated. Default.</li>
+                        </ul>
+                        <h4>If you're importing POs</h4>
+                        <p>If you choose Yes, Merchandising ignores the value  in the import for 'update cost flag' and updates the style current cost.</p>
+                        <p>If you choose No, Merchandising ignores the value in the import for 'update cost flag' and doesn't update the style current cost.</p>
+                        <p>If you choose Prompt, Merchandising uses the value in the import for 'update cost flag' to determine whether to update the style current cost.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Print UPC on PO forms</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Which UPC to print on PO forms. Required. </p>
+                        <ul style="list-style-type: circle;">
+                            <li>Vendor UPC (default)</li>
+                            <li>In house UPC.</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Automatically export PO if every SKU has Vendor UPC or Vendor or in house UPC</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Required, can be edited. Whether POs that meet all the business requirements are automatically exported when the PO Export Services Administration job is run.</p>
+                        <ul style="list-style-type: circle;">
+                            <li>Vendor UPC: POs are automatically exported if every SKU is linked to a Vendor UPC.</li>
+                            <li>Vendor or in house UPC: POs are automatically exported if every SKU is linked to either a Vendor UPC or an in house UPC.</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">Address type to print</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Receiving location</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required, can be edited. Address type to print when printing the address of the receiving location on a PO. Default: Main.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Vendor location</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required, can be edited. Address type to print when printing the vendor's address on a PO. Default: Main.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Default expected receipt date days</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Create a default date for the system cancel date. You can define the number of days past the order date to default the expected receipt date on the PO header. Null indicates that there is no default for the expected receipt date. Numeric: 0-365. Default: 10 days.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><a name="Exchange_rate_as_of_date"></a>Exchange rate as of date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">The currency conversion rate used by purchase orders defaults to the date you select here.</p>
+                        <ul style="list-style-type: circle;">
+                            <li>Create Date</li>
+                            <li>Expected Receipt Date</li>
+                            <li>Expected Receipt Date + No. of days Invoice Due (from vendor terms). </li>
+                        </ul>
+                        <p class="TableText">For a multiple shipment PO, expected receipt date is the date of the first shipment. </p>
+                        <p class="TableText">Default: Expected Receipt Date</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Update_blanket_PO_ordered_units_if_release_PO_modified"></a>Update blanket PO ordered units if release PO modified</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Choose what to do when a released PO is modified. A Purchase Order Management blanket PO has <i>ordered units</i> and <i>released units</i> attributes. The difference between the two attribute values is the <i>remaining units</i>.</p>
+                        <ul style="list-style-type: circle;">
+                            <li>Cleared: Only the released units of the blanket PO is updated when its corresponding release PO is edited. The adjustment is to released units only, leaving ordered units as is, and therefore changes the remaining units. </li>
+                            <li>Selected: The released units and the ordered units on the corresponding blanket PO are updated, and does not affect the remaining units. </li>
+                        </ul>
+                        <p class="TableText">Default: Cleared. </p>
+                        <p class="TableText">When you select this option is selected, two additional options become available. They control if the blanket PO is updated if the release PO units are increased or decreased: </p>
+                        <ul style="list-style-type: circle;">
+                            <li>Update blanket PO ordered units if release PO units are increased</li>
+                            <li>Update blanket PO ordered units if release PO units are decreased. </li>
+                        </ul>
+                        <p class="TableText">Only Open POs are affected by these options. Canceling a release PO does not affect the blanket PO. </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Prompt to print modifications</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Can be modified. Select this to prompt users to print a copy of a modified PO each time it is modified. Default: Not selected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Send Sourcing PO modifications to A&amp;R</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Can be modified. Used if A&amp;R is installed. Make sure this is selected so that Allocations &amp; Replenishment is updated whenever a PO is modified. Default: Not selected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Automatically retrieve retail when retrieving PO</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Select this to retrieve the retails for the existing styles. It must be selected to display the IMU% value in the POM worklist. Default: Not selected.</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

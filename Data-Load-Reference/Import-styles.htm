@@ -1,0 +1,735 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing styles<MadCap:concept term="DL" /></h1>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mod</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record Type </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RS </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Regular Style.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action Type </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A/M/D</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">‘A’dd/’M’od/’D’el</p>
+                        <p class="TableText">When deleting a style: 1) only the style code is required, no other fields are needed, and 2) if EDM parameter <span class="CharGUI">Restrict activity by employee position</span> is set to true, then the position linked to the network login used by the Pipeline server (normally the Admin position) must be linked to one of the groups linked to the style at any level of the main merchandising hierarchy; to grant the Admin position access to delete all styles, link the Admin position to the Enterprise group of the main merchandising hierarchy.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Required for a style ‘M’odify or ‘D’elete record.</p>
+                        <p class="TableText">Required for a style ‘A’dd record if the style code auto-assign system parameter in EDM is set to false. In this case, the style code must be provided, its length must fall within the style code minimum and maximum length system parameters in EDM, and it must not have been already been assigned to another style in PROD.</p>
+                        <p class="TableText">Optional for a style ‘A’dd record if the style code auto-assign system parameter in EDM is set to true and the ‘StartupStyle’ segment parameter flag is set to ‘T’rue. In this case if the style code is specified, it need not match the style code mask system parameter in EDM, but it must not have already been assigned to another style. If the style code is not specified in this case, it will be generated according to the style code mask system parameter in EDM.</p>
+                        <p class="TableText">Must not be specified for a style ‘A’dd record if the style code auto-assign system parameter in EDM is set to true and the ‘StartupStyle’ segment parameter flag is set to ‘F’alse. In this case the style code will be generated according to the style code mask system parameter in EDM.</p>
+                        <p class="TableText">If specified, any alpha characters in the code must be capitalized.</p>
+                        <p class="TableText">When using the Aptos Store point of sale solution, the style code in Merchandising cannot exceed a length of 10 AN. Max 10 N</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Merchandise Group Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">A valid active merchandise group code from the lowest level of the main merchandise hierarchy. Can only be modified via the EDM &amp; PROD import if style status is &lt; ordered; any attempt to modify of the field after this point will result in the style modify being rejected (style reclassification must be done via PROD once a style is status ordered or greater).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Merchandise Type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 N3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">The merchandise type can be: </p>
+                        <p class="TableText"> 0 - no color/no size</p>
+                        <p class="TableText"> 1 - color/no size</p>
+                        <p class="TableText"> 2 - no color/size</p>
+                        <p class="TableText"> 3 - color/size</p>
+                        <p class="TableText"> 4 – pseudo</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Style Status</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Style Status:</p>
+                        <p class="TableText"><span class="_Override" style="font-weight: bold;"> </span>1 - New – created in EDM &amp; PROD</p>
+                        <p class="TableText"> 2 - Preliminary – created in POM</p>
+                        <p class="TableText"> 3 - Ordered – style has been on at least one ordered PO</p>
+                        <p class="TableText"> 4 - Received – style has been received</p>
+                        <p class="TableText"> 5 - Consolidated – consolidated to a pseudo style (this type is not supported in the interface)</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Long Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">120 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if style status is ordered or greater.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Short Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If null, it will default to the first 20 characters of the Long Description.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Season Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">A valid active season in EDM. Max 2AN.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Year</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">4 N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Depending on the value of the season’s year required flag, the year may or may not be required. If specified, must be a valid active calendar year.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">11</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Ticket Format Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">2 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">It must be a valid active ticket format, setup in the ticket format tables. If null, the merchandise group value will be used.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">12</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Weight</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Float </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Between 0.00 and 999999.99 inclusive, max 2 decimal places.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">13</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Volume - Height</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Float </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Between 0.00 and 999999.99 inclusive, max 2 decimal places.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">14</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Float </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Between 0.00 and 999999.99 inclusive, max 2 decimal places.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">15</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Float </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Between 0.00 and 999999.99 inclusive, max 2 decimal places.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">16</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">PLU Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">40 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required when style status is ordered or greater. If null, it will default to the descriptor specified in the style PLU default description parameter. <MadCap:conditionalText>Max 40 AN</MadCap:conditionalText></td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">17</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Employee Position Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The position code must exist and be active in the position table. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">18</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Promo Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If null, it will default to False.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">19</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">In-house UPC flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">If null, it will default to Yes. </p>
+                        <p class="TableText">On start-up only, this value will be ignored only if in-house UPCs are being loaded.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Vendor UPC flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If null, it will default from the primary vendor setting.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">21</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Re-Order Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If null, it will default to True.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">22</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Fashion Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If null, it will default to False.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">23</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Consignment Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If null, it will default to False.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">24</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Replenishable Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If null, it will default to ‘N’. Can be set regardless of if Allocations and Replenishment is installed (so that the merchant can use it to group styles together for querying or reporting). If the Allocations and Replenishment module is installed, indicates that the style should be automatically reviewed for distribution picks and/or vendor orders on a cyclical basis. If set to ‘Y’ and the Allocations and Replenishment module is installed, Resulting Po Predistribution Type is required.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">25</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Create Date </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Date </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If null, it will default to the current system date. Date format: mm/dd/yyyy.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">26</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Order Multiple </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">If null, it will default to 1. Order multiple must be evenly divisible by distribution multiple (or vice versa). </p>
+                        <p class="TableText">Between 1 and 9999 inclusive.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">27</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Distribution Multiple </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">If null, it will default to 1. Order multiple must be evenly divisible by distribution multiple (or vice versa). </p>
+                        <p class="TableText">Between 1 and 9999 inclusive.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">28</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Target Selling Period From Week</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Must be specified if Target Selling Period From Year, To Week, or To Year are specified. If specified, the combination of Target Selling Period From Week and Target Selling Period From Year must identify a valid calendar week. If specified, the combination Target Selling Period To Week/Year must greater than or equal Target Selling Period From Week/Year.</p>
+                        <p class="TableText">Between 1 and 53 inclusive.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">29</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Target Selling Period From Year</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">4 N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be specified if Target Selling Period From Week, To Week, or To Year are specified. If specified, must be a valid active calendar year. If specified, the combination Target Selling Period To Week/Year must greater than or equal Target Selling Period From Week/Year.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">30</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Target Selling Period To Week</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Must be specified if Target Selling Period From Week, From Year, or To Year are specified. If specified, the combination of Target Selling Period To Week and Target Selling Period To Year must identify a valid calendar week. If specified, the combination Target Selling Period To Week/Year must greater than or equal Target Selling Period From Week/Year.</p>
+                        <p class="TableText">Between 1 and 53 inclusive.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">31</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Target Selling Period To Year</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">4 N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be specified if Target Selling Period From Week, From Year, or To Week are specified. If specified, must be a valid active calendar year. If specified, the combination Target Selling Period To Week/Year must greater than or equal Target Selling Period From Week/Year.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">32</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Original Retail</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Float </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">The style’s original retail price in the home jurisdiction, expressed in the currency of the home jurisdiction’s country. Required unless Merchandise Type is pseudo. On a Style ‘A’dd, the original selling retail for all foreign jurisdictions is automatically calculated based on this value, taking into account conversion rates, jurisdiction equivalencies, and jurisdiction equivalency exceptions. To modify the original selling retail automatically calculated for the foreign jurisdictions, use the Style Retail record.</p>
+                        <p class="TableText">Must not be provided if Merchandise Type is pseudo.</p>
+                        <p class="TableText">Between 0.00 and 999999999.99 inclusive, max 2 decimal places.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">33</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Original Price Status Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">3 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">The style’s original price status in the home jurisdiction. Required unless Merchandise Type is pseudo. If specified, must be a valid active price status defined in the price status table. If not provided, the default setup in system parameters will be used (except if Merchandise Type is pseudo). On a Style ‘A’dd, the original price status for all foreign jurisdictions is set to this value. To modify the original price status for the foreign jurisdictions, use the Style Retail record.</p>
+                        <p class="TableText">Must not be provided if Merchandise Type is pseudo.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">34</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Compare at Retail </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Float </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">The style’s compare at retail in the home jurisdiction, expressed in the currency of the home jurisdiction’s country. If provided, it must be &gt;= the style’s original selling retail in the home jurisdiction if the style’s status is &lt; ordered, or &gt;= the style’s current selling retail in the home jurisdiction if the style’s status is &gt;= ordered. To set the compare at retail for foreign jurisdictions, use the Style Retail record.</p>
+                        <p class="TableText">Must not be provided if Merchandise Type is pseudo.</p>
+                        <p class="TableText">Between 0.00 and 999999999.99 inclusive, max 2 decimal places.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">35</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Size Grid Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">8 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Required if <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">Size Grid Linked To Style</a> is true and Merchandise Type is 2 – no color/size or 3 – color/size. If <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">Size Grid Linked To Style</a> is false, can still be specified if Merchandise Type is 2 – no color/size or 3 – color/size, in order to link sizes to a style.</p>
+                        <p class="TableText">If Merchandise Type is 0, 1, or 4 this field must not be provided. </p>
+                        <p class="TableText">If specified, must be a valid active size grid code in EDM.</p>
+                        <p class="TableText">For styles with a ‘preliminary’ or ‘ordered’ status, an existing size grid of the same size or bigger can be re-assigned to the style.</p>
+                        <p class="TableText">To add/mod/del sizes after the initial load, use the UPC layout.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">36</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Primary Vendor Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required when Merchandise Type is not pseudo. If the style code auto-assign system parameter in EDM is true and the vendor code is part of the style mask system parameter in EDM and no style code is specified for this record, then required even if Merchandise Type is pseudo (because unless the field is specified, a style code cannot be generated for the record). If specified, must be a valid active vendor in EDM. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">37</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Primary Vendor Style Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">40 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must not be provided if Merchandise Type is pseudo, required otherwise. The value of this field must be unique for all styles associated with the primary vendor. If specified, any alpha characters in the code must be capitalized.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">38</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Primary Vendor Current Cost</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Float </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Required if Merchandise Type is not pseudo and Style Status is &gt;= Ordered and Last Net Final PO cost has not been specified. Must not be provided if Merchandise Type is pseudo.</p>
+                        <p class="TableText">Between 0.00 and 999999999.99 inclusive, max 2 decimal places.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">39</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Primary Vendor Current Cost Currency Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">3 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if Primary Vendor Current Cost is specified and Merchandise Type is not pseudo. Will default to the vendor’s currency if not specified and Primary Vendor Current Cost is specified and Merchandise Type is not pseudo. If specified, must be a valid, active currency set up in EDM. Must not be provided if Merchandise Type is pseudo.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">40</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Active Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Y/N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If NULL, default is Yes.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">41</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Mix Match Rule Code 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Mix match rule 1 for the style in the home jurisdiction. Must be a valid and active Mix &amp; Match Rule defined in the Mix &amp; Match Pricing Rules table. This rule is applied at the Style level for the home jurisdiction.<span class="_Override" style="font-weight: bold;"> </span>To set the mix match rules for foreign jurisdictions, use the Style Retail record.</p>
+                        <p class="TableText">Must not be provided if Merchandise Type is pseudo. Must be unique among the four mix match rules assigned to the style.</p>
+                        <p class="TableText">Between 1 and 999999 inclusive.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">42</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Mix Match Rule Code 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Mix match rule 2 for the style in the home jurisdiction. Must be a valid and active Mix &amp; Match Rule defined in the Mix &amp; Match Pricing Rules table. This rule is applied at the Style level for the home jurisdiction.<span class="_Override" style="font-weight: bold;"> </span>To set the mix match rules for foreign jurisdictions, use the Style Retail record.</p>
+                        <p class="TableText">Must not be provided if Merchandise Type is pseudo. Must be unique among the four mix match rules assigned to the style.</p>
+                        <p class="TableText">Between 1 and 999999 inclusive.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">43</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Mix Match Rule Code 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Mix match rule 3 for the style in the home jurisdiction. Must be a valid and active Mix &amp; Match Rule defined in the Mix &amp; Match Pricing Rules table. This rule is applied at the Style level for the home jurisdiction. To set the mix match rules for foreign jurisdictions, use the Style Retail record.</p>
+                        <p class="TableText">Must not be provided if Merchandise Type is pseudo. Must be unique among the four mix match rules assigned to the style.</p>
+                        <p class="TableText">Between 1 and 999999 inclusive.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">44</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Mix Match Rule Code 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Mix match rule 4 for the style in the home jurisdiction. Must be a valid and active Mix &amp; Match Rule defined in the Mix &amp; Match Pricing Rules table. This rule is applied at the Style level for the home jurisdiction. To set the mix match rules for foreign jurisdictions, use the Style Retail record.</p>
+                        <p class="TableText">Must not be provided if Merchandise Type is pseudo. Must be unique among the four mix match rules assigned to the style.</p>
+                        <p class="TableText">Between 1 and 999999 inclusive.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">45</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Current Retail</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Float </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText"><span class="_Override" style="font-weight: bold;">For startup-only. </span>The style’s current retail price in the home jurisdiction, expressed in the currency of the home jurisdiction’s country. <span class="_Override" style="font-weight: bold;">Any value provided is ignored unless the import is taking place at startup for a new style (Action Type = ‘A’ or ‘M’) and the style’s status is &gt;= Ordered.</span> If the latter conditions are met, a value is required, and if not provided, it will default to the original selling retail provided for the home jurisdiction (except if the Merchandise Type is pseudo). When applied for the first time, the current selling retail for all foreign jurisdictions is automatically calculated based on this value, taking into account conversion rates, jurisdiction equivalencies, and jurisdiction equivalency exceptions. To modify the current selling retail automatically calculated for the foreign jurisdictions, use the Style Retail record.</p>
+                        <p class="TableText">Must not be provided if Merchandise Type is pseudo.</p>
+                        <p class="TableText">Between 0.00 and 999999999.99 inclusive, max 2 decimal places.</p>
+                        <p class="TableText">Refer to Notes for additional details at end of this section.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">46</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Current Price Status Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">3 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText"><span class="_Override" style="font-weight: bold;">For startup-only. </span>The style’s current price status in the home jurisdiction. If specified, must be a valid, active price status defined in the price status table. <span class="_Override" style="font-weight: bold;">Any value provided is ignored unless the import is taking place at startup for a new style (Action Type = ‘A’ or ‘M’) and the style’s status is &gt;= Ordered.</span> If the latter conditions are met, a value is required, and if not provided, it will default to the original price status provided for the home jurisdiction (except if the Merchandise Type is pseudo). When applied for the first time, the current price status for all foreign jurisdictions is set to this value. To modify the current price status for the foreign jurisdictions, use the Style Retail record.</p>
+                        <p class="TableText">Must not be provided if Merchandise Type is pseudo.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">47</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Last Net Final PO Cost</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Float </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText"><span class="_Override" style="font-weight: bold;">For startup-only. </span>First price less discounts. <span class="_Override" style="font-weight: bold;">Any value provided is ignored unless the import is taking place at startup for a new style (Action Type = ‘A’ or ‘M’) and the style’s status is &gt;= Ordered.</span> If the latter conditions are met and Merchandise Type is not pseudo, a value is required, and if not provided, it will default to the primary vendor’s cost. This value should be provided in the domestic currency.</p>
+                        <p class="TableText">Between 0.00 and 999999999.99 inclusive, max 2 decimal places.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">48</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Last Receipt Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">MM/DD/YYYY</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows"><span class="_Override" style="font-weight: bold;">For startup-only. Any value provided is ignored unless the import is taking place at startup for a new style (Action Type = ‘A’ or ‘M’) and the style’s status is &gt;= Received. </span>If the later conditions are met, a value is required for a Style ‘A’dd or ‘M’odify.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">49</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Allow Customer Back Order Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Not applicable. Original used by OM module which no longer exists.</p>
+                        <p class="TableText">If Null, default is No.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">50</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Resulting Po Predistribution Type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">1 = Bulk </p>
+                        <p class="TableText">2 = Pack by store dropship </p>
+                        <p class="TableText">3 = Pack by store crossdock </p>
+                        <p class="TableText">The predistribution type of a Purchase Order that will be created for this style as a result of an Allocation or Replenishment event. A value can only be provided if the Allocations and Replenishment module is installed. Required if Replenish Flag = ‘Y’ and the Allocations and Replenishment module is installed.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">51</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Allow Customer Order Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Y/N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Applicable only when db install parameter installed_es_flag = true.</p>
+                        <p class="TableText">Indicates whether Enterprise Selling can search on this style for fulfillment.</p>
+                        <p class="TableText">Defaults to its parent hierarchy group setting if installed_es_flag = true </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">52</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Threshold</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">10 N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p class="TableText">Applicable only when db install parameter installed_es_flag = true.</p>
+                        <p class="TableText">To avoid potential stock-outs at the fulfill location, the user has the option to set a threshold value (expressed in units) for each style eligible for customer orders. Enterprise Selling uses this value along with the on hand value to determine the number of units available for customer units.</p>
+                        <p class="TableText">Defaults to its parent hierarchy group setting if installed_es_flag = true.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">
+            <p>When modifying a style, the Vendor Code must already exist for the style. To modify primary vendor, the ‘VS’ – Vendor Style interface can also be used.</p>
+            <p>When loading Styles or Style Retail records via Pipeline Segment 17000, Pipeline parameter "StartupStyle = True" allows styles to be loaded as ordered or received and hence the current retail for that style will be updated without the need of a price change. This only applies when loading ordered or received styles into Merchandising that have not been previously imported (i.e. the style code does not exist in Merchandising). Once a style is loaded into Merchandising all modifications to a style's current retail must be managed thru Price Management (i.e. either from the GUI or via price change import). </p>
+            <p>If styles are imported via Sourcing, then the current retail can be modified for a style that already exists in Merchandising. However this is done by simulating a price change import that segment 17000 will create. Once 17000 is run, the user must run segment 34000 for the price modification to be updated in Merchandising.</p>
+            <p>If Pipeline parameter "Startup Style" is set to True, then:</p>
+            <p style="margin-left: 0.5in;text-indent: -24px;">If in the .GO file, the Action Type is 'M' or 'A' to modify an existing style in Merchandising (i.e. the style code already exists in Merchandising and the style's status is greater than or equal to Ordered), then the system ignores the current retail, current price status code, last net final PO cost and last receipt date values that are provided in the .GO file, as those cannot be updated in Merchandising for an existing style.</p>
+            <p style="margin-left: 0.5in;text-indent: -24px;">If in the .GO file, the Action Type is 'A' or 'M' to add a new style in the Merchandising (i.e. the style does not exist in Merchandising) and the style's status is greater than or equal to Ordered, then the system will be allowed to update Merchandising with the current retail, current price status code, last net final PO cost and last receipt date values that are provided in the .GO file.</p>
+        </div>
+        <p>&#160;</p>
+        <table style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col width="115px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="104px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="93px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="115px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="164px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="297px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1"><span class="centered-text" style="color: #ffffff;">Startup Style parameter</span>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><span class="_Override" style="font-weight: bold;">Sourcing Installed</span>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><span class="_Override" style="font-weight: bold;">Import action</span>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><span class="_Override" style="font-weight: bold;">Style Status</span>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><span class="_Override" style="font-weight: bold;">Price Change request generated by segment 17000</span>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1"><span class="_Override" style="font-weight: bold;">Current Retail modifiable without Price Change</span>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Add</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Ordered</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Yes</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Ordered</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">No</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Add</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Received</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Yes</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Received</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">No</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Add</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Ordered</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Yes</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Ordered</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes (a record is added to imp_price_change, imp_price_change_detail)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Segment 34000 must be run after 17000 for current retail to be updated.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Add</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Received</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Yes</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Received</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes (a record is added to imp_price_change, imp_price_change_detail)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Segment 34000 must be run after 17000 for current retail to be updated.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Add</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Ordered</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">No</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Ordered</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">No</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Add</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Received</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">No</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Received</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">No</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Add</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Ordered</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">No</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Ordered</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes (a record is added to imp_price_change, imp_price_change_detail)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Segment 34000 must be run after 17000 for current retail to be updated.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Add</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Received</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">No</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Received</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes Yes (a record is added to imp_price_change, imp_price_change_detail)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Segment 34000 must be run after 17000 for current retail to be updated.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

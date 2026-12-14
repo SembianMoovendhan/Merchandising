@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Adding database connections<MadCap:concept term="SA" /></h1>
+        <p>When users launch applications they access the same connection string on the Foundation security server. Foundation validates the user in Security Management. If the user has appropriate permissions, Foundation sends the connection string back to them and they can log onto the database using the login credentials in the connection string.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">New connection strings do not become available until services are stopped and restarted.</p>
+        <h3>To add a connection string</h3>
+        <ol>
+            <li>On the <b>Security Management</b> navigation bar select <b>Connection Information</b>.</li>
+            <li>On the <b>Table</b> tab click <b>Add</b>.</li>
+            <li>In the <b>Add New Connection Wizard</b> window click <b>Next</b>.</li>
+            <li>Enter the required information, and click <b>Next</b>.</li>
+            <li>In the <b>Connection Details</b> window make sure that <b>Microsoft SQL Server</b> is selected as the server type.</li>
+            <li style="margin-bottom: 2pt;">If you want future connection string requests to use the account under which the current process is operating, select <b>Integrated security</b>.</li>
+            <li style="margin-bottom: 2pt;">Enter the Database server name, Database user ID, Database user password and Database name.</li>
+            <li style="margin-bottom: 2pt;">Click <b>Test Connection</b>.</li>
+            <li style="margin-bottom: 2pt;">At the confirmation prompt, click <b>OK</b> &gt; <b>Next</b>.</li>
+            <li>Review the connection information and click <b>Finish</b>.</li>
+        </ol>
+        <h3>To delete a connection string</h3>
+        <ol>
+            <li>On the <b>Security Management</b> navigation bar select <b>Connection Information</b>.</li>
+            <li>Select the connection to delete.</li>
+            <li>On the <b>Table</b> tab click <b>Remove</b> &gt; <b>OK</b>.</li>
+            <li>On the <b>Table</b> tab click <b>Refresh</b> to update the table.</li>
+        </ol>
+        <p>
+            <img src="Images/Connection.png" style="mc-thumbnail: none;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" style="width: 250px;" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Definition</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Application</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Unique code for application</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Company</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Unique code for company. Each company must be linked to one or more applications.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Product ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Unique alphanumeric code for application or module in application.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Instance ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Unique alphanumeric code  to identify an instance for an Oracle server</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Instance Name</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if using an Instance ID.  identifies instance for Oracle server.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-DarkRows"><span class="Highlight">Connection details</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Database management system selected here is the one used by the database server.<ul><li>Microsoft SQL Server</li><li>Oracle: If  selected, Instance ID and Instance Name are required.</li><li>Informix</li><li>OLAP</li></ul></td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Integrated security Windows authentication</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If selected, connection string requests use  account under which the then-current process is operating instead of supplying a user name and password for  authentication.<p class="TableTextBullet">If not selected, connection string requests require user to enter database user name and password for authentication.</p><p><b>Note:</b> Using integrated security Windows authentication is considered more secure because user IDs and passwords aren’t entered and only the network account has access to the information. However, this option can be more work because it requires a network user account, which must be created if it does not already exist, and  all services must be configured to run as that network account.</p></td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Database server name</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Alias of the server where database resides</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Database user ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">User ID to access database. Not available if  Integrated securityWindows authentication  is selected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Database user password</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Password to access database. This field is disabled if Integrated securityWindows authentication  is selected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Database name</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Database to access using this connection string</td>
+                </tr>
+            </tbody>
+        </table>
+        <p> </p>
+    </body>
+</html>

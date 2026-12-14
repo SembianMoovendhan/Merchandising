@@ -1,0 +1,341 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Creating an unsolicited receipt</h1>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Create the unsolicited receipt header</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Main</b> menu select <b>Inbound</b>.</li>
+                    <li>On the <b>Inbound Worklist</b> select <b>Receipt</b>.</li>
+                    <li>On the <b>Unsolicited Receipts</b> dialog box, select <b>New</b> &gt; <b>OK</b>.</li>
+                </ol>
+                <p>The Unsolicited Receipt Header has information for the entire shipment such as date received, who the shipment was received by and number of containers.</p>
+                <p>
+                    <img src="Images/UnsolicitedReceipts.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="126px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="427px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Uns. receipt no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">System generated number identifying an Unsolicited Receipt document, assigned when Unsolicited Receipt Header is first saved.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Date created</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date Unsolicited Receipt document is first saved.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Last activity date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date Unsolicited Receipt was last referenced for creation or modification.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Enter a description of the Unsolicited Receipt, maximum 60 alphanumeric characters.</p>
+                                <p>This field can be used to query on Unsolicited Receipts. For example, you can group all  Unsolicited Receipts that were vendor fills by entering the description <i>vendor fill</i>. Then  to see all of your vendor fill receipts, you can query on the description <i>vendor fill</i>.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Status of Unsolicited Receipt. </p>
+                                <p><b>Preliminary</b>: new document or work in progress not yet updated to Received</p>
+                                <p><b>Received</b>: on hand in <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> is updated to reflect receipts on document</p>
+                                <p><b>Canceled</b>: receipt canceled by user.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Source</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Where the document was originally created. Default is Merchandising unless the document is interfaced from another system. In that case, the name of the source is <i>Other</i>.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Match status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Status of document in relation to Invoice Matching.</p>
+                                <p><b>Preliminary</b>: Invoice Matching has not been notified of the receipt</p>
+                                <p><b>Unmatched</b>: Invoice Matching has referenced the receipt for Invoice Matching purposes, but has not matched any invoices to the receipt</p>
+                                <p><b>Partially Matched</b>: Invoice Matching has matched at least one invoice to the receipt, but has not completely matched the value of the receipt</p>
+                                <p><b>Fully Matched</b>: Invoice Matching has completely matched the value of the receipt with the invoices from the vendor.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Required. Number of vendor who sent the merchandise. Name of the vendor appears to the right of the vendor number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Required. Location receiving the merchandise.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Ticket Status</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Status of the tickets: Required, Not Required, Not Applicable, Pending Print, Printed or Pending Reprint.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Add general information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="123px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="429px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Date received</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date the merchandise is physically received. Default is current date but can be overridden.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Weight</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">How much shipment weighed when received and type of measurement.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">No. of containers</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">How many containers are included in this Unsolicited Receipt. If you enter a number, select a container type.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Terms</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Payment terms as agreed upon between buyer and vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">FOB</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Freight on board is the point where the ownership of goods passes from vendor to location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Grouping label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Maximum 20 characters. Use this to link documents with something in common for query purposes. For example, you can enter the department number so that you can query on documents by department.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Received by</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Person checking in the receipt.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Reason</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Must be an Unsolicited Receipt reason code. Explains why the merchandise is being received using Unsolicited Receipts, for example vendor fills.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Ship via</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">How the goods were shipped from vendor to your location.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Carrier</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Carrier who delivered the goods from vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">External system</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If document source is Other, the Unsolicited Receipt was created in another system and interfaced to Inventory Management. This field shows what system the document is interfaced from.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Ext. doc. no.</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Document number on external system that generated the Unsolicited Receipt.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Add messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>From the Messages tab assign any messages to communicate information to others, such as Accounts Payable or Head Office. For example, a message in the header can tell Invoice Matching that this is a partial shipment that is to be paid when the balance arrives. You can add predefined messages in Enterprise Data. You can assign these messages using the Receipt Messages tab. You can also add your own text messages.</p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="125px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="428px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Message Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Select the appropriate message type from the list.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">If you are selecting a predefined message, choose its associated code. If you are entering a free-form message, then this field is left blank.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Message</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">If you choose a predefined message, it displays here after you select a code. You also have the option of entering your own free-form message here.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>4. Add attributes</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can group Inventory Management documents based on common characteristics that  are  defined as attributes. For example, you can create <i>Department</i> as an attribute and then create an attribute set for each department number. This provides for a linking of documents by department. You create attributes and attribute sets in Enterprise Data.</p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="123px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="430px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Attribute Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Alphanumeric reference defining  the attribute code  to attach to a Unsolicited receipt. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Attribute Label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Name of the attribute code displays automatically after the attribute code is selected.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Attribute Set Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Alphanumeric reference to the attribute set label. It must be unique within the attribute set labels.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Attribute Set Label</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Name of the attribute set code automatically displays after the attribute set code is selected.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>5. Add received units</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>To enter units for an unsolicited receipt, the receipt header must have a status of either Preliminary or Received. Received units are usually entered when the goods are physically received at the store or warehouse but the Unsolicited Receipt Header can be created and saved on the system and details can be entered at a later time, if required.</p>
+                <table class="TableStyle-PatternedRows" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="128px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="426px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Batch totals:<br />&#160;&#160;Qty received</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Total number of units received on document. System maintained as you enter each line. Receipt information is posted based on details entered, not batch totals.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style Code / Vendor Style</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Internal reference number or vendor reference number for item received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Text describing the style received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Color</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Code for the color of style received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Color Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Text describing color of style received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Size Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Size descriptions for primary size and if applicable, secondary size of style. For example, a range of widths for a shoe size.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Received Units</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number of units received in this shipment for style/color/size.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td rowspan="2" class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Unit cost</td>
+                            <td rowspan="2" class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">How much your company pays in the home currency for the style/color/size being received. Default is cost as defined in a parameter in EDM. Not applicable for pseudo styles. Appears if you have access in  <b>Enterprise Data Management</b> &gt; <b>Employee</b> &gt; <a href="../EDM-Tables/Employee-access.htm">Access</a> to view or enter cost values.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows" />
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Total Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">For pseudo styles only. Total retail received value, in domestic currency of the location’s jurisdiction. Can be edited.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Total Cost</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">For pseudo styles only. Final net cost, in home jurisdiction’s domestic currency. Because discounts and cost factors aren’t applied to unsolicited receipts, this value is both a gross and net final cost. Used by Invoice Matching to derive its gross unit cost. Can be edited. Appears if you have access in  <b>Enterprise Data Management</b> &gt; <b>Employee</b> &gt; <a href="../EDM-Tables/Employee-access.htm">Access</a> to view or enter cost values.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor Style</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Vendor’s reference number for style received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Merchandise Group Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Style’s Merchandising Group (lowest level in the merchandising hierarchy).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Merchandise Group Label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Text describing Merchandise Group Code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">UPC</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Universal Product Code is a numeric code to uniquely identify merchandise down to the style/color/size level.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>To enter units received by UPC</h3>
+                <p>Do this if you are scanning the UPCs of the items received. You can also enter the UPC and the quantities received manually if the ticket is damaged.</p>
+                <ol>
+                    <li>Retrieve the Unsolicited Receipt you want to enter received units for.</li>
+                    <li>On the <b>Unsolicited Receipt Header</b>, select <b>Detail</b>. </li>
+                    <li>Click <b>Enter Units by UPC</b> and scan or enter the UPC and units received, if different from the default value of 1.</li>
+                    <li>Adjust the unit cost, if necessary</li>
+                    <li>Click <b>Apply</b>.</li>
+                </ol>
+                <h3>To enter units received by size grid</h3>
+                <p>If you have the style information about the goods, you can enter receipts by size grid. You can enter the received units using either the style code or vendor style.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If the unit cost default is average cost, the unit cost appears in the enter by size grid window if the system parameter for average cost merchandising level is Style. It does not appear in the enter by size window if the system parameter for average cost merchandising level is SKU. If the system parameter for average cost merchandising level is SKU, the default SKU average cost appears in the Details screen where you can edit it.</p>
+                <ol>
+                    <li>Retrieve the Unsolicited Receipt you want to enter the units received for.</li>
+                    <li>On the <b>Unsolicited Receipt Header</b>, select <b>Detail</b>. </li>
+                    <li>Click <b>Enter Units by Size Grid</b> and enter the <b>Style code</b> and the  <b>Color code</b> (not applicable for pseudo styles).</li>
+                    <li>Edit the default <b>Unit Cost</b> in home currency, if necessary (not applicable for pseudo styles and not displayed if <i>Cost default</i> is set to <i>Average cost</i> and <i>Average cost merchandising level</i> is set to <i>Style/color/size</i>). This field is dsplayed only only if you have permissions  to view or enter cost values.</li>
+                    <li>Enter <b>Total Retail</b>: pseudo styles only; enter the value in the currency of the location's jurisdiction.</li>
+                    <li>Enter <b>Total Cost</b>: pseudo styles only. Used by Invoice matching when creating a corresponding receipt to derive unit gross cost. Enter the value in the home jurisdiction currency. This setting is available if you have permissions to view or enter cost values.</li>
+                    <li>Enter the units received in each size and click <b>Apply</b>.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>6. Receive the receipt</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>After you create a receipt you can save it without updating the status, or you can update the status to Received immediately. Updating the status to Received displays in <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> that the styles have been received in the store or warehouse.</p>
+                <p>You would want to wait and do this step separately if you start to create a receipt but do not have time to complete it. By saving the receipt, your work is saved without updating its status until you have completed entering the shipment. When you change the receipt status to Received IM updates the on hand for your locations.</p>
+                <p>You can receive unsolicited receipts from  within the document or the Inbound Worklist.</p>
+                <p>If you use Invoice Matching, when the status of an unsolicited receipt is changed to Received, Invoice Matching is automatically updated, the Unsolicited Receipt’s Match Status is set to Unmatched and Invoice Matching updates the match status.</p>
+                <h3>To receive an unsolicited receipt</h3>
+                <ol>
+                    <li>Retrieve the unsolicited receipt you want to receive.</li>
+                    <li>Click <b>Receive</b> &gt; <b>OK</b>.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

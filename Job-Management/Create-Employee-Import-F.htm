@@ -1,0 +1,216 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Create Employee Import Files<MadCap:concept term="Pipe" /></h1>
+        <p>This job gives a client the option of providing one employee import file (XML format) instead of the four separate import files usually required to load employees and employee positions into Merchandising, POS, CRM, SA and CRDM. This job splits the XML file into the standard import files required by the applications, and puts the files \into a designated folder as defined by the user (config parameters). This job updates Merchandising with employee positions using a direct update to the Merch database. Once the job is executed, the current import mechanism that is used to load employees into each application is still required to complete the process.</p>
+        <p>For a description of the input file layout, see <a href="../Data-Load-Reference/Import-employees.htm">Importing employees</a> in the Data Load Reference.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="178px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="375px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.EnterpriseData.EmployeeImportProcess.exe </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Nsb.EnterpriseData.EmployeeImportProcess.exe.config</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Configuration file keys</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Default</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">InputFolder</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">C:\temp</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Folder for input file from third party system</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CRDMInputfFolder</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">C:\temp\CRDM</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Folder for generated CRDM files</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">POSInputFolder</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">C:\temp\POS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Folder for generated POS files </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CRDMEnabled</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">True</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Enable/disable generation of CRDM file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">POSEnabled</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">True</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Enable/disable generation of POS file.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">MerchEnabled</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">True</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Enable/Disable direct update of Merchandising database.</p>
+                                <p>No file generation is needed for Merch as the import will update Merch directly with the employee positions.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CRMEnabled</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">False</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Enable/Disable generation of CRM file.</p>
+                                <p>If CRM 7.0 or greater is installed, set to False as CRM 7.0 uses CRDM for its employees.</p>
+                                <p>Set to True only if CRM pre 7.0 is installed with Merch.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CRMInputFolder</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">c:\temp\CRM</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Folder where the generated CRM text files will be placed.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">SAEnabled</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">False</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Enable/disable generation of the SA file. </p>
+                                <p>If SA 5.0 or greater is installed, should be set to False as SA 5.0 or greater uses CRDM for its employees. Should be set to True only if a pre-5.0 SA is installed with Merch.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">SAInputFolder</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">c:\temp\SA</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Folder where the generated SA text files will be placed.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PasswordEncryption</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">None</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Type of password encryption used for the Store POS file generated. Valid values are: </p>
+                                <p><span class="CharGUI">None</span>—Employee files for POS will be created without using password encryption</p>
+                                <p><span class="CharGUI">Legacy</span>—Employee files for POS will be created using Legacy password encryption</p>
+                                <p><span class="CharGUI">SDM</span>—Employee files for POS will be created using Aptos SDM password encryption.</p>
+                                <p><span class="note">Note</span>: The Legacy and SDM options require additional software and configuration prior to use. See the <span class="_Override" style="font-style: italic;">Merchandising Implementation Guide</span> for details.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">IgnorePrimaryLocationInPOS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">False</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>Allows the ability to ignore the primary location number in the POS file generated. Valid values are:</p>
+                                <p><span class="CharGUI">False</span>—the output file created for POS Store will include the PrimaryLocationNumber if it has been provided in the input file.</p>
+                                <p><span class="CharGUI">True</span>—the output file created for POS Store will not include the PrimaryLocationNumber if it has been provided in the input file.</p>
+                                <p><span class="note">Note</span>: when set to false this parameter can be overridden by the value provided in the input file for the IgnorePrimaryLocationInPOS tag.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If the job is successful and no errors were reported, the input file will be moved into a backup folder. The filename will not be changed. The system will create the backup folder under the <span class="CharGUI">InputFolder</span> path if it is not already created.</p>
+                <p>If there are errors, the file will remain in the input folder (and not moved to the backup folder). The filename will not be changed. Errors, will be reported in the Services Admin, Execution History window and should be reported to Client Care.</p>
+                <p>If necessary, these switches can be turned on in the config file to enable tracing and help with troubleshooting.</p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Switch</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Purpose of Switch </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Comments</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">EDMMethods</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">If this switch is enabled, an entry is added to the trace output file each time an internal method begins and ends.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Setting the switch to <span class="CharGUI">ON</span> (1) can help pinpoint the method that caused the error, which will be the last method that started.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EDMMessages</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">If this switch is enabled, a detailed entry is added to the trace file for frequent checkpoints in the application.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Setting the switch to <span class="CharGUI">ON</span> (1) can help determine the approximate location of the error within a method, which will generally be indicated by the last message entry. Although it will have an impact on performance, we recommend that this switch be ON for the first couple of months of operation; it can be turned off once the system is stable.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">EDMErrors</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">If this switch is enabled, errors encountered are written to the trace file.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">If an error is encountered and this switch is set to <span class="CharGUI">ON</span> (1), the system writes the error message defined in the code to the trace file. Although it will have an impact on performance, we recommend that this switch be ON for the first couple of months of operation; it can be turned off once the system is stable.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Error Messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cause</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Solution</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Error deserializing: &lt;filename&gt;</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The input file is not in the expected format, or the file cannot be read for some other reason</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Verify that the file is in valid xml format and try again.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                                <p class="FieldName">Pipeline input folder does not exist: &lt;path&gt;</p>
+                                <p class="FieldName">POS input folder does not exist: &lt;path&gt;</p>
+                                <p class="FieldName">CRDM input folder does not exist: &lt;path&gt;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">The paths configured in the config file do not exist.</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Make sure that the folder and the input file exist at the specified path and try the job again. </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

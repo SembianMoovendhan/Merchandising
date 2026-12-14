@@ -1,0 +1,207 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing sales<MadCap:concept term="DL" /></h1>
+        <ol>
+            <li>Create a tab- or comma-delimited text file that conforms to the <a href="#Import_file_format">file layout</a>. <span class="note">Note</span>: White (extra) space is not supported between two fields.</li>
+            <li>These parameters in EDM - Parameters - Inventory must be defined:</li>
+            <ul style="list-style-type: circle;">
+                <li><a href="../EDM-Parameters/General-IM-parameters.htm#Import_sales_from_Sales_Audit">Import sales from Sales Audit</a>: set to False</li>
+                <li>Import sales from text file - Import file directory: example, C:\Interface\ImportSales</li>
+                <li>The calculation type, based on the <a href="../EDM-Parameters/Infobase.htm#Average_cost_type">average cost type</a> parameter in Enterprise Data Management</li>
+                <li>Import sales from text file - Days to keep sales import text files</li>
+            </ul>
+            <li>Run Pipeline segment <a href="../Job-Management/3100-IM-Infobase-sales-posting.htm">3100 IM to Infobase - Sales Posting</a>.</li>
+        </ol>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><a name="Import_file_format"></a>File layout</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="139px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="84px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="55px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="122px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="488px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Transaction Number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Between 1 and 2,147,483,647</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Identifier for a transaction. Transaction could have multiple lines but this number groups them logically into a process unit.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Transaction Line</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Between 1 and 32,767</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Identifier for a line in a transaction.  Transaction’s line could have more than one row in sales_import but each line represents a sale operation done for a specific SKU in a specific location, at a specific time.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Transaction Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">YYYY-MM-DD 00:00:00</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Date time of the transaction. The Time Portion of the field should be 00:00:00.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Location Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Max length: 20 char</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Valid location code as exists in the Merchandising location table.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Register </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Between 1 and 32,767</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Register Number where the transaction was entered.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Reference Number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Max length: 20 char</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Is Required only for Enterprise Selling transactions: 603, 605 and 615.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Transaction Type Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9999</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">The valid transaction codes are: </p>
+                                <p class="TableText">120 - Layaway Deposit discount</p>
+                                <p class="TableText">121 - Layaway Cancel discount</p>
+                                <p class="TableText">220 - Layaway Pickup discount</p>
+                                <p class="TableText">600 - Regular Sale</p>
+                                <p class="TableText">601 - Discount</p>
+                                <p class="TableText">603 - Customer Order Discount</p>
+                                <p class="TableText">605 - Customer Order Sale </p>
+                                <p class="TableText">610 - Return </p>
+                                <p class="TableText">615 - Customer Order Return</p>
+                                <p class="TableText">620 - Layaway Deposit</p>
+                                <p class="TableText">621 - Layaway Cancel</p>
+                                <p class="TableText">622 - Layaway Pick Up.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">UPC Number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Max length: 14 char</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if Vendor Style and Style Code not provided and if provided then upc_number must exist in the upc table.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Vendor Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Max length: 20 char</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if vendor_style is provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Vendor Style</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Max length: 40 char</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if UPC Number and Style Code not provided and if provided then vendor_style must exist in the style_vendor table.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Style Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Max length: 20 char</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if UPC Number and Vendor Style not provided and if provided then style_code must exist in the style table.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Color Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Text </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Max length: 3 char</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if UPC Number not provided and the style is colored. If provided then color_code must exist in the color table.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Size Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Max length: 17 char</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if UPC Number not provided and the style is sized. If provided then size code in size_master table.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Is Price Override</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0 or 1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1: if the price was overridden at the register otherwise 0.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Units</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Between 1 and 2,147,483,647</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Number of units sold for the referenced item.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Sold at Price </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999999999999.9999</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Price the client paid for the referenced item.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Discount Type Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9999</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required for a discount transaction. This information refers to a valid transaction_reason_code in the transaction_reason table.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Discount Amount</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">999999999999.9999</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required for a discount transaction. When added to the sold_at_price field, the result amount should equal the price of the item as defined in ib_price; if not then a variance transaction will be inserted into ib_inventory to reflect the difference with ib_price.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Originating Location Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Max length: 20 char</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Applicable only for Customer Orders transactions that sold as part of  Enterprise Selling application. This will be the order store that placed the Customer Order through ES. The fulfillment location is indicated in the Location Code (field #4)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Credit Originating Store</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0 or 1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Applicable only for Customer Orders that sold as part of Enterprise Selling application: a 0 or 1 value that determines whether the order store (originating store: in this case the value is 1) or fulfillment store will get the credit for the transaction.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Is Markup</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">0 or 1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">If the discount is a markup discount, the value of this field is 1 otherwise set it to 0.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

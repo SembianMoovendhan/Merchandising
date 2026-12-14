@@ -1,0 +1,511 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>1000 - EDM &amp; PROD to WM <MadCap:concept term="Pipe" /></h1>
+        <p>The segment replicates enterprise and product data from EDM and PROD to WM.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>These parameters can't be changed in Pipeline Administration.</p>
+                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" class="TableStyle-PatternedRows" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <h3>4Wall_Company</h3>
+                                <p>Display name: WM Company</p>
+                                <p>The number of the WM company with which the segment integrates. The number specified must be the same as the number of the Merchandising company with which the segment integrates. The value specified must also match the company number for which the Pipeline segment has been configured in the Pipeline Repository database. WM requires that all data and transactions it is sent be accompanied by the value specified in this parameter. (This is to support the inherited WM feature that enables WM to support multiple companies in one database, however this feature is no longer recommended and not fully supported when integrating with Aptos Merchandising.) Default is company number Pipeline segment has been configured for in the Pipeline Repository database.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <h3>bMod180</h3>
+                                <p>Display name: LaSenza fixed hierarchy</p>
+                                <p>User with LaSenza fixed hierarchy only. Default: 0</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <h3>BuyerRole</h3>
+                                <p>Display name: Employee Role For Buyer</p>
+                                <p>Employee role of the positions which are sent to WMS as department buyers. Default: Buyer.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <h3>Class Level</h3>
+                                <p>ID of level in the main merchandising hierarchy in PROD defined as class for WM. Must be set to a valid main merchandising hierarchy level ID in PROD. Used by the segment to determine what main merchandising hierarchy groups to send to WM and to link to styles sent to WM. Default: 4.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <h3>DeptLevel</h3>
+                                <p>Display name: Department Level</p>
+                                <p>ID of level in main merchandising hierarchy in PROD defined as department for WM. Must be valid main merchandising hierarchy level ID in PROD. Used by segment to determine main merchandising hierarchy groups to send to WM and to link to styles sent to WM. Default: 3.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <h3>DisLevel</h3>
+                                <p>Display name: District Level</p>
+                                <p>ID of level in main location hierarchy in EDM  defined as district for WM. Can be set to 0 if there is no such level in main location hierarchy in EDM. Used by segment to determine main location hierarchy groups to send to WM and to link to locations sent to WM. Default: 2.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <h3>DivLevel</h3>
+                                <p>Display name: Division Level</p>
+                                <p>ID of the level in main location hierarchy in EDM defined as division for WM. Can be set to 0 if no such level exists. Used by the segment to determine main location hierarchy groups to send to WM and to link to locations sent to WM. Default: 0.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <h3>Dummy_vendor_code </h3>
+                                <p>Display name: Dummy Vendor Code</p>
+                                <p>Vendor code used when a style is inserted as a pseudo-style. Default: 99999</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <h3>Dummy_vendor_style</h3>
+                                <p>Dummy Vendor Style</p>
+                                <p>Vendor style used when a style is inserted as a pseudo-style. Default: 99999.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <h3>Mod209</h3>
+                                <p>Do not send location address Updates to WM. Default: 0.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <h3>Mod22</h3>
+                                <p>Whether custom modification 22 is active. 1 means the custom modification is active. 0 means that it is not. </p>
+                                <p>In package functionality, WM class codes are made up of the part of the main merchandising hierarchy group code representing department, concatenated with the part of the main merchandising hierarchy group code representing class. If custom modification 22 is active, WM class codes are made up of the entire main merchandising hierarchy group code for the level in the main merchandising hierarchy that is defined as class for WM, minus the hyphens.</p>
+                                <p>For example, if the PROD hierarchy group code for the level in the main merchandising hierarchy that is defined as class for WM is 1-2-3-4-5, where 2 is the WM department and 5 is the WM class, the WM class code would be 12345 if custom modification 22 is active. If the custom modification is not active, the WM class code would be 25.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <h3>Mod221</h3>
+                                <p>Send style distribution multiple to WM. Default: 0.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <h3>NoOfLevelsDeptHigherThanClass</h3>
+                                <p>Display name: Number Of Hierarchy Levels Dept is Higher Than Class</p>
+                                <p>In main merchandising hierarchy, level mapped as WM department is this number of levels above level mapped as WM class. </p>
+                                <p>For example, if PROD hierarchy group code is 1-2-3-4-5-6, where WM class is represented by 5 and WM department is represented by 2, this parameter would be set to 3. Used by the segment to determine what main merchandising hierarchy group codes to send to WM and to link to styles sent to WM. Default: 1.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <h3>NoSizeCode</h3>
+                                <p>Display name: Size Code For No Size</p>
+                                <p>System-defined size code for “no size”. Default: NoSz.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <h3>RegLevel</h3>
+                                <p>Display name: Region Level</p>
+                                <p>ID of level in main location hierarchy in EDM  defined as region for WM. Can be set to 0 if there is no such level in main location hierarchy in EDM. Used by the segment to determine what main location hierarchy groups to send to WM and to link to locations sent to WM. Default: 5.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Should be run regularly throughout the day as this is an online interface.</p>
+                <p>This segment should be scheduled to run before segment 60001 POM &amp; AR to WM and segment 3000 IM to WM.</p>
+                <p>Replication queue entries processed by segments POM &amp; AR to WM and IM to WM may be rejected to the Pipeline error queue if they reference enterprise or product data not yet interfaced to WM via segment 1000 - EDM &amp; PROD to WM. For example, a PO may be rejected with a message indicating that it references invalid SKUs. These rejections will eventually be reprocessed successfully once segment 1000 - EDM &amp; PROD to WM runs. Scheduling segments 1000, 60001 and 3000 to run consecutively in a single job may reduce the number of such timing-related rejections but will not completely eliminate them as users in Merchandising may save POM, AR, and IM documents that reference new enterprise and product entities while segment 1000 - EDM &amp; PROD to WM is finishing but before segments 60001 - POM &amp; AR to WM and 3000 - IM to WM begin.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>In WM, the column release_no in table w4_parameter_cm must be set to set to the correct WM release number, i.e. 4.1.004.020, 4.1.005.020, 5.0.000.000 etc.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Warehouse Management subscribes to these entities and actions with this segment</p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p>Entity</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p>Action</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Calendar Week (43)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p><b>Action</b>: Insert (I)</p>
+                                <p><b>Description</b>: Published when a calendar is initially created in EDM, and when the number of weeks in a period is changed. (When the number of weeks in a period is changed, the weeks in the period are deleted and the new number of weeks are inserted.) </p>
+                                <p>The calendar week is retrieved from EDM and placed in the WM calendar table.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p><b>Action</b>: Delete (D)</p>
+                                <p><b>Description</b>: Published when a calendar is deleted in EDM, and when the number of weeks in a period is changed. (When the number of weeks in a period is changed, the weeks in the period are deleted and the new number of weeks are inserted.) </p>
+                                <p>The calendar week is deleted from the WM calendar table.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Country (71) </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Main Location Hierarchy Group (153)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Location (101)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Insert Main Location Hierarchy Group (162)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Location Address (3)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Location Contact (23)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Location Custom Property (621)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Pricing Group (920)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Pricing Group Location (921)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Merchandise Vendor (401)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Vendor Address (1)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Vendor Contact (21)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Carrier (51)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Carrier Service (52)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Style Attribute (452)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Attribute Set For Style (482) </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Processing Code (801)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Main Merchandise Hierarchy Group (203)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p><b>Action</b>: Insert (I) Update (U) Delete (D)</p>
+                                <p><b>Description</b>: Retrieves a class or department from EDM &amp; PROD and places it in WM. For WM 4, it only sends classes from Merchandising to WM; for WM 5, it sends both classes and departments from Merchandising to WM.</p>
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Size Master (331)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Update (U)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Style (301)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Style Links To Main Merchandise (221)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Style Vendor (421)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Style Size (321)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Update (U)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Assigned Style Attribute Set (512)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Style Retail (316)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Style Color Retail (317)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Style Pricing Group Color (315)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Style Color Location (312)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Style Pricing Group (314)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Style Location (313) </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Style Description (310)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Style Description (325)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Style Description (326)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">SKU (351)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">UPC (361)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">Pack (661)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Insert (I) Update (U) Delete (D)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Pack Detail (662)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Update (U)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">Advance Price Notice (914)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>Insert (I)</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h2><a name="jobmanagement_segmentreference_383582314_78494"></a>Mapping Document<MadCap:keyword term="Segment 1000 - EDM &amp; PROD to WM:mapping document" /></h2>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;"><span class="Hyperlink">\\cmcentral\merchweb\requirements\pipeline\docs\41\EDMPRODToWM.doc</span>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;"><span class="Hyperlink">Extemporaneous</span>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    No troubleshooting information is available for this segment.
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

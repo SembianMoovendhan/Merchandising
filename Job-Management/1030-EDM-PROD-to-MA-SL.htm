@@ -1,0 +1,200 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>1030 - EDM &amp; PROD to MA &amp; SL<MadCap:concept term="Pipe" /></h1>
+        <p>Style reclassification enables you to move a style from its current merchandising lowest level merchandise group to another lowest level merchandise group within the same merchandise hierarchy. When a style reclassification occurs in Merchandising, this segment reassigns styles to their new lowest level merchandise groups in Merchandising Analytics (MA) and Stock Ledger (SL) and moves the associated style history in MA. It also writes the associated style history to intermediate tables for posting to Stock Ledger.</p>
+        <p>When you initiate a style reclassification operation, Merchandising publishes a row into the core_replication_queue table with the entity_ID, style_ID, entity_code 302, replication_action Insert and replication_data with the old lowest level merchandise group that the style belonged to and the new lowest level merchandise group. A system parameter determines whether to move all history or just current history, beginning with the current day, to the new merchandise group of the style. Reclassification is not  done for modules that are not installed, determined by system parameters. The system parameters are set in Merchandising during installation and saved in the parameter_system table. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified with Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">FoundConnectString</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Foundation Database Connection String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>The OLE DB Connection String used to connect to the Foundation database.</p>
+                                <p><span class="note">Note</span>: The value of this parameter must match the string value of the registry key FoundationConnectStr at [HKEY_LOCAL_NACHBUE\SOFTWARE\STSSystems\STSSecurity\Databases] on the Pipeline Application server.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">preSegmentsCheck</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Mutually Exclusive Segments</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>This segment parameter is used to prevent segment 1030 from running at the same time as IB to MA and IB to SL segments, in order to protect data integrity. </p>
+                                <p>Default: 5005 + (1000000 * (@company - 1)), </p>
+                                <p>5006 + (1000000 * (@company - 1)), </p>
+                                <p>5007 + (1000000 * (@company - 1))</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment updates the style’s hierarchy group in Merch, MA and SL and it moves the applicable history in MA. A style is only reclassified in PROD once this segment is run. </p>
+                <p>When styles are reclassified in PROD to new merchandise groups - that is, when merchandise groups are <span class="_Override" style="font-weight: bold;">created</span> as part of the reclassification - Segment 1005 (EDM &amp; PROD to MA) updates MA with new merchandise hierarchy group. Therefore, Segment 1005 must be run before Segment 1030 - EDM &amp; PROD to MA and SL. </p>
+                <p>When a style is reclassified in PROD, this segment is run to update the style’s hierarchy group in Merchandising, MA and SL, and to update MA history. Segment 1030 must be run before these segments, which ensures that the corresponding changes are made to their associated applications:</p>
+                <ul>
+                    <li>Segment 5006 (Infobase to Stock Ledger - Post Transactions) - Gets the style’s history that is to be moved from the intermediate tables to which it was written by Segment 1030 and updates SL with the moved history</li>
+                    <li>Segment 1003 (EDM &amp; PROD to Sales Audit) - updates SA style with new hierarchy group information</li>
+                    <li>Segment 1004 (EDM &amp; PROD to Customer Info Mgmt) - updates Customer Information Management with new hierarchy group information </li>
+                    <li>Segment 1000 (EDM &amp; PROD to WM) - updates WM style with new hierarchy group information</li>
+                    <li>Segment 1015 (EDM &amp; PROD to Sourcing) - updates Sourcing styles with new hierarchy group information</li>
+                    <li>Segment 1010 (EDM &amp; PROD to Merch Planning) - updates Planning styles with new hierarchy group and rolls up history</li>
+                </ul>
+                <p>Depending on the number of styles that are pending reclassification and the volume of history, on hand, and on order figures that will be affected by the reclassifications, this segment can be resource intensive and may run for an extended period of time. It should therefore be scheduled when there are as few users on the system as possible. Although there are no restrictions other than those mentioned above, we recommend that a separate job be scheduled on the weekend to handle the reclassifications. This job could include all of the segments listed above that update the other installed merchandising modules to ensure that changes are applied to them in a timely manner.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <h4>In the Merchandising database</h4>
+                <ul>
+                    <li>Table parameter_system</li>
+                    <li>installed_envue_flag</li>
+                    <li>installed_sl_flag</li>
+                    <li>reclass_adj_trans_reason_ID</li>
+                    <li>ma_reclass_history_to_move</li>
+                    <li>In the MA database:</li>
+                    <li>Table post_parameter</li>
+                    <li>parameter_ID: 29-32, 35-36, 40-41, 69-70<br />The parameter values of these IDs contain the ID (from ib_inventory) that was last processed with IB to MA segments.</li>
+                </ul>
+                <h4>In the Pipeline Repository</h4>
+                <ul>
+                    <li>Table last_queue_item</li>
+                </ul>
+                <p>This table contains the entry of the last core_replication_queue_ID that was processed during the last run of this segment. If it is the first time this segment is being run, the value of the last_squence_ID for this segment_ID must be set to 0.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <h4>In the MA database</h4>
+                <ul>
+                    <li>Table post_sql</li>
+                </ul>
+                <p>Posting steps 1805-1809 have the commands to execute each of the stored procedures depending on the type of database.</p>
+                <h4>Stored Procedures</h4>
+                <ul>
+                    <li>reclass_hist_$sp</li>
+                    <li>reclass_hist_cmp_$sp</li>
+                    <li>reclass_hist_flsh_$sp</li>
+                    <li>reclass_hist_oh_$sp</li>
+                    <li>reclass_oo_all_$sp</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A synchronization locking mechanism is applied on the segment, so that this segment only runs if the A&amp;R service that posts Lost and Extra sales to MA is not in progress.</p>
+                <p>MA and SL subscribe to this entity and action with this segment.</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="192px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="264px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Entity</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Action</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Style Reclass (302)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Insert (I)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3>
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping Document<span class="_Override" style="font-family: 'Franklin Gothic Book';font-style: normal;font-size: 11pt;color: #000000;line-height: 13pt;">None presently available.</span></MadCap:conditionalText>
+        </h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" style="text-align: left;">Error</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Reason</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: left;">-2147220504 - Last ID's do not match in post_parameter table in MA</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: left;">-2147220503 - Segment Parameter is empty or invalid</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: left;">-2147220502 - CRQ Table has invalid data</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: left;">-2147220501 - Transaction Failed</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: left;">ERROR: Process terminated due to data inconsistency. Parameter values in post_parameter table in MA, for parameter_ID &lt;1&gt; and &lt;2&gt; do not match</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Last IDs do not match in the post_parameter table in MA.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: left;">ERROR: There are no rows in style_group table in MA/Merchandising for hierarchy_group_ID : &lt;1&gt; and style_ID :&lt;2&gt;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Old class (the hierarchy_group of the old class) must exist in the style_group table in both MA and Merchandising.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows" style="text-align: left;">ERROR: System parameter reclass_adj_trans_reason_ID is invalid. The value must be a valid transaction reason ID. Cannot proceed.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Value from parameter_system table for reclass_adj_trans_reason_ID is either null or not numeric.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows" style="text-align: left;">ERROR: System parameter ma_reclass_history_to_move is invalid. The value must be a valid either 1 or 2, Cannot proceed.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Value from parameter_system table for ma_reclass_history_to_move is either null or not numeric.</td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows" style="text-align: left;">ERROR: There are no rows in gl_period table that is date_closed is null.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

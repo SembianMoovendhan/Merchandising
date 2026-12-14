@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>Creating queries<MadCap:concept term="QD" /></h1>
+        <p>You can run a query while you're creating it, for example if you want to check that you've designed the query to return the statistics you need. Right-click anywhere in the new query window, save your query and then right-click again and click <b>Execute</b>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Start the query</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>To save a new query to your user query folder, open the folder, right-click and select <span class="Emphasis">New</span> &gt; <span class="Emphasis">Query</span>.</p>
+                <p>
+                    <img src="Images/NewQuery.png" style="width: 335.3597px;height: 237.4397px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000092px;margin-bottom: 1.000092px;mc-thumbnail: hover;" />
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Select fields for the query</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The fields either appear in folders or can be displayed alphabetically. Click the <span class="Emphasis">Fields by Group</span> and <span class="Emphasis">All Fields</span> buttons to switch between these display options.</p>
+                <p>Select the fields you want to add to your query. See the <a href="../Query-Designer-Reference/Query-Designer-Ref.htm">Query Designer Reference</a> for the fields available in Query Designer.</p>
+                <p>For each field selected, you are prompted to enter a value.</p>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Values</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>Click the <span class="Emphasis" style="font-weight: bold;">Value</span> button to access comparison operators to compare values.</p>
+                        <ul>
+                            <li>Greater than (&gt;),</li>
+                            <li>Greater than or equal to (&gt;=),</li>
+                            <li>Equal to (=),</li>
+                            <li>Less than or equal to (&lt;=),</li>
+                            <li>Less than (&lt;),</li>
+                            <li>Not equal to (&lt;&gt;)</li>
+                            <li>Between (enter a from and to value)</li>
+                            <li>Like (enter a value).</li>
+                        </ul>
+                        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">For example, Style Chain Current Retail &gt;= $100.00 finds values of Style Chain Current Retail of $100 or more.</div>
+                        <p>Use <i>Like</i> with the wildcard symbol <i>%</i> for a user-defined field to select records based on the field containing a character or group of characters. </p>
+                        <p>Use <i>%%</i> to request a value to enter when the query or shortcut runs. This means that users of your query will be prompted for selection data when the query is run. To enable the entry of a list of items, add <i>%%</i> to the second line in the window. This means that users will be prompted to enter a list of selection criteria when the query runs.</p>
+                        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If you're using dates, enter in the format defined in your <b>Control Panel</b> &gt; <b>Region</b> &gt; <b>Short date</b> field.</p>
+                        <p>In the metadata, you can assign minimum and maximum values to all information fields. When entering selection criteria to run a query, if a value is not in the specified range, an error message will display. When a query is run that contains an information field, data is validated against the range entered.</p>
+                        <p>When choosing a date field, if min/max values are not assigned in the metadata, a date constant of TODAY, TOMORROW or YESTERDAY with + or – days can be entered to use a specific date. For example, if today is February 18 and you want statistics for 6 days ago (February 12), you can enter TODAY-6.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Lookup</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>For some fields, such as Vendor Code and Class code, type one or more values in the Values input box, or click  <span class="Emphasis">Lookup</span> to select the field values you want to use. </p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Field</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>Click the <span class="Emphasis">Field</span> button to access the operators: &gt;, &gt;=, =, &lt;=, &lt;. &lt;&gt;, and like. Select this criteria type to compare one field to another (for example, Returns &gt; Receipts, or Sales &lt; Customer Returns). Select the comparison operator (for example: =, &gt;, &lt;) and the field to which the comparison is to be made. This field does not have to be part of your view.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Shortcut</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>Click the <span class="Emphasis">Shortcut</span> button to access the operators: IN, NOT IN, &gt;ALL, &gt;=ALL, &lt;=ALL, &lt;ALL, &gt;ANY, &gt;=ANY, &lt;=ANY, &lt;ANY. When you use this criteria type, Query Designer looks for the occurrence of specific values in the output of another shortcut. First, Query Designer runs the second shortcut. This method of first running a shortcut and testing for values in that shortcut as a criterion is called a sub-query. Select the comparison operator from the list that you want to use (for example &gt;ALL &gt;=ALL, &lt;ALL), select or enter a shortcut, and choose the period to retrieve records for. The default for Period is the query period. </p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Inserting a query into the new query</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>To base your new query on another query and add new criteria to it, click <b>Insert Query</b>. Select the query you want to use  and click <span class="Emphasis" style="font-weight: bold;">OK</span>.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Grouping criteria</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>Each criterion you create appears in the <span class="Emphasis" style="font-weight: bold;">Detail Criteria</span> or the <span class="Emphasis" style="font-weight: bold;">Groups Criteria</span> tab. Detail criteria are applied to your query on a record-by-record basis. Group criteria are applied on a group of records basis after the data is retrieved. Groups are defined depending on the fields selected in your view. By default, non-numeric data is placed in the <span class="Emphasis" style="font-weight: bold;">Detail Criteria</span> tab and numeric data in the <span class="Emphasis" style="font-weight: bold;">Groups Criteria</span> tab. You can move a criterion from one tab to another.</p>
+                        <p>The Detail and Groups Criteria tabs display a blank icon if no criteria exist.</p>
+                        <ul>
+                            <li>You can move a detail criterion to the <span class="Emphasis" style="font-weight: bold;">Groups Criteria</span> tab by clicking the <span class="Emphasis" style="font-weight: bold;">On Group</span> or <span class="Emphasis" style="font-weight: bold;">On Detail</span>.</li>
+                            <li>Use the up and down arrows to change the sequence of detail criteria.</li>
+                        </ul>
+                        <p>You can group Detail and Group criteria using the brackets columns. Click in the first (open) bracket column in front of the first criterion to group and click in the last (close) bracket column at the end of the last criterion to group. You can use a maximum of three sets of brackets.</p>
+                        <MadCap:dropDown>
+                            <MadCap:dropDownHead>
+                                <MadCap:dropDownHotspot>AND and OR operators</MadCap:dropDownHotspot>
+                            </MadCap:dropDownHead>
+                            <MadCap:dropDownBody>
+                                <p>You can use the logical operators AND and OR to join or separate the conditions you specified. Bracketed expressions are performed first, all AND operators are performed next in the order in which they appear, if unbracketed, and OR operators are performed last.</p>
+                            </MadCap:dropDownBody>
+                        </MadCap:dropDown>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Calculated columns</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>You can add calculated columns to your query. See <MadCap:xref href="Calculated-columns.htm#top">Creating calculated columns</MadCap:xref>  for details.</p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Save the query</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>After you have entered all of your criteria, save your query. You can save queries in the System Query folder or a personal query folder.</p>
+                <p>To save a query to your personal query folder, when you begin to create a new query, open the personal query folder in which you want to save the query, right-click and select <span class="Emphasis">New</span>, <span class="Emphasis">Query</span>. </p>
+                <p>If you begin a new query by clicking <b>File</b> &gt; <span class="Emphasis" style="font-weight: bold;">New</span> &gt; <span class="Emphasis" style="font-weight: bold;">Query</span>, your query is saved to the System Query folder.</p>
+                <p>
+                    <img src="Images/QuerySaveAs.png" style="width: 206.0784px;height: 109.44px;margin-left: 18px;margin-top: 1.00008px;margin-right: 125.7509px;margin-bottom: 1.000084px;mc-thumbnail: inherit;" />
+                </p>
+                <p>When you save your new query, enter the name you want to use to reference your query.</p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Choose a name for your query that uniquely describes the query you created.</p>
+                <p>Click <span class="Emphasis" style="font-weight: bold;">Description</span> if you want to enter a short description of your query. The description defaults to the names of the fields included in your query. If you have renamed any of the fields, the new field names appear.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

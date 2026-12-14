@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="A&amp;R balances back to available if a SKU is over-allocated. For each SKU if there are more units distributed than units available to distribute the store’s DQ is reduced for the SKU to bring the SKU totals (available versus distributed) into balance." />
+    </head>
+    <body>
+        <h1>Balancing to available<MadCap:concept term="A&amp;R" /></h1>
+        <p>A&amp;R balances back to available if a SKU is over-allocated. For each SKU, if there are more units distributed than units available to distribute, the store’s DQ is reduced for the SKU  to bring the SKU totals (available versus distributed) back into balance. This is done regardless of whether you apply size substitution. The actual SQ is not changed, and only the resulting DQ is adjusted down.</p>
+        <p>If a distribution has more than one pack that references the same SKU, or packs and loose items that reference the same SKU, the available to distribute per SKU is the sum of available units for the SKU across all packs and loose items that reference that SKU.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The quantity available to distribute is reduced by the quantity allocated to reserve based on Reserve %. Reserve % is applied at the SKU level.</p>
+        <p>A&amp;R calculates an Achieved % Need for each location in a SKU. In this scenario, A&amp;R removes units starting with the location with the highest achieved % need. If there is a tie with the ratio, a distribution document parameter controls whether to subtract the units from the location starting with the lowest SQ or highest SQ.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>If <i>Consider effective inventory by size</i> </MadCap:dropDownHotspot>is not selected and<MadCap:dropDownHotspot> <i>Remove units from over-allocated size starting with the lowest or highest SQ</i> </MadCap:dropDownHotspot>is set to<MadCap:dropDownHotspot> <i>Highest SQ</i></MadCap:dropDownHotspot></MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>For each SKU/Location calculates SKU/Location’s Achieved % Need = (Current SQ / Original SQ) where:</li>
+                    <ul>
+                        <li>
+                            <p>Current SQ = final SQ generated for the SKU/location.</p>
+                        </li>
+                        <li>Original SQ = desired SKU inventory for the location. This is the original SQ plus Effective Inventory before any size adjustments are made to the SKU, if necessary, to balance the location SQ to the original location instruction.</li>
+                    </ul>
+                    <li>Sort locations based on the highest Achieved % Need for the SKU.</li>
+                    <li>Subtract 1 DQ unit from the location with the highest Achieved % Need.</li>
+                    <li>In the case of a tie, A&amp;R subtracts from the location with the highest SQ.</li>
+                    <li>If distribution is applied with order or distribution multiples then subtract from the DQ the number of units in the multiple. </li>
+                    <li>If Total Distributed for the SKU is still &gt; Total Available for the SKU, subtract one unit from the location with the next highest achieved need or next highest SQ if there is a tie for the SKU. Repeat this process until SKU is in balance.</li>
+                    <li>If A&amp;R removes one unit from all locations for a SKU and is still out of balance for the SKU, do the reduction process again with the location that has the highest achieved % need or highest SQ in case of a tie. </li>
+                    <li>When the SKU is in balance (SKU Available = SKU Distributed), go to the next SKU that is out of balance and restart the reduction process for the SKU starting with step 1.</li>
+                    <li>If SKUs are in balance and <i>Allow Size Substitution</i> is selected, go to <a href="Size-substitution-rules.htm">size substitution rules</a>.</li>
+                    <li>If SKUs are in balance and <i>Allow Size Substitution</i> is not selected, sets final DQ to above results.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>If <i>Consider effective inventory by size</i> </MadCap:dropDownHotspot>is not selected and<MadCap:dropDownHotspot> <i>Remove units from over-allocated size starting with the lowest or highest SQ</i> </MadCap:dropDownHotspot>is set to<MadCap:dropDownHotspot> <i>Lowest SQ</i></MadCap:dropDownHotspot></MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>For each SKU/Location calculate SKU/Location’s Achieved % Need = (Current SQ / Original SQ) where:</li>
+                    <p>
+                        <ul>
+                            <li>Current SQ = final SQ generated for the SKU/location.</li>
+                            <li>Original SQ = desired SKU inventory for the location. This is the original SQ plus Effective Inventory before any size adjustments were made to that SKU (if necessary) to balance the location SQ to the original location instruction.</li>
+                        </ul>
+                    </p>
+                    <li>Sort locations based on the highest achieved % need for the SKU.</li>
+                    <li>Subtract 1 DQ unit from the location with the highest Achieved % Need.</li>
+                    <li>In the case of a tie, subtract from the location with the lowest SQ.</li>
+                    <li>If distribution is applied with order or distribution multiples then subtract from the DQ the number of units in the multiple.</li>
+                    <li>If Total Distributed for the SKU is still &gt; Total Available for the SKU, subtract one unit from the location with the next highest achieved need or Next lowest SQ if there is a tie for that SKU. Repeat this process until SKU is in balance.</li>
+                    <li>If A&amp;R removes one unit from all locations for a SKU and is still out of balance for the SKU, then start the reduction process again with the location that has the highest achieved % need or lowest SQ in case of a tie.</li>
+                    <li>When the SKU is in balance (SKU Available = SKU Distributed), move to the next out-of-balance SKU and start the reduction process for that SKU with step 1.</li>
+                    <li>If all SKUs are in balance and <i>Allow Size Substitution</i> is selected, go to <a href="Size-substitution-rules.htm">size substitution rules</a>.</li>
+                    <li>If all SKUs are in balance and <i>Allow Size Substitution</i> is not selected, sets final DQ to above results.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>If <i>Consider effective inventory by size</i> </MadCap:dropDownHotspot>is selected and<MadCap:dropDownHotspot> <i>Remove units from over-allocated size starting with the lowest or highest SQ</i> </MadCap:dropDownHotspot>is set to<MadCap:dropDownHotspot> <i>Highest SQ</i></MadCap:dropDownHotspot></MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>Subtract the units from the location starting with the Highest Achieved % Need. If there is a tie with the Achieved % Need, then the A&amp;R selects the location with the Highest SQ:</li>
+                    <li>For each SKU/Location calculate SKU/Location’s Achieved % Need = ((Current SQ + Effective Inventory) / Original SQ) where:</li>
+                    <p>
+                        <ul>
+                            <li>Current SQ = final SQ generated for the SKU/location. </li>
+                            <li>Original SQ = desired SKU inventory for the location. This is the original SQ plus Effective Inventory before any size adjustments were made to that SKU to balance the location SQ to the original location instruction.</li>
+                        </ul>
+                    </p>
+                    <li>Sort locations based on the highest Achieved % Need for the SKU.</li>
+                    <li>Subtract 1 DQ unit from the location with the highest Achieved % Need.</li>
+                    <li>In the case of a tie, A&amp;R subtracts from the location with the highest SQ.</li>
+                    <li>If distribution is applied with order or distribution multiples then subtract from the DQ the number of units in the multiple.</li>
+                    <li>If Total Distributed for the SKU is still &gt; Total Available for the SKU, subtract one unit from the location with the next highest achieved % need for the SKU. Repeat this process until SKU is in balance.</li>
+                    <li>If the A&amp;R removes one unit from all locations for a SKU and is still out of balance for the SKU, start the reduction process again with the location that has the highest achieved % need. </li>
+                    <li>When the SKU is in balance (SKU Available = SKU Distributed), move to the next out-of-balance SKU and start the reduction process for the SKU with step 2.</li>
+                    <li>If SKUs are in balance and <i>Allow Size Substitution</i> is selected, go to <a href="Size-substitution-rules.htm">size substitution rules</a>.</li>
+                    <li>If SKUs are in balance and <i>Allow Size Substitution</i> is not selected, set final DQ to above results.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>If <i>Consider effective inventory by size</i> </MadCap:dropDownHotspot>is selected and<MadCap:dropDownHotspot> <i>Remove units from over-allocated size starting with the lowest or highest SQ</i> </MadCap:dropDownHotspot>is set to<MadCap:dropDownHotspot> <i>Lowest SQ</i>, </MadCap:dropDownHotspot></MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>Subtract the units from the location starting with the Highest Achieved % Need. If there is a tie with the Achieved % Need, A&amp;R selects the location with the Lowest SQ:</li>
+                    <li>For each SKU/Location calculate SKU/Location’s Achieved % Need = ((Current SQ + Effective Inventory) / Original SQ) where:</li>
+                    <p>
+                        <ul>
+                            <li>Current SQ = final SQ generated for the SKU/location. </li>
+                            <li>Original SQ = desired SKU inventory for the location. This is the original SQ plus Effective Inventory before any size adjustments are made to the SKU, if necessary,  to balance the location SQ to the original location instruction.</li>
+                        </ul>
+                    </p>
+                    <li>Sort locations based on the highest Achieved % Need for the SKU.</li>
+                    <li>Subtract 1 DQ unit from the location with the highest Achieved % Need.</li>
+                    <li>In the case of a tie, A&amp;R subtracts from the location with the lowest SQ.</li>
+                    <li>If distribution is applied with order or distribution multiples, subtract from the DQ the number of units in the multiple. </li>
+                    <li>If Total Distributed for the SKU is still &gt; Total Available for the SKU, subtract one unit from the location with the next highest achieved % need for the SKU. Repeat this process until the SKU is in balance.</li>
+                    <li>If A&amp;R removes one unit from all locations for a SKU and is still out of balance for the SKU, start the reduction process again with the location that has the highest achieved % need.</li>
+                    <li>When the SKU is in balance (SKU Available = SKU Distributed), go to the next out-of-balance SKU and start the reduction process for that SKU with step 1.</li>
+                    <li>If SKUs are in balance and <i>Allow Size Substitution</i> is selected, go to <a href="Size-substitution-rules.htm">size substitution rules</a>.</li>
+                    <li>If SKUs are in balance and <i>Allow Size Substitution</i> is not selected, sets final DQ to above results.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="8" MadCap:lastHeight="2097" MadCap:lastWidth="1001">
+    <head>
+        <meta name="description" content="If there are units available to distribute,  A&amp;R tries to substitute a SKU with insufficient quantity available to distribute with an alternate SKU with sufficient quantity. This applies only to locations that are short-shipped as part of balancing rules." />
+    </head>
+    <body>
+        <h1>Size substitution rules<MadCap:concept term="A&amp;R" /></h1>
+        <p>If size substitution is selected, and there are units available to distribute, <MadCap:variable name="AR.A&amp;R short" /> attempts to substitute a SKU with insufficient quantity available to distribute with an alternate SKU with sufficient quantity available. This process applies only to locations that are short-shipped as part of the balancing rules.</p>
+        <p>For example, if size Small for Location 1 is short-shipped because there is not enough size Small to satisfy all location needs, and if there are still units available to distribute in Medium, one more Medium is assigned to Location 1 so that the total number of units for the location in Method Details is fulfilled.</p>
+        <p>For each SKU with remaining units available to distribute, <MadCap:variable name="AR.A&amp;R short" /> calculates the achieved % need for the short-shipped locations. In this scenario, <MadCap:variable name="AR.A&amp;R short" /> adds units starting with the location with the lowest achieved % need for the SKUs with available units for the set of locations that are short-shipped. Locations that are not short-shipped are not affected during the size substitution process.</p>
+        <p>If there is a tie with the ratio of current size distribution to ideal size distribution, a document parameter controls whether the units are  added starting with the location with the lowest SQ or the highest SQ for the SKUs with available units and for the short shipped locations.</p>
+        <p>&#160;</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>If you consider effective inventory by size</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>Determine locations that are short shipped in total, that is, location total DQ &lt; location total SQ.</li>
+                    <li>For each SKU with remaining units available to distribute, calculate the ratio of current size distribution / ideal size distribution for the short-shipped locations and for SKUs that have available units. SKU/Location = ((Current SQ + Effective Inventory / Original SQ) where:</li>
+                    <ul>
+                        <li>Current SQ = the final SQ the system generated for the SKU/location. </li>
+                        <li>Original SQ = the desired SKU inventory for the location. This is the original SQ plus Effective Inventory before any size adjustments are made to the SKU, if necessary, to balance the location SQ to the original location instruction.</li>
+                    </ul>
+                    <li>Add 1 unit at a time, or 1 multiple at a time, if applicable, to the SKU/location with the lowest ratio. The SKU/location with the lowest achieved % need is selected first.</li>
+                    <li>If there is a tie and more than one SKU/location has the same ratio, select the SKU/location with the highest SQ if <i>Add size unit for short-shipped locations when size substitution is applied</i> is set to <i>Highest SQ</i>. Otherwise, select the SKU/location with the lowest SQ if <i>Add size unit for short-shipped locations when size substitution is applied</i> is set to <i>Lowest SQ</i>.</li>
+                    <li>If distribution is applied with distribution/order multiples, assign units in the amount of the multiple.</li>
+                    <li>If a location is no longer being short shipped any units, remove it from the list of short-shipped locations.</li>
+                    <li>If there are still units remaining to distribute and there are locations that are short shipped, add the next available unit to the short-shipped location with the next lowest SKU/location. Repeat until there are no more units available to distribute or all short-shipped locations have achieved their total SQ.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>If you do not consider effective inventory by size</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>Determine the locations that are short shipped in total, that is, location total DQ &lt; location total SQ.</li>
+                    <li>For each SKU where there are remaining units available to distribute, calculate the ratio of current size distribution / ideal size distribution for the short-shipped locations and for SKUs that have available units. SKU/Location = ((Current SQ / Original SQ) where:</li>
+                    <ul>
+                        <li>Current SQ = the final SQ the system generated for the SKU/location.</li>
+                        <li>Original SQ = the desired SKU inventory for the location. This is the original SQ plus Effective Inventory before any size adjustments are made to the SKU, if necessary,  to balance the location SQ to the original location instruction.</li>
+                    </ul>
+                    <li>Add 1 unit at a time, or 1 multiple at a time, if applicable, to the SKU/location with the lowest ratio. The SKU with the lowest achieved % need is selected first.</li>
+                    <li> If there is a tie and more than one SKU/location has the same ratio, select the SKU/location with the highest SQ if <i>Add size unit for short-shipped locations when size substitution is applied</i> is set to <i>Highest SQ</i>. Otherwise, select the SKU/location with the lowest SQ if <i>Add size unit for short-shipped locations when size substitution is applied</i> is set to <i>Lowest SQ</i>.</li>
+                    <li>If distribution is applied with distribution/order multiples, assign unit in the amount of the multiple.</li>
+                    <li>If a location is no longer being short shipped any units, then remove it from the list of short-shipped locations.</li>
+                    <li> If there are still units remaining to distribute and  locations that are short-shipped, add the next available unit to the short-shipped location with the next lowest SKU/Location. Repeat this process until there are no more units available to distribute or all short shipped locations have achieved their total SQ.</li>
+                </ol>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">There can still be reserve units even if size substitution is applied. This can happen if not all available units are allocated in Method Details.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

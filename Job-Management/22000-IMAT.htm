@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>22000 - Invoice Matching Import Tables to Invoice Matching<MadCap:concept term="Pipe" /></h1>
+        <p>This segment loads Invoices from the import invoice matching tables into live invoice matching tables. The segment creates and posts invoice matching documents in Merchandising.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment runs after segment 16008 Text File to Invoice Matching Imp Tbls – Imp Invoices.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>There are no Pipeline parameters stored in the source or destination database for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Column1-Header1" colspan="3">
+                                <p>Enteties and actions IMAT subscribes to with this segment</p>
+                            </th>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p>Entity</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p>Action</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p>Description</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">Invoice Create (1)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Insert (I)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>The entry mode of the invoice header is hard coded to 1 (Imported). </p>
+                                <p>The employee code of the invoice header is hard coded to "Import". </p>
+                                <p>On the invoice header, if the due date is provided but the discount date is not provided, the discount date defaults to the due date. </p>
+                                <p>On the invoice header, if the due date is provided, the terms provided are ignored. </p>
+                                <p>If a UPC is provided on a detail, SKU information will be retrieved using the UPC number. If a UPC is not provided or the UPC number is invalid, the vendor style provided will be applied to the invoice detail. </p>
+                                <p>The discount applicability of the invoice details is hard coded to 1 (Discountable Item). </p>
+                                <p>If gross unit prices are provided on the invoice details, gross unit prices and gross amount are applied on the invoice details and Inventory Account charge. If gross unit prices are not provided and the net unit prices are provided on the invoice details, the net unit prices and net amount will be applied on invoice details and Inventory Account charge. </p>
+                                <p>The entry type of an invoice charge (subledger) defaults to 1 (Invoice). </p>
+                                <p>The deferral flag of an invoice charge is hard coded to 0 (Not Deferred). </p>
+                                <p>The GL effect of an invoice charge is hard coded to 1 (Debit). </p>
+                                <p>The charge code (cost factor code) provided on an invoice charge is used to retrieve its associated GL account structure import code, which is applied on the invoice charge as the GL account number. </p>
+                                <p>The invoice document is created and becomes status Posted. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">Invoice Create (1) (cont’d)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p>Insert (I)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>On an invoice subledger record:</p>
+                                <p>The column gross amount and net amount are renamed to gross amount foreign and net amount foreign now, and they must be provided in the invoice currency.</p>
+                                <p>The new GL distribution type ITC is supported (new column tax type code is provided on a invoice subledger record for GL distribution type ITC). For an ITC, the net amount foreign must always be provided. Basically, if the client does not provide an ITC record for a particular tax type, we will assume the vendor is not charging that tax. Note that ideally though, the client would have provided an ITC record with a net amount foreign of 0 in this case.</p>
+                                <p>GL distribution type Amount To Be Matched is supported (however a subledger of GL distribution type Amount To Be Matched may only be provided if no invoice detail is provided). </p>
+                                <p>On an invoice detail record: </p>
+                                <p>Style status is no longer used and should be blank. </p>
+                                <p>Either UPC, vendor style, style code or pack code must be provided. </p>
+                                <p>Detail records are no longer required. When the action “GetTaxDefaults” is called on the IMAT business object, all the taxes are retrieved and calculated on the invoice subledgers and details. Tax overrides for a subledger or detail (as shown bellow) can be provided by the import to override the system-calculated taxes. </p>
+                                <p>New record type invoice subledger tax override is provided: </p>
+                                <p>For the invoice subledger of GL distribution type Amount To Be Matched, invoice subledger tax overrides are only provided if no invoice detail is provided (if details are provided, then the tax overrides can only be provided in the invoice detail tax override level). </p>
+                                <p>The column tax rate code provided in this record will override the tax rate code of the system-generated tax.</p>
+                                <p>New record type invoice detail tax override is provided.</p>
+                                <p>The column tax rate code provided in this record overrides the tax rate code of the system-generated tax.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If any errors occur because of incorrect import data, such as invalid UPCs or no vendor style provided on a invoice detail:</p>
+                <ol>
+                    <li>Delete the error from the error queue.</li>
+                    <li>Fix the input text file<MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"> (see <span class="_Override" style="font-style: italic;">Mapping Document</span> for segment 16008, Text File to Invoice Matching Import tables - Imp Invoices)</MadCap:conditionalText> and rerun segments 16008 and 22000.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

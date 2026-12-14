@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>20. Linking PLU profiles<MadCap:concept term="PLU" /></h1>
+        <p>After you create  PLU profiles, link them to merchandise groups and the attribute sets you created in <a href="Step-13.htm">step 13</a>. This is how you specify for each Merchandise Group/Attribute Set combination what the values for the associated settings. All possible PLU profile/Merchandise Group/PLU location/attribute set combinations must have a profile linked prior to running segment 1006 (for Coalition, Triversity and PC Register) or segment 1007 (for Store). Otherwise, errors will be generated and any PLU files that are generated will not be complete.</p>
+        <p>For how to load links between the PLU Profiles and attribute sets using the Pipeline EDM and PROD import instead of manually entering the information in the Profile Linking table, see <MadCap:xref href="Load-PLU-profiles-using-import.htm#top">Loading PLU Profiles using EDM &amp; PROD import</MadCap:xref>.</p>
+        <h3>To create links between PLU profiles, Merchandise groups and attribute sets</h3>
+        <p>
+            <img src="Images/ProfileLinking.png" style="width: 531.8391px;height: 235.5187px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000092px;margin-bottom: 1.000092px;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 555px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="135px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="420px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p>Field</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p>Description</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">PLU Collection</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Select a PLU Collection. </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Attribute</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Attribute that was linked to this PLU Collection in the PLU Collection Linking table is displayed.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Hierarchy level</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Hierarchy level linked to this PLU Collection in the PLU Collection Linking table is displayed.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Hierarchy groups</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Hierarchy groups belonging to hierarchy level are displayed.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Attribute Set Code/Attribute Set Label</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Attribute sets defined for attribute linked to this collection are displayed.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">PLU Profile Code</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Click <b>Lookup</b>to see a list of codes and pick one.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">PLU Profile Description</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p>Displayed when you select a PLU Profile Code.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>To create a link between PLU profiles and attribute sets</h3>
+        <ol>
+            <li>In <b>Enterprise Data Management</b> on the <b>Navigation Bar</b> select <b>General</b> &gt; <b>PLU</b>.</li>
+            <li>On the <b>Navigation Bar</b>, select <b>Profile Linking</b>.</li>
+            <li>From the <b>PLU Collection</b> list, select the PLU Collection that contains the attribute sets that you want to link to PLU profiles. The attribute sets linked to the PLU Collection appear in the lower portion of the screen.</li>
+            <li>Click the empty <b>PLU Profile Code</b> field next to the first attribute set you want to link to a PLU profile and click <b>Lookup</b> to see a list of PLU profiles. If the PLU Profile Code field isn’t empty, linking has already been done for that Collection/Hierarchy Group/Attribute Set combination.</li>
+            <li>Select the PLU Profile that you want to link to the attribute set and click <b>OK</b>.</li>
+        </ol>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">You cannot save until all Merchandising group/attribute set combinations have a PLU profile linked.</p>
+        <h3>To edit links between PLU profiles and attribute sets</h3>
+        <ol>
+            <li>In <b>Enterprise Data Management</b> on the <b>Navigation Bar</b> select <b>General</b> &gt; <b>PLU</b>.</li>
+            <li>On the <b>Navigation Bar</b>, select <b>Profile Linking</b>.</li>
+            <li>From the <b>PLU Collection</b> list in the upper portion of the screen, select the PLU Collection with the link you want to modify.</li>
+            <li>Click in the <b>PLU Profile Code</b> field that you want to modify and then click <b>Lookup</b> to see a list of PLU profiles.</li>
+            <li>Select the new PLU Profile you want to link to this attribute set and click <b>OK</b>.</li>
+        </ol>
+        <p> </p>
+    </body>
+</html>

@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Invoice cost factors sent to Merchandising<MadCap:concept term="Sref" /></h1>
+        <p>A table, visible only though the back end, supports cost factors by PO/POline/shipment. Sourcing sends this information to Merchandising after the cost factors for a PO/PO Line/Shipment are invoice matched in Sourcing:</p>
+        <ul>
+            <li>PO number</li>
+            <li>PO Line number</li>
+            <li>Style code</li>
+            <li>Pack code</li>
+            <li>Color code</li>
+            <li>Shipment number, maps to the grouping label on the PO receipt</li>
+            <li>Cost factor code</li>
+            <li>Total cost factor amount in home currency</li>
+            <li>Invoice quantity.</li>
+        </ul>
+        <p>Merchandising uses the Shipment Number and PO/PO Line number as unique identifiers for retrieving the cost factor amounts invoiced for the shipment being received. These cost factors are used to post to Infobase. Only cost factors from POs that are flagged as import orders (foreign) are posted to this table. Domestic POs are always posted with estimated cost factors from the PO document.</p>
+        <p>Sourcing updates Merchandising with this information after all cost factors for the PO/PO Line/ Shipment Number are fully invoice matched. When cost factors are fully matched and <MadCap:variable name="AR.Merchandising" /> receives a shipment number, the PO can be received.</p>
+        <p>After <MadCap:variable name="AR.Merchandising" /> receives the information from Sourcing, <MadCap:variable name="AR.Merchandising" /> calculates the unit cost and For example, assume an invoice is generated for PO101, Pack 1111, Shipment 101-A for a total of 10 packs,<span class="_Override" style="font-family: Calibri;"><![CDATA[  ]]></span>Total freight = 15.60, Total Duty = 18.00 </p>
+        <p>Assuming 10 packs = 60 units, <MadCap:variable name="AR.Merchandising" /> calculates the unit cost as:</p>
+        <ul>
+            <li>Freight = 15.60 / 60 = $0.26</li>
+            <li>Duty = 18.00 / 60 = $0.30</li>
+        </ul>
+        <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">PO#</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">PO Line</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Ship #</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Style</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Pack</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Color</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Cost Factor Code</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Total Cost Factor Amt</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Qty</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Unit Cost</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">PO Receipt</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">101</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">101-a</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Abc</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1111</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Null</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Freight</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">15.60</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0.26000</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Null</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">101</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">101-a</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Abc</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">1111</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Null</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Duty</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">18.00</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">0.30000</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Null</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>This unit cost is needed when posting receipt corrections and receipt cancels to IB.</p>
+        <h3>Invoiced Cost Factors from Sourcing to Merchandising</h3>
+        <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" style="width: 200px;" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Required</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Modifiable</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PO number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">PO number must be in Merchandising</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PO line number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Merchandising PO line number for the PO</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Shipment number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Unique identifier for invoice for the PO/PO line</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Style code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Pack code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if PO line is ordered for a pack. Set to Null if PO line is for a loose item.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Color code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if PO line is ordered for a loose item. Set to Null if PO line is for a pack.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Cost factor code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Cost factor such as freight, duty or insurance</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Total cost factor amount</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be sent in the home currency. Total cost amount invoiced for the PO/PO line/shipment/cost factor code. Can be edited if the receipt has not been received. If there is a PO receipt number for this row, the information can't be changed.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Quantity invoiced</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Either pack quantity or style/color quantity, depending on whether the PO line is ordered for a pack or style/color. This is the total quantity  invoiced for the PO/PO line/shipment across all cost factor codes. Set to same value for each cost factor code that belongs to the same PO/PO line/shipment. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Unit cost</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Not set by Sourcing, but calculated by Merchandising when Sourcing updates the table.</p>
+                        <p>Unit cost = total cost factor invoiced amount / units invoiced</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">PO Receipt</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Not set by Sourcing. Set by Merchandising after the PO/PO line/shipment is received</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

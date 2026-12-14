@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/SimpleBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="After a balancing job runs you can view the results to see the job balancing status, output, and result details." />
+    </head>
+    <body>
+        <h1>Data balancing examples<MadCap:concept term="SA" /></h1>
+        <h3>Balancing on-hand and retail</h3>
+        <p>If you are balancing on-hand units and Retail between Merchandising and BI, and want to review stores with more than $10 difference between the two systems, set the tolerance to $10 on the column On-Hand Retail.</p>
+        <p>Two tolerance fields control acceptable discrepancy tolerance values:</p>
+        <ul>
+            <li>Balancing Check Definition header where the Balancing Check details are defined.</li>
+            <li>Check Column Definition area at the column definition level. This overrides the discrepancy tolerance at the header level.<p><img src="Images/4_18.jpg" style="width: 491.399px;height: 380.399px;mc-thumbnail: none;" /></p></li>
+        </ul>
+        <p>You can select the discrepancy tolerance at both levels to be an amount, a percent of the right side, or a percent of the left side.</p>
+        <p>Whenever a discrepancy tolerance is set, any difference between the column values is ignored if it is within the discrepancy tolerance amount. If not, a report is issued.</p>
+        <p>If the discrepancy tolerance is a percentage, the equivalent tolerance amount is calculated before doing the comparison.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Apply a discrepancy tolerance only to non-key columns of numeric data type.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If you balance between BI and another source application, check the last ID posted as part of the script. This last ID may be stored in the destination database, so a linked database may be required.</p>
+        <h3>Balancing on-hand, cost and retail</h3>
+        <p>To balance On-Hand Quantity, Cost, and Retail between Merch (left side) and BI (right side) by location, create the balancing check by defining the columns (Location Code, On-Hand Quantity, On-Hand Cost, and On-Hand Retail) and the SQL statements to run against the two tables. Set a discrepancy tolerance amount of 20 at the balancing check level (the Header level) and 1% of the left side column On-Hand Retail.</p>
+        <p>When the balancing job runs, the On-Hand Quantity, Cost, and Retail is compared between Merch and BI for every location.</p>
+        <table class="TableStyle-SimpleBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/SimpleBold.css');" cellspacing="0">
+            <col class="TableStyle-SimpleBold-Column-Column1" />
+            <col class="TableStyle-SimpleBold-Column-Regular" />
+            <col class="TableStyle-SimpleBold-Column-Regular" />
+            <col class="TableStyle-SimpleBold-Column-Regular" />
+            <col class="TableStyle-SimpleBold-Column-Regular" />
+            <col class="TableStyle-SimpleBold-Column-Regular" />
+            <col class="TableStyle-SimpleBold-Column-Regular" />
+            <col class="TableStyle-SimpleBold-Column-Regular" />
+            <col class="TableStyle-SimpleBold-Column-Regular" />
+            <col class="TableStyle-SimpleBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-SimpleBold-Head-Header1">
+                    <td class="TableStyle-SimpleBold-HeadE-Column1-Header1">Location code</td>
+                    <td colspan="3" class="TableStyle-SimpleBold-HeadF-Regular-Header1">Merch</td>
+                    <td colspan="3" class="TableStyle-SimpleBold-HeadF-Regular-Header1">BI</td>
+                    <td colspan="3" class="TableStyle-SimpleBold-HeadD-Regular-Header1">Difference</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-SimpleBold-Body-Row1">
+                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">&#160;</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">On-Hand Qty</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">On-Hand Cost</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">On-Hand Retail</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">On-Hand Qty</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">On-Hand Cost</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">On-Hand Retail</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">On-Hand Qty</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">On-Hand Cost</td>
+                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">On-Hand Retail</td>
+                </tr>
+                <tr class="TableStyle-SimpleBold-Body-Row1">
+                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">600</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">50</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">1000</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">5000</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">50</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">1000</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">4880</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">0</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">1000</td>
+                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">120</td>
+                </tr>
+                <tr class="TableStyle-SimpleBold-Body-Row1">
+                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">700</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">10</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">1000</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">2000</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">12</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">1000</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">2010</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">-2</td>
+                    <td class="TableStyle-SimpleBold-BodyF-Regular-Row1">1000</td>
+                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">-10</td>
+                </tr>
+                <tr class="TableStyle-SimpleBold-Body-Row1">
+                    <td class="TableStyle-SimpleBold-BodyB-Column1-Row1">300</td>
+                    <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">600</td>
+                    <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">1000</td>
+                    <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">1200</td>
+                    <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">601</td>
+                    <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">1000</td>
+                    <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">1210</td>
+                    <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">-1</td>
+                    <td class="TableStyle-SimpleBold-BodyC-Regular-Row1">1000</td>
+                    <td class="TableStyle-SimpleBold-BodyA-Regular-Row1">-10</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Balancing on-hand and retail in three stores</h3>
+        <h4>Store 600</h4>
+        <p>Compare the data in store 600, which has an on-hand quantity of 50 in Merchandising and 50 in BI, and an on-hand retail of $5000 in Merchandising and $4880 in BI.</p>
+        <ul>
+            <li>The difference of on-hand quantity between the two sides is 0.</li>
+            <li>The difference of on-hand retail between the two sides is 120 (that is, 5000 - 4880).</li>
+            <li>The acceptable difference between the values of on-hand retail is 1% of the left-hand side = abs( 1* 5000 / 100) = |$50|.</li>
+        </ul>
+        <p>Store 600 is reported as having an imbalance between Merchandising and BI because the difference between the two sources is more than +or- 1% of the total on-hand from the left Merchandising side.</p>
+        <h4>Store 700</h4>
+        <p>Compare the data in store 700 which has an on-hand quantity of 10 in Merchandising and 12 in BI and on-hand retail of $2000 in Merchandising and $2010 in BI.</p>
+        <ul>
+            <li>The difference of on-hand quantity between the two sides is -2 (that is, 10 - 12).</li>
+            <li>The difference of on-hand retail between the two sides is -$10 (that is, 2000 - 2010).</li>
+            <li>The acceptable difference between the values of on-hand quantity is |1|.</li>
+            <li>The acceptable difference between the values of on-hand retail is  + or - 1% of the left hand side = abs( 1* 2000 / 100)= |20|.</li>
+        </ul>
+        <p>Store 700 is reported as having an imbalance between Merchandising and BI because the difference between On-Hand Quantity is more than +or- 1.</p>
+        <h4>Store 300</h4>
+        <p>Compares the data in store 300, which has on-hand quantity of 600 in Merchandising and 601 in BI and on-hand retail of $1200 in Merchandising and $1220 in BI.</p>
+        <ul>
+            <li>The difference of on-hand quantity between the two sides is -1 (that is, 600 - 601).</li>
+            <li>The difference of on-hand retail between the two sides is -$10 (that is, 1200 - 1210).</li>
+            <li>The acceptable difference between the values of on-hand quantity is |1|.</li>
+            <li>The acceptable difference between the values of on-hand retail is 1% of the left hand side = abs( 1* 1200 / 100) = |$12|.</li>
+        </ul>
+        <p>The difference between the column values is acceptable and store 300 is not reported as having an imbalance.</p>
+        <p>&#160;</p>
+    </body>
+</html>

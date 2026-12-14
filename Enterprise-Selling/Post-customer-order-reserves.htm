@@ -1,0 +1,435 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Enterprise Selling notifies Merchandising of when to reserve an item for a new customer order and when to un-reserve an item due to a canceled customer order." />
+    </head>
+    <body>
+        <h1>Posting customer order reserves from Enterprise Selling<MadCap:concept term="ES" /></h1>
+        <p>Enterprise Selling notifies Merchandising of when to reserve an item for a new customer order and when to un-reserve an item due to a canceled customer order. ES also notifies Merchandising of re-routed orders. An order can be re-routed due to <i>No Stock</i> or <i>Partial Fulfillment</i>. Completed transactions are ignored.</p>
+        <p><i>No Stock</i>: the fulfillment location has none of the stock to fulfill the order. In this case, ES sends Merchandising a Cancel transaction for the full reserve quantity against the originating fulfillment location and a Create transaction for the full reserve quantity against the new fulfillment location.</p>
+        <p><i>Partial Fulfillment</i>: the fulfillment location can only partially fill the order. In this case, ES splits the master order across multiple fulfillment locations and creates child orders. ES sends Merchandising a Cancel transaction against the originating fulfillment location for only the units that cannot be fulfilled, and a Create transaction for the remaining units against another fulfillment location.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Information ES sends to Merchandising</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>retailer ID (this is the company ID)</li>
+                    <li>SKU</li>
+                    <li>location </li>
+                    <li>customer order number (always the master order number)</li>
+                    <li>transaction date</li>
+                    <li>reserve quantity (always sent as a positive value)</li>
+                    <li>transaction type.</li>
+                </ul>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">For  how the average cost is calculated see <a href="../Admin/Transaction-scenarios.htm#Average_cost_calculation">average cost calculation</a>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>IB transaction types and inventory statuses used to post transactions to Infobase</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Customer Order Create (transaction code 1660)</li>
+                    <li>Customer Order Cancel (transaction code 1663)</li>
+                    <li>Unavail: Reserved Customer Order (status code 009).</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Supported transaction types </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 550px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="71px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="216px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="106px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="157px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Trans ID</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Transaction type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Merch action </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Infobase posting</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Create</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Reserve</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Order Create (1660)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Cancel</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Un-Reserve</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Order Cancel (1663)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Complete. Tthis event is ignored by Merchandising as Sales Audit sends the same info to Merchandising as part of sales posting.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">None </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">None</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Posting customer order create</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>For each SKU/location where a create notification is received, this is how Merchandising updates <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup>:</p>
+                <ol>
+                    <li>The location is the fulfillment location.</li>
+                    <li>Transaction code 1660 - customer order create.</li>
+                    <li>Decrement the OH (units, cost, retail) in the available status.</li>
+                    <li>Decrement the OH by the number of customer order units being reserved</li>
+                    <li>Post as a negative value.</li>
+                    <li>Increment the OH (units, retail, cost) in the unavailable reserve status. </li>
+                    <li>Increment the OH units by the number of customer order units reserved.</li>
+                    <li>Post as a positive value.</li>
+                    <li>Set Transaction Date to the Reserve Date.</li>
+                    <li>Set Document Number to the Order Number.</li>
+                    <li>Set OH Cost to (Average Cost * Reserved Quantity).</li>
+                    <li>Retrieve the SKU/Location permanent valuation and selling retail and price status for the transaction date:</li>
+                    <li>Set Valuation Retail to Valuation Retail Price * Reserved Quantity</li>
+                    <li>Set Selling Retail to Selling Retail Price * Reserved Quantity</li>
+                    <li>Set Price status to price status retrieved.</li>
+                </ol>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <h4>For example, ES sends this information</h4>
+                    <ul>
+                        <li>SKU = ABC</li>
+                        <li>Location = 001</li>
+                        <li>Order # = 000001</li>
+                        <li>Reserve Quantity = 1</li>
+                        <li>Trans type = Create</li>
+                    </ul>
+                    <h4>IB posts</h4>
+                    <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                        <col width="75px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="58px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="83px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="97px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="168px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="71px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Doc #</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">SKU</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Location</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Trans Code</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Inv Status</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Units</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1660</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">001: Available</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">-1</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">1660</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">009: Unavail: Reserve</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">+1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Posting customer order cancellations</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>For each SKU/location where a cancel notification is received for, this is how Merchandising updates <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup>:</p>
+                <ol>
+                    <li>Update IB with transaction code 1663 - customer order cancel.</li>
+                    <li>The location is the fulfillment location that is being cancelled.</li>
+                    <li>Decrement the OH (units, cost, retail) in the unavailable reserve status.</li>
+                    <li>Decrement OH by the number of customer order units being cancelled</li>
+                    <li>Post as a negative value.</li>
+                    <li>Increment the OH (units, retail, cost) in the available status. </li>
+                    <li>Increment the OH by the number of customer order units that is being cancelled</li>
+                    <li>Posted as a positive value.</li>
+                    <li>Set Document Number to the Order Number.</li>
+                    <li>Set Transaction Date to the cancelled date.</li>
+                    <li>Set IB Cost to (Average Cost * Cancelled Quantity).</li>
+                    <li>Retrieve the SKU/Location permanent valuation and selling retail and price status for the transaction date:</li>
+                    <li>Set Valuation Retail to Valuation Retail Price * Cancelled Quantity</li>
+                    <li>Set Selling Retail to Selling Retail Price * Cancelled Quantity</li>
+                    <li>Set Price status to price status received</li>
+                </ol>
+                <p>This logic exists for other transaction types. These same rules are used for customer orders.</p>
+                <p>If a price change occurs between the order create and order cancel, IB posts the markdown or markup change against all inventory statuses including the reserve status.</p>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <h4>For example, ES sends this information</h4>
+                    <ul>
+                        <li>SKU = ABC</li>
+                        <li>Location = 001</li>
+                        <li>Order # = 000001</li>
+                        <li>Reserve Quantity = 1</li>
+                        <li>Trans type = Cancel</li>
+                    </ul>
+                    <h4>Transactions IB posts</h4>
+                    <table class="TableStyle-PatternedRowsBold" style="width: 538px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                        <col width="70px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="78px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="100px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="165px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="64px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Doc #</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">SKU</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Location</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Trans Code</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Inv Status</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Units</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1663</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">009: Unavail: Reserve </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">-1</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">1663</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">001: Available</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">+1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Posting rerouted customer orders </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If ES needs to reroute an order because if No Stock, it sends this information to Merchandising:</p>
+                <ol>
+                    <li>Cancel Transaction for the full reserve quantity against the originating fulfillment location</li>
+                    <li>Create Transaction for the full reserve quantity against the new fulfillment location.</li>
+                    <li>When ES needs to reroute an order due to Partial Fulfillment, it will split the order across multiple fulfillment locations and send to <MadCap:variable name="AR.Merchandising" />:</li>
+                    <li>Cancel Transaction against the originating fulfillment location for only the units that it cannot fulfill. </li>
+                    <li>Create Transaction for the remaining units against the other fulfillment location.</li>
+                </ol>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <h4>Example 1- No Stock. ES sends this order create information</h4>
+                    <ul>
+                        <li>SKU = ABC</li>
+                        <li>Location = 001</li>
+                        <li>Order # = 000001</li>
+                        <li>Reserve Quantity = 1</li>
+                        <li>Trans type = Create</li>
+                    </ul>
+                    <h4>Loc 001 is not able to fulfill  the customer order request. ES reroutes the order to loc 002. Information ES sends</h4>
+                    <ul>
+                        <li>SKU = ABC</li>
+                        <li>Location = 001</li>
+                        <li>Order # = 000001</li>
+                        <li>Reserve Quantity = 1</li>
+                        <li>Trans type = Cancel</li>
+                    </ul>
+                    <p>&#160;</p>
+                    <ul>
+                        <li>SKU = ABC</li>
+                        <li>Location = 002</li>
+                        <li>Order # = 000001<br /></li>
+                        <li>Reserve Quantity  1</li>
+                        <li>Trans type = Create</li>
+                    </ul>
+                    <h4>Transactions IB posts </h4>
+                    <table class="TableStyle-PatternedRowsBold" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                        <col width="71px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="63px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="77px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="131px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="155px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Doc #</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">SKU</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Location</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Trans Code</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Inv Status</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Units</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1660 (create)</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">001: Available</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">-1</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1660 (create)</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">009: Unavail: Reserve</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">+1</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1663 (cancel)</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">009: Unavail: Reserve</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">-1</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1663 (cancel)</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">001: Available</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">+1</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">002</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1660 (create)</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">001: Available</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">-1</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">002</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">1660 (create)</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">009: Unavail: Reserve</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">+1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>&#160;</p>
+                <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+                    <h4>Example 2 - Partial Fulfillment. ES sends this info to Merchandising</h4>
+                    <ul>
+                        <li>SKU = ABC</li>
+                        <li>Location = 001</li>
+                        <li>Order # = 000001</li>
+                        <li>Reserve Quantity = 5</li>
+                        <li>Type = Create</li>
+                    </ul>
+                    <h4>Loc 001 can fill 3 of the 5 units. ES determines loc 003 can fill the remaining 2 units. Information ES sends to Merchandising</h4>
+                    <ul>
+                        <li>SKU = ABC</li>
+                        <li>Location = 001</li>
+                        <li>Order # = 000001</li>
+                        <li>Reserve Quantity = 2</li>
+                        <li>Type = Cancel</li>
+                    </ul>
+                    <p>&#160;</p>
+                    <ul>
+                        <li>SKU = ABC</li>
+                        <li>Location = 003</li>
+                        <li>Order # = 000001</li>
+                        <li>Reserve Quantity = 2</li>
+                        <li>Type = Create</li>
+                    </ul>
+                    <h4>Transactions IB posts </h4>
+                    <table class="TableStyle-PatternedRowsBold" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                        <col width="76px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="52px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="80px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="125px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="159px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <col width="62px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Doc #</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">SKU</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Location</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Trans Code</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Inv Status</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Units</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1660 (create)</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">001: Available</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">-5</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1660 (create)</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">009: Unavail: Reserve</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">+5</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1663 (cancel)</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">009: Unavail: Reserve</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">-2</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1663 (cancel)</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">001: Available</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">+2</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">003</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1660 (create)</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">001: Available</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">-2</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">000001</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">ABC</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">003</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">1660 (create)</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">009: Unavail: Reserve</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">+2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

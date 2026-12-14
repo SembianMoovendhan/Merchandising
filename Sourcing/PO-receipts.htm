@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>Interfacing PO receipts from Merchandising to Sourcing<MadCap:concept term="Sref" /></h1>
+        <p>When a PO receipt is received in Merchandising, the PO receipt information is sent to Sourcing. If the received units are modified after the PO receipt is received, then the modified received units are sent to Sourcing.</p>
+        <p>For POs that contain packs, when merchandise is received, it is received in pack quantities in IM and those pack quantities will be interfaced back to Sourcing. The PO receipt detail is sent with a pack code and quantity. The quantity for packs received is the number of packs, not the number of SKUs. If 10 packs of (1-2-2-1) are received, the quantity specified is 10, not 60.</p>
+        <ul>
+            <li>Pack substitution is not allowed for PO lines whose status is Received. </li>
+            <li>	If the PO line for which the pack was substituted is already linked to a distribution, the distribution line that contains the old pack is deleted.</li>
+            <li>	If the distribution contained only  one distribution line, the entire distribution is deleted. </li>
+            <li>	If the old pack was on a distribution that contained multiple PO lines, the distribution is retained but the line that references the old pack is deleted. </li>
+            <li>	A new distribution request for the new pack code is submitted to the To Do List. 	If a distribution was not on file for the substituted PO Line but a To Do List entry existed for it, To Do List entry is replaced by an entry for the new pack code.</li>
+        </ul>
+        <p>For details about mapping see <MadCap:xref href="Data-mapping.htm">About data mapping</MadCap:xref>.</p>
+        <p>&#160;</p>
+    </body>
+</html>

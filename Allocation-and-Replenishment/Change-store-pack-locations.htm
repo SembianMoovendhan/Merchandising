@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="After a store pack distribution is released to Purchase Order Management you can regrade locations and change what store pack a location gets without changing the contents of a store pack or the number of store packs available for a grade." />
+    </head>
+    <body>
+        <h1>Changing store pack locations<MadCap:concept term="A&amp;R" /></h1>
+        <p>After a store pack distribution is released to <MadCap:popup><MadCap:popupHead>POM</MadCap:popupHead><MadCap:popupBody>Purchase Order Management</MadCap:popupBody></MadCap:popup>, you can regrade locations and change what store pack a location gets without changing the contents of a store pack or the number of store packs available for a grade. This means that you may have to manually balance the distribution if <MadCap:variable name="AR.Merchandising" /> calculates that there are more locations than there are store packs for a grade.</p>
+        <p>When you release a distribution, <i>Update Store Pack to Receive Only</i> is automatically selected and the quantity fields become read only. Closer to the receive date, you can regrade the stores and reassign the packs.</p>
+        <h3>To change a location’s store pack</h3>
+        <ol>
+            <li>Open the distribution whose locations you want to regrade.</li>
+            <li>On the <b>Actions</b> menu, select the grading method you want to apply. Your original criteria are displayed.</li>
+            <li>Click <b>OK</b>.</li>
+            <li>Release the store pack to WMS, unless you are set up to release distributions as a scheduled job.</li>
+            <li>The store pack assignment is recalculated and the new grading is shown. Changes appear in red if they exceed to available quantities. Balance the distribution if necessary.</li>
+            <li>If you want to redo the distribution, undo the distribution method. This re-enables the quantity fields. After you grade the locations and recalculate the store packs, release the store pack definition to POM.</li>
+        </ol>
+        <p>
+            <img src="Images/store_pack_released.png" style="width: 546.5597px;height: 372.4791px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000092px;margin-bottom: 1.000061px;mc-thumbnail: popup;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="150px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="402px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Field</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Description</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Original Grade</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Grade assigned to the location when  graded. Does not change if you regrade to reassign a store pack. If you redo your store pack definition by clearing <i>Update Store Pack to Receive Only</i>, this value  changes to reflect the most recent grading.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Current Grade</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Grade assigned to the location as a result of regrading the locations.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Store Pack to Receive</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Store pack the location receives as a result of the grading. Can be edited.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-DarkRows">
+                        <p class="FieldName"><span class="Highlight">Grade Summary</span>
+                        </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Store Pack - Available</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Number of store packs available for the grade based on the most recent grading.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Store Pack - Distributed</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Number of store packs distributed to the grade. Reflects the assignment of store packs in the Locations tab.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">Store Pack - Reserve</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">Number of store packs in reserve, based on current store pack assignment.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

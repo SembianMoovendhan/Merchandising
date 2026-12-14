@@ -1,0 +1,381 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>8000 - WM to Merchandising<MadCap:concept term="Pipe" /></h1>
+        <p>The segment sends Inventory Managment and Allocation &amp; Replenishment  inventory and distribution transactions that occur in Warehouse Management. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified with Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">4Wall_Company</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Company</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Number of the WM company segment integrates with. Must be the same as the number of the Merchandising company  the segment integrates with and match the company number for which the Pipeline segment has been configured in the Pipeline Repository database. WM requires all data and transactions it is sent to be accompanied by the value specified in this parameter. This is to support the inherited WM feature that enables WM to support multiple companies in one database. (This feature is no longer recommended and not fully supported when integrating with Aptos Merchandising.)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Company number for which the Pipeline segment has been configured in the Pipeline Repository database.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">dept_mask_size</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Department Mask Size</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Length of mask for the level in the main merchandising hierarchy in PROD that is defined as department for WM. Because WM maintains department codes as numerics, this value is used by the segment to mask department codes when advising IM of department level physical inventory counts initiated by WM. Only used if WM initiates department level physical inventory counts. That is, the value for parameter <i>Physical Control Hierarchy Level</i> is set to <i>Department</i>. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">3</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">MatchStatusIfNoIMAT</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Match Status If No IMAT</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">If the Aptos Invoice Matching module is not installed, this parameter governs the match status to which PO Receipt and RTV documents are set in IM once the corresponding documents are set to status Released in WM. A value of 'U' indicates that the match status of the documents should be set to unmatched. A value of 'F' indicates the match status of the documents should be set to fully matched. If the Aptos Invoice Matching module is installed, this parameter value is not used.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">F</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">If Aptos Invoice Matching is not installed, set this parameter so that the match status of the documents is set to fully matched when the corresponding documents are set to status Released in WM, unless a custom process is installed that sets the match status of the IM documents to fully matched at a later time.</td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows" />
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">physical_ctrl_hierarchy_level</td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Physical Control Hierarchy Level</td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Main merchandising hierarchy level at which WM initiates physical inventory counts. Specifically, it indicates whether WM performs a physical inventory count of all merchandise at once or performs counts of selected merchandise by department. Can be Enterprise or Department. If Enterprise, the segment creates a physical inventory control document in IM for all merchandise when WM initiates a physical inventory count.</p>
+                                <p>If Department, the segment creates a physical inventory control document in IM for the specific departments being counted when WM initiates a physical inventory count.</p>
+                                <p>The value of this parameter should almost always be Enterprise, because special steps must be taken in WM by Professional Services to allow for counts to be performed by department.</p>
+                            </td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Enterprise</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows" />
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">store_ship_no_size</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Store Shipment Number Size</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Because WM maintains shipment numbers as numerics, the numeric value specified in this parameter is used to mask store shipment numbers as the documents are created in IM. When the segment advises IM of a new store shipment, it pads the WM store shipment number with leading zeroes on the left until it matches the length specified by this parameter. This ensures all store shipments in IM have document numbers of a uniform length. The value specified must be less than 20, as store shipment numbers in IM can only be 20 characters long.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">6</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">TransReasonForIntWHXfer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Transaction Reason for Inter-Warehouse Transfer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Transaction reason code used to create Inter-Warehouse Transfers</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WMTR</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">update_type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Update Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Whether WM-initiated inventory counts will update actual shrink or beginning inventory in Infobase. If the value specified is 2, actual shrink will be updated. If the value specified is 3, beginning inventory will be updated.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Run this regularly throughout the day as this is an online interface.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>There are no Pipeline parameters stored in the source or destination database for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">The segment requires these Pipeline dlls to be installed:</p>
+                <ul>
+                    <li MadCap:conditions="JobManagement.Internal">STSPLWMToIMAR.dll</li>
+                    <li MadCap:conditions="JobManagement.Internal">STSPLBase.dll</li>
+                </ul>
+                <p>IM and AR subscribe to these entities and actions with this segment:</p>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">
+                                <p>Entity</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">
+                                <p>Action</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">
+                                <p>Description</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Inventory Adjustment (10)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Insert (I)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Physical Count Header (actions Insert and Abort) (15)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>Preliminary (P)/ Cancel (C) / Counted (N)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Transfer Header Received in W/H (40)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Insert (I)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Transfer Detail Received in W/H (41)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>Insert (I)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Store-Store Transfer via DC (30)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Insert (I)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">RTV Shipment Header (60)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>Insert (I) / Release/Receive (R)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">RM Header (20)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Insert (I) / Release/Receive (R) / Delete (D) /</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>Preliminary (P)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Preliminary Receipt Memos are sent to IM</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">RM Detail (21)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Insert (I) / Update (U)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">RM Processing Code (22)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>Insert (I) / Delete (D)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Inter-Warehouse Transfer (80)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Insert (I) / Release/Receive (R)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Request for Additional Distribution (220)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>Insert (I)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Request for Distribution (200)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Insert (I)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Request for Distribution Modification (210)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>Insert (I)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Distribution (300)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Freeze (F) / Update (U) / Insert (I) / Completed (C)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Distribution Line (320)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>Freeze (F) / Completed (C) / Unfreeze (Z)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">Distribution Shipments (50)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Insert (I)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>Release/Receive (R)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>This is the second phase of the store shipment from warehouse to warehouse.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">PO (100)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Substitute (S)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Used in pack substitution logic; a pack ID originating from WMS will be imported to PROD.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                                <p class="FieldName">Pack (661)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                                <p>Insert (I)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p>Used to interface a new pack created in WM, back to Merchandising. The pack ID for the new pack will be set to the value from WM (not the automatically generated ID from Merch).</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p style="font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.Internal">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="Hyperlink" style="line-height: 13pt;"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">\\cmcentral/merchweb/requirements/pipeline/docs/41/WMToIMAR.DOC</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">WMToIMAR.DOC</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">If the segment fails, search the Manager log in the Pipeline folder on the Pipeline server for error messages. To determine whether errors occurred during the running of this segment, check the statistics tab for the individual segment in Pipeline Administrator; if errors occurred, details are reported in the Error queue.</MadCap:conditionalText>
+                </p>
+                <p MadCap:conditions="JobManagement.Client">No troubleshooting information is currently available for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

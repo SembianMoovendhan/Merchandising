@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="You can manually delete a distribution document. A document is automatically deleted by the scheduled overnight processing according to the Distribution Cleanup parameters in Enterprise Data Management." />
+    </head>
+    <body>
+        <h1>Deleting distributions<MadCap:concept term="A&amp;R" /></h1>
+        <p>You can manually delete a distribution document. A document is automatically deleted by the scheduled overnight processing according to the <a href="../EDM-Parameters/General-AR-parameters.htm">Distribution Cleanup parameters</a> in Enterprise Data Management. When a distribution document is deleted its header and details are deleted.</p>
+        <p>You can manually delete the document, or it can be deleted automatically based on the <a href="../EDM-Parameters/General-AR-parameters.htm">Distribution Cleanup parameters</a> in EDM. </p>
+        <p>You can delete distributions from A&amp;R, and POM and IM can send delete notifications. </p>
+        <p>When a wholesale distribution is deleted, the distribution document number is also be deleted from the system table used for calculating wholesale on-hand. Note, if <i>Decrement wholesale inventory based on</i> is set to <i>Wholesale distribution created</i>, delete only wholesale distributions created in error or those that have been sent to Wholesale and where the wholesale inventory has been updated.</p>
+        <p>When a PO is deleted, it deletes the distributions document linked to it. However, A&amp;R prevents a PO from being deleted if the PO is linked to a distribution that is either Open or Released, or where at least one distribution line is Frozen.</p>
+        <p>When a PO Receipt is cancelled, the distribution is either automatically deleted, or deletes the references to the cancelled PO Receipt.</p>
+        <h3>Before you can delete a distribution document manually</h3>
+        <ul>
+            <li>its status must be Preliminary, Pending, Rejected, Completed or Canceled.</li>
+            <li>it cannot have a Crossdock or Dropship PO linked to it. </li>
+        </ul>
+        <h3>To delete a distribution</h3>
+        <p>You can delete a distribution from the Distribution Worklist.</p>
+        <ul>
+            <li>Click <b>Table</b> &gt;<b>Delete</b> &gt; <b>Yes</b>. To delete multiple distributions, highlight the distribution lines while pressing the <b>Shift</b> key.</li>
+        </ul>
+        <p>The distribution is removed from the Distribution Worklist the next time the worklist is refreshed.</p>
+        <h3>About automatically deleting a distribution</h3>
+        <p>Distribution documents can be automatically deleted based on the <a href="../EDM-Parameters/General-AR-parameters.htm">Distribution Cleanup parameters</a> in EDM. Only distribution documents whose status is Preliminary, Approval Rejected, Completed, or Cancelled can be automatically deleted.</p>
+        <p>Typically, you schedule these processes to run daily or weekly as part of an overnight scheduled job. </p>
+        <p>&#160;</p>
+    </body>
+</html>

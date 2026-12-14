@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>AR.Generate MinMax Profiles<MadCap:concept term="Pipe" /></h1>
+        <p>This job generates min/max profiles using weeks of supply. For how to schedule and set the job parameters see <a href="../Allocation-and-Replenishment/Create-min-max-profile-schedule.htm">Creating min max profile schedules</a> in Allocation &amp; Replenishment.</p>
+        <p>For troubleshooting see <MadCap:xref href="Troubleshoot-scheduled-jobs.htm">Troubleshooting Scheduled Jobs</MadCap:xref> and <MadCap:xref href="About-job-config-files.htm">Job Configuration files</MadCap:xref>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="185px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="401px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.AllocationReplenishment.ScheduledJob.<br />GenerateMinMaxProfilesUsingWOSProcess.exe</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Nsb.AllocationReplenishment.ScheduledJob.<br />GenerateMinMaxProfilesUsingWOSProcess.exe.config</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Error messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Message</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cause</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Solution</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">“The Min Max Profiles Generation Process <span class="_Override" style="font-style: italic;">is already running, can't run more than one at the same time.”</span></td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The system can run only one Generate min/max job at a time and there is one running already. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Try to run the job later.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Nothing due; ending Generate Min Max Profiles process ...</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The parameter defining the next time/date for the Generate min/max profiles job does not match the server date/time and/or server name where the job is running.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Check that the values of <span class="CharGUI">Next Run Date</span> and <span class="CharGUI">Application Server Name </span>in <span class="CharGUI">A&amp;R/Schedules/Size Scale</span> are correct.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Cannot generate Min Max Profiles from a Forecast when the Coverage Period method is based on Actual Sales WOS; ending Generate Min Max Profiles process ...</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Min/max profiles can't be generated from forecasts whose <span class="CharGUI">Generate method</span> parameter (<span class="CharGUI">Enterprise Data/Parameters/Allocation Replenishment/Forecast</span>) is set to <span class="CharGUI">Actual sales using WOS</span>.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">As designed.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">The Forecast contains no style/locations; ending Generate Min Max Profiles process ...</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">A sales forecast for the SKU/store or its parent does not exist, so the min/max profile will not be generated.<span class="_Override" style="color: #ff0000;"> </span></td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">As designed.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

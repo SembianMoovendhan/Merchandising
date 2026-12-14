@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Creating Stock Ledger components<MadCap:concept term="SL" /></h1>
+        <p>A Stock Ledger component is any  term that is applicable to your organization, for example <i>purchases</i>. You map components to one or more values in <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.
+</MadCap:popupBody></MadCap:popup> that are used to calculate the component's value. You create components to send to General Ledger or that are be required for Stock Ledger reports and queries. If you use RIM, cost values must be derived for some components, such as on hand at cost or cost of sales. These components, called <i>RIM components</i>, require a RIM method to calculate the cost.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To create a Stock Ledger component</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>In  <b>Enterprise Data Management</b> on the <b>Navigation</b> bar select <b>Stock Ledger</b> &gt; <b>SL Component Worklist</b>.<p><img src="Images/slc.png" style="width: 417.9197px;height: 100.4794px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 98.4931px;margin-bottom: 0.9684143px;mc-thumbnail: none;" /><br /></p></li>
+                    <li>Select <b>Document</b> &gt; <b>New</b>.<table width="100%" class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0"><col width="200px" class="TableStyle-PatternedRowsBold-Column-Column1" /><col width="506px" class="TableStyle-PatternedRowsBold-Column-Regular" /><thead><tr class="TableStyle-PatternedRowsBold-Head-Header1"><td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td><td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td></tr></thead><tbody><tr class="TableStyle-PatternedRowsBold-Body-LightRows"><td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Label</td><td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Add a label, maximum 60 characters. This is the term for the component for Stock Ledger purposes. For example, net receipts can labeled <i>purchases</i>.</td></tr><tr class="TableStyle-PatternedRowsBold-Body-DarkRows"><td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="RIM_Method"></a>RIM Method</td><td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if you use the retail inventory method for any merchandise group. A component is tagged as a RIM component if the cost value is derived using either of these methods:<ul><li>Percentage Method: multiply the value of the component by the cumulative cost percent. </li><li>Difference Method: subtract the sum of prior periods from the sum of the current period sum. </li></ul><p>For example: To calculate the value of period 4: </p><p>Sum last period = Sum of periods (1 to 3) x CC% period 3</p><p>Sum current period = Sum of periods (1 to 4) x CC% period 4</p><p>Value for period 4 = Sum of current period – Sum of last period </p></td></tr><tr class="TableStyle-PatternedRowsBold-Body-LightRows"><td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">On hand component</td><td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Choose whether the component is an on-hand component.</td></tr></tbody></table></li>
+                    <li>Type the label text in the <b>Label</b> field.</li>
+                    <li>From the <b>RIM Method</b> list select <b>None</b>.</li>
+                    <li>Optionally select the <b>On-hand component</b> check box.</li>
+                    <li>Map the component to <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>the transactional database</MadCap:popupBody></MadCap:popup>. For details, see <MadCap:xref href="Set-Infobase-mappings.htm">Setting Infobase mappings</MadCap:xref></li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To create a RIM stock ledger component</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>In  <b>Enterprise Data Management</b> on the <b>Navigation</b> bar select <b>Stock Ledger</b> &gt; <b>SL Component Worklist</b>.</li>
+                    <li>Select <b>Document</b> &gt; <b>New</b>.<br /></li>
+                    <li>Type the label text in the <b>Label</b> field.</li>
+                    <li>From the <b>RIM Method</b> list, select either percentage method or difference method.</li>
+                    <li>Optionally select the <b>On-hand component</b> check box.</li>
+                    <li>Map the component to a non-RIM component. For details, see <MadCap:xref href="Set-RIM-mappings.htm">Setting RIM mappings</MadCap:xref>.</li>
+                </ol>
+                <p>A base list of components is provided in <a href="Stock-Ledger-worksheets.htm">the Stock Ledger worksheets</a>. You can select any of these components for Stock Ledger purposes. You can add more components if they are available in the transactional database. </p>
+                <h4>Example</h4>
+                <p>The On hand – Cost and Net Permanent Markups components shown as examples here were created using these options.</p>
+                <table width="100%" class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="168px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="132px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="132px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Label</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">RIM Component</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">RIM Method</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">On-hand Component</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">On Hand - costR</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Percentage</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Yes</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Net Permanent Markups</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To edit a Stock Ledger component</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can make these modifications to a Stock Ledger component at any time, as long as the changes meet the corresponding conditions.</p>
+                <table width="100%" class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="250px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="496px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Modification</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Conditions</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Component label</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The new label must remain a unique identifier for the component.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Non-RIM to RIM (Change None and then click Apply Percentage or Apply Difference)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If this is a non-RIM component to which a RIM cost component has been mapped, either delete the RIM cost component or remap it to a different non-RIM Stock Ledger component.<p>You must map this component to the non-RIM component from which it will be calculated.</p></td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">RIM to non-RIM (Change Apply Percentage or Apply Difference and then click None)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">If no transaction type from the transactional database has been mapped to this component, you must map at least one transaction type to it. <p>You must remove its current RIM mapping to the corresponding non-RIM component.</p></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    <br />You can also modify <i>On hand at any time</i>, but this affects only future stock ledger period closures.</p>
+                <ul>
+                    <li><b>Selected to cleared</b> (True to False): The component ceases to roll over into the next period. It is initialized instead.</li>
+                    <li><b>Cleared to selected</b> (False to True): The component is not initialized for the start of the next stock ledger period. The value at current period closure rolls over into the new period. </li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To delete a Stock Ledger component</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If you delete a Stock Ledger component, you lose the transaction postings from the transactional database to the component for all open periods. Deleting a Stock Ledger component does not affect its stock ledger history.</p>
+                <p>Before you delete a Stock Ledger component:</p>
+                <ul>
+                    <li>Remove any Initial Value mappings for the component.</li>
+                    <li>Remove any transactional database component mappings for the component.</li>
+                    <li>If this is a non-RIM component to which a RIM cost component has been mapped, delete the RIM cost component or remap it to a different non-RIM Stock Ledger component.</li>
+                    <li>If this component has been mapped to a General Ledger account, delete the General Ledger account or map a different Stock Ledger component to it.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

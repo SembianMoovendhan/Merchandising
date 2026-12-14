@@ -1,0 +1,373 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Creating User-Defined Adjustments (UDAs)<MadCap:concept term="Inventory Management" /></h1>
+        <p>See <a href="Calculating-adjustment-values.htm">calculating adjustment values</a> for information on how adjustments are calculated<MadCap:snippetText src="../Resources/Snippets/Cost adjustments.flsnp" /></p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Add UDA header information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="126px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="427px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">UDA no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">System-generated number for the User Defined Adjustment. Assigned when the UDA document header is saved.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Date created</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date the User-Defined Adjustment is created.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Performed by</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Employee who created the UDA.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Submit date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date the UDA is submitted. Default is the current date but You can backdate it based on the number of <a href="IM-parameters.htm#Allowable_backdate_days">allowable backdate days</a> in your <a href="IM-parameters.htm">IM parameters</a>.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p><b>Preliminary</b>: new document or work in progress</p>
+                                <p><b>Submitted</b>: UDA that has posted the SKU’s inventory status adjustment in Merchandising</p>
+                                <p><b>Canceled</b>: UDA has been canceled by the user.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Grouping label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <MadCap:snippetText src="../Resources/Snippets/Grouping label.flsnp" /> When the label comes from an adjustment created in IMAT, this value is the concatenation of PO Receipt number and IMAT invoice number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Last activity date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date the UDA was last accessed, either the date it was created or  last modified.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Reason</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Required. Type of UDA being created, what component is  affected.</p>
+                                <p><span class="note">Note</span>: You can make Cost $ Only and Units and Cost $ adjustments if you have permission. Permissions are set in Enterprise Data Management.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td rowspan="3" class="TableStyle-PatternedRows-BodyE-Regular-LightRows">&#160;</td>
+                            <td rowspan="3" class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p><b>Units Only adjustments</b> updates: </p>
+                                <ul style="list-style-type: circle;">
+                                    <li>retail value of the transaction using current retail of the item</li>
+                                    <li>cost value of the transaction using the current average cost of the item</li>
+                                    <li>units using the units entered</li>
+                                </ul>
+                                <p><b>Units and Cost $ adjustments</b> updates: </p>
+                                <ul style="list-style-type: circle;">
+                                    <li>retail value of the transaction using current retail of the item</li>
+                                    <li>cost of the transaction using the cost adjustment entered</li>
+                                </ul>
+                                <ul>
+                                    <li>units using the units entered </li>
+                                    <li>for pseudo styles, total units, total retail and total cost can be entered. Any one field or all fields can be entered. </li>
+                                </ul>
+                                <p><b>Cost $ Only adjustments</b> updates: </p>
+                                <ul style="list-style-type: circle;">
+                                    <li>cost of the transaction using the adjustment cost entered</li>
+                                    <li>retail and units are not updated</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows" />
+                        <tr class="TableStyle-PatternedRows-Body-LightRows" />
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Source</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Shows where the document was created. Default is Merchandising unless the document is interfaced from another system. In that case, the name of the source is Other.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">External system</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If the source of the UDA is Other, the UDA was created in another system and then interfaced to Inventory Management. This field shows what system the document is interfaced from.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">External document no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Document number of the external system that generated the UDA.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">2-sided pseudo style adjustment</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Active only if you chose a Cost and Units type UDA reason. Choose this option if this UDA affects both sending and receiving locations for pseudo styles. After you save the header, this field cannot be changed.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Add messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can assign messages to a UDA.</p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="126px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="427px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Message Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Select a  message type  from a list of predefined message types.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Code that references a predefined message. Left blank if a free-form text message is being entered.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Message</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Either a free-form message or the text of the predefined message code entered above.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Add UDA details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Enter the location, style information about the item being adjusted, and the cost value, the units, or the cost value and units, depending on the reason for the adjustment.</p>
+                <h4>Adjustments by cost</h4>
+                <h3>Enter cost adjustments by UPC</h3>
+                <p>Do this if you want to scan the UPCs of the items whose status you are changing. You can also use this to manually enter the UPCs of the items  if the UPC tickets are damaged.</p>
+                <p><span class="note">Note</span>: You can make  adjustments if you have permission. Permissions are set in Enterprise Data Management.</p>
+                <h4>To enter cost adjustments by UPC</h4>
+                <ol>
+                    <li>On the header screen, select <b>Detail</b>. </li>
+                    <li>Click <b>Enter Units by UPC</b>.</li>
+                    <li>In the <b>Enter Units by UPC</b> dialog box, enter or scan the UPC code.</li>
+                    <li> Enter a <b>Quantity</b>.</li>
+                    <li>Enter the <b>Location</b> code where the SKUs being adjusted are owned.</li>
+                    <li>
+                        <p>Enter the adjustment cost of the item in the currency of your choice, or both currencies. If you enter only one, the other is automatically calculated.</p>
+                    </li>
+                    <li>Click <b>Apply</b>.</li>
+                    <li>Repeat  for each UPC to adjust. When you are finished entering merchandise click <b>Close</b>.</li>
+                    <li>On the UDA Detail screen review the items and quantities.</li>
+                </ol>
+                <h3>Enter cost adjustments by size grid</h3>
+                <p>Enter the style code or pack codes for items whose cost you want to adjust by  size grid. For styles you select the color and the sizes the adjustment applies to. For packs the adjustment applies to all SKUs in the pack.</p>
+                <h4>To enter cost adjustments by size grid</h4>
+                <ol>
+                    <li>On the header screen, select <b>Detail</b>. </li>
+                    <li>Optionally, enter a unit batch total.</li>
+                    <li>Click <b>Enter Units by Size Grid</b>.</li>
+                    <li>In the <b>Enter Units by Size Grid</b> dialog box:<br /></li>
+                    <table class="TableStyle-PatternedRows" style="width: 529px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                        <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                        <col width="411px" class="TableStyle-PatternedRows-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRows-Head-Header1">
+                                <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">To enter by</td>
+                                <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRows-Body-LightRows">
+                                <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style code</td>
+                                <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                    <p>1. From the list select <b>Style code</b>.</p>
+                                    <p>2. Select the <b>Color code</b> for the SKU being adjusted.</p>
+                                    <p>3. In the <b>Location</b> field, enter the <b>location code</b> where the inventory being adjusted is owned.</p>
+                                    <p>4. Select <b>Home</b> or <b>Location</b>, depending on the currency in which you are entering the adjustment.</p>
+                                    <p>5. Enter the adjustment value for the inventory cost of the item.</p>
+                                    <p>6. Click the size buckets that will be affected by this cost adjustment.</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                                <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Pack code</td>
+                                <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                    <p class="ListTableFirst">1. From the list select <b>pack code</b>.</p>
+                                    <p class="ListTable" style="margin-top: 2pt;">2. Enter the <b>pack code</b>.</p>
+                                    <p class="ListTable" style="margin-top: 2pt;">3. In the <span class="CharGUI" style="font-weight: bold;">Location</span> field, enter the location code where the inventory being adjusted is owned.</p>
+                                    <p class="ListTable" style="margin-top: 2pt;">4. Select <span class="CharGUI" style="font-weight: bold;">Home</span> or <span class="CharGUI" style="font-weight: bold;">Location</span>, depending on the currency in which you are entering the adjustment. </p>
+                                    <p class="ListTable" style="margin-top: 2pt;">5. Enter the <b>adjustment value</b> for the inventory cost of the pack. </p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <li>Click <b>Apply</b>.</li>
+                    <li>
+                        <p>Repeat  for each style or pack to adjust. When you are finished entering merchandise click <b>Close</b>.</p>
+                    </li>
+                    <li>On the UDA Detail screen review the items and quantities.</li>
+                </ol>
+                <h3>Enter unit adjustments</h3>
+                <p>If you do a unit adjustment, the retail and cost values of the adjustment are calculated for posting to <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup>, but they are not displayed. The calculation of the retail value of the transaction uses the item's current retail and the number of units entered. The calculation for cost adjustment uses the item’s current average cost and the number of units you enter. Units only adjustments do not apply to pseudo styles. </p>
+                <h4>To enter unit adjustments by UPC</h4>
+                <ol>
+                    <li>On the <b>User-Defined Adjustment Header</b>, select <b>Detail</b>.</li>
+                    <li>Click <b>Enter Units by UPC</b>.</li>
+                    <li>In the <b>Enter Units by UPC</b> dialog box enter or scan the UPC code and enter a <b>Quantity</b></li>
+                    <li>Enter the <b>Location</b> code where the SKUs being adjusted are owned.</li>
+                    <li>Click <b>Apply</b>. Repeat for each UPC you want to adjust.</li>
+                    <li>When you are finished entering merchandise click <b>Close</b>. </li>
+                    <li>Review the items and quantities.</li>
+                </ol>
+                <h4>To enter unit adjustments by size grid</h4>
+                <p>Do this If you want to enter the style codes or pack codes of the items whose units you are adjusting.</p>
+                <ol>
+                    <li>On the <b>User-Defined Adjustment Header</b>, select <b>Detail</b>.</li>
+                    <li>Click <b>Enter Units by Size Grid</b>.</li>
+                    <li>In the <b>Enter Units by Size Grid</b> dialog box:</li>
+                </ol>
+                <table class="TableStyle-PatternedRows" style="width: 528px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="410px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">To enter by</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableFirst">1. From the list select <b>Style code</b>.</p>
+                                <p class="ListTable">2. Enter the <b>style code</b>.</p>
+                                <p class="ListTable">3. Select the <b>Color code</b> for the SKU being adjusted.</p>
+                                <p class="ListTable">4. In the <b>Location</b> field, enter the location code where the inventory being adjusted is owned.</p>
+                                <p class="ListTable">5. Enter the unit adjustments for the sizes to  adjust. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Pack code</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p class="ListTableFirst">1. From the list select <b>Pack code</b>.</p>
+                                <p class="ListTable">2. Enter the <b>pack code</b>.</p>
+                                <p class="ListTable">3. In the <b>Location</b> field, enter the location code where the inventory being adjusted is owned.</p>
+                                <p class="ListTable">4. Enter the unit adjustment to make for each SKU belonging to the pack. </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ol MadCap:continue="true">
+                    <li>Click <b>Apply</b>. Repeat for each style/pack you want to enter.</li>
+                    <li>When you are finished entering merchandise click <b>Close</b>.</li>
+                    <li>Review the items and quantities.</li>
+                </ol>
+                <h3>Enter cost and unit adjustments</h3>
+                <p>For cost and unit adjustments for regular styles, you enter the adjustment units and cost adjustment, and the retail adjustment is automatically calculated. For pseudo styles, you enter the total units, total cost and total retail adjustments.</p>
+                <h4>To enter cost and unit adjustments by UPC</h4>
+                <p>Use Enter Units by UPC to scan in the UPCs or manually enter in the UPCs of the items you are adjusting.</p>
+                <ol>
+                    <li>On the <b>User-Defined Adjustment Header</b>, select <b>Detail</b>.</li>
+                    <li>Click <b>Enter Units by UPC</b>.</li>
+                    <li>Enter or scan the UPC code and enter the adjustment <b>Quantity</b></li>
+                    <li>Enter the <b>Location</b> code where the SKUs being adjusted are owned.</li>
+                    <li>Enter the value of the cost adjustment for the selected UPC in the local or home currency.</li>
+                    <li>Click <b>Apply</b>. Repeat for each UPC you want to adjust.</li>
+                    <li>When you are finished entering merchandise click <b>Close</b>.</li>
+                    <li>Review the items and quantities.</li>
+                </ol>
+                <h4>To enter cost and unit adjustments by size grid</h4>
+                <ol>
+                    <li style="font-weight: normal;">On the <b>User-Defined Adjustment Header</b>, select <b>Detail</b>.</li>
+                    <li>Click <b>Enter Units by Size Grid</b>.</li>
+                    <li>In the <b>Enter Units by Size Grid</b> dialog box enter the style code.</li>
+                    <li>Select the <b>Color code</b> for the SKU being adjusted.</li>
+                    <li>In the <b>Location</b> field enter the location code where the inventory being adjusted is owned.</li>
+                    <li>Select <b>Home</b> or <b>Location</b> depending on the currency in which you are entering the adjustment.</li>
+                    <li>Enter the amount of the inventory cost adjustment for the item.</li>
+                    <li>Enter the unit adjustments in the appropriate size buckets.</li>
+                    <li>Click <b>Apply</b>. Repeat for each style being entered.</li>
+                    <li>When you are finished entering merchandise click <b>Close</b>.</li>
+                    <li>Review the items and quantities. In a multi-jurisdiction system, cost values for home and local currencies are displayed. </li>
+                </ol>
+                <h3>To enter adjustments for a Pseudo Style</h3>
+                <p>Do this to enter 1 sided or 2 sided adjustments for total units, total retail and total cost adjustments for pseudo styles. </p>
+                <ol>
+                    <li>On the <b>User-Defined Adjustment Header</b>, select <b>Detail</b>.</li>
+                    <li>Click <b>Enter Adjustment for a Pseudo Style</b>.</li>
+                    <li>In the <b>Enter Adjustment for a Pseudo Style</b> dialog box, enter the <b>Style code</b> of the pseudo style</li>
+                    <li>Either the <b>Location</b> for a 1 sided adjustment, or <b>Sending location</b> and <b>Receiving location</b> for a 2 sided adjustment.</li>
+                    <li>Enter the currency in which the adjustments will be entered, either <b>Home</b> or <b>Location</b>.</li>
+                    <li>The total retail and cost adjustments for the sending location and the total number of units. When the adjustment is posted to <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup>, for a 2 sided adjustment, if the value is negative, the record for the sending location is negative and that for the receiving location is positive. If the value is positive, the record for the sending location is positive and the value for the receiving location is negative. </li>
+                    <li>Click <b>Apply</b>. Repeat for each style you want to enter.</li>
+                    <li>When you are finished entering merchandise click <b>OK</b>.</li>
+                    <li>Review the items and quantities.w</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>4. Submit the UDA </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>On the <b>Actions</b> menu click <b>Submit</b> &gt; <b>OK</b>.</p>
+                <p>The Submit date is set to the current date. You can backdate it based on the number of <a href="IM-parameters.htm#Allowable_backdate_days">allowable backdate days</a> in your <a href="IM-parameters.htm">IM parameters</a>. You can't resubmit a submitted document.</p>
+                <p>The adjustments are posted to Infobase and the record shows the adjustment details. For example, for a UDA for a Cost only adjustment of $75 with reason code LP2 for SKU 1234 in location 82, on document #4433 on 09/25/08,  Infobase displays.</p>
+                <table class="TableStyle-PatternedRows" style="width: 671px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="54px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="52px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="49px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="44px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="45px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="39px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="46px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="67px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="51px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="55px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="43px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="65px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Trans code type</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Reason Code</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">PC Type</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Doc No.</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">SKU</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Loc</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Other loc</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Trans Date</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Units</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cost</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Retail</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Inventory Status</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Price Status</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">900</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">LP2</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">4433</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">1234</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">82</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">09/25/08</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">0</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">-$75.00</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">0</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Available</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Regular</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

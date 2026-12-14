@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>5102 - Infobase to MA - Post Component<MadCap:concept term="Pipe" /></h1>
+        <p>This segment posts the range of transactions that have been moved to MA. It is part of a posting cycle initiated by segment 5105 - Infobase to MA - Initialize, and it must complete before a new range of transactions can be posted. For additional information, see <MadCap:xref href="5105-Infobase-initialize.htm">Segment 5105 - Infobase to MA - Initialize</MadCap:xref>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Segment 5005 - Infobase to MA - Post Beginning Inventory, must have been run once at startup before this segment or the posting cycle is run. </li>
+                    <li>The posting cycle is run after Segment 5105 - Infobase to MA - Initialize. This segment can run at any time in the posting cycle.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database prerequisites</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>MA database must be at release 4.3 or later.</li>
+                    <li>The partitioning of the MA history tables should be completed as described in the Pipeline installation documents. </li>
+                    <li>SQL Server 2005 or later<MadCap:conditionalText MadCap:conditions="JobManagement.Internal">; Oracle 10g</MadCap:conditionalText></li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">These components must be installed:</p>
+                <ul>
+                    <li MadCap:conditions="JobManagement.Internal">Nsb.MAPosting.dll </li>
+                </ul>
+                <p>This segment posts new transactions from work tables to the component tables in MA in two main phases: the first populates cmp work tables; the second updates the actual cmp tables with the transactions from the work tables. </p>
+                <p>In the first phase, jobs with types 110 (sku), 120 (style-color), 121, 130 (style), 131, 140 (group), 141 corresponding to the work table the job will populate, are created. Once the job of populating the work tables is finished, the system checks for incomplete jobs. If an error occurs at any time during process of building or validating the work tables, the segment fails and an error is logged.</p>
+                <p>In the second phase, the system creates jobs with types 10110 (sku), 10120 (style-color), 10130 (style), 10140 (group) corresponding to which work table the job will use as its source of data. After all the Component tables (hist_cmp_sku/styleclr/style/group_loc/chn_wk/pd/yr/li) have been updated with new transactions, the system checks for incomplete jobs. If an error occurs at any time during the process of updating and validating the Component tables, the segment fails and an error is logged.</p>
+                <p>If there are no errors, the component posting flag in the posting_parameter table is updated to 1.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None available.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Trace can be turned on in two ways: </p>
+                <ul>
+                    <li>Turning on job_params.debug_flag for a job type linked to the posting of to the cmp tables turns on tracing for all jobs associated with the specified job type. The job types specific to posting to cmp tables for phase 1 are: 110, 120, 121, 130, 131, 140, 141 and for phase 2: 10110, 10120, 10130, 10140.</li>
+                    <li>Turning on job_header.debug_flag for a specific job_id. Once the flag is turned ON, the process starts tracing steps in the job_debug table.</li>
+                </ul>
+                <p>Check for errors in:</p>
+                <ul>
+                    <li>job_header: after completing the processing, a failed job will have an end_time = null and a completed_flag = 0.</li>
+                    <li>Pipeline Manager.log: at the end of the posting process, if there are incomplete jobs in job_header, the Pipeline Manager.log will display a segment failure and log the first error that resides in the job_error table.</li>
+                    <li>job_info: shows the stored procedures that are executed for each job type. </li>
+                    <li>job_error: the errors will be listed along with the procedure from which the error originated and the line at which it occurred.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

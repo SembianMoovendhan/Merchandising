@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="After you calculate SKU/location quantities you can update the SKU min/max profiles with SKU/location distributed quantities, or with a percentage of the distributed quantities." />
+    </head>
+    <body>
+        <h1>Updating SKU Min/Max profiles from a distribution<MadCap:concept term="A&amp;R" /></h1>
+        <p>Any time after you calculate SKU/location quantities you can update the SKU min/max profiles with SKU/location distributed quantities, or with a percentage of the distributed quantities. </p>
+        <p>In <b>Enterprise Data Management</b> &gt; <b>Parameters</b> &gt; <b>Allocation Replenishment</b> &gt; <b>General</b> &gt; <a href="../EDM-Parameters/General-AR-parameters.htm">Profile to update from distribution</a> controls what profiles are updated by default and the default percentage for each profile. You can select multiple profiles and change the percentage for each profile on a per document basis.</p>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>For example, 10 units were distributed to location 1’s SKU ABC.<br />You can set:</p>
+            <p>Max profile = 100%</p>
+            <p>Min profile = 60%</p>
+            <p>Presentation Stock = 10%. </p>
+            <p>This means that for SKU ABC, location 1, the profiles are set as:</p>
+            <p>Max profile = 10</p>
+            <p>Min profile = 6</p>
+            <p>Presentation Stock = 1. </p>
+        </div>
+        <p>You can also update the dynamic min/ max start date. This date controls whether user-defined min/max profiles or system-generated profiles are used. You can replace existing SKU min/max profiles or update profiles for which no value exists. By default, non-zero distributed quantities are used to update the SKU min/max profiles, but you can also update the profiles with zero quantities. </p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Only the primary style/color of a SKU belonging to a comparable set is updated.</p>
+        <h3>To update SKU Min/Max profiles</h3>
+        <ol>
+            <li>
+                <p>With an open distribution for that has distributed quantities, select <b>Table</b> &gt; <b>Actions</b> &gt; <b>Update SKU Min/Max Profiles</b>.</p>
+                <p>
+                    <img src="../EDM-Parameters/Images/SKU_MinMax_Profiles.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+                </p>
+            </li>
+        </ol>
+        <ol MadCap:continue="true">
+            <li>Select the profiles you want to update: <span class="CharGUI" style="font-weight: bold;">Minimum</span>, <span class="CharGUI" style="font-weight: bold;">Maximum</span>, <span class="CharGUI" style="font-weight: bold;">Capacity</span> or <span class="CharGUI" style="font-weight: bold;">Presentation</span> and whether to override the value defined for the <span class="CharGUI">Include presentation stock with order point</span> flag. The default selections and values are set in the EDM Allocation &amp; Replenishment parameters.<br /></li>
+            <li>
+                <p>Enter the % of DQ for each profile you are changing. </p>
+            </li>
+            <li>You can override these default values described below for updating min/max profiles for SKU/location combinations:<ul MadCap:continue="true" style="list-style-type: circle;"><li><span class="CharGUI" style="font-weight: bold;">Include DQ of zero</span>: If selected, SKU/locations on the distribution document with distributed quantities of zero or greater update SKU min/max profiles. If not selected, only SKU/locations on the distribution document with distributed quantities greater than zero update SKU min/max profiles.</li><li><p><span class="CharGUI" style="font-weight: bold;">Overwrite existing min/max profiles</span>: Existing SKU min/max profiles for any SKU/locations are updated.</p></li></ul></li>
+            <li>Optionally, enter or select the date on which <MadCap:variable name="AR.A&amp;R short" /> starts to use the dynamic min/max values rather than the user-defined min/max values when distributing using the SKU Min/Max method. </li>
+            <li>Click <span class="CharGUI" style="font-weight: bold;">OK</span> to begin the update.</li>
+        </ol>
+        <p>&#160;</p>
+    </body>
+</html>

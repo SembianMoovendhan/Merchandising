@@ -1,0 +1,247 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Adaptive smoothing is less reactive to change than double exponential smoothing, but more reactive than exponential smoothing. Adaptive smoothing calculates the smoothing weight for you, although you define the SSOE weight." />
+    </head>
+    <body>
+        <h1>Adaptive smoothing<MadCap:concept term="A&amp;R" /></h1>
+        <p>Adaptive smoothing is less reactive to change than <a href="Double-exponential-smoothing.htm">double exponential smoothing</a>, but more reactive than <a href="Exponential-smoothing.htm">exponential smoothing</a>. Adaptive smoothing calculates the smoothing weight for you, although you define the SSOE weight. A lower SSOE weight is more reactive to change. </p>
+        <p>1. <MadCap:equation>$SSOE=xOLDSSOE+(1-x)(ACTUAL-AS)$</MadCap:equation></p>
+        <p>where:</p>
+        <ul>
+            <li><span class="_Override" style="font-style: italic;">SSOE </span>is the smoothed sum of errors.</li>
+            <li><span class="_Override" style="font-style: italic;">OLDSSOE</span> is the smoothed sum of errors for the period/week prior to the period/week being projected.</li>
+            <li><span class="_Override" style="font-style: italic;">ACTUAL</span> is the sales units for the period prior to the period/week to be projected.</li>
+            <li><span class="_Override" style="font-style: italic;">S </span>is the daily sales unit projection for the period/week prior to the period/week to be projected.</li>
+            <li><span class="_Override" style="font-style: italic;">x </span>is a weighting factor.</li>
+        </ul>
+        <p>2. <MadCap:equation>$AccumError=OldAccumError+ | ACTUAL - OLDAS |$</MadCap:equation></p>
+        <p>where:</p>
+        <ul>
+            <li><span class="_Override" style="font-style: italic;">AccumError </span>is the sum of errors between Actual and Forecast sales values.</li>
+            <li><span class="_Override" style="font-style: italic;">OldAccumError </span>is the AccumError from the previous observation.</li>
+            <li><span class="_Override" style="font-style: italic;">ACTUAL </span>is the sales for the previous observation.</li>
+            <li><span class="_Override" style="font-style: italic;">OLDAS </span>is the AS value for the previous observation.</li>
+        </ul>
+        <p>3. <MadCap:equation>$MAD = AccumError / Periods$</MadCap:equation></p>
+        <p>where:</p>
+        <ul>
+            <li><span class="_Override" style="font-style: italic;">MAD </span>is the mean absolute deviation.</li>
+            <li><span class="_Override" style="font-style: italic;">AccumError </span>is the accumulated error calculated in the step 2, above.</li>
+            <li><span class="_Override" style="font-style: italic;">Periods </span>is the number of observations previously calculated.</li>
+        </ul>
+        <p>4. <img src="Images/Adaptive Smoothing 4.jpg" /></p>
+        <p>whichever is greater. </p>
+        <p>where:</p>
+        <ul>
+            <li><span class="_Override" style="font-style: italic;">Y </span>is a weight factor to be calculated and held</li>
+            <li><span class="_Override" style="font-style: italic;">OLDY </span>is a weight factor that was calculated for the period/week prior to the period/week being forecast.</li>
+            <li><span class="_Override" style="font-style: italic;">SSOE </span>is from the calculation above.</li>
+            <li><span class="_Override" style="font-style: italic;">MAD </span>is from the calculation above.</li>
+        </ul>
+        <p>If Y &lt;.1 then Y will be .1. If Y is &gt;.8 then Y will be .8.</p>
+        <p>5. <MadCap:equation>$AS = (1- y)OLDAS + y(ACTUAL)$</MadCap:equation></p>
+        <p>where:</p>
+        <ul>
+            <li><span class="_Override" style="font-style: italic;">AS </span>is the sales projection.</li>
+            <li><span class="_Override" style="font-style: italic;">Y </span>is from the calculation above.</li>
+            <li><span class="_Override" style="font-style: italic;">OLDAS </span>is the sales projection for the observation prior to the period/week being forecast.</li>
+            <li><span class="_Override" style="font-style: italic;">ACTUAL </span>is the sales for the observation prior to the period/week being forecast.</li>
+        </ul>
+        <p>For example, using an SSOE weight of .7, forecasting for 2 weeks using the past 5 weeks' sales:</p>
+        <p>There are no values for the first two weeks being used for the calculation as shown in the table below, so the values for week 3 are calculated as:</p>
+        <p>Set AS for weeks 1 and 2 (the oldest observations) to 0.</p>
+        <p>Set AS for week three to the average of actual sales for weeks 1 and 2.</p>
+        <p>Calculate SSOE for week 3:</p>
+        <p>var1= week 1 actual – week 3 AS (10-11 = -1)</p>
+        <p>var2 = var1*(1-.7 (the smoothing weight)) (-1*.3 = -.3)</p>
+        <p>var3 = week 2 actual – week 3 AS (12-11 = 1)</p>
+        <p>var4 = var3*(1-.7 (the smoothing weight)) (1*.3) = .3</p>
+        <p>var5= var2*smoothing weight (-.3*.7= -.21)</p>
+        <p>SSOE=var4+var5 (.3 + -.21 = .09)</p>
+        <p>Calculate the Accum error for week 3:</p>
+        <p>(|var1| +|var3|) = 1 + 1 = 2</p>
+        <p>Calculate MAD (mean average deviation) for week 3:</p>
+        <p>AccumError/2 = 2/2 = 1</p>
+        <p>Calculate the smoothing weight for the third week:</p>
+        <p>Y=0.5(SSOE/ (MAD*4)) = .5 (.09/(1*4))= .5*0.0225 = .01125</p>
+        <p>After the values are calculated for week 3, <MadCap:variable name="AR.A&amp;R short" /> applies the algorithm for subsequent weeks.</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="74px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="55px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="83px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="85px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="85px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="152px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="138px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-family: Tahoma;font-weight: bold;font-style: normal;font-size: 9pt;letter-spacing: 0em;color: #262626;text-decoration: none;">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-style: normal;letter-spacing: 0em;text-decoration: none;font-family: Arial;font-size: 11pt;font-weight: normal;color: #ffffff;">Actual<br />Sales</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-style: normal;letter-spacing: 0em;text-decoration: none;font-family: Arial;font-size: 11pt;font-weight: normal;color: #ffffff;">SSOE</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-style: normal;letter-spacing: 0em;text-decoration: none;font-family: Arial;font-size: 11pt;font-weight: normal;color: #ffffff;">Accum Error</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-style: normal;letter-spacing: 0em;text-decoration: none;font-family: Arial;font-size: 11pt;font-weight: normal;color: #ffffff;">MAD</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-style: normal;letter-spacing: 0em;text-decoration: none;font-family: Arial;font-size: 11pt;font-weight: normal;color: #ffffff;">Smoothing weight</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading" style="margin-top: 1pt;margin-bottom: 1pt;font-style: normal;letter-spacing: 0em;text-decoration: none;font-size: 11pt;font-weight: normal;color: #ffffff;font-family: Arial;">Adaptive smoothing forecast (AS)</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Week 1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">0</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Week 2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">12</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">0</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Week 3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">14</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">.09</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">.01125</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">11</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Week 4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">16</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">.7*.09 + (1-.7)(14-11) = .963</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">2+ | 14-11| = 5</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">5/3 = 1.66667</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">Greater of .5(.01125) OR |.25(.963/1.66667)| = .005625 OR .14445 = .14445 </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">(1-.14445)(11) + .14445*14 = 11.43335</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Week 5</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">18</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">.7*.963 + (1-.7)(16-11.43335) = 2.0441</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">5 + |16-11.43335| = 9.56665</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">9.56665/4 = 2.39166</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">Greater of .5(.14445) OR |.25(2.0441/2.39166)| = .07223 OR .21367 = .21367</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">(1-.21367)11.43335 + .21367*16 = 12.40911</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                        <p class="FieldName">Week 6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">.7*2.0441 + (1-.7)(18-12.40911) = 3.10814</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">9.56665+ |18-12.40911| = 15.15754</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">15.15754/5 = 3.03151</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">Greater of .5(.21367) OR |.25(3.10814/3.03151)| = .10684 OR .25632 = .25632</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p class="TableText">(1-.25632)12.40911 + .25632*18 = 13.84217</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>When forecasting for more than one future period/week, the values calculated for the last observation are used. So, in the example, if you forecast for week 7, the value is also 13.84217.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If the parameter <i>Exclude OH history prior to 1st sales date</i> is selected the number of past observations excludes any weeks prior to the week or period that the first sales occurred.</p>
+    </body>
+</html>

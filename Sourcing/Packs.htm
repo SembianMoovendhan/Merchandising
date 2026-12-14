@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Interfacing packs from Sourcing to Merchandising<MadCap:concept term="Sref" /></h1>
+        <p>A pack is an assortment of SKUs in specific quantities for a single style. Pack definitions are created in Sourcing for one style and one color, but multiple pack definitions can be created for the same style/color. The pack code and its definition will be interfaced to Merchandising and created in Product when a PO for an item that uses the pack code is interfaced. Sourcing also tells Merchandising of any newly created SKUs contained in the pack at the same time.&#160;Packs should only be created and modified in Sourcing because there is no pack interface from Merchandising to Sourcing. If a pack is created in Merchandising, you must ensure that a unique pack code is used.</p>
+        <p>After pack definitions are created, you can order merchandise in Sourcing in either pack format or in a mixture of packs and loose units on a single PO document. Sourcing tells Merchandising of a newly created pack at the same time that it sends a PO referencing the pack to Merchandising. Sourcing also tells Merchandising of any newly created SKUs in the pack just before telling about the pack itself. After Sourcing sends the newly created pack, its definition information is no longer modifiable.</p>
+        <p>Merchandise is received in pack quantities in IM and those pack quantities are interfaced to Sourcing.</p>
+        <p>After Sourcing sends the newly-created pack, its definition is no longer modifiable. The interface does not support pack modification, so after the pack status is Ordered, neither header nor detail information can be changed with the exception of pack type. If you need to order a different pack definition, remove the PO line and add a new line with the new pack definition.</p>
+        <h3>Pack information Sourcing interfaces to Merchandising</h3>
+        <ul>
+            <li>Pack header </li>
+            <li>	Pack Code</li>
+        </ul>
+        <p>	Sourcing ensures its pack code is unique across all packs. If the same pack is ordered for multiple vendors, Sourcing concatenates the vendor code with the Pack Code to ensure uniqueness.</p>
+        <p>Sourcing maintains a unique mask so pack mask and pack ranges defined in EDM are ignored by Product for packs that are interfaced from Sourcing. The <MadCap:variable name="AR.Merchandising" />-maintained Source field in Product indicates the origin of the pack. Possible values are Merchandising and Sourcing. </p>
+        <ul>
+            <li>	Pack Description</li>
+            <li>	Vendor Code</li>
+            <li>	Style Code</li>
+            <li>Pack Sku contents (detail)</li>
+            <li>	SKU UPC (individual SKU UPC for the style/color/size)</li>
+            <li>	Quantity (pack definition by Size)</li>
+        </ul>
+        <p>Some pack information is not available in Sourcing and is set with predefined defaults by the Merchandising interface:</p>
+        <ul>
+            <li>	Pack short description defaults to the first 20 characters of the long description. </li>
+            <li>	Pack type is used by Aptos’ WMS. It defaults to 'Case'. However, the pack type can be modified until the pack reaches a status of Received; this allows a WM user to set this field to 'Master' pack instead of 'Case' pack (when applicable). </li>
+            <li>	Source in Product &gt; Pack Maintenance indicates where the pack was created. Possible values are Sourcing or Merchandising. </li>
+            <li>	Pack status is set to Ordered when it is interfaced to Merchandising. Once that pack is received in Merchandising, its status is modified to Received. Neither the status change nor any other change made to packs will be interfaced back to Sourcing.</li>
+            <li>	Vendor pack code is an optional memo field; it is not supported in Sourcing. The interface sets this to Null. </li>
+            <li>	Vendor UPC flag is a memo field that indicates whether a Vendor UPC will be required when ordering the pack. It is not used in Merchandising. By default is set to false.</li>
+            <li>	Multi-color flag is set to true if pack contains more than one color, otherwise it is set to false. POM uses this flag when a pack is added to a PO line. Sourcing supports only single color packs; therefore this flag is always set to false by Sourcing, however the interface supports multi-color packs.</li>
+            <li>	Active is set to true.</li>
+        </ul>
+        <p>	Once the pack is ordered, the definition and header level information (except for pack type) cannot be changed. If the user needs to order a different pack definition, then the PO line should be removed and a new line added back with the new pack definition.</p>
+        <p>	Only regular styles can be added to packs. Pseudo styles can not be added to a Pack. </p>
+        <p>	A pack that is sent to Merchandising cannot be deleted at any time. Merchandising will automatically delete ALL packs when their associated styles are deleted as part of the style deletion process.</p>
+        <p>Although 	Merchandising allow you to manually assign a Vendor UPC at the pack level, the interface does not support it. </p>
+        <p>	Merchandising does not support generation of Inhouse UPCs at the pack level. However, inhouse UPC can be generated for the SKU's belonging to the pack. </p>
+        <p>When the merchandise is received, it is received in pack quantities in IM and those pack quantities are interfaced to Sourcing.</p>
+        <h2>Packs from Sourcing to Merchandising<MadCap:concept term="Sref" /> </h2>
+        <h3>Pack header</h3>
+        <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 50px;" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td colspan="3" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Merchandising – Product</td>
+                    <td colspan="6" class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Sourcing – CORE Tables</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Grouping Level</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Pack code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack UPC</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set by Sourcing</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Pack Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">50 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pack Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Set by Sourcing</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Pack Short  Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If not provided, defaults to the first 20 characters of the pack description as set by Merchandising</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Vendor code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Vendor code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Set by Sourcing</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Style code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set by Sourcing</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Pack Type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Enumeration Valid Values are:<br />• Case<br />• Master</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If not provided, defaults to Case.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Pack Status</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Enumeration Valid values are:<br />• New<br />• Preliminary<br />• Ordered<br />• Received</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set to Ordered by Merchandising</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Source</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Enumeration Valid values are<br />• Merchandising<br />• Sourcing<br />• External System</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">N</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Set by Merchandising to ‘Sourcing’</p>
+                        <p class="TableTextS" style="font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 9.5pt;letter-spacing: 0em;color: #000000;text-decoration: none;">&#160;</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Vendor UPC Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Boolean Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set to false by Merchandising.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Vendor pack code (this is similar to vendor style)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">O</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If not provided, defaults to Null as set by Merchandising</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Multi-color flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Boolean Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Set by Merchandising. If single-color pack, set to false. If multi-color pack, set to true. Sourcing only supports single-color packs.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Active</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Set to true by Merchandising</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Pack SKU</h3>
+        <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td colspan="3" class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Merchandising – Product</td>
+                    <td colspan="6" class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Sourcing – CORE Tables</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Grouping Level</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">M/ O</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Color Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">3 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Color code will not be interfaced from Sourcing as UPC will be sent. Set by Merch</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Size Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">17 AN</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Size code will not be interfaced from Sourcing as UPC will be sent. Set by Merch</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">SKU UPC</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">14 Varchar </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">This is the SKU UPC. Set by Sourcing</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">SKU Quantity</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">5 N <br />Must be a non negative whole number &lt; 32767</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">M</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Set by Sourcing</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

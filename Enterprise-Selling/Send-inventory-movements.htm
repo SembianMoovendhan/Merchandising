@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Enterprise Selling requires on hand totals to be updated throughout the day so that customer order reservations can be based on real-time information." />
+    </head>
+    <body>
+        <h1>Send inventory movements to ES<MadCap:concept term="ES" /></h1>
+        <p>Enterprise Selling requires on hand totals to be updated throughout the day so that customer order reservations can be based on real-time information. This prevents reserving items sold during the day or in the process of being transferred, and lets ES take into account shipments received during the day.</p>
+        <p>This job requires you to schedule the frequency at which inventory movements are sent to ES, for example every five minutes. When ES is initiated, Merchandising publishes the net effect of the inventory movements for each SKU for the location after the last generation.</p>
+        <p>You define whether inventory movements for a location are sent to ES using the <a href="ES-locations.htm#Send">Send inventory movements to ES</a> parameter in Location Maintenance. Only inventory movements for locations where this parameter is selected and for SKUs whose style’s <a href="ES-locations.htm#Allow">Allow ES customer order</a> parameter is selected, are sent to ES.</p>
+        <p>You configure this location to avoid Merchandising and POS sending duplicate information to ES. If Aptos POS sends inventory transactions to ES from this location, make sure this parameter is not selected to avoid having POS send the same information to ES that Merchandising does. For warehouse and head office locations, this parameter is enabled because POS is not typically installed at these locations.</p>
+        <p>For each SKU/Location, <MadCap:variable name="AR.Merchandising" /> sends the net movement for the SKU/Location since the last inventory movement generation by summing the applicable inventory transactions and sending one aggregate transaction per SKU/Location.</p>
+        <p>For example, assume IB has been posted with these inventory transactions since the last inventory movement generation for a SKU/location.</p>
+        <table class="TableStyle-PatternedRowsBold" style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;margin-left: 0;margin-right: auto;caption-side: top;" cellspacing="0">
+            <col width="114px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="127px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="164px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="117px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">SKU</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Location</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Trans</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Units</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">000001</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">001</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Distribution : avail</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">8</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">000001</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">001</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Transfer : avail</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">-2</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Merchandising sends ES one transaction per SKU for the location</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="116px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="126px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="149px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">SKU </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Location </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Movement</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">000001 </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">0001 </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">+6</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>If the inventory movement for a SKU/location is net 0, the SKU/location is run. Only inventory movements affecting the Available inventory status are included. </p>
+        <p>If the inventory movement is for a warehouse or DC, then in addition to summing up inventory transactions from the IB Inventory table, Merchandising  determines any units that have been allocated out of that WH but not yet shipped to the stores and sends them as a decrease in inventory.</p>
+        <p>Merchandising sums the transaction types in IB Inventory except for</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="159px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="393px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Code</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">600</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Sale</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">601</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">POS discount amount</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">603</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Customer Order POS discount amount</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">605</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Sale - Customer Order</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">610</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Customer Return</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">615</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Customer Order Return</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">620</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Layaway Deposit</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">621</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Layaway Cancel</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">622</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Layaway Pick-up</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">630</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">VAT</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">640</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Exchange Rate Difference</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">650</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Sales RIM</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">660</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Customer Order Create</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">661</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Customer Order Modify</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">662</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Customer Order Receive</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">663</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Customer Order Cancel</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1660</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Customer Order Create</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1661</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Customer Order Modify</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1662</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Customer Order Complete</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">1663</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Customer Order Cancel</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

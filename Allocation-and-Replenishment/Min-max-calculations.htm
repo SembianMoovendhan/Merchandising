@@ -1,0 +1,918 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Calculations for generating min/max profiles using actual sales, with and without applying seasonality, for store and warehouse." />
+    </head>
+    <body>
+        <h1>Min max calculations<MadCap:concept term="A&amp;R" /></h1>
+        <h3>Generating min/max profiles using actual sales and not applying seasonality - Store</h3>
+        <p>If you don't <a href="Create-min-max-profile-schedule.htm">apply seasonality</a>, <MadCap:variable name="AR.A&amp;R short" /> uses these calculations to generate min/max profiles for each item/store:</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Average past sales</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/12_3.png" />
+                </p>
+                <p>where</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 467px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="47px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="420px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">A</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">average past sales</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">x</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">weight assigned to past week as defined by the user</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">y</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">net sales units for the past week (total sales – returns)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">t</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">current week <span class="_Override" style="font-style: italic;">(t – 1</span> is one week ago; <span class="_Override" style="font-style: italic;">t – 2</span> is two weeks ago)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">n</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">number of weeks for the past selling period defined by the user</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">w</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">total number of weighted weeks in a specified selling period </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Minimum profile</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/12_9.png" />
+                </p>
+                <p>where:</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 467px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="47px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="420px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">C</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">min profile</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">a</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">average value calculated in step 1 </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">t</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">current week</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">m</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">minimum weeks of supply – 1 week as defined by the user</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Maximum profile</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/12_20.png" />
+                </p>
+                <p>where:</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 407px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="47px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="360px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">D</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">max profile</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">a</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">average value calculated in step 1 </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">t</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">current week</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">m </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">maximum weeks of supply – 1 week</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3>Generating min/max profiles using actual sales and not applying seasonality - Warehouse</h3>
+        <p>If you don't <a href="Create-min-max-profile-schedule.htm">apply seasonality</a>, <MadCap:variable name="AR.A&amp;R short" /> performs five calculations when generating min/max profiles for each item/warehouse: </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Weekly average sales for each location mapped to warehouse</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>a = ((x<span class="_Override" style="font-size: 80%;vertical-align: sub;">t-1</span>)(y<span class="_Override" style="font-size: 80%;vertical-align: sub;">t-1</span>) ÷ z<span class="_Override" style="font-size: 80%;vertical-align: sub;">t-1</span>) + ((x<span class="_Override" style="font-size: 80%;vertical-align: sub;">t-2</span>)(y<span class="_Override" style="font-size: 80%;vertical-align: sub;">t-2</span>) ÷ z<span class="_Override" style="font-size: 80%;vertical-align: sub;">t-2</span>) + …((x<span class="_Override" style="font-size: 80%;vertical-align: sub;">t-n</span>)(y<span class="_Override" style="font-size: 80%;vertical-align: sub;">t-n</span>) ÷ z<span class="_Override" style="font-size: 80%;vertical-align: sub;">t-n</span>)) ÷ (y<span class="_Override" style="font-size: 80%;vertical-align: sub;">t-1</span> + y<span class="_Override" style="font-size: 80%;vertical-align: sub;">t-2</span> + … y<span class="_Override" style="font-size: 80%;vertical-align: sub;">t-n</span>)</p>
+                <p> where</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 507px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="47px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="460px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">a </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">average past sales</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">x </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">net sales units per past week</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">y </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">weight per past week</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">t </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">current week <span class="_Override" style="font-style: italic;">(t – 1</span> is one week ago; <span class="_Override" style="font-style: italic;">t – 2</span> is two weeks ago)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">n</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">number of weeks for the past selling period</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">z</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">seasonal index per past week (set to 1 since Apply Seasonality is not selected)</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Minimum profile for each location mapped to  warehouse</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>b = ((a<span class="_Override" style="font-size: 80%;vertical-align: sub;">t </span>*<span class="_Override" style="font-size: 80%;vertical-align: sub;"></span>z<span class="_Override" style="font-size: 80%;vertical-align: sub;">t</span>) + (a<span class="_Override" style="font-size: 80%;vertical-align: sub;">t+1</span> *<span class="_Override" style="font-size: 80%;vertical-align: sub;"></span>z<span class="_Override" style="font-size: 80%;vertical-align: sub;">t+1</span>) + …(a<span class="_Override" style="font-size: 80%;vertical-align: sub;">t+m </span>*<span class="_Override" style="font-size: 80%;vertical-align: sub;"></span>z<span class="_Override" style="font-size: 80%;vertical-align: sub;">t+m</span>)) + p</p>
+                <p>where</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 543px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="47px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="496px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">a </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">the deseasonlized average sales as calculated in step 1</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">z </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">the seasonal index for the future week being calculated (set to 1 since Apply Seasonality is not selected)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">t</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">current week</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">m </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">minimum weeks of supply – 1 week as defined by the user for the warehouse</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">p</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">presentation stock quantity for sku/location mapped to warehouse .</p>
+                                <p class="TableText">If parameter <span class="CharGUI">Include presentation stock</span> is set to <span class="CharGUI">No</span> for a sku/store that is mapped to warehouse, then <span class="_Override" style="font-style: italic;">p</span> = 0.</p>
+                                <p class="TableText">If parameter <span class="CharGUI">Include presentation stock</span> is set to <span class="CharGUI">Yes</span> for a sku/store that is mapped to warehouse and Order point is Max, then <span class="_Override" style="font-style: italic;">p</span> = 0. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">b</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">the minimum anticipated sales. If the <span class="CharGUI">Generate level </span>is <span class="CharGUI">Style</span> or <span class="CharGUI">Style/color</span>, a size scale is applied to break this value down to SKU. </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Warehouse min</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <MadCap:equation xmlns:dsi="http://www.w3.org/1998/Math/MathML">
+                        <math>
+                            <mstyle mathsize="normal">
+                                <mrow>
+                                    <mi>W</mi>
+                                    <mi>H</mi>
+                                    <mi>M</mi>
+                                    <mi>i</mi>
+                                    <mi>n</mi>
+                                    <mo>=</mo>
+                                    <mi>Σ</mi>
+                                    <mi>b</mi>
+                                </mrow>
+                            </mstyle>
+                        </math>
+                    </MadCap:equation>
+                </p>
+                <p>where</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 548px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="47px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="501px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="FieldName">b</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">the minimum anticipated sales for each location mapped to the warehouse as calculated in step 2. </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Maximum profile for each location mapped to warehouse </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>b = ((a<span class="_Override" style="font-size: 80%;vertical-align: sub;">t </span>*<span class="_Override" style="font-size: 80%;vertical-align: sub;"></span>z<span class="_Override" style="font-size: 80%;vertical-align: sub;">t</span>) + (a<span class="_Override" style="font-size: 80%;vertical-align: sub;">t+1</span> *<span class="_Override" style="font-size: 80%;vertical-align: sub;"></span>z<span class="_Override" style="font-size: 80%;vertical-align: sub;">t+1</span>) + …(a<span class="_Override" style="font-size: 80%;vertical-align: sub;">t+m </span>*<span class="_Override" style="font-size: 80%;vertical-align: sub;"></span>z<span class="_Override" style="font-size: 80%;vertical-align: sub;">t+m</span>)) + p</p>
+                <p>where</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="47px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="505px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">a </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">the deseasonlized average sales as calculated in step 1</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">z </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">the seasonal index for the future week being calculated (set to 1 since Apply Seasonality is not selected)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">t </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">current week</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">m</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">maximum weeks of supply – 1 week as defined by the user for the warehouse</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">p</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">presentation stock quantity for sku/location mapped to warehouse .</p>
+                                <p class="TableText">If parameter <span class="CharGUI">Include presentation stock</span> is set to <span class="CharGUI">No</span> for a SKU/store that is mapped to warehouse, then <span class="_Override" style="font-style: italic;">p</span> = 0.</p>
+                                <p class="TableText">If parameter <span class="CharGUI">Include presentation stock</span> is set to <span class="CharGUI">Yes</span> for a SKU/store that is mapped to warehouse and Order point is Min, then <span class="_Override" style="font-style: italic;">p</span> = 0.</p>
+                                <p class="TableText">If parameter <span class="CharGUI">Include presentation stock</span> is set to <span class="CharGUI">No</span> for a SKU/store that is mapped to warehouse, and the presentation quantity for that SKU/location is &gt; <span class="_Override" style="font-style: italic;">b</span>, set <span class="_Override" style="font-style: italic;">b = p.</span></p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                                <p class="FieldName">b</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">the maximum anticipated sales. If the <span class="CharGUI">Generate level </span>is <span class="CharGUI">Style</span> or <span class="CharGUI">Style/color</span>, a size scale is applied to break this value down to SKU. </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Warehouse max</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <MadCap:equation xmlns:dsi="http://www.w3.org/1998/Math/MathML">
+                        <math>
+                            <mstyle mathsize="normal">
+                                <mrow>
+                                    <mi>W</mi>
+                                    <mi>H</mi>
+                                    <mi>M</mi>
+                                    <mi>a</mi>
+                                    <mi>x</mi>
+                                    <mo>=</mo>
+                                    <mi>Σ</mi>
+                                    <mi>b</mi>
+                                </mrow>
+                            </mstyle>
+                        </math>
+                    </MadCap:equation>
+                </p>
+                <p>where</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="47px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="505px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="FieldName" style="font-family: Tahoma;font-weight: bold;font-style: italic;font-size: 9pt;letter-spacing: 0em;color: #000000;text-decoration: none;">b</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">the maximum anticipated sales for each location mapped to the warehouse as calculated in step 4. </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3>Generating min/max profiles using actual sales and applying seasonality - Store</h3>
+        <p style="font-style: normal;">If you <a href="Create-min-max-profile-schedule.htm#Apply_seasonality">apply seasonality</a>, <MadCap:variable name="AR.A&amp;R short" /> performs three calculations when generating min/max profiles for each item/location: </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Deseasonalized averages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/12_11.png" />
+                </p>
+                <p>where</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="47px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="505px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">A </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">deseasonalized average value</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">x </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">weight assigned to past week as defined by the user</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">y </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">net sales units for the past week. If the seasonal index for the week is 0, sales for the week are set to 0.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">z </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">seasonal index for the past week. If an item or its parent is not assigned to a seasonal profile, the seasonal index is set to 1. If there are no seasonal indices defined for the seasonal profile/location/year where the location is not part of a location group, the seasonal index is set to 1. If there are no seasonal indices defined for seasonal profile/location group/year where the location is part of a location group, the seasonal index is set to 1. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">t </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">current week <span class="_Override" style="font-style: italic;">(t - </span>1 is one week ago; <span class="_Override" style="font-style: italic;">t - </span>2 is two weeks ago)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">n</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">number of weeks for the past selling period defined by the user</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="FieldName">w</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">total number of weighted weeks in a specified selling period </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><b>Example</b>
+                </p>
+                <p>We are in week 7 and calculate 3 weeks of supply using the last 6 weeks of history with no weighting applied to any week. We generate a min profile for 2 weeks and a max for 3 weeks.</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 547px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="144px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="122px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="161px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">Past week</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Seasonal index</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Actual net sales</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Deseasonalized value</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">1</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">1.92%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">10</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">520.83</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">2</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">1.73%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">9</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">520.23</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">3</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">2.16%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">11</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">509.26</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">4</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">1.54% </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">8</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">519.48</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">5</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">2.69%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">14</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">520.45</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">6</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">2.30%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">12</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">521.74</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td colspan="2" class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="FieldName">Total deseasonalized values</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">3111.99</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    <img src="Images/12_17.png" />
+                </p>
+                <p><span class="_Override" style="font-style: italic;font-size: 12pt;line-height: 14pt;">A </span><span class="_Override" style="font-style: italic;font-size: 10pt;line-height: 12pt;">=</span><span class="_Override" style="font-size: 12pt;line-height: 14pt;"></span>3111.99/6 </p>
+                <p>   = 518.66</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Seasonalized minimum profile</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/12_5.png" />
+                </p>
+                <p>where</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="47px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="505px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">C </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">min profile</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">a </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">deseasonalized average value calculated in step 1 </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">z </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">seasonal index for the future week; set to 1 if the item or its parent had not been assigned to a seasonal profile. If seasonal index is 0, seasonalized sales for that week will be set to 0.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">t </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">current week</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="FieldName">m </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">minimum weeks of supply – 1 week as defined by the user</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>In our example, the minimum is 2 weeks.</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="96px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="132px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="168px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">Future week</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Seasonal index</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Deseasonalized average value</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Seasonalized future sales</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">7 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">3%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">518.66</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">15.56</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">8 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">4%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">518.66</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">20.75</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="FieldName">9 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">5%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">518.66</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">25.93</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>C = (518.66 * .03) + (518.66 * .04)</p>
+                <p>C = 15.56 + 20.75</p>
+                <p>   = 36.31</p>
+                <p>   = 37</p>
+                <p>Calculations are always rounded to the next full unit.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Seasonalized maximum profile</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/12_4.png" />
+                </p>
+                <p>where</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="47px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="505px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">D </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">max profile</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">a </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">deseasonalized average value calculated in step 1 </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">z</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">seasonal index for the future week. Set to 1 if the item or its parent has not been assigned to a seasonal profile. If there are no seasonal indices defined for the seasonal profile/location/year where the location is not part of a location group, the seasonal index is set to 1. If there are no seasonal indices defined for seasonal profile/location group/year where the location is part of a location group, the seasonal index is set to 1. If seasonal index is 0, seasonalized sales for that week will be set to 0. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">t </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">current week</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="FieldName">m </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">maximum weeks of supply – 1 week as defined by the user</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>In the example, the maximum is 3 weeks.</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 432px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="96px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                                <p class="TableHeading">Future week</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Seasonal index</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                                <p class="TableHeading">Deseasonalized average value</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                                <p class="TableHeading">Seasonalized future sales</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p class="FieldName">7 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">3%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">518.66</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">15.56</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                                <p class="FieldName">8 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">4%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">518.66</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">20.75</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                                <p class="FieldName">9 </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">5%</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p class="TableText">518.66</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">25.93</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>D = (518.66 * .03) + (518.66 * .04) + (518.66 * .05)</p>
+                <p>D <span class="_Override" style="font-style: italic;">= </span>15.56 + 20.75 + 25.93 = 62.24  = 63 (rounded up)</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3>Generating min/max profiles using actual sales and applying seasonality - Warehouse</h3>
+        <p>If you apply seasonality, <MadCap:variable name="AR.A&amp;R short" /> performs three calculations when generating min/max profiles for each item/location: </p>
+        <ul>
+            <li>Deseasonalized average</li>
+            <li>Seasonalized min profile</li>
+            <li>Seasonalized max profile</li>
+        </ul>
+        <p>Deseasonalized average is calculated as in step 1 of the calculation for store. The min and max calculations are the same as for generating min/max when Apply seasonality is not selected. </p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If apply seasonality = yes and if seasonal index = 0 for a week, seasonalized sales for that week is set to 0.<br />If item or its parent is not assigned to a seasonal profile, then seasonal index is set to 1.<br />If there are no seasonal indices defined for seasonal profile/location/year and the location is not part of a location group, seasonal index is set to 1.<br />If there are no seasonal indices defined for the seasonal profile/location group/year and the location is part of a location group, seasonal index is set to 1.</p>
+        <p>&#160;</p>
+    </body>
+</html>

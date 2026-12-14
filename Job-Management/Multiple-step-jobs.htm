@@ -1,0 +1,384 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Working with multiple step jobs<MadCap:concept term="Pipe" /></h1>
+        <p>Defining a job with multiple steps requires advanced programming knowledge. You must understand the structure of your database and the logical path that the data follows throughout each process. These command types are very rarely used. To use these command types for multiple step jobs you must be familiar with SQL, Microsoft ActiveX or another method of scripting a series of job steps.</p>
+        <h2>Multiple step job command types</h2>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Operating system commands (CmdExec)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>By default, Pipeline uses operating system commands.</p>
+                <p>These job steps are operating system commands or executable programs that typically end with .bat, .cmd, .com, or .exe file extensions.</p>
+                <p>A CmdExec job step must specify the command to be executed, the full path to all executable programs, and the process exit code that indicates success.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Transact-SQL statements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>When you create a Transact-SQL job step, you must write a Transact-SQL statement, stored procedure, or extended stored procedure and identify the database where the job will be executed.</p>
+                <p>A Transact-SQL job step can contain multiple batches and embedded GO commands.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>ActiveX scripts</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>An ActiveX scripting job step must identify the scripting language in which the job step is written.</p>
+                <p>Alternately, an ActiveX script command could be compiled externally and then run as a CmdExec executable.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Replication agents</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Pipeline automatically executes four agents to run particular database replication jobs. </p>
+                <ul>
+                    <li>Distributor</li>
+                    <li>Transaction – Log Reader</li>
+                    <li>Merge</li>
+                    <li>Snapshot.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PowerShell</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A Microsoft PowerShell script job step. To use, you must specify the text of a PowerShell script and an existing PowerShell script file to be opened.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>SSIS (SQL Server Integration Services)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A Microsoft SQL Server Integration Services Package job step.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>ANALYSISQUERY</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>An Analysis Services command job step. Two job types are supported: command and query. For both types the database OLAP server must be identified and the execute statement provided. For details on the execute statements, refer to SQL documentation.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h2>Adding and removing steps</h2>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To add multiple steps to a job</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>Click <b>Start</b> &gt; <b>Programs</b> &gt; <b>Pipeline</b> &gt; <b>Pipeline Administrator</b>.</li>
+                    <li>In the <b>Pipeline Administrator</b> pane, expand the <b>Job Server</b> list.</li>
+                    <li>Right-click the name of the job to modify and click <b>Advanced</b> &gt;  <b>Steps</b>.</li>
+                </ol>
+                <table class="TableStyle-PatternedRows" style="width: 528px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="352px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="176px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">
+                                <p>To</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">
+                                <p>Click</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Add a step to the end of the list.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p><span class="CharGUI">New</span>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>Add a step before the selected step.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p><span class="CharGUI">Insert</span>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">
+                                <p>Modify the selected step.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p><span class="CharGUI">Edit</span>
+                                </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>General information</h3>
+                <p>The fields that appear depend on the command type you select.</p>
+                <p>
+                    <img src="Images/PL_Admin_New_Job_Step_General.png" style="width: 374.7831px;height: 270.3351px;margin-left: 18px;margin-top: 5.99976px;margin-right: 6.774475px;margin-bottom: 1.524963px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 528px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="143px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="385px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">
+                                <p>Field</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">
+                                <p>Description</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName"><span class="CharGUI">Step Name</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>A user-defined name used to identify the step.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName"><span class="CharGUI">Type</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>The kind of command used to define the step:</p>
+                                <p><span class="CharGUI">ActiveX script </span>
+                                </p>
+                                <p><span class="CharGUI">ANALYSISQUERY (SQL Server Analysis Query)</span>
+                                </p>
+                                <p><span class="CharGUI">Operating System command (CmdExec)</span>
+                                </p>
+                                <p><span class="CharGUI">PowerShell</span>
+                                </p>
+                                <p><span class="CharGUI">Replication commands </span>
+                                </p>
+                                <p>SSIS (SQL Server Integration Services)</p>
+                                <p><span class="CharGUI">Transact-SQL script (TSQL)</span>
+                                </p>
+                                <p>Pipeline uses operating system commands by default.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName"><span class="CharGUI">Database</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>This field displays if you select <span class="CharGUI">Transact-SQL Script (TSQL)</span> or <span class="CharGUI">Replication Queue Reader</span> as your command type. </p>
+                                <p>Identify the database to be accessed by the command.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Process exit code of a successful command</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>This field displays only if you select <span class="CharGUI">Operating System Command (Cmd Exec) </span>as your command type. Enter the output value that will indicate if the command succeeded.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName"><span class="CharGUI">Language</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>These options display only if you select <span class="CharGUI">ActiveX script </span>as your command type. </p>
+                                <p>Select the scripting language you use to write the command script. </p>
+                                <p><span class="CharGUI">Visual Basic </span>
+                                </p>
+                                <p><span class="CharGUI">Jscript </span>
+                                </p>
+                                <p><span class="CharGUI">Other</span> (specify)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                                <p class="FieldName"><span class="CharGUI">Command</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p>The command, procedure, or script used for this step.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Advanced</h3>
+                <p>The fields that appear depend on the command type you select.</p>
+                <p>
+                    <img src="Images/PL_Admin_New_Job_Step_Adv.png" style="width: 374.7831px;height: 270.3351px;margin-left: 18px;margin-top: 5.99976px;margin-right: 6.91272px;margin-bottom: 0.848877px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 528px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="143px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="385px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">
+                                <p>Field</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">
+                                <p>Description</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td colspan="2" class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <h4 style="text-align: center;">On success / failure flow</h4>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName"><span class="CharGUI">On success action</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>If the command script runs successfully, this is the action the system will take next.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName"><span class="CharGUI">Retry attempts</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>If the command script doesn't run successfully, this is the number of times the system tries again to run it before it is deemed to have failed. Default: <span class="CharGUI">0</span>.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName"><span class="CharGUI">Retry interval (minutes)</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>If the command script doesn't run successfully, this length of time in minutes must elapse between retry attempts. </p>
+                                <p>Not accessible if <span class="CharGUI">Retry attempts</span> is <span class="CharGUI">0</span>.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName"><span class="CharGUI">On failure action</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Indicates whether the job should continue or abort if a segment within the job reports a failure. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td colspan="2" class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <h4 style="text-align: center;">Transact-SQL Script (TQSL) command options</h4>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName"><span class="CharGUI">Output file</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>This identifies a path and filename where the system stores output resulting from running the command script.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName"><span class="CharGUI">Append output to step history</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Check this box if output is to be added to the history entry for the step.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName"><span class="CharGUI">Run as user</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>The database administrator can run a job as another user by selecting the alternative user name here.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td colspan="2" class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <h4 style="text-align: center;">Operating System Command (Cmd Exec) command options</h4>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName"><span class="CharGUI">Output file</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>This identifies a path and filename where the system stores output resulting from running the command script.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName"><span class="CharGUI">Overwrite / Append</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>If <span class="CharGUI">Overwrite</span> is selected, the system will replace the existing file with the new information. If <span class="CharGUI">Append</span> is selected, it will add the new information to the end of the existing file.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td colspan="2" class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <h4>Replication Queue Reader, PowerShell, SSIS &amp; ANALYSISQUERY command options</h4>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName"><span class="CharGUI">Server</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Identifies the server to be accessed by the command.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">
+                                <p class="FieldName"><span class="CharGUI">Database</span>
+                                </p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p>Identifies the database to be accessed by the command.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>No command options are available for other command types.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To remove multiple steps from a job</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>Click <b>Start</b> &gt; <b>Programs</b> &gt; <b>Pipeline</b> &gt; <b>Pipeline Administrator</b>.</li>
+                    <li>In the <b>Pipeline Administrator</b> pane, expand the <b>Job Server</b> list.</li>
+                    <li>Right-click the name of the job to  modify and click <b>Advanced</b>.</li>
+                    <li>Click the <b>Steps</b> tab, select a job step and click <b>Delete</b>.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

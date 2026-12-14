@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/SimpleBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="To create an alarm you enter the information that defines the new alarm and then configure the notification rules for the alarm." />
+    </head>
+    <body>
+        <h1>Creating alarm definitions<MadCap:concept term="SA" /></h1>
+        <p>To create an alarm you enter the information that defines the new alarm and then <a href="Create-notifications.htm">configure the notification rules</a> for the alarm. Applications post events and when an event matches the conditions defined in an alarm definition, the definition becomes an alarm and appears in the Alarm List.</p>
+        <p class="tip" MadCap:autonum="&lt;b&gt;Tip: &lt;/b&gt;">For an example you can use to set up alerts for scheduled jobs, see <a href="Sample-alarm-code.htm">Sample alarm code</a>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To create an alarm definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Events Administration</b> navigation bar select <b>Alarm Definition Creation</b><br />or <b>Alarm Definition List</b> and on the <b>Document</b> tab click <b>New</b>.<p><img src="Images/AlarmCreation.png" style="mc-thumbnail: none;" /></p></li>
+                    <li>
+                        <p>In the <b>Alarm Definition</b> window enter the required information.</p>
+                        <table class="TableStyle-SimpleBold" style="width: 100%;mc-table-style: url('../Resources/TableStylesheets/SimpleBold.css');" cellspacing="0">
+                            <col width="200px" class="TableStyle-SimpleBold-Column-Column1" />
+                            <col class="TableStyle-SimpleBold-Column-Regular" />
+                            <thead>
+                                <tr class="TableStyle-SimpleBold-Head-Header1">
+                                    <td class="TableStyle-SimpleBold-HeadE-Column1-Header1">Field</td>
+                                    <td class="TableStyle-SimpleBold-HeadD-Regular-Header1">Description</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td colspan="2" class="TableStyle-SimpleBold-BodyD-Column1-Row1"><span class="Highlight">General information</span>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Language</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Language to use for alarm</td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Severity</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Level of importance of alarm:<ul><li>Low</li><li>Medium</li><li>High</li></ul></td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Description</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Enter a brief explanation of the purpose of the alarm</td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Name</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Enter a name to identify the alarm</td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Purge (days)	</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Number of days after the alarm is acknowledged before it is deleted from the database</td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Enable</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Select to make alarm active</td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td colspan="2" class="TableStyle-SimpleBold-BodyD-Column1-Row1"><span class="Highlight">Maximum number of alarms to generate</span>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Quantity</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Maximum number of times alarm can be generated during the time period</td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Period duration (min)</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Period in minutes during which the maximum number of times alarm can be generated</td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td colspan="2" class="TableStyle-SimpleBold-BodyD-Column1-Row1"><span class="Highlight">Behavior</span>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Trigger type</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Select the kind of measure that  generates an alarm:<ul><li>On event data</li><li>On statistics after period</li><li>On statistic data</li><li>On statistics with timer</li></ul><p class="TableText">Only On event data has a test level of Event, which means it is triggered as soon as the event occurs. The rest have test levels of time periods: Hourly, Daily, Weekly, Monthly, Yearly, or Continuous.</p></td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Test frequency (min)</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">If Trigger type is On statistics with timer, enter in minutes how often the alarm can test. Not available for other trigger types.</td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td colspan="2" class="TableStyle-SimpleBold-BodyD-Column1-Row1"><span class="Highlight">Condition</span>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td colspan="2" class="TableStyle-SimpleBold-BodyD-Column1-Row1">An alarm condition is a combination of event types and their values. When an event occurs that matches the combination, the alarm condition is been met, and the alarm is generated. This table contains expressions that the Event Processor service tests to confirm that alarm conditions are met.</td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Event name</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Select the event associated with the alarm.<ul><li><b>Application Services Start/Stop</b>: Runs under Service Manager. Every application has a collection of services and this event is triggered by a service either starting or stopping.</li><li><b>Application Services Technical Exception</b>: This event is triggered by an application service throwing an exception.</li><li><b>Job Exception</b>: When a scheduled job created in Schedule to run by SR Main throws any exception.</li><li><b>Job Start/Complete</b>: When a scheduled job begins or finishes.</li><li><b>Job Summary</b>: Not currently implemented.</li><li><b>SA Technical Exception RDBMS</b>: Database exception thrown by Aptos Sales Audit.</li></ul></td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Test level</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Select level at which rule is tested.<ul><li>Event</li><li>Hourly</li><li>Daily</li><li>Weekly</li><li>Monthly</li><li>Yearly</li><li>Continuous</li></ul><p>If On event data is selected in Trigger Type, only Event is available here.</p></td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Source Function</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Functions available at the source for defining the condition.<ul><li>NOW() uses no keys.</li><li>DIFFERENCE (Key1, Key2) uses two keys.</li><li>These use one key:</li><li>SUM (Key1)</li><li>AVG (Key1)</li><li>MIN (Key1)</li><li>FIRST (Key1)</li><li>LAST (Key1)</li><li>TIMEDIFF (Key1, NOW) or<br />	TIMEDIFF (NOW, Key2)</li></ul></td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Source Event Key <br />(1 and 2)</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Taken from a field in an event or a statistic table, depending on the selected Source Function.<ul><li>Storage Mechanism</li><li>Event Creation Date/Time</li><li>User ID</li><li>Instance No.</li><li>Product ID</li><li>Application ID</li><li>Server Name</li><li>@Now</li><li>@Value</li><li>Exception Error Message</li><li>Service Execution ID</li><li>Application Service Name</li><li>Scheduler Machine ID</li><li>Scheduler Server ID</li><li>Scheduler Job ID</li><li>Scheduler Job Name</li><li>Scheduler Job Type</li><li>Scheduler Machine Name</li><li>Scheduler Server Name</li><li>Scheduler Job Type Name</li><li>Job Exit Code: Name of exit code where  exception is thrown.</li><li>Job Class Name: Name of class where exception is thrown.</li><li>Job Function Name: Name of function where exception is thrown.</li></ul></td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Comparison Operator</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Operator used to compare source to destination.<ul><li>Greater than</li><li>Equal to</li><li>Greater than or equal to</li><li>Between</li><li>Less than</li><li>Not equal to</li><li>Less than or equal to</li><li>In</li></ul></td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Destination Function</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Functions  for defining condition.<ul><li>NOW() uses no keys.</li><li>DIFFERENCE (Key1, Key2) uses two keys.</li><li>These use one key:</li><li>SUM (Key1)</li><li>AVG (Key1)</li><li>MIN (Key1)</li><li>FIRST (Key1)</li><li>LAST (Key1)</li><li>TIMEDIFF (Key1, NOW) or <br />	TIMEDIFF (NOW, Key2)</li></ul></td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Destination Event Key (1 and 2)</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Taken from a field in an event or a statistic table, depending on the selected Destination Function.<ul><li>Storage Mechanism</li><li>Event Creation Date/Time</li><li>User ID</li><li>Instance No.</li><li>Product ID</li><li>Application ID</li><li>Server Name</li><li>@Now</li><li>@Value</li><li>Exception Error Message</li><li>Service Execution ID</li><li>Application Service Name</li><li>Scheduler Machine ID</li><li>Scheduler Server ID</li><li>Scheduler Job ID</li><li>Scheduler Job Name</li><li>Scheduler Job Type</li><li>Scheduler Machine Name</li></ul></td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Value List</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Accesses a list of predefined values for Event Name. If Comparison Operator is IN or BETWEEN, enter values taken from a field in an event or a statistic table. If the condition compares time values, use one of these identifiers:<ul><li>ms (millisecond)</li><li>s (second)</li><li>m (minute)	</li><li>h (hour)</li><li>d (day)</li></ul></td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Logical Operator</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Joins multiple expressions.<ul><li>AND </li><li>OR</li></ul></td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td colspan="2" class="TableStyle-SimpleBold-BodyD-Column1-Row1"><a name="Alarm_Text"></a><span class="Highlight">Alarm Text</span>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Fields</td>
+                                    <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Select fields from an event or statistic table. These are inserted in the alarm text as placeholders called <i>tokens</i>.</td>
+                                </tr>
+                                <tr class="TableStyle-SimpleBold-Body-Row1">
+                                    <td class="TableStyle-SimpleBold-BodyB-Column1-Row1">Alarm text</td>
+                                    <td class="TableStyle-SimpleBold-BodyA-Regular-Row1">Enter text to send as the alarm notification Fields from event or statistic tables are inserted as tokens that are replaced in the notification message by the value of the field.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </li>
+                    <li>For the new definition to take effect  select <b>Enabled</b>.</li>
+                    <li>In the mid-window Condition grid, right-click and then add and remove an empty row. This enables the Fields list in the Alarm Text grid. </li>
+                    <li>In the <b>Alarm Text</b> area at the bottom of the window, to add the fields to the alarm text select and click Insert, including any formatting that you want the text to display, such as hyphens and colons.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To delete an alarm definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Events Administration</b> navigation bar select <b>Alarm Definition List</b>.</li>
+                    <li>Select the alarm definition you want to delete.</li>
+                    <li>On the <b>Document</b> tab, click <b>Delete</b> or press <b>Ctrl+D.</b></li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To copy an alarm definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can an alarm definition from the Table tab or the Document tab in the Alarm Definition List. You can copy an alarm definition and use it to create a new one.</p>
+                <ol>
+                    <li>On the <b>Events Administration</b> navigation bar select <b>Alarm Definition List</b>.</li>
+                    <li>In the <b>Alarm Definition List</b> window select the row you want to copy.</li>
+                    <li>Click Copy or press Ctrl+C. The selected alarm definition opens in the Alarm Definition window.</li>
+                    <li>Give the copy of the alarm a different name.</li>
+                    <li>Make the changes to the alarm definition for the new alarm.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To edit an alarm definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Events Administration</b> navigation bar select <b>Alarm Definition List</b>.</li>
+                    <li>In the <b>Alarm Definition List</b> window select a row.</li>
+                    <li>In the Navigation Bar click <b>Modify Alarm Definition</b>.</li>
+                    <li>In the <b>Alarm Definition</b> window make the changes.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

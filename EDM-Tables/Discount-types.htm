@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Adding and editing discount types<MadCap:concept term="EDM" /> </h1>
+        <p>You create the discount types required for merchandise vendors. This includes discounts  reflected in the style's net cost and discounts that are passed to A/P (accounts payable) and are added to the vendor PO. The PO header contains a cash discount which you do not need to define in the Discount Type table.</p>
+        <p>The discounts you create control how discounts are applied  to each PO line. You can assign one or more discount types to a vendor. When a vendor appears on a PO, the discounts assigned to the vendor appear as defaults for the PO. You can override the discounts on a per PO basis. A vendor can be assigned multiple discounts.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To add a discount type</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Navigation Bar</b> select <b>Vendor</b> &gt; <b>Discount</b>.<br /></li>
+                    <li>In the first empty <b>Code</b> field, type a unique alphanumeric identifier.</li>
+                    <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                        <col width="136px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="420px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Code</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required, unique reference to the discount type, maximum 8 characters.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Description </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required, unique alphanumeric label describing the discount type, maximum 30 characters.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Reflect in Net Cost </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p>Whether the discount taken on a PO reduces the gross margin value of the item being ordered. This depends on whether the discount is a cost of doing business, such as a warehouse, or buyer-initiated, such as co-op advertising). </p>
+                                    <p>If you are defining a Trade discount, this check box must be selected.</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">GL Account Number</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If Reflect in Net Cost is not selected, enter a GL account number for where to calculate the discount.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">GL account description</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Appears automatically when you enter the GL account number.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Use Percent on Discount</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether the discount is expressed as a percentage. Default: selected.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Base Calculation on</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">How the discount is applied to each PO line. Used when more than one discount is applied to a PO to control what second and subsequent discounts are based on. Default: Balance.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Reflect Discount in Cost </td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether to apply the amount of the discount to second or subsequent discounts defined with Base Calculation On Net. Default: not selected.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Subject to Terms</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                    <p>Select to have the merchant not entitled to the discount if the invoice is not paid by the due date. </p>
+                                    <p>If you are defining a Trade discount, do not select this check box.</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Active</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Select to make the discount type active.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <li>Type a brief description of the discount type.</li>
+                    <li>Place the cursor in <b>GL Account Number</b> and click <b>Lookup</b>.</li>
+                    <li>In <b>GL Account Number Lookup</b>, select an account and click <b>OK</b>.</li>
+                    <li>In <b>Base Calculation on</b> select a value.</li>
+                    <li>Optionally select one or more of Reflect in Net Cost, Use Percent on Discount, Reflect Discount in Cost, and Subject to Terms.</li>
+                    <li>Click <b>Save</b> &gt; <b>OK</b>.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To edit a discount type</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can edit</p>
+                <ul>
+                    <li>Code</li>
+                    <li>Description</li>
+                    <li>GL Account Number</li>
+                    <li>Use Percent on Discount</li>
+                    <li>Base Calculation On</li>
+                    <li>Reflect Discount in Cost</li>
+                    <li>Subject to Terms.</li>
+                </ul>
+                <p>Any changes you make become the new defaults.</p>
+                <ol>
+                    <li>On the <b>Navigation Bar</b> select <b>Vendor</b> &gt; <b>Discount</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>Make your changes and click <b>Save</b> &gt; <b>OK</b>.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To delete a discount type</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can delete discount types that are:</p>
+                <ul style="list-style-type: circle;">
+                    <li>not assigned to a vendor or purchase order</li>
+                    <li>no longer required for historical purposes.</li>
+                </ul>
+                <ol>
+                    <li>On the <b>Navigation Bar</b> select <b>Vendor</b> &gt; <b>Discount</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>Clear the <b>Active</b> check box for the discount type you want to delete.</li>
+                    <li>Click <b>Save</b> &gt; <b>OK</b>. </li>
+                    <li>Select the record for the discount type you want to delete and click <b>Table</b> &gt; <b>Remove</b>.</li>
+                    <li>Click <b>Yes</b> &gt; <b>OK</b>.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

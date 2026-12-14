@@ -1,0 +1,371 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Creating one step RTVs<MadCap:concept term="Inventory Management;video" /></h1>
+        <!-- <p>
+            <object src="https://vimeo.com/225467013" style="width: 560px;height: 315px;">
+            </object>
+        </p> -->
+        <p>Create a One Step RTV to return merchandise to a vendor if the vendor doesn't have to approve the return beforehand. If a vendor has to approve the return, use a <a href="Two-step-RTVs.htm">Two Step RTV</a>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Add  header information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Outbound Worklist</b>, select <b>RTV Header</b>. </li>
+                    <li>On the <b>RTV</b> dialog box select <b>New</b> &gt; <b>OK</b>.</li>
+                    <li>Add the vendor, location, and any other relevant information.</li>
+                </ol>
+                <p>
+                    <img src="Images/RTV_Header.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="126px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="427px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">RTV no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Read only number for the RTV document. Assigned when you save the RTV header.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">IMRD no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Inventory Movement Request Document (IMRD) number that the RTV you are creating refers to. This number appears if you create the RTV from an IMRD. For more information see  <MadCap:xref href="IM-RespondingtoIMRD.htm">Responding to an IMRD</MadCap:xref>.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Optional description of the RTV document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Required. Code and description of the vendor you're returning the merchandise to.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Location</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Required. Location you're returning merchandise from. Default setting is your location code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <ul style="list-style-type: circle;">
+                                    <li><b>Preliminary</b>: new RTV or work in progress.</li>
+                                    <li><b>Released to W/H Mgmt</b>: Warehouse Management is instructed to return the merchandise on the RTV.</li>
+                                    <li><b>Returned</b>: merchandise on the RTV is returned to the vendor.</li>
+                                    <li><b>Canceled</b>: RTV is canceled.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Match status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>RTV status in relation to Invoice Matching (IM).</p>
+                                <ul style="list-style-type: circle;">
+                                    <li><b>Preliminary</b>: IM has not been notified of the receipt.</li>
+                                    <li><b>Unmatched</b>: IM has referenced the return for invoice matching purposes, but has not matched a credit memo to the return.</li>
+                                    <li><b>Partially Matched</b>: IM has matched at least one credit memo to the return, but has not completely matched the value of the return.</li>
+                                    <li><b>Fully Matched</b>: IM has completely matched the value of the return with the credit memos from the vendor.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Source</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Shows where the RTV was created. Default is Merchandising unless the document is interfaced from another system, in which case the name of the source is Other. <i>In-Store</i> appears for documents created at POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Date created</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date the RTV document is created.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Last activity date</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Date the RTV document was last accessed: either the date it was created or when it was last modified.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Add general information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Add the terms, reasons, and any other relevant information.</p>
+                <p>
+                    <img src="Images/RTV_General.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="126px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="426px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Date requested</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Used in the Two Step RTV process. Default is the current date.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Date returned</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date the status of the RTV document was changed to Returned. Defaults is the current date.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Address type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The vendor’s address type. The default is defined in the Inventory Management <MadCap:xref href="../EDM-Parameters/IM-outbound.htm#Vendor_return_address_type">Vendor return address type</MadCap:xref> parameter.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Terms</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Required. Default Terms as defined in the vendor worklist in Enterprise Data.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Weight</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The weight of the merchandise being returned, based on the unit of measure specified.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">No. of containers</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The number of containers (of the container type specified) of merchandise being returned to a vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">PO no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The purchase order number from which the merchandise being returned originated , f there is one.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Return auth. no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number from the vendor that authorizes the merchandise on a Two Step RTV request.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Grouping label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Max. 20 characters. A memo field used to link documents that have something in common for query purposes. The standards for what to put in this field are decided by your company. For example, you can enter the department number so that you can query documents by department.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">FOB</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Memo field that describes the freight on board point. The FOB point controls:</p>
+                                <ul style="list-style-type: circle;">
+                                    <li>the point to which the merchant pays the transportation charges</li>
+                                    <li>when legal ownership of the goods passes to the vendor.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Ship via</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Method by which to ship the merchandise to the vendor. Choose from the <MadCap:xref href="../EDM-Tables/Shipping-methods.htm">Shipping</MadCap:xref> methods set up in Enterprise Data.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Carrier</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Carrier that will ship the merchandise back to the vendor. Choose from the <MadCap:xref href="../EDM-Tables/Carriers.htm">Carriers</MadCap:xref> set up in Enterprise Data.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Reason</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Required. Reason for returning the merchandise  to the vendor. Choose from the reasons set up for RTV reason code in the Reason Code table in Enterprise Data.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Packed by</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Name of the employee who packed the items for this return.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Credit note no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Supplier’s credit note number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">External system</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows"> System the document is interfaced from. If the source of the document is Other, the RTV was created in another system and then interfaced to Inventory Management.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Ext. doc. no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Document number of the external system that generated the RTV.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Printed</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Appears  if a user who has <MadCap:xref href="../EDM-Tables/User-preferences.htm#Must_Use_a_Location">Must Use a Location</MadCap:xref> enabled prints the document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td colspan="2" class="TableStyle-PatternedRows-BodyD-Regular-LightRows"><span class="Highlight">Vendor</span>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Insurance</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Amount of insurance the vendor pays, displayed in the home jurisdiction’s currency.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Freight out </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Amount of freight the vendor pays to ship the goods, displayed in the home jurisdiction’s currency.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Freight in</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Amount of freight the vendor is pays for the original shipment of the goods to your company, displayed in the home jurisdiction’s currency.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Miscellaneous</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Any other amounts the vendor pays, displayed in the home jurisdiction’s currency.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td colspan="2" class="TableStyle-PatternedRows-BodyD-Regular-DarkRows"><span class="Highlight">Merchant</span>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Insurance </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Amount of insurance your company pays, displayed in the home jurisdiction’s currency.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Freight out</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Amount of freight your company pays for shipping the goods back to the vendor, displayed in the home jurisdiction’s currency.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Add messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/RTV_Messages.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <p>You can assign predefined messages or add text messages about the RTV.</p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="125px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="428px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Message Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Choose a predefined message type.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Code for a predefined message. Not applicable if you enter a text message.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Message</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Either a free form text message or the text of the predefined message code.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>4. Add attributes</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/RTV_Attributes.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <p>You can group IM documents based on common characteristics that you define as attributes. For example, you can create an attribute called <i>Department</i> and then create an attribute set for each department number. This enables you to link documents by department. You set up <a href="../EDM-Tables/Attributes.htm">attributes</a>  in Enterprise Data.</p>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="122px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="430px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Attribute Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Alphanumeric reference for  the attribute code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Attribute Label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Appears automatically after you select an attribute code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Attribute Set Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Alphanumeric reference to the attribute set label. It must be unique within the attribute set labels.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Attribute Set Label</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Appears automatically after you select an attribute set code.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>5. Add RTV details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/RTV_Details.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <p>Enter the items and quantities being requested. The default cost of the items entered is the per unit cost as defined in the Inventory Management parameters, and can be overridden.</p>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>To enter units by UPC</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <ol>
+                            <li>On the RTV header screen, select <b>Detail</b>.</li>
+                            <li>Click <b>Enter Units by UPC</b> and in the <b>Select Units to Enter</b> dialog box click <b>Requested units</b> &gt; <b>OK</b>.</li>
+                            <li>Click <b>New Carton</b> if you are generating carton labels for the cartons you're returning to the vendor. If you are adding items to an already opened carton, click <b>More</b>. From the list of carton numbers that are open select the carton number you want to continue packing merchandise in and  click <b>OK</b>.</li>
+                            <li>Scan the UPC barcode or enter the UPC from the item you're returning. The Quantity defaults to 1. If there are multiple items of the same SKU (style/color/size), enter the number of items you're returning.</li>
+                            <li>In <b>From status</b> enter the style status the merchandise will be released from.</li>
+                            <li>If necessary modify the unit cost, in the home jurisdiction’s currency, of the individual items you're returning. The default cost for the item being returned is the per unit cost specified in the IM parameters. </li>
+                        </ol>
+                        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If the unit cost default is average cost, the unit cost  is displayed if the system parameter for average cost merchandising level is Style. It does not appear if the system parameter for average cost merchandising level is SKU. If the system parameter for average cost merchandising level is SKU, the default SKU average cost appears in the Details screen and you can edit it there. For how average cost is calculated see <a href="../Admin/Transaction-scenarios.htm#Average_cost_calculation">average cost calculation</a>.</p>
+                        <ol MadCap:continue="true">
+                            <li>Click <b>Apply</b>.  Scan or enter any additional UPCs. </li>
+                            <li>When you are finished entering the merchandise and have packed it in the carton click <b>Close</b>.</li>
+                            <li>Review the items and quantities and  click <b>Save</b> &gt; <b>OK</b>.</li>
+                        </ol>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>To enter units by size grid</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <ol>
+                            <li>On the RTV header screen, select <b>Detail</b>.</li>
+                            <li>Click <b>Enter Units by Size Grid</b> and in the <b>Select Units to Enter</b> dialog box, click <b>Requested units</b> &gt; <b>OK</b>.</li>
+                            <li>In the <b>Enter Requested Units by Size Grid</b> dialog box, click <b>New Carton</b> if you're generating carton labels for the cartons you're returning to the vendor. If you are adding items to an already opened carton, click <b>More</b>. From the carton numbers that are open, select the carton number you are packing merchandise in and click <b>OK</b>.</li>
+                            <li>Enter the <b>style code</b> and <b>color code</b>.</li>
+                            <li>In <b>From status</b> enter the style status the merchandise will be released from.</li>
+                            <li>If necessary modify the unit cost, in the home jurisdiction’s currency, of the individual items you're returning. The default cost for the item being returned is the per unit cost as specified in the IM parameters.  This does if Cost default is set to Average cost and the Average cost merchandising level parameter is set to Style/color/size.</li>
+                            <li>
+                                <p>If the unit cost default is average cost, the unit cost  is displayed if the system parameter for average cost merchandising level is Style. It does not appear if the system parameter for average cost merchandising level is SKU. If the system parameter for average cost merchandising level is SKU, the default SKU average cost appears in the Details screen and you can edit it there. For how average cost is calculated see <a href="../Admin/Transaction-scenarios.htm#Average_cost_calculation">average cost calculation</a>.</p>
+                            </li>
+                            <li>Enter the quantities by size to return and click <b>Apply</b>.</li>
+                            <li> Enter any additional styles.</li>
+                            <li>
+                                <p style="text-align: left;">When you have finished entering the merchandise and have packed it in the carton click <b>Close</b>.</p>
+                            </li>
+                            <li>Review the items and quantities and  click <b>Save</b> &gt; <b>OK</b>.</li>
+                        </ol>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>6. Complete the RTV</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul style="list-style-type: circle;">
+                    <li>On the <b>Actions</b> menu click <b>Return</b>.</li>
+                </ul>
+                <p>This updates your location’s inventory for the SKUs and quantities you're returning. If you use Warehouse Management  to return merchandise on an RTV, a notice is sent to the queue for Inventory Management.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="When all units are shipped as indicated on the distribution document (all lines are completed), the status of the distribution is Completed." />
+    </head>
+    <body>
+        <h1>Completing distributions<MadCap:concept term="A&amp;R" /></h1>
+        <p>When all units are shipped as shown on the distribution document (all lines are completed), the status of the distribution is <i>Completed</i>. At this point, the distribution can no longer be modified. If you use a third party or Aptos WMS, completion is triggered from the WMS.</p>
+        <h4>Types of complete notification</h4>
+        <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Header level notification</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WMS has completed the entire distribution and all of its distribution lines have been shipped or adjusted to what has been shipped. In this case, distribution status in the header will indicate Completed.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Distribution line level notification</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">WMS has completed or shipped a distribution line. The line level WMS status field displays as Completed but the distribution status at the header level will maintain its frozen status until system receives a complete request at the header level.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>When WMS sends a header complete notification, A&amp;R verifies whether the lines on the document have been shipped according to what is shown as distributed in the document. If so, the status of the distribution document is set to Completed. If not the status is set to Cancelled to relieve <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> of outstanding allocated quantities.</p>
+        <p>Aptos WMS sets a distribution to closed in WMS when there are no more units to be shipped, and changes the units on the A&amp;R distribution to match what is shipped before closing the WMS distribution. Even if no units are shipped, the distribution is modified to 0 units before it is closed. After the distributions associated with the master distribution are closed, WMS sets the master distribution to closed and sends a header level complete notification. This sets the status of the entire distribution in A&amp;R to Complete.</p>
+        <p>If you use <MadCap:popup><MadCap:popupHead>Distributions without WMS</MadCap:popupHead><MadCap:popupBody>This parameter is set during installation</MadCap:popupBody></MadCap:popup>, the distribution’s header level status is Completed when you run Create store shipment in A&amp;R. There is no completion notification at the detail line.</p>
+    </body>
+</html>

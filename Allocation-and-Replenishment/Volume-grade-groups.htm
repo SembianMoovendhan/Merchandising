@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Location grading reduces the need to manage locations separately, by grouping locations whose performance is similar for merchandise groups. You define the criteria to assign stores to different grade groups for any level of merchandise." />
+    </head>
+    <body>
+        <h1><a name="top"></a>About volume grade groups<MadCap:concept term="A&amp;R" /></h1>
+        <p>Location grading reduces the need to manage locations separately, by grouping locations whose performance is similar for merchandise groups. You define the criteria to assign stores to different grade groups for any level of merchandise.</p>
+        <p>Only one volume grade group can be linked to each merchandise group for a merchandise level in the main merchandise hierarchy. For example, you can create a grade group for a department and an exception grade group for a class in that department. During distribution, the lowest level grade group assigned to a merchandise group is used for the item being distributed.</p>
+        <p>A volume grade group can be directly linked to a merchandise group or inherited from a higher level in the merchandise hierarchy. The <i>Inherits from</i> field shows the merchandise group that values are inherited from. If there is no volume group defined for the merchandise group but an inherited volume group is displayed, you can override the inherited values to create an exception. If a volume grade group is defined at the enterprise level, all grade groups below it in the hierarchy are exceptions.</p>
+        <p>Volume grade groups consist of a code to identify each grade and the criteria used to group locations within each grade. A grade consists of a sales lower limit that can be expressed as:</p>
+        <ul style="list-style-type: circle;">
+            <li>An index (percent) of the average store</li>
+            <li>An absolute value</li>
+            <li>A rate (for GMROI).</li>
+        </ul>
+        <p>The index, rate or the absolute value for each store is compared with the sales lower limit to determine the grade the store belongs to. </p>
+        <p>
+            <img src="Images/volumegrgroups.png" style="width: 996px;height: 416px;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="132px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="420px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Merchandise group code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. The merchandise group this volume grade group is linked to.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">(Description)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Description of the merchandise group code.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Inherits from</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether or not this volume grade group is inherited. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Grade basis</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">What each grade’s sales lower limit is based on. Choose from Index percent of the average store, Unit or Value, or GMROI. <span class="note">Note</span> GMROI applies only if you grade using actual sales. Do not set as the default if you grade using plans.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Grade Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. A code to uniquely identify a grade.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Sales Lower Limit</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The sales lower limit, expressed as an index of the average store (100), an absolute value or a rate (GMROI).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Minimum</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The minimum units to distribute for each location or style/color/location.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Maximum</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The maximum units to distribute for each location or style/color/location.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Weight Factor</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">The percentage of the sales volume that stores of the grade must do against stores assigned to the highest grade. A grade stores always have the highest value, for example, 1.0. </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

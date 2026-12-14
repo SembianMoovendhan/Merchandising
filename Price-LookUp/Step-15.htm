@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>15. Creating PLU location attributes<MadCap:concept term="PLU" /></h1>
+        <p>Price Lookup uses PLU location attributes to link locations to PLU settings. You create a location attribute for each PLU collection you created in <a href="Step-11.htm">step 11</a>. For example, if you created three PLU collections: Enterprise, Department and Class, you create three location attributes. You'll link these location attributes to the PLU Collections in the PLU Collection Linking Table in <a href="Step-16.htm">step 16</a>.</p>
+        <p>When you name attribute, begin the name with <span class="_Override" style="font-style: italic;">PLU</span>. This shows that the attribute is used for PLU purposes and shouldn't be used for other applications, such as A&amp;R.</p>
+        <p>These attributes must be exclusive and mandatory. This creates a one-to-one relationship between each PLU collection and a location attribute.</p>
+        <p>After you create the attributes, define their corresponding attribute sets. Use the information in column E of the PLU Settings worksheet in <a href="Step-4.htm">step 4</a> to create the attribute sets. For information about attributes, in Enterprise Data Maintenance see:</p>
+        <ul>
+            <li><a href="../EDM-Tables/About-attributes.htm">About attributes and attribute sets</a>
+            </li>
+            <li><a href="../EDM-Tables/Attributes.htm">Adding and editing attributes</a>
+            </li>
+        </ul>
+        <h2>To determine the number of PLU location attribute sets</h2>
+        <p>To determine the number of PLU location attribute sets required for an attribute, answer these question for each attribute you created:</p>
+        <p>Are <span class="_Override" style="font-style: italic;">all</span> the settings that belong to the PLU Collection associated with the PLU location attribute defined at the highest level on the <span class="_Override" style="font-style: italic;">location</span> hierarchy? Refer to the information in column E of the PLU Settings worksheet in <a href="Step-4.htm">step 4</a>.</p>
+        <p><span class="_Override" style="font-style: italic;">If the answer is Yes</span>, you need only create <span class="_Override" style="font-style: italic;">one</span> attribute set. See Scenario A for an example.</p>
+        <p><span class="_Override" style="font-style: italic;">If the answer is No</span>, you must create an attribute set for each group of locations that will receive different PLU settings. See Scenario B for an example.</p>
+        <h2>Scenario A</h2>
+        <p>The PLU Collection <span class="_Override" style="font-style: italic;">Department</span> contains the setting <span class="_Override" style="font-style: italic;">Allow on layaways.</span> Although this setting is defined at the <span class="_Override" style="font-style: italic;">Department</span> level on the <span class="_Override" style="font-style: italic;">Merchandise</span> hierarchy, because layaway is not available for accessories, for example, it is defined at the company/enterprise level on the <span class="_Override" style="font-style: italic;">Location</span> hierarchy because all stores have layaway. Only one PLU location attribute set is required.</p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 529px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="119px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="142px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="125px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="143px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">PLU Collection</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">PLU settings assigned</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">PLU location attribute</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">PLU location attribute sets</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Department</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Allow on layaways</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Layaways</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Layaways</td>
+                </tr>
+            </tbody>
+        </table>
+        <h2>Scenario B</h2>
+        <p>The PLU Collection <i>Class</i> contains the setting <i>Returnable</i>. This setting is not defined at the enterprise/company level on the Location hierarchy because its value depends on store type, for example, returns are not allowed in outlet stores, but are allowed in regular stores. Because there are two groups of locations that receive different PLU settings, you create two attribute sets.</p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 523px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="130px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="137px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="130px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="126px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">PLU Collection</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">PLU settings assigned</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">PLU location attribute</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">PLU location attribute sets</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Class</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Returnable</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Store Type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Regular</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Outlet</td>
+                </tr>
+            </tbody>
+        </table>
+        <p> </p>
+    </body>
+</html>

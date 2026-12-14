@@ -1,0 +1,398 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing CRDM employees<MadCap:concept term="DL" /></h1>
+        <p>If the job configuration parameter for <i>CRDMEnable</i> is True, this job creates employee files for CRDM.</p>
+        <ul>
+            <li>Files are created as XML.</li>
+            <li>Files are placed in the CRDMInputFolder (as specified in the configuration file).</li>
+            <li>Files are named: Employee_{company_id}_yyyyMMdd_HHmm.xml.</li>
+        </ul>
+        <p>The CRDM employee file will consist of all records from the consolidated input file whose EmployeeType is either CRDM, Head-office, Sales Associate and/or All.</p>
+        <p>Before employees can be imported into each of their respective applications, these entities must have already been created:</p>
+        <ul>
+            <li>Countries </li>
+            <li>Positions </li>
+            <li>Locations.</li>
+        </ul>
+        <p>Refer to CRDM documentation for how employees are imported into CRDM.</p>
+        <p>CRDM - Employee </p>
+        <p>All fields in this output file will be mapped to the corresponding fields in the input file’s Employee type.</p>
+        <p>&#160;</p>
+        <table class="TableStyle-PatternedRows" style="width: 888px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+            <col width="888px" class="TableStyle-PatternedRows-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                        <p>&lt;employee number="1" action=”add”&gt;</p>
+                        <p>	...</p>
+                        <p>	&lt;firstName&gt;Jane&lt;/firstName&gt;</p>
+                        <p>	&lt;middleName&gt;Lee&lt;/middleName&gt;</p>
+                        <p>	&lt;lastName&gt;Smith&lt;/lastName&gt;</p>
+                        <p>	&lt;active&gt;True&lt;/active&gt;</p>
+                        <p>	&lt;shortName&gt;Jane&lt;/shortName&gt;</p>
+                        <p>	&lt;seniorityDate&gt;2006-05-26&lt;/seniorityDate&gt;</p>
+                        <p>	&lt;employmentStatusCode&gt;MATL&lt;/employmentStatusCode&gt;</p>
+                        <p>	&lt;primaryLocationNumber&gt;600&lt;/primaryLocationNumber&gt;</p>
+                        <p>	...</p>
+                        <p>&lt;/employee&gt;</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="137px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="85px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="155px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="390px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Type</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mapped field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">action</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ActionType</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Supported actions are:</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">add</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">update</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">addupdate.</p>
+                        <p class="TableText">Set to “add” if ActionType = A</p>
+                        <p class="TableText">Set to “update” if ActionType = M</p>
+                        <p class="TableText">Defaults to “add” if ActionType was not provided.</p>
+                        <p class="TableText">Note: CRDM does not support delete action.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Attribute</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">EmployeeNumber</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">partyID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">attribute</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Binary (16) </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">(Not mapped) </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">System-generated unique identifier for the employee.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">firstName</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (50)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">FirstName</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">middleName</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (50)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">MiddleName</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">lastName</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (50)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">LastName</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">active</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Boolean</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ActiveStatus</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">shortName</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">ShortName</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If not provided then set it to the first character of employee’s first name + up to 24 characters of the employee’s last name.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">seniorityDate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">DateHired</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The date that the employee's seniority is based on.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">houseAccountNumber</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">HouseAccountNumber</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">employmentStatusCode</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String (4)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">StatusCode</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Valid values in CRDM are:</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">HIRE: Hired</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">MATL: Maternity Leave</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">PATL: Paternity Leave</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">PEND: Pending</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">RESN: Resigned</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">RETD: Retired</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">SICK: Sick Leave</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">SUSP: Suspended</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">TERM: Terminated.</p>
+                        <p class="TableText">If TEMP was provided as the status code, then set to HIRE.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">primaryLocationNumber</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Integer</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">PrimaryLocationNumber</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The number of the main location (i.e. store, facility, or head office) where the employee works.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">securityClassCode</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">(Not mapped)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The code of the security class assigned to the employee. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">titlePositionCode</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">String (4)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">TitlePositionCode</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>CRDM - Position Assignments</h3>
+        <table class="TableStyle-PatternedRows" style="width: 889px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+            <col width="889px" class="TableStyle-PatternedRows-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                        <p>&lt;employee number="1" action=”add”&gt;</p>
+                        <p>	...</p>
+                        <p>	&lt;positionAssignments&gt;</p>
+                        <p>		&lt;positionAssignment&gt;</p>
+                        <p>			&lt;positionCode&gt;CASH&lt;/positionCode&gt;</p>
+                        <p>			&lt;locationNumber&gt;123&lt;/locationNumber&gt;</p>
+                        <p>			&lt;effectiveDate&gt;2006-07-31&lt;/effectiveDate&gt;</p>
+                        <p>		&lt;/positionAssignment&gt;</p>
+                        <p>	&lt;/positionAssignments&gt;</p>
+                        <p>	...</p>
+                        <p>&lt;/employee&gt;</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>All fields in this output file will be mapped to the corresponding fields in the input file’s Employee type for the default position and to the EmployeePosition type for alternate positions (if provided by the customer).</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="137px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="85px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="155px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="390px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Type</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mapped Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">action</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ActionType</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Supported actions are:</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">add</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">update</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">addupdate</p>
+                        <p style="margin-top: 1pt;margin-bottom: 1pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #000000;text-decoration: none;">delete</p>
+                        <p class="TableText">Set to “add” if ActionType = A</p>
+                        <p class="TableText">Set to “update” if ActionType = M</p>
+                        <p class="TableText">Set to “delete” if ActionType = D</p>
+                        <p class="TableText">Defaults to “add” of ActionType was not provided.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">positionCode</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (4)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">PrimayPositionCode</p>
+                        <p class="TableText">Or</p>
+                        <p class="TableText">PositionCode </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Must be a position that exists in CRDM.</p>
+                        <p class="TableText">For the default position, it is mapped to the PrimaryPositionCode from the input’s file Employee type. For non-default positions, it is mapped to the PositionCode from the input’s file EmployeePosition type.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">locationNumber</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">PrimayLocationNumber</p>
+                        <p class="TableText">Or </p>
+                        <p class="TableText">LocationNumber </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Must be a location that exists in CRDM.</p>
+                        <p class="TableText">For the default position, it is mapped to the PrimaryLocationNumber from the input’s file Employee type. For non-default positions, it is mapped to the LocationNumber from the input’s file EmployeePosition type.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">effectiveDate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">Date</p>
+                        <p class="TableText">yyyy-mm-dd</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">EffectiveDate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The date that the position assignment takes effect for the employee. If one is not provided, then set it to the hired date.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">expirationDate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ExpirationDate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The date that the position assignment expires for the employee.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">primaryAreaID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Binary (16)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">PrimaryAreaID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">The ID of the area within the location where the position will be performed.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>CRDM - Employee Status History Assignments</h3>
+        <table class="TableStyle-PatternedRows" style="width: 889px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+            <col width="889px" class="TableStyle-PatternedRows-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                        <p>&lt;employee number="1" action=”add”&gt;</p>
+                        <p>	...</p>
+                        <p>	&lt;employmentStatusHistoryAssignments&gt;</p>
+                        <p>		&lt;employmentStatusHistoryAssignment&gt;</p>
+                        <p>			&lt;employmentStatusCode&gt;HIRE&lt;/employmentStatusCode&gt;</p>
+                        <p>			&lt;effectiveDate&gt;2004-08-10&lt;/effectiveDate&gt;</p>
+                        <p>			&lt;expirationDate&gt;2006-06-08&lt;/expirationDate&gt;</p>
+                        <p>			&lt;/employmentStatusHistoryAssignment&gt;</p>
+                        <p>			&lt;employmentStatusHistoryAssignment&gt;</p>
+                        <p>			&lt;employmentStatusCode&gt;MATL&lt;/employmentStatusCode&gt;</p>
+                        <p>			&lt;effectiveDate&gt;2006-06-08&lt;/effectiveDate&gt;</p>
+                        <p>	&lt;/employmentStatusHistoryAssignment&gt;</p>
+                        <p>	&lt;/employmentStatusHistoryAssignments&gt;</p>
+                        <p>	...</p>
+                        <p>&lt;/employee&gt;</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Fields in this output file are mapped to the corresponding fields in the input file’s Employee type.</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="137px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="85px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="155px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="390px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Type</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mapped Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Action</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ActionType</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Supported actions are:</p>
+                        <p>add</p>
+                        <p class="TableText">Set to “add” if ActionType = A</p>
+                        <p class="TableText">Defaults to “add” if ActionType was not provided.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">employmentStatusCode</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String (4)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">StatusCode </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">effectiveDate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Element</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">Date</p>
+                        <p class="TableText">yyyy-mm-dd</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">StatusEffectiveDate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">If one is not provided, then set it to the HiredDate.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,311 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>AR.Forecasting.Generate Sales Forecast<MadCap:concept term="Pipe" /></h1>
+        <p>This job generates sales forecasts. For more information see <a href="../Allocation-and-Replenishment/About-sales-forecasting.htm">About sales forecasting </a>in Allocation and Replenishment.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="192px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="447px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.Forecasting.GenerateSalesForecastScheduledProcess.exe</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Nsb.Forecasting.GenerateSalesForecastScheduledProcess.exe.config</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Configuration file parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The config file is also used to set optional parameters that filter out styles that should not be forecast. You can set up filters so that only styles that sold in the last X days will be forecast, and optionally, these will be forecast if the warehouse/DC locations have at least <span class="_Override" style="font-style: italic;">x</span> OH units or <span class="_Override" style="font-style: italic;">x</span> On-Order units. These parameters are used in addition to all eligibility parameters.</p>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Parameter</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Function</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Possible Values</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Batchsize</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Number of item/locations to be forecast in a batch</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">WriteBatch</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Number of records to write to the database in one batch after forecasting is complete</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">ForecastTimeout</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">How long the forecast job can run before it times out</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">ApplyStyleForecastFilter</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Whether to apply optional forecast filters</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>True: filters as defined in the parameters are applied</p>
+                                <p>False: filters are not applied. Parameter values are ignored</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">MinimumOnHand</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Verifies if the style has at least the specified number of units whose status is available on hand in any location flagged as type Warehouse or DC</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>-1 or 0: parameter is ignored</p>
+                                <p>1 -32767: minimum on hand units </p>
+                                <p>If MinimumOnOrder &gt; 0 and MinimumOnHand &gt; 0, only one of these conditions must be adhered to</p>
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">MinimumOnOrder</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Verifies if the style has at least the specified number of units whose status is on order for any location flagged as type Warehouse or DC</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>-1 or 0: parameter is ignored</p>
+                                <p>1 - 32767: minimum on order units </p>
+                                <p>If MinimumOnOrder &gt; 0 and MinimumOnHand &gt; 0, only one of these conditions must be adhered to</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">NumberOfSaleWeeks</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">If ApplyStyleForecastFilter is set to True, the item is forecast only if the style it belongs to has sold at least 1 unit in the last X weeks and if it meets the criteria for either MinimumOnHand or MinimumOnOrder</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p>-1 or 0: parameter is ignored If ApplyStyleForecastFilter is True, only the thresholds apply</p>
+                                <p>1 - 106: number of weeks specified, starting with the current week. </p>
+                                <p>Net units = total sales - return</p>
+                                <p>If this parameter is enabled this criteria must be met regardless of the thresholds</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Error messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="width: 672px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="192px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="240px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="240px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Message</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cause</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Solution</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p style="text-align: center;">Not enough calendar years on file.  </p>
+                                <p class="FieldName">or </p>
+                                <p class="FieldName">GetYearWeekIds() threw an exception. </p>
+                                <p class="FieldName">or </p>
+                                <p class="FieldName">Not enough future weeks </p>
+                                <p class="FieldName">or</p>
+                                <p class="FieldName">Not enough future periods</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Before you can create a forecast, the forecasted year(s) must be defined in EDM.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>In Merchandising, Enterprise Data &gt; Paramters &gt; Calendar, set up the calendar year</p>
+                                <p>&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p class="FieldName">Following Exception(s) occurred : </p>
+                                <p class="FieldName">Type of Exception: NsbSystem.TechnicalException </p>
+                                <p class="FieldName">Exception Message: An error occurred during authentication: 'Error validating security data: invalid ApplicationID/CompanyID combination.'</p>
+                                <p class="FieldName">Exception Source: NsbSystem.Security”</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The user name and password used to create the job failed validation.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Through Server Manager, check that the user name and password are in the security table, match those associated with the job and the user has access to the company specified in the job.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Method RetrieveList() on IForecastModelGroupServer through an exception.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Retrieve Forecast Model has generated an exception. This could be caused by a database connection problem, or missing dlls or a bad entry in ServerObjectFactory.config. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Refer to <a href="Troubleshoot-scheduled-jobs.htm">Troubleshooting scheduled jobs</a> or contact Aptos Support.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Methods RetrieveSkuIds on IMechandiseInformationServer through an exception </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Retrieve merchandise information has generated an exception. This could be caused by a database connection problem, or missing dlls or a bad entry in ServerObjectFactory.config.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Refer to <a href="Troubleshoot-scheduled-jobs.htm">Troubleshooting scheduled jobs</a> or contact Aptos Support.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Method RetrieveLocationIdList(LocationType.Store) on ILocationReferenceListServer through an exception.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Retrieve location information has generated an exception. This could be caused by a database connection problem, or missing dlls or a bad entry in ServerObjectFactory.config.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Refer to <a href="Troubleshoot-scheduled-jobs.htm">Troubleshooting scheduled jobs</a> or contact Aptos Support.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Current forecast date not found in calendar. Update merchandise calendar to include all required periods for this forecast and retry.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The calendar year used to forecast does not exist in merchandise calendar_year table.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">In Merchandising, Enterprise Data&gt;Paramters&gt;Calendar, set up the calendar year.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Method RetrieveYears on ICalendarServer through an exception</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Retrieve calendar year information has generated an exception. This could be caused by a database connection problem, or missing dlls or a bad entry in ServerObjectFactory.config.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Refer to <a href="Troubleshoot-scheduled-jobs.htm">Troubleshooting scheduled jobs</a> or contact Aptos Support.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">XXXXXX not supported.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>Supported Forecast Period </p>
+                                <p>Types are: </p>
+                                <p>CalendarPeriod </p>
+                                <p>CalendarWeek </p>
+                                <p>This is an internal error and should not occur unless there is a bug in the code.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Contact Aptos Support</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Forecast level XXXX not supported.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Supported forecast levels are: Style, style/color, sku</p>
+                                <p>This is an internal error and should not occur unless there is a bug in the code.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Contact Aptos Support</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Forecast algorithm XXXX not supported by Forecast Service.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>Supported forecast algorithms are: </p>
+                                <p>Adaptive Smoothing </p>
+                                <p>Base Factor </p>
+                                <p>Double Exponential Smoothing </p>
+                                <p>Exponential Smoothing </p>
+                                <p>Simple Moving Average </p>
+                                <p>SimpleRegression </p>
+                                <p>This Year/Last Year Season </p>
+                                <p>This Year/Last Year Trend </p>
+                                <p>Weighted Moving Average </p>
+                                <p>This is an internal error and should not occur unless there is a bug in the code.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Contact Aptos Support</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">GenerateForecastSimulation() threw an exception.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">This is an internal error and should not occur unless there is a bug in the code.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Contact Aptos Support</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">CreateForecastBEAndAttachParameterForSimulation() threw an exception.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">This is an internal error and should not occur unless there is a bug in the code.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Contact Aptos Support</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">OverrideWithSimulationParameters() threw an exception.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">This is an internal error and should not occur unless there is a bug in the code.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Contact Aptos Support</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Forecast Load Type XXXX not supported.</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                                <p>Supported Forecast Load </p>
+                                <p>Types are: </p>
+                                <p>Location</p>
+                                <p>MerchandiseGroupLocation</p>
+                                <p>VendorLocation </p>
+                                <p>MerchandiseGroup </p>
+                                <p>MerchandiseGroupVendor</p>
+                                <p>Vendor </p>
+                                <p>This is an internal error and should not occur unless there is a bug in the code.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Contact Aptos Support</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting other forecasting problems</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" style="width: 150px;" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Symptoms </td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cause</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Resolution</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">No forecast results were generated.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Forecast did not run. (There are no new entries in the log file.) SRMain service did not run the process. </p>
+                                <p>Nothing was scheduled to run on that day on that application server (“Nothing scheduled for today.” appears in the log file.). </p>
+                                <p>An error occurred during the forecast process; check the log file for details.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Verify the job settings in the Job Scheduler of Server Management. For additional troubleshooting information see the Services Administration User Guide. Check the Forecast Schedule, update schedule days and/or application server. </p>
+                                <p>Error-specific action needs to be taken.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">A forecast was generated but no forecast item locations (or some but not all forecast item locations) have been saved.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Required forecast parameters were not defined for the missing item/location. Check the Process Error Log to see if there are any entries for that item/location.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Set the required forecast parameters for that item/location (or set them at a higher merch/location/vendor level so that the item/location will inherit the parameter values).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">A forecast item/location exists but no forecast sales (or some but not all forecast sales) have been saved.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">There was not enough sales data to generate the requested sales forecast.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Forecast is slow.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Forecasting is not optimized for the application server it is running on.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>In the .config file, set the number of threads to 2 to 3 times the number of CPUs on the application server. Setting a lower number will decrease performance because there will be unused CPUs; setting a higher number will decrease performance because of context switch overhead. </p>
+                                <p>Set an optimal batch size. If the batch size is too small, memory resources will not be used efficiently and DB activity will increase; setting the batch size too large will cause a performance decrease because of locks in the DB and/or increased VM activity. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Application server is overwhelmed by the workload.</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p>Balance the workload over different days and schedule accordingly.</p>
+                                <p>Scale up the server to add more CPUs and/or more memory.</p>
+                                <p>Scale out by adding more application servers and distribute the workload among them.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

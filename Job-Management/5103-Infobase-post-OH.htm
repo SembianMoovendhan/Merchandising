@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>5103 - Infobase to MA - Post On Hand<MadCap:concept term="Pipe" /></h1>
+        <p>This segment posts the range of transactions that have been moved to MA.It is part of a posting cycle initiated by segment 5105 - Infobase to MA - Initialize, and it must complete before a new range of transactions can be posted. For additional information, see <MadCap:xref href="5105-Infobase-initialize.htm">Segment 5105 - Infobase to MA - Initialize</MadCap:xref>.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Segment 5005 - Infobase to MA - Post Beginning Inventory, must have been run once at startup before this segment or the posting cycle is run. </li>
+                    <li>The posting cycle is run after Segment 5105 - Infobase to MA - Initialize. This segment can be run at any time in the posting cycle. We suggest that the posting cycle be kicked off early in the day (12:05 a.m.) to ensure that all segments run in the same calendar period. </li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database prerequisites</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>MA database must be at release 4.3 or later.</li>
+                    <li>The partitioning of the MA history tables should be completed as described in the Pipeline installation documents. </li>
+                    <li>SQL Serve 2005 or later<MadCap:conditionalText MadCap:conditions="JobManagement.Internal">; Oracle 10g</MadCap:conditionalText></li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">These components must be installed:</p>
+                <ul>
+                    <li MadCap:conditions="JobManagement.Internal">Nsb.MAPosting.dll </li>
+                </ul>
+                <p>This segment posts new transactions from work tables to the History On Hand tables in MA in two main phases: in the first, the .NET class calls the rolling process by which beginning on hand values are inserted into the history on hand tables based on the transaction date (max_transaction_date). During this phase, the job_ids for the Rolling process are created and queued. After all the jobs in the queue have run to completion, the On Hand tables have been updated with beginning on hand values. If there are any errors during the rolling process, the segment stops and an error is logged.</p>
+                <p>In the second part of the phase, another class populates On Hand work tables for job types 310 (sku), 320 (style-color), 330 (style), 340 (group). If there are any errors during the execution of this phase, the segment fails and an error is logged</p>
+                <p>The second phase updates the On hand values in the actual MA tables with the transactions from the work tables. Jobs with type 10310 (sku), 10320 (style-color), 10330 (style), 10340 (group) corresponding to which work table the job will use as its source of data, are created. After all the On Hand tables(hist_oh_sku/styleclr/style/group_loc/chn_wk/pd/yr/li) have been updated with new transactions, the system checks for incomplete jobs. If an error occurs at any time during the process of updating the On Hand tables, the segment fails and an error is logged. When there are no errors, the system updates the on hand posting flag in the posting_parameter table to 1.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None available.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Trace can be turned on in two ways: </p>
+                <ul>
+                    <li>Turning on job_params.debug_flag for a job type linked to posting to the on hand history tables turns on tracing for all jobs associated with the specified job type. The job types specific to the Rolling process which is executed before the actual posting of the on_hand transactions are: 20010, 20020, 20030, 20040, 21010, 21020, 21030 and 21040 for a new week; 20110, 20120, 20130, 20140, 21110, 21120, 21130 and 21140 for a new period; 20210, 201220, 20230, 20240, 21210, 21220, 21230 and 21240 for a new year. The job types related to the posting of on hand are for phase 1: 310, 320, 330, 340 and for phase 2: 10310, 10320, 10330, 10340.</li>
+                    <li>Turning on job_header.debug_flag for a specific job_id. Once the flag is turned ON, the process starts tracing steps in the job_debug table.</li>
+                </ul>
+                <p>Check for errors in:</p>
+                <ul>
+                    <li>job_header: after completing the processing, a failed job will have an end_time = null and a completed_flag = 0.</li>
+                    <li>Pipeline Manager.log: at the end of the posting process, if there are incomplete jobs in job_header, the Pipeline Manager.log will display a segment failure and log the first error that resides in the job_error table.</li>
+                    <li>job_info shows the stored procedures that are executed for each job type. </li>
+                    <li>job_error: the errors will be listed along with the procedure from which the error originated and the line at which it occurred.</li>
+                </ul>
+                <h4>Possible errors</h4>
+                <table class="TableStyle-PatternedRows" style="width: 551px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="344px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="378px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">
+                                <p>Error Source/Error Message</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">
+                                <p>Meaning/Solution</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">On Hand Posting/ nn Rolling On Hand procedures did not complete. In job_error table ALTER TABLE SWITCH statement failed. The specified partition nn of target table &lt;tablename&gt; must be empty.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Can occur if the Initialize segment (5105) was run in one calendar period and the subsequent segments were run in another. To resolve, open a SQL query to the affected MA database and execute add_partitions_$sp with NO parameters.</p>
+                                <p>Then do you run 5103 again?</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                                <p class="FieldName">On Hand Posting/Error while rolling on hand posting. An entry is missing in job_header for job type &lt;nnnnn&gt;.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p>Check these tables: <br />job_header should have 73 rows (one row for each job type)<br />job_info should have 89 rows<br />job_params should have 91 rows.</p>
+                                <p>If job_header is missing a row for any job type, add it. </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

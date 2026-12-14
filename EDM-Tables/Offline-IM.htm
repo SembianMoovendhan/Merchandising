@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>About offline inventory management<MadCap:concept term="EDM" /></h1>
+        <p>Offline inventory management is an IM option that transfers inventory updates from head office, warehouse and distribution center databases to store local databases (POS or PC) through on-demand and scheduled polling sessions. Updated inventory data is saved in interface files in a designated server folder for later transfer to the locations.</p>
+        <p>If you use offline inventory management, it's made active when Merchandising is installed. Size code and size category code maximum length are set in <a href="../EDM-Parameters/General-system-parameters.htm">general system parameters</a> in Enterprise Data Management. Other parameters are set in the <a href="../EDM-Parameters/Offline-IM-parameters.htm">Offline IM parameters</a>.</p>
+        <p>Except for parameter settings, offline inventory management is invisible to Merchandising users.</p>
+        <h4>Constraints on Enterprise Data Management</h4>
+        <p>When offline inventory management is active, it imposes constraints on creating and entities in Enterprise Data Management.</p>
+        <h3>Locations</h3>
+        <p>The <i>Offline inventory management</i> setting is the location where Merchandising must send update files. This parameter is enabled only for locations of type <i>Store</i>.</p>
+        <p>Although Merchandising permits a location code that's a Max. 20 alphanumeric characters, the location code mask must conform to the requirements of other applications that exchange offline data.</p>
+        <p>Register type 2, permits a Max. 9 numeric characters.</p>
+        <p>If you use Aptos Communications to poll store data, location code must be restricted to 4 numeric characters.</p>
+        <p>Location descriptions are truncated to 30 alphanumeric characters on register type 2.</p>
+        <h3>Vendors</h3>
+        <p>Although Merchandising permits a vendor code of up to 20 alphanumeric characters, the vendor code mask must conform to the requirements of the register that receives the data. Register type 2, permits a Max. 9 numeric characters.</p>
+        <p>Vendor descriptions are truncated to 30 alphanumeric characters on register type 2.</p>
+        <h3>Style Mask</h3>
+        <p>Although Merchandising permits a style mask of up to 20 alphanumeric characters, the style mask must conform to the requirements of the register that receives the data. Register type 2, permits a Max. 10 alphanumeric characters.</p>
+        <h3>Carrier</h3>
+        <p>Although Merchandising permits a carrier code of up to 4 <span class="_Override" style="font-weight: bold;">alphanumeric</span> characters, the carrier code must conform to the requirements of the register that receives the data. Register type 2, permits 4 <span class="_Override" style="font-weight: bold;">numeric</span> characters.</p>
+        <p>Carrier information is maintained manually and imported into the POS system rather than being transferred through polling.</p>
+        <h4>Constraints on Product Management</h4>
+        <p>When offline inventory management is active, it imposes certain constraints on creating and maintaining entities in Product Management.</p>
+        <h3>Packs</h3>
+        <p>Offline inventory management doesn't support packs.</p>
+        <h3>Pseudo Styles</h3>
+        <p>Offline inventory management doesn't support pseudo styles.</p>
+        <h3>Regular Styles</h3>
+        <p>Whenever you add, modify, reclassify or delete one or more styles with status Ordered or beyond, <MadCap:variable name="AR.Merchandising" /> generates an interface file to update inventory databases at active offline locations.</p>
+        <p>If <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">Size Grid Linked To Style</a> is not enabled, the style's size code can be modified or replaced at any time until the style status is Ordered.</p>
+        <p>If <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">Size Grid Linked To Style</a> is enabled, the style's size grid code can be modified or replaced at any time until the style status is Ordered.</p>
+        <h3>Size codes</h3>
+        <p>Although Merchandising permits a size code of up to 17 alphanumeric characters, the size code must conform to the requirements of the register that receives the data, or a Max. 6 alphanumeric characters.</p>
+        <p>You can add or delete size codes normally, but after a primary, secondary, or alternate size code has been defined, it can't be modified.</p>
+        <h3>Size category codes</h3>
+        <p>Although Merchandising permits a size category code of up to 8 alphanumeric characters, the size code must conform to the requirements of the register that receives the data, or a Max. 4 alphanumeric characters.</p>
+        <p>You can add or delete size category codes normally, but once a size category code has been defined, it can't be modified.</p>
+        <h3>Color codes</h3>
+        <p>You can add or delete color codes normally, but once a color code has been defined, it can't be modified. You can, however, modify the long and short descriptions of a color.</p>
+    </body>
+</html>

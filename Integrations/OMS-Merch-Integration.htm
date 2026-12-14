@@ -1,0 +1,1899 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Order Management System - Merch. Integration</h1>
+        <p>You can setup Order Management System (OMS) parameters within Merchandising, for the extraction of Merchandising data. You can have different OMS instances to distinguish the data for the different file types from Locations, Products, and Price. If all Locations have the same price, then you only need one line in the parameters with the relevant locations attached.</p>
+        <p>The standard Merchandising-to-OMS Product Export file now includes primary vendor attributes. This update supports order fulfillment and inventory reconciliation across integrated Aptos systems. Using the latest version of the Product Export file, retailers that use both Aptos Merchandising and Aptos Order Management System (OMS) can easily match order lines on the OMS worklist to the vendor identifiers on physical product tags.</p>
+        <p>The Product Export file now includes the primary vendor identifiers for each product. The file structure is unchanged.</p>
+        <p>The enhanced Product export file,</p>
+        <ul>
+            <li>
+                <p>Displays primary vendor identifiers on the OMS worklist, so users can match order lines to physical product tags.</p>
+            </li>
+            <li>
+                <p>Removes the need for custom integrations.</p>
+            </li>
+            <li>
+                <p>Removes the need for secondary export files.</p>
+            </li>
+            <li>
+                <p>Removes the need for manual cross-referencing.</p>
+            </li>
+        </ul>
+        <h3>System Settings - Order Management System Parameters</h3>
+        <ul>
+            <li>
+                <p>Identify the Ecommerce Location and Store Locations that will work with this Ecommerce instance</p>
+            </li>
+            <li>
+                <p>Identify the style attributes that will be sent to Ecommerce from Merchandising (Options)</p>
+                <p>
+                    <img src="../Allocation-and-Replenishment/Images/OM_Params_.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+                </p>
+                <h5>Order Management Style Attribute Mapping</h5>
+                <p>
+                    <img src="../Allocation-and-Replenishment/Images/OM_Params_Attri.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+                </p>
+            </li>
+        </ul>
+        <h3>System Settings - Merchandising System Parameters</h3>
+        <ul>
+            <li>
+                <p><b>Location group level identifier</b> - Used in OMS for grouping suppliers (locations) for routing purposes.</p>
+                <ul>
+                    <li>Select level from the location hierarchy</li>
+                    <li>Location Group Code becomes the OMS Group ID</li>
+                    <li>Locations in OMS are seen with the location group as part of store number, if ecomm store number is 0001 and is in location group 100, OMS would be 1000001.</li>
+                </ul>
+            </li>
+            <li>
+                <p><b>Sell Thru %</b><b>Number of weeks</b> -The number of weeks used to calculate SKU velocity that is sent to OMS for routing rules.</p>
+                <ul>
+                    <li>
+                        <p>Sell Thru (OMS refers to as SKU velocity) is used in OMS routing algorithm to determine the best sourcing location when a customer order request is made.  Locations with higher ‘Sell Thru’ will be given lower priority and locations with lower ‘Sell Thru’ will get higher priority (as the goal is to source the customer order from a location that is less likely to sell the item themselves).</p>
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        <p>Warehouse will always get higher priority than selling locations</p>
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        <p>The sell-thru % is calculated as:</p>
+                        <ul>
+                            <li>
+                                <p>Net sales units/(Net sales units + current on-hand) for the last X sales weeks (starting and including the current week’s sales) or total life sales if set to 0.</p>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>
+                    <img src="../Allocation-and-Replenishment/Images/OM_Params_Sys_Set.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+                </p>
+            </li>
+        </ul>
+        <h3>Merchandise Application Settings</h3>
+        <p>
+            <img src="../Allocation-and-Replenishment/Images/OM_Params_App_Set.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col style="width: 634px;" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Entity</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p>CleanupOMSInterfaceLog</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Maximum number of days the OMS Export job (full refresh) will keep records in the OMS_interface_log table after each run.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">45</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ExportPath</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Export Path for Order Management System files.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">GeneratePriceFile</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Set to False to prevent generation of the Price file for OMS.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">True</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">HttpClientTimeoutSeconds</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Timeout (in seconds) for OMS API calls. Default is 180. This can be set to 0 to disable timeout completely.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">180 seconds</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">InventoryActivityDays</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Includes zero unit inventory record if the SKU/Location has had activity within the last X days. Applicable only if InventoryExportFilter = 0.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">30 days</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">InventoryExportFilter</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Filter to use for full inventory exports to OMS (0: SKU/Locations in IB, 1: All SKU/Location combinations).</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">InventoryFileMaxLines</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Maximum number of data lines to include in inventory and price files.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1,000,000 lines</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">InventoryUpdateMethod</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Method type to use when sending inventory updates to OMS. Valid values are "None", "File" and "Webservice".</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">"Webservice"</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ProductFileMaxLines</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Maximum number of data lines to include in product file.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1,000,000 lines</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ProductFileSendInactiveStyles</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Default is True. Set to False to prevent sending inactive styles. This parameter will only apply when the ProductUpdateMethod is set to "Full".</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">True</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ProductUpdateMethod</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">"Full", "Delta" or "None" method types are used when sending product updates to OMS.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Retain Reservation Details</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Number of weeks to keep Reservation Details (defaults to 52 if not set).</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">52 weeks</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Retain Reserve Request history</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Number of weeks to keep OMS reserve request history (defaults to 52 if not set).</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">52 weeks</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Location Setup</h3>
+        <p>The following flags will need to be set for each location in Merchandising:</p>
+        <p>
+            <img src="../Allocation-and-Replenishment/Images/OM_Params_Loc_Setup.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col style="width: 248px;" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col style="width: 796px;" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Flag</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Allow OMS Customer Special Order</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Indicates that a PO created from OMS to fulfill a customer order, will be allowed.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Allow customer pickup order </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether or not the store allows customer order pickups.&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Allow shipment to customer</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether or not the store can ship customer orders to the customer.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Routing priority</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Used for prioritizing the locations (suppliers) for order routing. Locations (suppliers) that would be most likely to fulfill orders would be a higher priority i.e.1 = highest priority, whereas 99 is the lowest priority (1-99). Any location (supplier) with a zero (0) would be excluded from OMS inventory searches.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Longitude/Latitude</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Used in routing rules. Can be imported for startup and set when location is being created. At the moment this does not flow to Sales Audit, and therefore a dual entry.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Setup by Vendor</h3>
+        <p><b>Allow OMS Customer Special Order</b> can be set by the vendor in Merchandising for allowing OMS Special Orders.</p>
+        <ul>
+            <li>
+                <p>If the vendor permits special orders set,</p>
+                <p><b>Customer special order - ship to warehouse/store</b> - Vendor will ship to the warehouse/store for them to ship to customer or the customer can pickup.</p>
+                <p><b>Customer special order - ship to customer</b> - Vendor will ship to the customer directly </p>
+            </li>
+            <li>
+                <p>Default = No</p>
+                <p> <img src="../Allocation-and-Replenishment/Images/OM_Params_Vend_Setup.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" /></p>
+            </li>
+        </ul>
+        <h3>Style Setup</h3>
+        <ul>
+            <li>
+                <p>Styles will default from Vendor if they are permitted on special orders</p>
+            </li>
+        </ul>
+        <ul>
+            <li>
+                <p>If permitted, an override by color/size can be set</p>
+                <p>
+                    <img src="../Allocation-and-Replenishment/Images/OM_Params_Style_Setup.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+                </p>
+            </li>
+        </ul>
+        <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col style="width: 879px;" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Allow customer order</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>This flag will be sent to OMS and will determine if the style is permitted to be added to a customer order.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Protected</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">A style defined as ‘Protected’ indicates OMS to ignore inventory at the stores for this style. This gives the stores the opportunity to sell the item before the web site can. OMS will be able to fulfill this style from warehouses.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Threshold</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Used to avoid potential stock-outs at the fulfillment location. You can set a threshold value (in units). This is the protected number of units to remain at the fulfillment location. OMS uses this value along with the On-Hand value to determine the number of units available for customer orders. Merchandising will send the value that is defined at the style level to OMS for each SKU belonging to the style.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Release to OMS date time</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">This date/time is used to restrict when a style can be ordered. The date part of this field also appears in Web IM as the Available to Sell date.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3 MadCap:conditions="Default.extract-webim-to-pdf,Default.WorkInProgress">Product Export File Enhancements</h3>
+        <p MadCap:conditions="Default.extract-webim-to-pdf,Default.WorkInProgress">Three new fields have been appended to the Merch → OMS Product Export file:</p>
+        <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0" MadCap:conditions="Default.extract-webim-to-pdf,Default.WorkInProgress">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 101px;" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 485px;" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p>Field Name</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Source Screen</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Source Field</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p>Description</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p>PrimaryVendorCode</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Style Maintenance</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Vendor Code</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Identifies the unique alphanumeric code assigned to the style's designated Primary Vendor.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p>PrimaryVendorName</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Style Maintenance</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Vendor Name</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Displays the legal or trading name of the style's designated Primary Vendor.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p>PrimaryVendorStyleCode</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>Style Maintenance</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>Vendor Style Code</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p>Displays the vendor-specific style or part number associated with the designated Primary Vendor.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="note" MadCap:conditions="Default.extract-webim-to-pdf,Default.WorkInProgress" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">These fields populate exclusively from the vendor marked as the Primary Vendor on the style. Secondary or alternate vendors associated with the style are not included in this export.</p>
+        <h5 MadCap:conditions="Default.extract-webim-to-pdf,Default.WorkInProgress">System and Update Behavior</h5>
+        <p MadCap:conditions="Default.extract-webim-to-pdf,Default.WorkInProgress">The export process evaluates vendor data dynamically during scheduled batch runs:</p>
+        <ul>
+            <li>
+                <p style="font-weight: bold;" MadCap:conditions="Default.extract-webim-to-pdf,Default.WorkInProgress">Primary Vendor Reassignment:</p>
+                <ul>
+                    <li>
+                        <p MadCap:conditions="Default.extract-webim-to-pdf,Default.WorkInProgress">When a style's Primary Vendor designation is modified in Style Maintenance, the updated Primary Vendor Code, Name, and Vendor Style Code are automatically extracted and included in the subsequent scheduled export job.</p>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <p style="font-weight: bold;" MadCap:conditions="Default.extract-webim-to-pdf,Default.WorkInProgress">Vendor Style Code Updates:</p>
+                <ul>
+                    <li>
+                        <p MadCap:conditions="Default.extract-webim-to-pdf,Default.WorkInProgress">When an existing Vendor Style Code is updated for an active Primary Vendor, the affected style record is flagged for re-export and transmitted during the next scheduled job run.</p>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+        <h5>Sample Data Layout</h5>
+        <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p>SiteID</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>SubCategory</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Brand</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>SubBrand</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>ProductName</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>ProductType</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>ProductNumber</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>ItemNumber</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>UPCCode</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>ProductAttributes</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>DateCreated</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>DateForSale</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Active</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>ProductStatus</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Weight</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>SubWeight</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Height</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Width</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Depth</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Regular-Header1">
+                        <p>Cost</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p>MSRP</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Price</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>AllowOrder</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>AllowBackorder</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Imagery</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>StockStatus</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>OptionDescription</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>ShortDescription</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>LongDescription</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>MSRP_Max</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>MAP</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>LocalSales</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>ValidateStock</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>ShowInSearch</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Xtra1</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Xtra2</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Xtra3</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Xtra4</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Xtra5</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Regular-Header1">
+                        <p>Xtra6</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p>Xtra7</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Xtra8</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Xtra9</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Xtra10</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>GiftWrap</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>ManufacturerCountry</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>CompSpecs</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>Classifications</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>ArrivalDate</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>AlternatePartNumber</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>AllowCustomerBackOrder</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>AvailableToSellDateTime</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>ProtectedFlag</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>AmazonFulfillment</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>PrimaryVendorCode</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p>PrimaryVendorName</p>
+                    </th>
+                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p>PrimaryVendorStyleCode</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Men's Casualware Short Sleeve</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>SF - Men's Classic TShirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>100003542</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>22391200043</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>400000240565;924012870539</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Color=Steve's testing on overriding the color black;Size=S</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>10/8/2025</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Live</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Regular-LightRows">
+                        <p>7</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p>19.95</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>100003542 001 S</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>400</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>SHARED</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p>Yes</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>22391200043</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>170001</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Steve's US Clothing</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>SF11001001</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Men's Casualware Short Sleeve</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>SF - Men's Classic TShirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>100003542</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>22391200044</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>400000240572;519160627540</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Color=Steve's testing on overriding the color black;Size=XL</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>10/8/2025</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Live</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Regular-DarkRows">
+                        <p>7</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p>19.95</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>100003542 001 XL</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>400</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>SHARED</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p>Yes</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>22391200044</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>170001</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Steve's US Clothing</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>SF11001001</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Men's Casualware Short Sleeve</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>SF - Men's Classic TShirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>100003542</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>22391200045</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>343156589877;400000240589</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Color=Steve's testing on overriding the color black;Size=M</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>10/8/2025</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Live</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Regular-LightRows">
+                        <p>7</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p>19.95</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>100003542 001 M</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>400</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>SHARED</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p>Yes</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>22391200045</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>170001</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Steve's US Clothing</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>SF11001001</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Men's Casualware Short Sleeve</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>SF - Men's Classic TShirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>100003542</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>22391200046</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>400000240596;590809295443</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Color=Steve's testing on overriding the color black;Size=L</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>10/8/2025</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Live</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Regular-DarkRows">
+                        <p>7</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p>19.95</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>100003542 001 L</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>400</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>SHARED</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p>Yes</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>22391200046</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>170001</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Steve's US Clothing</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>SF11001001</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Men's Casualware Short Sleeve</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>SF - Men's Classic TShirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>100003542</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>22391200047</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>101051767970;400000240602</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Color=White;Size=S</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>10/8/2025</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Live</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Regular-LightRows">
+                        <p>7</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p>19.95</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>100003542 010 S</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>400</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>SHARED</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p>Yes</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>22391200047</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>170001</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p>Steve's US Clothing</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>SF11001001</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Men's Casualware Short Sleeve</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>SF - Men's Classic TShirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>100003542</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>22391200048</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>400000240619;539573566953</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Color=White;Size=XL</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>10/8/2025</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Live</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Regular-DarkRows">
+                        <p>7</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p>19.95</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>100003542 010 XL</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>400</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>SHARED</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p>Yes</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>22391200048</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>170001</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Steve's US Clothing</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>SF11001001</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>Men's Casualware Short Sleeve</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>SF - Men's Classic TShirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>100003542</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>22391200055</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>329072864724;400000240688</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>Color=Red;Size=S</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>10/8/2025</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>Live</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>0</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Regular-LightRows">
+                        <p>7</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p>19.95</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="2" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>100003542 002 S</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>Y</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>400</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>SHARED</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p>Yes</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>short skirt</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>TAX</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>22391200055</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>1</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>N</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>&#160;</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>170001</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>Steve's US Clothing</p>
+                    </td>
+                    <td rowspan="1" colspan="1" class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p>SF11001001</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Inventory</h3>
+        <p>Inventory when placed on order will result in the inventory status change in Merchandising to ‘Unavailable – Reserved Customer Order’.</p>
+        <p>When an order is placed (on order), the inventory status in Merchandising is changed to ‘Unavailable – Reserved Customer Order’.</p>
+        <ul>
+            <li>
+                <p><span>Inventory will be relieved from ‘Unavailable - Reserved Customer Order’ when picked up/shipped.</span> </p>
+            </li>
+        </ul>
+        <ul>
+            <li>
+                <p>If the order is cancelled, Inventory will be set back to ‘Available’.</p>
+            </li>
+        </ul>
+        <ul>
+            <li>
+                <p>Inventory in the 'Unavailable – Reserved Customer Order' status is considered part of the store’s book on hand and therefore must be counted.</p>
+            </li>
+        </ul>
+        <h3>Inventory for OMS</h3>
+        <p>Merchandising will send information to OMS in the following ways:</p>
+        <ul>
+            <li>
+                <p>Nightly refresh of on hand</p>
+            </li>
+            <li>
+                <p>Inventory Movements throughout the day</p>
+            </li>
+            <li>
+                <p>Future inventory</p>
+            </li>
+        </ul>
+        <h5>Nightly refresh of on-hand</h5>
+        <ul>
+            <li>
+                <p>Merchandising will send the on hand by SKU/Location to OMS on a nightly basis, after sales posting and after warehouse picks have been created, for styles that have a status of 'Received'.</p>
+            </li>
+            <li>
+                <p>The On Hand for a store is the store’s Available inventory.</p>
+            </li>
+            <li>
+                <p>The On Hand for a warehouse is the warehouse’s Available inventory minus any quantities already allocated to stores.</p>
+            </li>
+        </ul>
+        <h5>Inventory Movements</h5>
+        <ul>
+            <li>
+                <p>Merchandising will send inventory movements throughout the day to OMS, advising of any changes to available inventory that occurred.</p>
+            </li>
+            <li>
+                <p>All inventory transactions affecting a location’s Available unit on hand will be included.</p>
+            </li>
+        </ul>
+        <h5>Future Inventory</h5>
+        <ul>
+            <li>
+                <p>Merchandising can send information about warehouse on order to OMS so that customer orders can be created against them.</p>
+            </li>
+        </ul>
+        <h3>Posting Customer Orders</h3>
+        <ul>
+            <li>
+                <p>OMS will advise Merchandising when to reserve an item for a new customer order and when to un-reserve an item due to a canceled customer order or a no-stock situation.</p>
+            </li>
+        </ul>
+        <ul>
+            <li>
+                <p>Customer Order transactions against available inventory will be created in Infobase with the following transaction type codes:</p>
+                <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');border-top-left-radius: 0px;border-top-right-radius: 0px;border-bottom-right-radius: 0px;border-bottom-left-radius: 0px;border-left-style: solid;border-left-width: 1px;border-left-color: #808080;border-right-style: solid;border-right-width: 1px;border-right-color: #808080;border-top-style: solid;border-top-width: 1px;border-top-color: #808080;border-bottom-style: solid;border-bottom-width: 1px;border-bottom-color: #808080;" class="TableStyle-PatternedRowsBold" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1660 </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Customer Order - Create</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1662 </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Customer Order - Cancel</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">1663 </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p>Customer Order - Complete</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </li>
+            <li>
+                <p>When an order is created, the inventory status code in the fulfillment location is <span>moved </span>from '001 - Available' to '009 - Unavailable - Reserved Customer Order'.</p>
+            </li>
+            <li>
+                <p>When you reserve future inventory, the reservation of inventory is actually made only after the goods are received, the On Order quantities are unreserved,</p>
+                <ul>
+                    <li>
+                        <p>Once received,  the status of the inventory is moved from 'Available' to 'Reserved Customer Order'.</p>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+        <h3>Sales </h3>
+        <p>Sales and discount transactions from customer orders are logged under separate transaction type codes.</p>
+        <ul>
+            <li>
+                <p>600 – Regular Sales</p>
+            </li>
+            <li>
+                <p>605 – Customer Order Sales</p>
+            </li>
+            <li>
+                <p>610 – Regular Return</p>
+            </li>
+            <li>
+                <p>615 – Customer Order Return</p>
+            </li>
+            <li>
+                <p>601 – POS Discount</p>
+            </li>
+            <li>
+                <p>603 – Customer Order Discount</p>
+            </li>
+        </ul>
+        <h3>Stock Ledger and General Ledger</h3>
+        <p>Sales and discount transactions from customer orders are setup the same for Stock Ledger and General Ledger purposes.</p>
+    </body>
+</html>

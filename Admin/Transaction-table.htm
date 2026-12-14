@@ -1,0 +1,559 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="How transaction types update Infobase the Aptos transactional database that is a collection of tables that stores the results of merchandising transactions. tables. The transaction scenarios show the effects of transactions." />
+    </head>
+    <body>
+        <h1>Transaction table<MadCap:concept term="Admin" /></h1>
+        <p>This table shows how transaction types update the <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> tables.  The <a href="Transaction-scenarios.htm">transaction scenarios</a> show the effects of transactions.</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Trans Code</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Transaction Type</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Updated in Infobase</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">100</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Order create</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When a PO is created and approved. </p>Each SKU/store on the PO is updated with the order units and cost for the expected receipt date.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">101</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Order modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When a modification is done to units or cost of an order. </p>Cost and/or units are adjusted (+ or –) in accordance with the modifications made to the PO. <p class="TableText">When a PO is backed out (changes made that require reapproval). </p>Balance of order is negated but will be reinstated once PO is reapproved (due to modifications).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">110</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Order reduction (receipt)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When a receipt is made against a PO. </p>On-order units are reduced but never to result in a negative quantity (reduction is never greater than balance on order). A transaction code 115 is used for the remaining units.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">115</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Order unit over&#8209;receipt adjustment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When the units on an order are modified and there is adjustment to units (received &gt; ordered). </p>
+                        <p class="TableText">When a receipt is made against a PO and the units received are greater than units ordered. </p>Units over-received are tracked so the on-order quantity does not result in a negative value.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">116</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Order retail over&#8209;receipt adjustment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Used for pseudo styles only. </p>
+                        <p class="TableText">When a receipt is made and the retail indicated differs from the retail provided when the PO was created. </p>Adjusts the retail monetary value for the balance on&#8209;order.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">117</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Order cost over&#8209;receipt adjustment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Used for pseudo styles only. </p>
+                        <p class="TableText">When a receipt is made and the cost indicated differs from the cost provided when the PO was created. </p>Adjusts the cost monetary value for the balance on&#8209;order.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">120</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Order cancel</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When a PO is canceled. </p>Balance on-order is negated.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">130</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Order reinstate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When a canceled PO is reinstated. </p>All on-order balances that were previously canceled are reinstated.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">150</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Order – retail adjustment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When a price change is issued and the effective date is prior to the expected receipt date. </p>On order for the period affected is adjusted with the correct retail monetary value. <p class="TableText">When a new price change becomes effective beyond the expected receipt date and there is a balance on order. </p>On&#8209;order for the period affected is adjusted with the correct retail monetary value.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">160</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Order expected receipt date change</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When the expected receipt date is changed. </p>On order will then reflect the appropriate retail monetary value for the appropriate period.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">200</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Receipt</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When a SKU or pack is received. </p>Inventory status of units becomes Available and on hand is updated.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">201</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Receipt – change of reason code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When the reason code on a receipt was changed. </p>Only reason code is changed – inventory status of Available is not affected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">202</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Receipt shipped</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a PO receipt that has been shipped but not yet received. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">209</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Receipt discrepancy </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When there are PO receipt discrepancies between shipped and received quantities. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">220</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RTV request</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When an RTV request is created. </p>Inventory status of units moved from Available to Unavailable – pending RTV.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">221</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">RTV request – change of reason code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When the reason code on an existing RTV is modified. </p>Only reason code is changed – inventory status of Unavailable – pending RTV is not affected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">222</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RTV request cancel</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When an RTV is canceled. </p>Inventory status of units moved from Unavailable – pending RTV to Available.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">225</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">RTV confirmation</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When an RTV is confirmed. </p>The units that are confirmed are removed from inventory (previous status: Unavailable – pending RTV). Units not confirmed are moved from Unavailable – pending RTV back to Available.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">226</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RTV confirmation correction</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When the confirmed quantity is modified on the RTV.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">229</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">RTV discrepancy</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When the confirmed quantity differs from the returned quantity.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">230</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">RTV (no request)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When an RTV is created (no prior RTV request). </p>Units entered are removed from inventory (previous status: Available).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">231</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">RTV (no request) – change of reason code </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When the reason code on an existing RTV (with no prior RTV request) is modified. </p>Only reason code is changed – inventory status is not affected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">290</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Cost factor</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When a receipt is received and a cost factor is included. </p>New entry with cost factor code (user&#8209;defined) and cost monetary value (Cost factor amount X units received).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">292</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Discount</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When a receipt is received and a discount is included. </p>New entry with discount type code (user&#8209;defined) and cost monetary value (Discount amount X units received).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">300</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Distribution shipped</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When a distribution is shipped. </p>Inventory status for units shipped changed from Available to Unavailable – in transit.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">302</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Distribution shipped – PC taken</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When a distribution is shipped and there is a difference in the retail price between the store and warehouse. </p>The retail difference monetary value (difference in price X units) is posted for the location taking the difference (based on parameter setting). </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">305</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Distribution confirmed</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When a distribution is confirmed by the store. </p>Status of units confirmed changed from Unavailable – in transit to Available.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">309</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Distribution discrepancy</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When a distribution is confirmed by the store and there is a discrepancy in units shipped vs. confirmed. </p>Discrepancy units are posted for the location taking the difference (based on parameter setting).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">400</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Transfer send</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a transfer is created.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">401</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Transfer receive</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a transfer is created.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">402</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Transfer send – PC taken</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When a transfer is created and there is a retail price difference between the sending and receiving store. </p>
+                        <p class="TableText">When there is a discrepancy of units sent vs. units received and there is a retail price difference between the sending and receiving store.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">403</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Transfer – change reason code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When the reason code on a transfer is modified. </p>The change is posted for the sending store only (available units or unavailable reason code for customer order).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">405</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Transfer confirmation (receipt)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a transfer is confirmed by the receiving store.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">409</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Transfer discrepancy</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a transfer is confirmed and there is a discrepancy between units sent and units received.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">500</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Inventory update (actual shrink)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a physical inventory is done and actual shrink is updated.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">501</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Update pending shrink</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a physical inventory is done to update pending shrink only.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">510</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Shrink adjustment – actual</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When cycle counts are done, as opposed to a physical inventory, and they post an adjustment to actual shrink.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">511</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Shrink adjustment – pending</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When cycle counts are done, as opposed to a physical inventory, and they post an adjustment to pending shrink.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">550</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Stock status transfer</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a stock status adjustment is made.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">590</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Beginning inventory</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a startup physical inventory is done.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">600</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Sale</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a sale is posted in Inventory Management.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">601</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Sale – POS $</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When any POS markdown is applied to a sale or return.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">603</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Customer order sale – POS $</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When any POS Markdown is applied to a customer order sale or return.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">605</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Sale – customer order</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a customer order sale is posted in Inventory Management, relieving Unavailable – reserved sale pending instead of Available.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">610</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Customer return</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a sale is returned.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">615</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Customer order return</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a customer order sale is returned.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">620</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Layaway deposit</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a layaway is initiated and a deposit is made.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">621</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Layaway cancel</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a layaway is canceled.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">622</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Layaway pick&#8209;up</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a layaway is picked up.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">630</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">VAT</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Reserved for future use with multiple currencies.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">640</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Exchange rate difference</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Reserved for future use with multiple currencies.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">650</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Sales RIM</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Reserved for future use by Stock Ledger</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">660</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Customer order create</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When a customer order is created – where an item is not in the fulfillment location. </p>Update ib_unfulfilled_order and ib_unfulfilled_order_total.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">661</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Customer order modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When a customer order is modified – where an item that is not in the fulfillment location has been modified. </p>Update ib_unfulfilled_order and ib_unfulfilled_order_total.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">662</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Customer order receive</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Units are received that fulfill a customer order </p>Update ib_unfulfilled_order and ib_unfulfilled_order_total.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">663</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Customer order cancel</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When a customer order is canceled – where the item that is not in the fulfillment location has been canceled. </p>Update ib_unfulfilled_order and ib_unfulfilled_order_total.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">700</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Effective price change</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a price change goes into effect.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">701</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Promotions</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a sale is posted with a promotional price.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">703</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Promotions – customer orders</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a customer order sale is posted with a promotional price.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">710</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Price Change status</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a price change goes into effect and the price status changes.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">800</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Allocation create/modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a bulk or drop-ship order is placed, or when a post-allocation is created. When any modifications are done to the original allocated amounts.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">805</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Allocation – expected receipt date change</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When the expected receipt date is changed on an allocation.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">810</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Allocation receive</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a trans code 110 is done and a bulk or drop-ship order is received.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">820</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Allocation ship</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a trans code 300 is done and merchandise is shipped from warehouse to the stores.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">825</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Allocation over&#8209;shipped adjustment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When a store shipment from Warehouse Management is overshipped against an allocation. </p>Adjusts the allocation balance to zero.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">830</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Allocation cancel</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a PO or allocation is canceled in POM, MMS or Replenish.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">840</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Allocation reinstate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a PO or allocation is reinstated.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">850</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Allocation pending adjustment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a store shipment from Warehouse Management is shipped against an allocation that does not yet exist. Adjusts the allocation balance to zero.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">900</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Adjustment type 1 (cost)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a user&#8209;defined adjustment affecting only cost monetary values is done.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">901</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Adjustment type 1 – change of reason code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When the reason code is changed on an existing user&#8209;defined adjustment type 1.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">910</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Adjustment type 2 (units)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a user&#8209;defined adjustment affecting only units is done.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">911</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Adjustment type 2 – change of reason code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When the reason code is changed on an existing user&#8209;defined adjustment type 2.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">920</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Adjustment type 3 (units&#8209;cost)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a user&#8209;defined adjustment affecting cost monetary values and units is done.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">921</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Adjustment type 3 – change of reason code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When the reason code is changed on an existing user&#8209;defined adjustment type 3.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">930</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Average cost adjustment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When the average cost of a style/location is adjusted in Inventory Management.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1100</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pack order create</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a pack is placed on an initial open PO.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1101</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack order modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When any modifications are made to a pack quantity on an open order. When a PO containing a pack is backed out (changes made that require reapproval).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1110</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pack order reduction (receipt)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a receipt is made against a PO containing a pack.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1115</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack order over-receipt adjustment </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a receipt is made against a PO containing a pack and the units received are greater than units ordered.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1120</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pack order cancel</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When the balance of a PO containing a pack is canceled. </p>All pack quantities are canceled.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1130</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack order reinstate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a canceled PO with a pack is reinstated.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1160</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pack order expected receipt date change</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When the expected receipt date of a PO with a pack is modified.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1200</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack receipt</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a receipt is made for a pack against an open PO.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1300</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pack distribution shipped</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a pack is to be broken (at time of receipt).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1500</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack actual shrink</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a physical inventory is taken (actual shrink only) for pack units.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1590</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pack beginning inventory</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a startup physical inventory is done for pack units.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1660</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Customer order create</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When a customer order is created and the item is in the fulfillment location. </p>Update ib_inventory and ib_inventory_total.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1661</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Customer order modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When a customer order is modified and the item is in the fulfillment location. </p>Update ib_inventory and ib_inventory_total.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1662</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Customer order complete</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When one or more items on a customer order is picked up or shipped. </p>Update ib_inventory and ib_inventory_total.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1663</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Customer order cancel</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When a customer order is canceled and the inventory is in the fulfillment location. </p>Update ib_inventory and ib_inventory_total.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1800</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack allocation create/modify</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a cross-dock order is allocated in MMS.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1810</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pack allocation receive</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When a trans code 110 is done and a bulk or drop-ship order is received for a pack item.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1820</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack allocation ship</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When a trans code 300 is done and pack merchandise is shipped from the warehouse to the stores.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1825</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pack allocation over&#8209;shipped</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">When a store shipment from Warehouse Management is overshipped for a pack item against an allocation. </p>Adjusts the allocation balance to zero.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1830</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Pack allocation cancel</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">When an allocation for a cross-dock order is canceled.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1840</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pack allocation reinstate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">When an allocation for a cross-dock order is reinstated.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">1850</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Pack allocation pending adjustment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">When a store shipment from Warehouse Management is shipped for a pack item against an allocation which does not yet exist. </p>Adjusts the allocation balance to zero.</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

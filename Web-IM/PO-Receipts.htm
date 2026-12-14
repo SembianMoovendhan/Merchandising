@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:conditions="Default.extract-webim-to-pdf">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/SimpleBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="PO Receipts are used to receive styles against a PO or vendor ASN that are being shipped directly to your location. Receipts can be scanned, manually entered, or automatically set to be equal to what was ordered" />
+    </head>
+    <body>
+        <h1>PO Receipts<MadCap:concept term="WIM" /></h1>
+        <p>PO Receipts are used to receive styles against a PO or vendor ASN that are being shipped directly to your location. PO Receipts are made up of a header which contains general information pertinent to the entire receipt, and details about the individual items being received. There are several ways you can enter receipt details. The receipt can be scanned using a scanner, manually entered into the system, or automatically set to be equal to what was ordered. A new PO Receipt is created from the To Do Worklist or the Inbound Worklist. When the status of a PO Receipt becomes Received or Canceled, it is removed from the To Do worklist.</p>
+        <h3>Parts of a PO Receipt</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PO Receipt header</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The PO Receipt header contains general information for the entire shipment, such as the PO number, date received, the carrier, and who received it.</p>
+                <table width="100%" class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" style="width: 199px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PO Receipt number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Assigned when PO Receipt header is first saved. Number is automatically generated from range of numbers set in <a href="../EDM-Parameters/IM-inbound.htm">IM inbound parameters</a>.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Status</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Preliminary: New document or work in progress not yet updated by the user to a status of Received.<p>Shipped: Infobase has been updated with the shipped units but the on-hand is set to the unavailable in-transit status rather than the available inventory status. Applies only to PO receipts generated from ASNs with the PO Receipt’s Track in-transit enabled.</p><p>Received: On hand in Infobase is updated to reflect receipts on document.</p><p>Canceled: Receipt was canceled by the user.</p></td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Description of the PO Receipt, 60 alphanumeric characters max. You can use this field to query on PO Receipts. For example, you can group PO Receipts that had boxes missing by adding the description <i>Missing boxes</i>. Then if you can query on the description all those PO Receipts are displayed in the Inbound Worklist for your review.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Total no. of units</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Total units received on the document</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Total no. of cartons</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Total cartons received on the document</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PO number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Number of PO you are receiving against</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Date received</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Date when merchandise was received</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Received by</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Person who received merchandise</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Vendor code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Identification number of vendor that goods were ordered from</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Vendor name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Name of vendor the goods were ordered from</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                                <p>Batch totals - qty.</p>
+                                <p>received</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Number of units received that are entered as a batch on this document</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Track in-transit</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether the vendor tracks PO Receipt in-transit inventory. If a discrepancy is posted to the Sending or Receiving location, Yes is displayed. If a discrepancy has not been posted, No is displayed. If Value originates from the vendor’s Track in-transit parameter. Read only.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Discrepancy posted</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Whether an in-transit inventory discrepancy has been posted. Value originates from the system Post in-transit inventory to discrepancy parameter. Read only.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PO&#160;Receipt summary</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table width="100%" style="margin-left: 0;margin-right: auto;mc-table-style: url('../Resources/TableStylesheets/SimpleBold.css');" class="TableStyle-SimpleBold" cellspacing="0">
+                    <col class="TableStyle-SimpleBold-Column-Column1" style="width: 200px;" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Type</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Style or pack</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Style/pack code</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Internal reference number for the item being received. Units can be received by pack if they were ordered by pack.</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Description</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Text describing the style or pack being received.</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Color code</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Identification code of color of the style or pack being received</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Color description</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Text describing color of the style or pack being received</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Received units</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Number of units received in this shipment for the style/color
+combination</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Damaged units</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Number of units received in a damaged condition</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyB-Column1-Row1">Vendor style</td>
+                            <td class="TableStyle-SimpleBold-BodyA-Regular-Row1">Vendor’s reference number for style being received</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PO&#160;Receipt details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table width="100%" class="TableStyle-SimpleBold" style="margin-left: 0;margin-right: auto;mc-table-style: url('../Resources/TableStylesheets/SimpleBold.css');" cellspacing="0">
+                    <col class="TableStyle-SimpleBold-Column-Column1" style="width: 200px;" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Carton</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Carton number if the vendor sent an Advance Shipping Notice (ASN) with a carton number. This field is otherwise blank.</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Type</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Style or pack</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Style/pack code</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Internal reference number for the item being received. Units can be received by pack only if they were ordered by pack.</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Description</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Text describing the style or pack being received</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Color code</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Identification code of the color of the style or pack being received</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Color description</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Text describing the color of the style or pack being received</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Size code</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Size descriptions for both the primary size and if applicable, the secondary size of the style. For example, a range of widths associated with a shoe size.</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Shipped units</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">The total units shipped from the ASN.<p>This quantity is used to calculate the in-transit and the discrepancy units.</p><p>Shipped Units - (Received Units + Damaged Units) = In-transit units.</p><p>This column in only displayed if the PO Receipt is generated from an ASN.</p></td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Received units</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">
+                                <p>Required. Number of units received in shipment for style/</p>
+                                <p>color/size combination</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Damaged units</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Number of damaged units received</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">In-transit units</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Number of units that have been shipped but not received. These are the units that have been posted to the in-transit inventory status. This column in displayed if the PO Receipt is generated from an ASN and if the PO Receipt's Track in-transit flag is enabled.</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Discrepancy units</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">The number of units that have been moved from in-transit to discrepancy. These are units that have been posted to the discrepancy inventory status. This column is displayed if the PO Receipt is generated from an ASN and the PO Receipt's Track in-transit is enabled.</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Vendor style</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Vendor’s reference number for the style being received</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyB-Column1-Row1">UPC</td>
+                            <td class="TableStyle-SimpleBold-BodyA-Regular-Row1">Universal Product Code is a numeric code to uniquely identify merchandise down to the style/color/size level</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PO receipt general information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table width="100%" style="margin-left: 0;margin-right: auto;mc-table-style: url('../Resources/TableStylesheets/SimpleBold.css');" class="TableStyle-SimpleBold" cellspacing="0">
+                    <col class="TableStyle-SimpleBold-Column-Column1" style="width: 200px;" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Vendor ASN no.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Vendor’s advance shipping notice reference number</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">ASN no.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Advance Shipping Notice (ASN) number generated by Inventory
+Management</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Trouble reason</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">What the problem was with the shipment from the
+vendor, if applicable</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Carrier</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Carrier who delivered goods from vendor. Default is to carrier
+on purchase order.</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Ship via</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">How goods were shipped from vendor. Default is to
+ship via on purchase order.</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">BOL no.</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Bill of lading number</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">No. of containers</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">How many containers the shipment was sent in. If a number is entered, select a container type from the list next to this field.</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Weight</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">How much the shipment weighed when received. If a number is entered, enter a
+measurement from the list next to
+this field.</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Freight amount</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Cost in PO currency of delivering goods from vendor to
+your company</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Received by</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Employee who received the merchandise</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Date shipped</td>
+                            <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Date when merchandise was shipped</td>
+                        </tr>
+                        <tr class="TableStyle-SimpleBold-Body-Row1">
+                            <td class="TableStyle-SimpleBold-BodyB-Column1-Row1">Date received</td>
+                            <td class="TableStyle-SimpleBold-BodyA-Regular-Row1">Date when merchandise was receiveds</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PO Receipt messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can assign messages to a PO Receipt header to communicate information about the PO Receipt for other users’ reference, such as Accounts Payable or Head Office personnel. For example, a message in the header can tell Invoice Matching that this is a partial shipment that is to be paid only when the balance arrives. Messages can be predefined in Enterprise Data in advance and then assigned to a PO Receipt In the Messages tab. You can also add your own free- form text messages to the document.</p>
+                <table width="100%" style="mc-table-style: url('../Resources/TableStylesheets/SimpleBold.css');" class="TableStyle-SimpleBold" cellspacing="0">
+                    <col style="width: 200px;" class="TableStyle-SimpleBold-Column-Column1" />
+                    <col class="TableStyle-SimpleBold-Column-Regular" />
+                    <tr class="TableStyle-SimpleBold-Body-Row1">
+                        <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Message Type</td>
+                        <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">Type of message attached to PO Receipt</td>
+                    </tr>
+                    <tr class="TableStyle-SimpleBold-Body-Row1">
+                        <td class="TableStyle-SimpleBold-BodyE-Column1-Row1">Message</td>
+                        <td class="TableStyle-SimpleBold-BodyD-Regular-Row1">If you choose a predefined message, it appears here after you select a code. You can also enter your own free-form text message.</td>
+                    </tr>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

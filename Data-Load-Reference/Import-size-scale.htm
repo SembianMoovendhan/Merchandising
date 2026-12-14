@@ -1,0 +1,403 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h2>Importing size scale information<MadCap:concept term="DL" /></h2>
+        <ol>
+            <li>Create a comma or tab-delimited text file that conforms to the <a href="#File_layout">file layout</a>.</li>
+            <li>Run the <i>AR.Size Scale Import</i> Services Administration job. For information on running jobs, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>.</li>
+        </ol>
+        <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">
+            <p>Create the input files in the order they need to be processed. The import sorts and processes the files in a folder based on the file creation date. Using the creation date lets the import job control the sequencing and avoid timing errors. </p>
+            <p>If <b>generate level = merchandise group</b>, provide a scale value for each size code assigned to the size category. If not provided, the scale value is 0 for any size not provided.</p>
+            <p>If generate level= style, provide a scale value for each size code assigned to the style. If not provided, the scale value is 0 for any size not provided.</p>
+            <p>If <b>generate level= color/size</b>, provide a scale value for each color/size assigned to the style. If not provided, the scale value is 0 for any color/size not provided.</p>
+            <p>If importing a record that already exists, then existing record is overwritten with the new imported record.</p>
+            <p>The file layout must include two row types: Header and Detail. The user will provide one Header record for each distinct size scale. Each Header record contains 1 to many detail records.</p>
+        </div>
+        <h3><a name="File_layout"></a>File layout</h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Header</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The user will provide one Header record for each size scale.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="58px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="70px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="82px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="494px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">&#160;</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">H</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Header record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Merchandise generate level</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">Merchandise group</p>
+                                <p class="TableText">Style</p>
+                                <p class="TableText">Color/size</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether size scale is created for merchandise group, style (size only) or style (color/size breakdown).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location generate level</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">Chain</p>
+                                <p class="TableText">Location</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether the size scale is created for a location or at the chain level.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Merchandise group code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if merchandise generate level = merchandise group. Ignored if merchandise generate level is style or color/size. Must be a merchandise group code from the main merchandise hierarchy. Must adhere to merchandise group code mask defined in Product.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">5</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if merchandise generate level = style or color/size. Ignored if merchandise generate level is merchandise group.Must adhere to the style code mask defined in EDM parameters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">6</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Size category code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">3 AN </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if merchandise generate level = merchandise group. Ignored if merchandise generate level is style or color/size. Size category code must be predefined in Product.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">7</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required if location generate level = location. Ignored if location generate level = chain.Must adhere to the location code mask defined in EDM parameters. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">8</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Scale Indicator</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">Ratio</p>
+                                <p class="TableText">Percent</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether the size scale value is a ratio i.e. 1-2-1 or a percent <br />33.33-33.33-33.34.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">9</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Allow System Override</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">True</p>
+                                <p class="TableText">False</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Whether a manually created scale can be re-calculated whenever the A&amp;R scheduler executes the process job “generate scales”.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Generate for Application</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Text</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">A&amp;R</p>
+                                <p class="TableText">AP</p>
+                                <p class="TableText">Both</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">Required if AP is installed and AP flag for maintain separate size <span class="_Override" style="font-size: 9pt;line-height: 11pt;">scales </span>for AP and<span class="_Override" style="font-size: 9pt;line-height: 11pt;"> A&amp;R </span>= True. </p>
+                                <p class="TableText">If AP is <span class="CharGUI">not</span> installed, then this field is not applicable. Validation on this field is bypassed. (i.e. you can have garbage in it but it will not reject because of it). In this case size scale is only created in A&amp;R.</p>
+                                <p class="TableText">If AP is installed <span class="CharGUI">but</span> the AP parameter for maintain separate size scales for AP and A&amp;R = False, then this field is not applicable. Validation on this field is bypassed. (i.e. you can have garbage in it but it will not reject because of it). In this case size scale is <span class="_Override" style="font-size: 9pt;line-height: 11pt;">only</span> created in A&amp;R.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Detail record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>At least one detail record must exist for a header record. Each Header record will contain 1 to many detail records. The detail records have to be sequenced to follow the Header record.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="65px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="58px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="70px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="82px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="494px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Required</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">&#160;</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">D</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Detail record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Size code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">17 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">For 2-dim styles, this is the concatenation of the primary and secondary size. </p>
+                                <p class="TableText">If generate level = style or color/size, must be a size code assigned to the header record’s style code.</p>
+                                <p class="TableText">If generate level = merchandise group, must be a size code assigned to the header record’s size category code. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">3</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Color code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">3 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Required if merchandise generate level = Color/Size.</p>
+                                <p class="TableText">If generate level = color/size, then must be set to a color code assigned to the header record’s style code.</p>
+                                <p class="TableText">Field is ignored (not applicable) if merchandise generate level = Merchandise Group or Style.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">4</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Scale Quantity/Value</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Decimal</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Ratio or Percent; See comments.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">Required for all generate levels.</p>
+                                <p class="TableText">If scale indicator = Ratio, then must be &gt;=0.</p>
+                                <p class="TableText">If scale indicator = Percent, then must be &gt;=0.00 and &lt;=100.00.</p>
+                                <p class="TableText">If Percent, then the sum of percent value for the merchandise group/location or style/location must be = 100%.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Sample file</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="48px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="106px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="83px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="104px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="77px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="48px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">01</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">02</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">03</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">04</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">05</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">06</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">07</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">08</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">09</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">10</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">H</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">100000009</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0077</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">PERCENT</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">TRUE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">A&amp;R</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">D</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">XS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">27.90</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">D</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">XXS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">72.10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">H</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Style</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Location</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">100000011</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0077</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Percent</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">TRUE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">AP</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">D</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">XS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">40.00</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">D</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">XXS</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">60.00</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">H</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">100000013</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0077</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">PERCENT</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">False</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">A&amp;R</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">D</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">30</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">51.50</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">D</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">31</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">48.50</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">H</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Style</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Location</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">100000016</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0077</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">PERCENT</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">TRUE</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">A&amp;R</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">D</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">30</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">56.27</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">D</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">31</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">43.73</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

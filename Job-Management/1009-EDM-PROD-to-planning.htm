@@ -1,0 +1,220 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/Simple.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>1009 - EDM &amp; PROD to Merch Planning - Send Loc Hierarchy<MadCap:concept term="Pipe" /></h1>
+        <p>This segment produces one text file, store.dat, that will be used by Planning and one text file, strtrn, that will be used by Allocations. These text files contain the Location Hierarchy Structure (called LTree) used by Planning. They have an output format predefined by Planning/Allocations. The data for these files is extracted from multiple tables in the Merchandising system.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Location hierarchy structure (LTree)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This procedure provides a method of loading large volumes of location (store) information into the Planning system database. This information is contained in the Location Hierarchy in the Merchandising application. The location hierarchy cannot be customized for Planning. Either the complete location structure or only changes to it can be sent to Planning every time the segment is run.</p>
+                <h4>Parameters used by the LTree script</h4>
+                <ul>
+                    <li>AllocationDataFolderRemoteServer </li>
+                    <li>drive/pathMappedRemoteServer</li>
+                    <li>DataFolderRemoteServer</li>
+                    <li>workingFolderRemoteServer</li>
+                    <li>BatchSize</li>
+                    <li>DB Platform</li>
+                    <li>sendChangesOnlyLocation</li>
+                    <li>lastQIDBTree.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Default values are intended as examples only. Values can change from client to client. These parameters can't be modified in Pipeline Administration.</p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">AllocationDataFolderRemoteServer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Allocation Data Folder</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Allocation folder on the Planning server. </p>
+                                <p>When the LTree is created, the &lt;datetimestamp&gt;LT.dat file is copied with a new name ‘strtrn’ to the path and the folder in this parameter, for example, i:\Alloc</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">AppendStoreNumberToName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Append Store Number to Name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Specifies if the store number should be appended to the store name and abbreviation to force them to be unique.</p>
+                                <p>0 = false (default.</p>
+                                <p>1 = true</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">BatchSize</td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Batch Size</td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>This determines the size for batch processing. </p>
+                                <p>Used initially for batch processing. Depending on the performance of the system, the value of the parameter can be reduced or increased. This parameter speeds up running the segment. </p>
+                                <p>This should be tested and set at installation time. </p>
+                                <p>This value is used to determine the number of location_ids from the location table that are to be processed at a time.</p>
+                                <p>Default: 1000.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows" />
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">DataFolderRemoteServer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Data Folder Remote Server</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Data folder on the Planning server. </p>
+                                <p>When the segment runs, the date-time stamped file will be copied to this folder and renamed to store.dat. This folder must be created in ...\batch directory in the path provided by the parameter drive/pathMappedRemoteServer, for example, i:\batch\Intrans</p>
+                                <p>Default: Intrans.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">DB Platform </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Database Platform</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">This parameter is used if the PlanningOnly parameter is true.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">drive/pathMappedRemoteServer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Drive and path to Planning Server</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Drive and path mapped to Planning server. </p>
+                                <p>In this example, the 'I:' drive is mapped to the server and the path is 'I:\batch'. 'Batch' directory is the standard directory in every company for Planning exports. The “Planning Export for B-Tree and L-Tree” package writes text files to the Planning server using this parameter. </p>
+                                <p>This format can also be used for this parameter: <span class="_Override" style="font-style: italic;">\\servername\path\folder/</span></p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">lastQIDLTree </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Last Queue ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">If 'sendChangesOnlyLocation' is set to True and changes were made to the location structure since the last time this segment ran, this parameter will contain the last queue ID that was exported. Parameter is updated automatically when the segment runs. The next time the segment runs, the queue will continue, beginning with this ID. This parameter only needs to be set once.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PlanningOnly</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Planning Only</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Whether Planning or Planning and Allocation are used. </p>
+                                <p>Set to 0 (False), if data for both planning and allocation data are to be processed. Set to 1 (True) if only Planning data is to be processed.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">SendChangesOnly Location</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Send Changes Only Location</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Whether all locations are sent or only those with changes. Can be set to 0 (All locations) or 1 (Only locations that are changed, created or deleted). </p>
+                                <p>Set to 0 at startup and 1 afterwards.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">sendLocationsToAlloc</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Send Locations to Alloc</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Default: 1.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">workingFolderRemoteServer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Working Folder Remote Server</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>Working folder on the Planning server. </p>
+                                <p>The working folder contains the files that are generated by the segment. These files will have a date-time stamp and a two-character suffix indicating the file content. This folder must be created in ...\batch directory in the path provided by the parameter drive/pathMappedRemoteServer, for example i:\batch\MevWork</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The Text file to Planning Batch job must be scheduled after this segment is run. </p>
+                <p>Segment 26000 or 26010, if used, must be run after this segment. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>There are no Pipeline parameters stored in the source or destination database for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment produces a text file for Ltree, which can be found in MevWork folder with the timestamp and the suffix of LT.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">A description of the File layout can be found at <span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">\\cmcentral\merchweb\requirements\ma\planexpreqLTreeText.htm</MadCap:conditionalText></span></MadCap:conditionalText>
+        </p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">planexpreqLTreeText.htm</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">A brief description of the segment can be found at </MadCap:conditionalText> <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.Internal">http://merchweb/Modules/MA/Docs/planexpUserDocBTreeLTree.htm</MadCap:conditionalText></span></MadCap:conditionalText></p>
+        <p style="margin-top: 2pt;font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;font-size: 10pt;letter-spacing: 0em;color: #0000ff;text-decoration: underline;" MadCap:conditions="JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.Internal"><span class="Hyperlink"><MadCap:conditionalText MadCap:conditions="JobManagement.BT">planexpUserDocBTreeLTree.htm</MadCap:conditionalText></span>
+            </MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Errors can be related to parameter settings. For troubleshooting there's a log file that is produced in the Working Folder (MevWork): BLLOG.dat. </p>
+                <p>If there is no output file produced, the easiest way to debug is to run the SQL statements from the BLLOG.dat file on the MA database and see which table is missing the required data.</p>
+                <p>A sample log file is shown below. The parameters that are read from the segment parameters and the SQL statements that are used to extract date are shown in this file each time the segment is run, as are the start and end time of the segment.</p>
+                <table style="width: 550px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/Simple.css');" class="TableStyle-Simple" cellspacing="0">
+                    <col width="550px" class="TableStyle-Simple-Column-Column1" />
+                    <tbody>
+                        <tr class="TableStyle-Simple-Body-Row1">
+                            <td class="TableStyle-Simple-BodyA-Column1-Row1">
+                                <p>[START TIME]</p>
+                                <p>1/28/2004 2:58:56 PM</p>
+                                <p>&#160;</p>
+                                <p>[PARAMETERS USED]</p>
+                                <p>Batchsize: 1000</p>
+                                <p>Last Queue ID for Location: 0</p>
+                                <p>Send Location Changes Only: False</p>
+                                <p>Database Platform: 1</p>
+                                <p>Planning Client Only: False</p>
+                                <p>Export path: \\servername\planning\batch\</p>
+                                <p>Data Folder: intrans\</p>
+                                <p>LT Working Folder: MeVWork\</p>
+                                <p>Send locations to Allocation: False</p>
+                                <p>&#160;</p>
+                                <p>Location: 	SELECT location_code, location_short_name, location_name, active_flag FROM location </p>
+                                <p>	WHERE location_ID between 1 AND 335 order by location_code</p>
+                                <p>&#160;</p>
+                                <p>Text File copied to store.dat successfully.</p>
+                                <p>LLQID:0</p>
+                                <p>[END TIME]</p>
+                                <p>1/28/2004 2:59:26 PM</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

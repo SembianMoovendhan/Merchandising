@@ -1,0 +1,334 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Seasonal index worklow for actual and projected seasonal indices, with examples." />
+    </head>
+    <body>
+        <h1>Seasonal index workflow<MadCap:concept term="A&amp;R" /></h1>
+        <h3>For actual seasonal indices</h3>
+        <p>When <MadCap:variable name="AR.A&amp;R short" /> generates actual seasonal indices, it:</p>
+        <ul>
+            <li>
+                <p>Verifies all items that belong to seasonal profile group.</p>
+                <p>If you are using location groups, <MadCap:variable name="AR.A&amp;R short" /> verifies that each location is only in one location group for a seasonal profile group. If a location is in more than an error message is displayed and you must correct the assignment before you can generate the indices.</p>
+            </li>
+            <li>Verifies if item’s history is to be excluded from the seasonal index calculation.<ul style="list-style-type: circle;"><li>Calculates week’s sales:<ul style="list-style-type: circle;"><li>If using seasonal profile group/location/year, set each week’s normal sales to sum of normal sales for all item/weeks for the location.</li><li>If using seasonal profile group/location group/year, set each week’s normal sales to sum of normal sales for all item/weeks for all locations in location group.</li></ul></li></ul></li>
+        </ul>
+        <ul style="list-style-type: circle;">
+            <ul>
+                <li>Calculates year’s sales:<ul style="list-style-type: circle;"><li>If using seasonal profile group/location/year, set each year’s normal sales to sum of normal sales for all item/years for the location.</li><li>If using seasonal profile group/location group/year, set each year’s normal sales to sum of normal sales for all item/years for all locations in location group.</li></ul></li>
+                <li>Sets each week’s suggested seasonal index to its weekly sales divided by year’s sales. The suggested index represent the week’s percent contribution to year’s sales.</li>
+            </ul>
+        </ul>
+        <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">
+            <br />If the Price Point in the Seasonal profile group is set to ‘Total’, then all sales will be included.<br /><br />If the Price Point in the Seasonal profile group is set to ‘Regular’, then only those sales with a price status that corresponds to ‘Regular Price Point’, as defined in the A&amp;R System Parameters will be included.</div>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p style="margin-left: 0.25in;text-indent: 0px;">The calculation is:</p>
+            <p style="margin-left: 0.25in;text-indent: 0px;">S = x÷y</p>
+            <p style="margin-left: 0.25in;text-indent: 0px;">where:</p>
+            <ul>
+                <li style="margin-left: 0.25in;text-indent: 0px;"><span class="_Override" style="font-style: italic;">S</span>			is the seasonal index by week </li>
+                <li style="margin-left: 0.25in;text-indent: 0px;"><span class="_Override" style="font-style: italic;">x</span>		is the week’s normal sales units for seasonal profile/location/year (sum of all item/week’s normal sales) or seasonal profile/location group/year (sum of all item/week’s normal sales for all locations in location group) </li>
+                <li style="margin-left: 0.25in;text-indent: 0px;"><span class="_Override" style="font-style: italic;">y</span>		is the year’s normal sales units for seasonal profile/location/year (sum of all item/year’s normal sales) or seasonal profile/location group/year (sum of all item/year’s normal sales for all locations in location group) </li>
+            </ul>
+            <p style="margin-left: 0.25in;text-indent: 0px;">normal sales = net sales + lost sales - extra sales</p>
+        </div>
+        <h3>For projected indices</h3>
+        <p>When generating projected indices,<MadCap:variable name="AR.A&amp;R short" />:</p>
+        <ul>
+            <li>Verifies all items that belong to seasonal profile.</li>
+            <li>If you are using location groups, <MadCap:variable name="AR.A&amp;R short" /> verifies that each location is only in one location group for a seasonal profile group. If a location is in more than one you will get an error message and must correct the assignment before you can generate the indices.</li>
+            <li>Verifies if item’s history is to be excluded from the seasonal index calculation based on seasonal index start and end year limits.</li>
+            <li>Verifies calendar shift calendar and determines which weeks from prior year/week are mapped to future year/week.</li>
+            <li>Sets each future week’s seasonal index to its projected week’s sales divided by projected year’s sale. The index will then represent a projected week’s percent contribution to the projected year’s sales.</li>
+        </ul>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p style="margin-left: 0.25in;text-indent: 0px;">For seasonal profile/location/year, the calculation is:</p>
+            <p style="margin-left: 0.25in;text-indent: 0px;">s = a ÷ b</p>
+            <p style="margin-left: 0.25in;text-indent: 0px;">a = ((x<span class="_Override" style="font-size: 80%;vertical-align: sub;">t1</span>*f)+ (x<span class="_Override" style="font-size: 80%;vertical-align: sub;">t2</span>*f) …(x<span class="_Override" style="font-size: 80%;vertical-align: sub;">tn</span>*f)) ÷ n</p>
+            <p style="margin-left: 0.25in;text-indent: 0px;">b = (y<span class="_Override" style="font-size: 80%;vertical-align: sub;">t1</span> + y<span class="_Override" style="font-size: 80%;vertical-align: sub;">t2</span> …y<span class="_Override" style="font-size: 80%;vertical-align: sub;">tn</span>) ÷ n</p>
+            <p>where:</p>
+            <ul>
+                <li><i>s</i>		is the seasonal index by week</li>
+                <li><i>a</i>		is the future week’s projected normal sales for seasonal profile group/location/year.</li>
+                <li><i>b</i>		is the future year’s projected normal sales for seasonal profile group/location/year.</li>
+                <li><i>x</i>		is the prior mapped week’s normal sales for seasonal profile/location/year. This represents sales from the prior year/week that is mapped to the current or future week being calculated. The mapping is defined in calendar shifts.</li>
+                <li><i>y</i>		is the prior year’s normal sales for seasonal profile/location/year. Each year sales total is set to the sum of the mapped weeks only. </li>
+                <li><i>t</i>		is the prior year that is used to calculate projected future year’s normal sales (t1 is the first year to include in the average, t2 is the second year to include in the average, etc.)</li>
+                <li><i>n</i>		is the total number of prior years that were used.</li>
+                <li><i>f</i>		is the calendar shift adjustment week factor.</li>
+            </ul>
+        </div>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p style="margin-left: 0.25in;text-indent: 0px;">For seasonal profile/location group/year, the calculation is:</p>
+            <p style="margin-left: 0.25in;text-indent: 0px;">s = a ÷ b</p>
+            <p style="margin-left: 0.25in;text-indent: 0px;">a = ((x<span class="_Override" style="font-size: 80%;vertical-align: sub;">t1</span>*f)+ (x<span class="_Override" style="font-size: 80%;vertical-align: sub;">t2</span>*f) …(x<span class="_Override" style="font-size: 80%;vertical-align: sub;">tn</span>*f)) ÷ n</p>
+            <p style="margin-left: 0.25in;text-indent: 0px;">b = (y<span class="_Override" style="font-size: 80%;vertical-align: sub;">t1</span> + y<span class="_Override" style="font-size: 80%;vertical-align: sub;">t2</span> …y<span class="_Override" style="font-size: 80%;vertical-align: sub;">tn</span>) ÷ n</p>
+            <p>where:</p>
+            <ul>
+                <li><i>s</i>		is the seasonal index by week</li>
+                <li><i>a</i>		is the future week’s projected normal sales for seasonal profile group/location group/year.</li>
+                <li><i>b</i>		is the future year’s projected normal sales for seasonal profile group/location group/year.</li>
+                <li><i>x</i>		is the prior mapped week’s normal sales for seasonal profile/location group/year. This represents sales from the prior year/week that is mapped to the current or future week being calculated. The mapping is defined in calendar shifts if calendar shifts is mapped at the Enterprise level.</li>
+                <li><i>y</i>		is the prior year’s normal sales for seasonal profile/location group/year. Each year sales total is set to the sum of the mapped weeks only. </li>
+                <li><i>t</i>		is the prior year that is used to calculate projected future year’s normal sales (t1 is the first year to include in the average, t2 is the second year to include in the average, etc.)</li>
+                <li><i>n</i>		is the total number of prior years that were used.</li>
+                <li><i>f</i>		is the calendar shift adjustment week factor defined at the Enterprise level.</li>
+            </ul>
+        </div>
+        <h3>Examples</h3>
+        <p>To generate indices for year 2004 (future year) using 2003 with a calendar shift for 2004/50 that is mapped to 2003/49.</p>
+        <h4>Year 2003 Sales breakdown</h4>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="266px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Week</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Normal sales units</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">48</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">49</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">20</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">50</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">51</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">10</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">52</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                        <p class="FieldName">Year total</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p class="TableText">60 (assume all other weeks’ totals = 0)</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>Calendar shift mapping definition</h4>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="154px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="89px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="108px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="185px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">2003</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">2004</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Shift factor</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Projected sales for 2004</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Wk 48</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="FieldName">Wk 48</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Wk 49</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="FieldName">Wk 49</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">20</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Wk 50</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="FieldName">Wk 49</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">1.1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">20 * 1.1 = 22</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Wk 51</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="FieldName">Wk 51</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">10</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Wk 52</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="FieldName">Wk 52</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">
+                        <p class="FieldName">Projected Year’s Total</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p class="TableText">72</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>Projected index for 2004</h4>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="170px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="144px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Week </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Calculation</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Seasonal Index</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">2004/48</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">10/72</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">0.1388</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">2004/49</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">20/72</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">0.2777</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">2004/50</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">22/72</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">0.3055</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">2004/51</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">10/72</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">0.1388</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">2004/52</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">10/72</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">0.1388</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If a projected year has 52 weeks and some or all prior years have 53 weeks, the calculation for the projected year’s average is based on sales for weeks 1-52.<br /><br />The index represents a projected week’s percent contribution to the projected year’s sales. If the projected week’s sales are less than or equal to 0, the seasonal index for the week is set to 0. If the projected year’s net sales are less than or equal to 0, the seasonal indices for all weeks in the year ar set to 0. If a projected year has 53 weeks and all prior years have 52 weeks, the 53<span class="_Override" style="font-size: 80%;vertical-align: super;">rd</span> week’s seasonal index is 0. </p>
+    </body>
+</html>

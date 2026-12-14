@@ -1,0 +1,331 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Examples of warehouse profile calculations for calculate min profile - warehouse and calculate max profile - warehouse." />
+    </head>
+    <body>
+        <h1>Warehouse profile calculations<MadCap:concept term="A&amp;R" /></h1>
+        <h3>Calculate min profile - Warehouse</h3>
+        <p>Determine anticipated sales for each location mapped to warehouse</p>
+        <p>A = (X<span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;">t+1</span> + X<span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;"> t+2 </span>+ ….X <span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;">t+n </span><span class="_Override" style="font-family: 'Times New Roman';">) + P</span></p>
+        <p>where</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="53px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="502px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">A </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">forecast sales for each item/location mapped to warehouse </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">X</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">forecast sales by week for item/location mapped to warehouse. If a location is not forecast, the forecast sales are set to the difference between the user defined min and max profiles. If there are no user-defined profiles for the location, it is excluded from the calculation. If none of the locations mapped to the warehouse have user defined min/max profiles, dynamic min/max profiles for the warehouse are not generated.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">n </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">If Generate method is Lead times, total calculated min coverage weeks for each item/store mapped to warehouse.</p>
+                        <p class="TableText">If Generate method is WOS, total min coverage weeks defined for the warehouse.</p>
+                        <p class="TableText">If coverage weeks includes partial week, sum of X completed weeks + X% of the partial week where X% is the decimal remainder of the coverage weeks calculation.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">t</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">t+1 is the current week</p>
+                        <p class="TableText">t+2 is the next week</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">P</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">Presentation stock quantity for SKU/location mapped to warehouse .</p>
+                        <p class="TableText">If <span class="CharGUI">Include presentation stock</span> is  <span class="CharGUI">No</span> for a SKU/store mapped to warehouse, then <span class="_Override" style="font-style: italic;">P</span> = 0.</p>
+                        <p class="TableText">If <span class="CharGUI">Include presentation stock</span> is <span class="CharGUI">Yes</span> for a SKU/store mapped to warehouse and Order point is Max, then <span class="_Override" style="font-style: italic;">P</span> = 0.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Set warehouse min</h3>
+        <p>
+            <MadCap:equation xmlns:dsi="http://www.w3.org/1998/Math/MathML">
+                <math>
+                    <mstyle mathsize="normal">
+                        <mrow>
+                            <mi>W</mi>
+                            <mi>H</mi>
+                            <mi>M</mi>
+                            <mi>i</mi>
+                            <mi>n</mi>
+                            <mo>=</mo>
+                            <mi>Σ</mi>
+                            <mi>A</mi>
+                        </mrow>
+                    </mstyle>
+                </math>
+            </MadCap:equation>
+        </p>
+        <p>Round the final calculated Max value to a whole integer using standard mid-point rounding (0.5 rounding). </p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If size scales are applied rounding occurs after they are applied. </p>
+        <h3>Calculate max profile - Warehouse</h3>
+        <p>Determine anticipated sales for each location mapped to warehouse</p>
+        <p>B = (X<span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;">t+1</span> + X<span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;"> t+2 </span>+ ….X <span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;">t+n </span><span class="_Override" style="font-family: 'Times New Roman';">)</span><span class="_Override" style="font-family: 'Times New Roman';">+ ((</span>Y<span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;">t+1</span> + Y<span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;"> t+2 </span>+ ….Y<span class="_Override" style="font-family: 'Times New Roman';font-size: 80%;vertical-align: sub;">t+n </span><span class="_Override" style="font-family: 'Times New Roman';">)</span><span class="_Override" style="font-family: 'Times New Roman';">* Z) + P</span></p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="53px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="500px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">B </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">forecast sales for each item/location mapped to warehouse </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">X </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">forecast sales by week for item/location mapped to warehouse. If a location is not forecast, the forecast sales are set to the difference between the user-defined min and max profiles. However, if there are no user-defined profiles for the location, the location is excluded from the calculation. If none of the locations mapped to the warehouse have user-defined min/max profiles, the dynamic min/max profiles for the warehouse are not generated. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Y </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">forecast safety stock for item/location mapped to warehouse</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Z </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">safety stock percentage for each location mapped to warehouse as defined by parameter</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">n </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">If <span class="CharGUI">Generate method</span> is <span class="CharGUI">Lead times</span>, this is the total calculated max coverage weeks for each item/store mapped to warehouse</p>
+                        <p class="TableText">If <span class="CharGUI">Generate method</span> is <span class="CharGUI">WOS</span>, this is the total max coverage weeks defined for the warehouse</p>
+                        <p class="TableText">If coverage weeks includes partial week, it is set to the sum of X completed weeks + X% of the partial week</p>
+                        <p class="TableText">where </p>
+                        <p class="TableText">X% is the decimal remainder of the coverage weeks calculation.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">t </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">t+1 is the current week; t+2 is the next week</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">P </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">Presentation stock quantity for sku/location mapped to warehouse .</p>
+                        <p class="TableText">If parameter <span class="CharGUI">Include presentation stock</span> is set to <span class="CharGUI">No</span> for an item/store that is mapped to warehouse, then <span class="_Override" style="font-style: italic;">P</span> = 0.</p>
+                        <p class="TableText">If parameter <span class="CharGUI">Include presentation stock</span> is set to <span class="CharGUI">Yes</span> for a item/store that is mapped to warehouse and Order point is Min, then <span class="_Override" style="font-style: italic;">P</span> = 0.</p>
+                        <p class="TableText">If parameter <span class="CharGUI">Include presentation stock</span> is set to <span class="CharGUI">No</span> for a item/store that is mapped to warehouse, and the presentation quantity for that item/store is &gt; <span class="_Override" style="font-style: italic;">B</span>, set B<span class="_Override" style="font-style: italic;"> = P.</span></p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h1>Set warehouse max</h1>
+        <p>
+            <MadCap:equation xmlns:dsi="http://www.w3.org/1998/Math/MathML">
+                <math>
+                    <mstyle mathsize="normal">
+                        <mrow>
+                            <mi>W</mi>
+                            <mi>H</mi>
+                            <mi>M</mi>
+                            <mi>a</mi>
+                            <mi>x</mi>
+                            <mo>=</mo>
+                            <mi>Σ</mi>
+                            <mi>B</mi>
+                        </mrow>
+                    </mstyle>
+                </math>
+            </MadCap:equation>
+        </p>
+        <p>Round the final calculated Max value to a whole integer using standard mid-point rounding (i.e. 0.5 rounding). </p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If size scales are applied, rounding occurs after they are applied. </p>
+        <h1>Example min/max for warehouse calculation</h1>
+        <p>Stores 1, 2, 3, 4 and 5 are mapped to the warehouse; stores 1, 2 and 3 have been forecast.</p>
+        <p>Min coverage weeks is 2</p>
+        <p>Max coverage weeks is 4 </p>
+        <p><span class="_Override" style="font-weight: bold;">Sales Forecast</span> </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="109px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Location</td>
+                    <td colspan="4" class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Forecast sales</td>
+                    <td colspan="4" class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Forecast safety stock</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Wk11</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Wk12</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Wk13</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Wk14</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Wk11</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Wk12</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Wk13</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Wk14</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Store1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">5</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">7</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">9</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">11</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Store2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">5</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">5</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">0</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Store3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">6</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">5</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">0</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Since stores 4 and 5 were not been forecast, we assume the difference between the user-defined Min and Max is 1 week’s sales.</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="76px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="117px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Location</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">User-defined Min</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">User-defined Max</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Presentation Stock Quantity</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Order Point</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Store 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">max</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Store 5</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">max</td>
+                </tr>
+            </tbody>
+        </table>
+        <p><span class="_Override" style="font-weight: bold;">Generate Warehouse Min/Max</span>
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="84px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="60px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Location</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Min Anticipated Sales</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Max Anticipated Sales + Safety Stock</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Pres. Stock Qty.</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Order Point</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Include Pres. Stock</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Sum Stores Min</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Sum Stores Max</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Store 1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">5 + 7 = 12</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">5+7+9+11+1+1+1+1= 36</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Max</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">12</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">36</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Store 2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">4 + 4 = 8</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">4+4+5+5+0=18</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Max</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">8</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">18</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Store 3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">6 + 5 = 11</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">6+5+4+4+0=19</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Max</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">11</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">29</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Store 4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10+10=20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10+10+10+10=40</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Min</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">30</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">40</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Store 5</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10+10=20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10+10+10+10=40</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Max</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">40</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">WH Min = 81</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">WH Max = 163</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,235 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>16060 - Text File to PM Import - Import Price Changes<MadCap:concept term="Pipe" /></h1>
+        <p>This segment loads price change documents from input text files into Merchandising import tables. </p>
+        <p>See <a href="../Data-Load-Reference/Import-price-changes.htm">Importing price changes</a> in the Data Load Reference for the import file layout.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Input File Directory</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Specifies the directory where the input file should be located.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">C:\Nsb Interface\Text File to PM Import</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Must be scheduled before segment 34000 PM Import to PM.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The segment retrieves Price Change documents from the input files located in the directory specified by the segment parameter <i>Path</i>, and imports the data into these import price change tables:</p>
+                <ul>
+                    <li>imp_price_change</li>
+                    <li>imp_price_change_detail</li>
+                    <li>imp_price_change_loc</li>
+                    <li>imp_price_change_prc_grp</li>
+                    <li>imp_price_change_attrib</li>
+                    <li>imp_price_change_message</li>
+                    <li>import_pcm_repl_queue</li>
+                </ul>
+                <p>Each Price Change input file can have multiple price change documents, where each Price Change document must begin with a Price Change header record, i.e. when the segment detects a new header record in the input file, it will assume that it has finished reading information of the previous Price Change document and starts to reads information of a new Price Change document.</p>
+                <p>The input file must be named NSBPCM.<span class="_Override" style="font-style: italic;">timestamp</span>.GO. Where timestamp is in the format <i>yyyymmddhhmmss</i>.</p>
+                <p>After this segment runs , segment 34000 moves the data from the import tables into the live tables.</p>
+                <p>After the segment runs the input file is renamed to NSBPCM.<span class="_Override" style="font-style: italic;">timestamp</span>.BAK in the directory specified by segment parameter <i>Path</i>.</p>
+                <p>If any errors are found in the .GO file, a .ERR file and a .REP file containing records to be reprocessed are generated.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <th class="TableStyle-PatternedRows-HeadD-Regular-Header1" colspan="2">Segment Error Log</th>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Reason</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid record type/action</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The record type or action code isn’t set to a valid value as specified in the file layout.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Invalid number of fields found in header record</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The number of columns in the header record doesn’t match the number specified in the file layout.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Price change duration is mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">No value has been provided for the field “price change duration” on a header record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Location grouping is mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">No value has been provided for the field “location grouping” on a header record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Header must be followed by at least one pricing group record when location grouping = 2 (Pricing group list)</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The location grouping of the price change document has been set to 2 (pricing group list), but no pricing group record has been provided for the price change document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Header must be followed by at least one location record when location grouping = 1 (Location list)</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The location grouping of the price change document has been set to 1 (location list), but no location record has been provided for the price change document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid location grouping. It must be 0, 1 or 2</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">A value other than 0 (chain / jurisdiction), 1 (location list) and 2 (pricing group list) has been provided for the field “location grouping” on a header record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Category code is mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">No value has been provided for the field “category code” on a header record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Buyer(employee position) code is mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">No value has been provided for the field “employee position” on a header record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Effective from date is mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">No value has been provided for the field “effective from date” on a header record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid effective from date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The value provided for the field “effective from date” isn’t in the MM/DD/YYYY format.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Invalid effective to date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The value provided for the field “effective to date” isn’t in the MM/DD/YYYY format.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid issue date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The value provided for the field “issue date” isn’t in the MM/DD/YYYY format.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The calculation method is mandatory on header</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">No value has been provided for the field “calculation method” on a header record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid Base-Calculation-On. It must be 0, 1, 2 or 3</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">A value other than 0 (original retail), 1 (current retail), 2 (compare at retail) and 3 (last net PO cost) has been provided for the field “base calculation on” on a header or detail record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Generate tickets is mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">No value has been provided for the field “generate tickets” on a header record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Attribute code is mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">No value has been provided for the field “attribute code” on an attribute record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Calculation value must be a valid numeric value</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">An alphanumeric value has been provided for the field “calculation value” on a header or detail record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid price change duration. It must be 0 or 1</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">A value other than 0 (permanent) and 1 (promotional) has been provided for the field “price change duration” on a header record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">New price must be a valid numeric value</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">An alphanumeric value has been provided for the field “new price” on a header or detail record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid calculation method. It must be 0, 1 or 2</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">A value other than 0 (percent change), 1 (amount change) and 2 (new price) has been provided on a header or detail record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style code must be provided</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">No value has been provided for the field “style code” on a detail record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Header must be followed by at least one detail style level record</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">A header record isn’t followed by any detail record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Invalid number of fields found in detail record</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The number of columns in the detail record doesn’t match the number specified in the file layout.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid number of fields found in message record</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The number of columns in the message record doesn’t match the number specified in the file layout.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Invalid number of fields found in attribute record</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The number of columns in the attribute record doesn’t match the number specified in the file layout.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid number of fields found in pricing group record</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The number of columns in the pricing group record doesn’t match the number specified in the file layout.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Invalid number of fields found in location record</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The number of columns in the location record doesn’t match the number specified in the file layout.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Message type description is mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">No value has been provided for the field “message type description” on a message record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Message is mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">No value has been provided for the field “message” on a message record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Attribute set code is mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">No value has been provided for the field “attribute set code” on an attribute record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Location code is mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">No value has been provided for the field “location code” on a location record.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Pricing group code is mandatory</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">No value has been provided for the field “pricing group code” on a pricing group record.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+		<p> </p>
+    </body>
+</html>

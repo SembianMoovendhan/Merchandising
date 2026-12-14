@@ -1,0 +1,200 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>11051 - MA to Sales Audit - Send Plans to Flash Sales<MadCap:concept term="Pipe" /></h1>
+        <p>This segment retrieves plans from Merchandise Analytics and place them into a text file for Sales Audit Flash Sales.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">BatchSize</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Batch Size</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Specifies the number of records that can be read from MA and written to file in one transaction</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">10000</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ChainStore</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Dummy Store Number for Chain</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Specifies the location code of the dummy store that is associated with the chain level plans</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">InProgressPath</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">In Progress Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Specifies the directory where the output file is built</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">C:\Nsb Interface\MA to Sales Audit - Send Plans to Flash Sales\</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Specifies the directory where output file is sent - i.e. the ..\awflash\ICT_BUDGET\ directory on the SA server</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">\\"SA Server"\awflash\ICT_BUDGET\</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PlanElementMD</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Plan Element for Markdowns</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Specifies the number of the plan element that represents markdowns</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">114</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PlanElementSales</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Plan Element for Sales</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Specifies the number of the plan element that represents sales</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">061</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PlanType</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Plan Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Specifies if the plans should be sent at chain level or store level: C = Chain level, S = Store level</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">S</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PlanVerBudget</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Plan Version for Budgeted</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Specifies the version code of the planning version that is considered the "budget" in Flash Sales</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">C</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">PlanVerForecast</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Plan Version for Forecasted</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Specifies the version code of the planning version that is considered the "forecast" in Flash Sales</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Schedule this after segment 26001 Merch Planning to MA - Import.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>NA.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">The segment requires this Pipeline dll to be installed:</p>
+                <ul>
+                    <li MadCap:conditions="JobManagement.Internal">STSPLMAToFlashSales.dll</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <h4>Segment Error Log</h4>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <th class="TableStyle-PatternedRows-HeadD-Regular-Header1" colspan="2">Error messages in the manager log if the segment fails</th>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Reason</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Parameter "ChainStore" (Dummy Store Number For Chain) must be set if "PlanType"(Plan Type) is set to "C"(Chain).</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Segment parameter “Plan Type” is set to “C”, but parameter “Dummy Store Number For Chain” isn’t set.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Parameter "InProgressPath"(In Progress File Directory) must be set with a valid path.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Segment parameter “In Progress File Directory” doesn't have a valid path.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Parameter "Path"(Flash Sales File Directory) must be set with a valid path.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Segment parameter “Flash Sales File Directory” doesn't have a valid path.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Parameter "PlanType"(Plan Type) must be set to "C" or "S".</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Segment parameter “Plan Type” isn’t set to “C” or “S”.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Either parameter "PlanElementSales"(Plan Element For Sales) or "PlanElementMD"(Plan Element For Markdowns) must be set.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Either segment parameter “Plan Element For Sales” or “Plan Element For Markdowns” is not set.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Either parameter "PlanVerBudget"(Plan Version For Budgeted) or "PlanVerForecast"(Plan Version For Forecasted) must be set.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Either segment parameter “Plan Version For Budgeted” and “Plan Version For Forecasted” is not set.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Parameter "ChainStore"(Dummy Store Number For Chain) contains an invalid location code.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Segment parameter "Dummy Store Number For Chain” contains an invalid location code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Parameter "PlanElementMD"(Plan Element For Markdowns) contains an invalid plan element number.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Segment parameter " Plan Element For Markdowns” contains an invalid planning element number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Parameter "PlanElementSales"(Plan Element For Sales) contains an invalid plan element number.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Segment parameter " Plan Element For Sales” contains an invalid planning element number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Parameter "PlanVerBudget"(Plan Version For Budgeted) contains an invalid plan version code.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Segment parameter "Plan Version For Budgeted” contains an invalid plan version code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Parameter "PlanVerForecast"(Plan Version For Forecasted) contains an invalid plan version code.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Segment parameter "Plan Version For Forecasted” contains an invalid plan version code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">No hierarchy level has POS Merch Group Key in MA.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">The classes in Merchandising and MA should have values on the field “POS Merch Group Key”, but in MA no merchandise hierarchy level has values for POS Merch Group Key.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Error copying file to flash sales: …</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Unable to copy the in progress file to the Flash Sales File directory due to a network failure.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Error creating GO file for flash sales: …</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">A non-empty file named budget.go should be placed in the flash sales file directory to indicate that flash can pick up the flash sales data file and post it. The budget.go wasn’t generated successfully on the flash sales file directory due to network failure.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">There's already a budget.tab file on the directory …!</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">There is an old budget.tab file on the flash sales directory that is probably still unprocessed, the newly generated file can’t be placed on the flash sales directory otherwise it will replace the old file.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

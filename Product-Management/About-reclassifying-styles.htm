@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="To reclassify a style, you remove it from its current lowest level merchandise group and assign it to a different lowest level merchandise group in the same merchandise hierarchy. You can also move the style's history." />
+    </head>
+    <body>
+        <h1>About reclassifying styles<MadCap:concept term="Admin" /><MadCap:concept term="Prod" /></h1>
+        <p>You can reclassify styles in their main and the alternate hierarchies. To reclassify a style, you remove it from its current lowest level merchandise group and assign it to a different lowest level merchandise group in the same merchandise hierarchy. You can also move the style's history.</p>
+        <p>When you reclassify more than one style at a time, they must move to the same target merchandise group. They do not have to come from the same source group.</p>
+        <p>When you assign a style to be reclassified, until the process is completed, the style's status is <i>pending reclassification</i>. A style that is pending reclassification can't be assigned to be reclassified.</p>
+        <p>If your employee role and position limit your access to styles, you can view and reclassify only the styles you are authorized to.</p>
+        <h3>Reclassifying a style does not affect</h3>
+        <ul>
+            <li>style prices and price exceptions</li>
+            <li>style mix and match rules and rule exceptions</li>
+            <li>style attributes and custom properties</li>
+            <li>style vendor and in-house UPCs.</li>
+        </ul>
+        <h3>How reclassification affects style records</h3>
+        <p>How reclassification affects style records depends on the style's status when it is reclassified and the type of merchandise hierarchy where reclassification occurs.</p>
+        <h3>Reclassifying new or preliminary styles to main or alternate hierarchy</h3>
+        <p>Current lowest level merchandise group is modified to the new merchandise group</p>
+        <p>If style code mask encompasses any part of the merchandise group code, the style code is regenerated. If the mask does not encompass any part of the merchandise group code, the style code is retained</p>
+        <p>If you are reclassifying styles from a main hierarchy merchandise group, style or style/location PLU profile exceptions for the reclassified styles are removed.</p>
+        <p>The Audit Trail is updated with the old and new style codes and merchandise groups assigned to the style, and the removal of PLU profile exceptions is logged. </p>
+        <h3>Reclassifying ordered and received styles  to the same hierarchy </h3>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>How Merchandising Analytics is updated if you move style hierarchy</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>If the parameter <a href="../EDM-Parameters/System-styles.htm#MA_history_to_move">MA History to Move</a> = <i>All history</i> (sales, receipts, and so on), on hand and on order are moved from the current lowest level merchandise group to the new merchandise group for all periods</li>
+                    <li>If the parameter <a href="../EDM-Parameters/System-styles.htm#MA_history_to_move">MA History to Move</a> = <i>Open GL Periods</i>, all history (sales, receipts, and so on) on-hand and on order are moved from the current lowest level merchandise group to the new merchandise group for only the periods that correspond to the open GL periods</li>
+                    <li>Current and future on order are moved for all periods, regardless of parameter settings</li>
+                    <li>When MA OH is moved, the <a href="../EDM-Parameters/System-styles.htm#O/H_adj._transaction_reason_">O/H adj. transaction reason</a> is assigned to the inventory adjustment. The reclassification updates the <i>History by component</i> table in Merchandising Analytics to show total OH units moved from the old merchandise group to the new one. The adjustment is added against the week or period that the reclass took place on and is added against the Adjustment component.</li>
+                    <li>If the <a href="../EDM-Parameters/System-styles.htm#O/H_adj._transaction_reason_">O/H adj. transaction reason</a> is not set, or is set to a reason code that does not exist in Merchandising Analytics, the reclassification does not add the adjustment to the <i>History by component</i> table.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>How Stock Ledger is updated if you move style history</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>SL history (purchases, sales, receipts, and so on) is moved from the old merchandise group to the new one for only the GL open periods</li>
+                    <li>SL on-hand is moved only for the current period, if the period is open</li>
+                    <li>Inventory adjustments due to movement of on hand in Merchandising Analytics and Stock Ledger are assigned the <a href="../EDM-Parameters/System-styles.htm#O/H_adj._transaction_reason_">O/H adj. transaction reason</a>.</li>
+                    <li>History, on hand and on order are moved only if reclassifying to a merchandise group on the main merchandise hierarchy</li>
+                    <li>If you request history movement for a merchandise group on an alternate merchandise hierarchy, Stock Ledger history is not moved because Stock Ledger does not maintain history for alternates</li>
+                </ul>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;"><a href="../EDM-Parameters/System-styles.htm#MA_history_to_move">MA History to Move</a> does not apply to Stock Ledger.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>How Merchandising Analytics is updated if you don't move style history</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Transactional history (sales, receipts, and so on), past on-order and past on-hand are not moved for any periods</li>
+                    <li>On hand is moved for the current period</li>
+                    <li>On order is moved for the current and future periods</li>
+                    <li>If the <a href="../EDM-Parameters/System-styles.htm#O/H_adj._transaction_reason_">O/H adj. transaction reason</a> is set to a reason code linked to the Adjustment component code (reason code must also exist in MA), then:<ul><li>The reclassification updates the History by Component table in Merchandising Analytics to show the total OH units  moved from the old merchandise group to the new one</li><li>The reclassification assigns the <a href="../EDM-Parameters/System-styles.htm#O/H_adj._transaction_reason_">O/H_adj._transaction_reason</a> to the inventory adjustment. You can query on this reason code to validate the data that was reclassified and the week the reclassification took place. </li><li>The adjustment is added against the week or period that the reclassification took place and is added against the Adjustment component.</li></ul></li>
+                    <li>If the  <a href="../EDM-Parameters/System-styles.htm#O/H_adj._transaction_reason_">O/H_adj._transaction_reason</a> is not set,  or is set a reason code that does not exist in Merchandising Analytics, the reclassification does not add this adjustment to the History by Component table.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>How Stock Ledger is updated if you don't move style history</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li>Stock Ledger history (purchases, sales, receipts, and so on) is not moved for any periods</li>
+                    <li>On hand is moved for the current period (period must be open).</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h1>An example of reclassification</h1>
+        <p>At the end of a season you analyze your inventory and decide to reclassify unsold styles from a several merchandise groups to a single clearance group.</p>
+        <p>You select all seasonal styles with Total Inventory Units fewer than 50 items by creating a style list or retrieving styles that meet the criteria.</p>
+        <p>When styles have been selected, you assign them for reclassification to the clearance group.</p>
+        <p>Style reclassification can affect large segments of your merchandising database, so it runs as a batch process during off-peak hours rather than on-line in real time.</p>
+        <p>After reclassification, <MadCap:variable name="AR.Merchandising" /> tracks the reclassified items independent of their original merchandise grouping.</p>
+        <p>&#160;</p>
+    </body>
+</html>

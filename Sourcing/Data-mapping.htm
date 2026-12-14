@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>About data mapping<MadCap:concept term="Sref" /></h1>
+        <p>When you are setting up the interface between Sourcing and Merchandise, keep these points in mind:</p>
+        <ul>
+            <li>	No User Defined Date that is not mapped to a Sourcing Date can be set up as mandatory. </li>
+            <li>	A user defined date with the code ETD must be set up. This date type must be defined as not mandatory.</li>
+            <li>	PO date mapping parameters must be set up.</li>
+            <li>	PO message mapping parameters must be set up. </li>
+            <li>	The term = 'STANDARD' must be created in the term table in EDM.</li>
+            <li>	Ticket formats are system defined in Merchandising and must be manually created in Sourcing because no interface exists for this master table.</li>
+            <li>		Merchandising system parameters must be set so that style codes are generated and are always generated in Sourcing.  You can't manually assign style codes.</li>
+            <li>	The style mask set in the Sourcing parameters must match the <a href="../EDM-Parameters/Style-mask.htm">style mask</a> in Merchandising system parameters.</li>
+            <li>	Ideally, the range set in the Sourcing parameters to restrict the sequence ID part of style codes generated in Sourcing must be mutually exclusive with the range set in the Merchandising parameters to restrict the sequence ID part of style codes generated in Merchandising. </li>
+            <li>For section memos/custom properties: only the first 30 characters of the section memo value are sent to Merchandising.</li>
+            <li>	Vendor mask should not be greater than 6 digits in Merchandising.</li>
+        </ul>
+        <h3>For vendors</h3>
+        <ul>
+            <li>	Vendor address: address3 in Sourcing maps to the City and Province/State in Merchandising. The comma is used as the delimiter.</li>
+            <li>	Sourcing does not support vendor discounts and PO discounts. If you use Aptos Invoice Matching and the vendor defines discounts on the Invoice, but no discounts are defined on the PO, the PO receipt will have no discounts. The invoice must not have any discounts defined, otherwise the Invoice and the PO receipt will never match.</li>
+            <li>Cost Factors are set up in Sourcing and interfaced to <MadCap:variable name="AR.Merchandising" /> through Pipeline, so there is no need to set them up in <MadCap:variable name="AR.Merchandising" />.</li>
+            <li>	A numeric range from 001-099 must be defined for the custom property code created in Merchandising.</li>
+            <li>	The system parameter <a href="../EDM-Parameters/System-styles.htm#Size_grid_linked_to_style">size grid linked to style</a> must be enabled.</li>
+            <li>	Size Grid Code should be created with 2 alphanumeric characters in Merchandising.</li>
+            <li>	Primary Size label should not be created with more than 4 characters in Merchandising. </li>
+            <li>	Secondary Size label should not be created with more than 2 characters in Merchandising.</li>
+            <li>Do not create size grids with more than fifteen buckets.</li>
+            <li>Do not modify size grids that are linked to a style. Instead, create a new size grid. </li>
+            <li>Sourcing parameters govern the range of PO numbers generated in Sourcing. Set these to a range mutually exclusive of the 2 ranges specified in the Merchandising parameters for system generated PO numbers and manually assigned PO numbers. There are no Sourcing parameters that limit the PO numbers that can be manually assigned to POs created in Sourcing.</li>
+            <li>To ensure that Sourcing can reinstate the PO when Merchandising advises of a PO reinstatement, set the Merchandising parameter for the number of days to keep canceled POs to a value less than or equal to the Sourcing parameter for the number of days to keep audit entries on file. </li>
+            <li>	Don't set the PO parameter <i>Generate ticket from warehouse</i> to prompt. Set it to yes or no, because Merchandising sets the value of the PO column <i>Generate ticket from WMS</i> based on that parameter for all POs that come from Sourcing.</li>
+            <li>	Create carrier codes in <MadCap:variable name="AR.Merchandising" /> and Sourcing  to be assigned to the POs in both applications.</li>
+            <li>	The approval parameters in Merchandising are not used to determine whether approval is required in Merchandising for POs created in Sourcing. The only reapproval parameter in Merchandising that applies to POs created in Sourcing is the one to reapprove reinstated POs. If this parameter is selected,  when canceled Sourcing POs are reinstated in Merchandising, they require reapproval in Merchandising.</li>
+            <li>Merchandising uses the <i>PO Approval</i> parameters for POs created in Sourcing to determine whether the PO approval status should be set to Approved or None. </li>
+            <li>If a Sourcing client will not be creating purchase orders in Merchandising as well, set the approval and reapproval parameters  to false, except for the reapprove reinstated POs parameter, because all POs created in Sourcing will be sent to Merchandising as Open POs.</li>
+        </ul>
+        <p>&#160;</p>
+    </body>
+</html>

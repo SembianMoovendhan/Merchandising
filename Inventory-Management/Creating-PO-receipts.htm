@@ -1,0 +1,581 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Creating PO receipts<MadCap:concept term="Inventory Management" /></h1>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Create the PO receipt header</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The PO Receipt header contains the general information for the shipment, such as purchase order number, date received, carrier, and who received it.</p>
+                <p>On the <b>Main</b> menu select <b>Inbound</b> and from the <b>Inbound Worklist</b> select <b>PO Receipt</b>.</p>
+                <p>
+                    <img src="Images/POReceipts.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <table style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" class="TableStyle-PatternedRows" cellspacing="0">
+                    <col width="159px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="370px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">To</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Create a PO receipt for a domestic order</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Select <b>New</b>, enter the PO number you are creating a receipt against and click <b>OK</b>.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Create a PO receipt for a foreign order (PO import flag selected) whose invoice is  matched in Sourcing (Apply invoiced cost factor selected)</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p class="ListAlphaFirst">Select <b>New</b>, enter the PO number you are creating a receipt against.</p>
+                                <p class="ListAlpha">Enter the shipment number for the PO or select it from the list.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>To assign a PO Receipt number to the newly created PO Receipt Header, click <b>Save</b>. This receipt is assigned a status of Preliminary.</p>
+                <table class="TableStyle-PatternedRows" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="125px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="429px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">PO Receipt no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Assigned when the PO Receipt header is first saved. The number is automatically generated from the range of numbers set for <a href="../EDM-Parameters/PO-masks-and-ranges.htm">PO masks and ranges</a>.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Date created</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date the PO Receipt document was created.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Last activity date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date the PO Receipt was last accessed. Either the date it was created or last modified.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">PO no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number of the purchase order you are receiving against. Automatically derived when you select the PO number from the Inbound Worklist to receive against.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Status of the PO Receipt document based on activity such as whether the document is newly created, shipped, or received.</p>
+                                <p><b>Preliminary</b>: new document or work in progress not yet updated to the status of Received. </p>
+                                <p><b>Shipped</b>: <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup> is updated with shipped units and on-hand is set to unavailable in-transit status rather than the available inventory status. Applies to PO receipts generated from ASNs with the PO Receipt’s <a href="../EDM-Tables/Add-and-edit-vendors.htm#Track_in-transit">Track in-transit</a> option enabled.</p>
+                                <p><b>Received</b>: on hand in Infobase is updated to reflect receipts on the document.</p>
+                                <p><b>Canceled</b>: receipt was canceled by the user.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Match Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Status of the document in relation to Invoice Matching.</p>
+                                <p><b>Preliminary</b>: Invoice Matching has not been notified of the receipt. </p>
+                                <p><b>Unmatched</b>: Invoice Matching has referenced the receipt for Invoice Matching purposes, but has not matched any invoices to the receipt. </p>
+                                <p><b>Partially Matched</b>: Invoice Matching has matched at least one invoice credit memo to the receipt, but has not completely matched the value of the receipt. </p>
+                                <p><b>Fully Matched</b>: Invoice Matching has completely matched the value of the receipt with the invoices from the vendor.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Ticket Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Status of tickets: Required, Not Required, Not Applicable, Pending Print, Printed or Pending Reprint.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Ticket Source</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Where tickets will be generated from. None, PO, PO Receipt, ASN or Allocation.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number and name of vendor the goods were ordered from.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Location</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number of the location receiving the merchandise, usually your location number. Name of the location is displayed when the location number is entered.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">PO Expected Receipt Date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>If a PO Expected Receipt Date is selected, the on-order reduction transaction in Infobase is posted to the date selected.</p>
+                                <p>If a PO Expected Receipt Date is not selected, the on-order reduction transaction in Infobase is posted to the earliest expected receipt date on the PO. When the balance on-order is reduced to zero units, the next earliest expected receipt date is used.</p>
+                                <p>You must select a PO Expected Receipt Date if the PO Receipt is created against a PO that has the Line Shipment Cost Factors flag set to true.</p>
+                                <p>Not available for PO Receipts created against a Dropship PO, or if the Inventory Management parameter for ASN Autogenerate PO Receipt is set to True.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Description of the PO Receipt, maximum 60 alphanumeric characters. Can be used to query on PO Receipts. For example, you can group all of your PO Receipts that had boxes missing by adding the description <i>Missing Boxes</i>. Then, to see all PO Receipts with boxes missing, you can query on the description <i>Missing Boxes</i> and the PO Receipts are displayed in the Inbound Worklist.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Track in-transit</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Whether inventory is being tracked while in transit for this vendor. Value originates from the vendor’s <a href="../EDM-Tables/Add-and-edit-vendors.htm#Track_in-transit">Track in-transit</a> parameter. Read only.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Discrepancy posted to</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">After a discrepancy is posted, the location the discrepancy is posted to: Sending or Receiving. Value originates from the <i>Post in-transit inventory to discrepancy</i> parameter. Read only.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Batch Totals have been removed from the Header section and are now calculated and displayed at the bottom of the grid.<br /><br />On Order units are now displayed for each line. The On Order value represents the total outstanding on-order quantity and does not include the units associated with the current receipt document.</div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Add general information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>In the General tab of the PO Receipt Header, enter the date received and complete the other fields. If necessary, select a PO Expected Receipt Date to link the PO Receipt to.</p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="120px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="433px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Date received</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Required. Date the merchandise is physically received. Default is current date but can be changed.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Weight</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">How much the shipment weighed when received. If a number is entered, select a measurement from the list. Required if Payment method is Collect.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">No. of containers</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">How many containers the shipment was sent in. If a number is entered, select a container type.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Payment method</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Payment method for the freight invoice for this receipt: </p>
+                                <p><b>Prepaid</b>: Shipping has been paid for.</p>
+                                <p><b>Collect</b>: Payment of the shipping upon receipt of the shipment.</p>
+                                <p><b>Free</b>: Used when the initial receipt did not include all the cartons you expected to receive and the balance is received another day. In this case, the balance is flagged as free because the full freight amount was paid on the initial receipt.</p>
+                                <p>This information is used for Invoice Matching. Complete it before releasing the PO Receipt document to Invoice Matching.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Source</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Where the document was originally created. Is Merchandising unless the document is interfaced from another system, in which case, the name of the source is Other. In-Store is displayed for documents created at POS.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">BOL total cartons</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number of cartons listed on the Bill of Lading, sent to Invoice Matching for matching purposes.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Grouping label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Maximum 20 characters. Used to link documents that have something in common for query purposes. The standards for what should be put in this field are decided by your company. For example, you can enter the department number so that you can query on documents by department.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Trouble reason</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Select a reason from the list if there is a problem with the shipment from the vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Received by</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Employee who checked in the merchandise.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Packing slip no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Reference number on the packing slip enclosed in the shipment by the vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Packing slip date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date on the packing slip enclosed by the vendor in the shipment. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Appointment no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Control number typically assigned in Warehouse Management to represent a PO Receipt or a batch of PO Receipts that is used as a reference number in Allocation.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Priority</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number that represents the order in which the PO Receipts should be processed by Allocation when the receipt is done into a warehouse. Priority number is set by Warehouse Management.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Pro no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Freight invoice number from the carrier.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Country</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Country of origin of the merchandise. Default is the country from the PO Shipment window of the purchase order if the PO Receipt is linked to a PO Expected Receipt Date.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Ship via</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>How the goods were shipped from the vendor to your location. Default is the ship via from the purchase order Vendor Info window if the PO Receipt is not linked to a PO Expected Receipt Date.</p>
+                                <p>Default is the ship via from the PO Shipment window of the purchase order if the PO Receipt is linked to a PO Expected Receipt Date.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Carrier</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Carrier who delivered the goods from the vendor. Default is the carrier from the purchase order Vendor Info window if the PO Receipt is not linked to a PO Expected Receipt Date.</p>
+                                <p>Default is the carrier from the PO Shipment window of the purchase order if the PO Receipt is linked to a PO Expected Receipt Date.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Freight amount</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Cost, in the PO’s currency, of delivering the goods from the vendor to your company.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">External system</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Shows what system the document is interfaced from if the source of the document is other, or the PO Receipt was created in another system and interfaced to Inventory Management.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Ext. doc. no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Document number of the external system that generated the PO Receipt.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">ASN no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If the PO Receipt was created from an electronic notice of what was shipped by the vendor, the reference number of the Advance Shipping Notice (ASN) appears here.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Date Shipped</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Date the goods were shipped.</p>
+                                <p>If the PO Receipt is not generated from an ASN, a date can be specified or left blank.</p>
+                                <p>If the PO Receipt is generated from an ASN and <a href="../EDM-Tables/Add-and-edit-vendors.htm#Track_in-transit">Track In-transit</a> is No, a date can be specified or left blank.</p>
+                                <p>If the PO Receipt is generated from an ASN and <a href="../EDM-Tables/Add-and-edit-vendors.htm#Track_in-transit">Track In-transit</a> is Yes, Date Shipped is set to the ASN Date Shipped; if the ASN date Shipped is blank, it is set to the current date.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">FOB</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Freight on board is the point to which the vendor assumes the shipping cost for the merchandise on the PO for a PO Shipment. Defaults to the FOB description from the PO Shipment window of the purchase order if the PO Receipt is linked to a PO Expected Receipt Date.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3.Messages tab</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">PO Messages and Receipt Messages have been consolidated into a single Messages tab.</div>
+                <p>
+                    <img src="Images/PO_Messages_updated.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <p>Click the <b>Messages</b> tab and enter any receipt messages. You can assign messages to a PO Receipt header to communicate information about the PO Receipt for other users’ reference, such as Accounts Payable or Head Office personnel. For example, a message in the header can signal Invoice Matching that this is a partial shipment that is to be paid only when the balance arrives.</p>
+                <p>Messages can be predefined in Enterprise Data in advance of PO Receipt creation and can be assigned to a PO Receipt using the Receipt Messages tab. You can also add your own text messages to the document. </p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="125px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="428px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Message Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Select the appropriate message type from the list.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">To choose a predefined message, select it by choosing its associated code. If you are entering a free-form message, then this field is left blank.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Message</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">If you choose a predefined message, it displays here after you select a code. You can also enter your own free-form message here.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>4. Add processing codes</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Optionally click the Processing Codes tab and enter processing details for this receipt. Processing codes are optional instructions to the supplier, warehouse or store about how to process the order, such as how to ship or receive the order.</p>
+                <p>When you create a PO Receipt header, the processing codes from the purchase order header are automatically added as processing codes for the PO Receipt Header. Processing codes set up in the PO at the header level appear here.</p>
+                <p>Processing codes can also be added in the location when the PO Receipt is created if the person who creates the PO Receipt wants to give instructions to the person who will receive the goods.</p>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="120px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="432px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Processing Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The processing code is linked to a set of instructions for the receipt. When you select a code, the instructions automatically appear. Typically, these  come from the purchase order and will show instructions about how to process this shipment, but  can also be attached in Inventory Management if someone is reviewing the receipts to be done prior to doing them.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Alphanumeric description of the processing code, maximum 30 characters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>One character processing code type. Valid options include: </p>
+                                <p><b>Q</b>: Quantity: to enter a unit quantity for the processing code. For example, hangers - quantity 100. </p>
+                                <p><b>R</b>: Regular: no additional information is required. </p>
+                                <p><b>I</b>: Information: displays information.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Qty.</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Required if Processing Code Type Quantity is selected.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>5. Add PO information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="125px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="428px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Order date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The date the contract was made with the vendor. Defaults to the date the PO was created.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Expected receipt</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>The date the order is expected to be delivered. Defaults to the purchase order's earliest expected receipt date.</p>
+                                <p>If the PO Receipt is linked to a PO Expected Receipt Date, then that PO Expected Receipt Date is displayed in this field.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Cancel date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date after which the system will automatically cancel the PO. Determined by parameters defined in the system.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Predistribution</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Determines how the vendor is to pack the goods and if the merchandise is to be shipped to one or multiple locations. Four types: Bulk, Bulk Pre-Allocated, Pack by Store Crossdock or Pack by Store Dropship. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Blanket PO no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The PO number of the blanket PO being drawn against by a Release PO.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Reference Po no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">A memo field that refers to another PO number. For example, if a purchase order was created in reference to another in order to increase the quantities initially ordered, the original PO number can be entered as the Reference PO# so that it is easy to find it.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Source</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">system maintained field that identifies where the PO was created.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">External system</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Automatically populated if a PO is from another system such as a replenishment system. The name of the external system is displayed here.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Ext. doc. no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">When a PO is from another system, the document number used by the other system is displayed here.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Terms</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Payment terms as agreed between the buyer and the vendor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Buyer</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Code and name of the buyer who created the PO.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">New store</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Whether the order is for a new store, especially for a warehouse receiving merchandise for a store that’s not yet open.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Import order</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Whether the order is a foreign order.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Replenishment</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">If selected, order quantities have been imported from a replenishment system and the PO is a Replenishment PO.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Special order</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If selected, the order is a special customer order.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">EDI order</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">If selected, the order is an order that was sent electronically to the vendor</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>6. Add attributes</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can group Inventory Management documents based on common characteristics  defined as attributes. The values of the characteristics are defined as attribute sets for that attribute. For example, you can create <i>Department</i> as an attribute and then create an attribute set for each department number. Then you can link documents by department.</p>
+                <p>Attributes and attribute sets are set up  in Enterprise Data Management.</p>
+                <table class="TableStyle-PatternedRows" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="124px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="430px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Attribute Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Alphanumeric reference defining  the attribute code  to attach to a PO receipt.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Attribute Label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Name of the attribute code appears automatically when you select an attribute code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Attribute Set Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Alphanumeric reference to the attribute set label. Must be unique within the attribute set labels.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Attribute Set Label</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Name of the attribute set code appears automatically after you select an attribute set code.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>7. Add PO receipt details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>On the <b>PO Receipt Detail</b> screen you can enter the quantities received for each style. </p>
+                <p>
+                    <img src="Images/POReceiptDetail_updated.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <p>You can also attach processing codes at the detail level. PO Receipt SKU processing codes are instructions to the supplier about how to ship the specific item or how the receiving store or warehouse should store the specific items once they are received, such as on hangers or in boxes.</p>
+                <p>Processing codes set up in the PO at the SKU level are shown here as PO Receipt SKU processing codes.</p>
+                <p>If you receive items that are damaged, use the detail entry by SKU method to enter receipt quantities. Remember to enter the quantity you received damaged in the Damaged Units column, not in the Received Units column.</p>
+                <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The Details, Serial (when enabled), and Detail Processing Codes sections have been moved to individual tabs on the Header screen to improve accessibility and navigation. <br />The Pack Code and Style Code fields are now mutually exclusive columns, simplifying data entry.</div>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="127px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="426px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Batch totals: Qty. received</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number showing total units being received on the document. When the document is validated or saved, the batch total number entered is compared to the sum of the detail units entered. If they are not the same, a warning message appears so that you can verify the details and correct if necessary. Receipt information is posted based on the details entered, not the batch totals.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Batch totals: Qty. damaged</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Number you enter showing the total units being received damaged on the document. When the document is validated or saved, the batch total number entered is compared to the sum of the detail units entered. If they are not the same, a warning message appears so that you can verify the details and correct if necessary. Damaged information is posted based on the details entered, not the batch totals.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Carton</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Carton number if the vendor sent an Advanced Shipping Notice (ASN) with a carton number. This field is otherwise blank.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style / Pack Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Internal reference number for the item being received. Units can be received by pack only if they were ordered by pack.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Text describing the style being received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Color</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Code of the color of the style being received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Color Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Text describing the color of the style being received.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Size Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Size descriptions for the primary size and if applicable, the secondary size of the style, for example, a range of widths associated with a shoe size.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Shipped Units</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Total units shipped from the ASN. </p>
+                                <p>This quantity is used to calculate the in-transit and the discrepancy units. Shipped Units - (Received Units + Damaged Units) = In-transit units. </p>
+                                <p>This column in only displayed if the PO Receipt is generated from an ASN.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Received Units</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Required. Number of units received in this shipment for the style/color/size combination.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Damaged Units</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number of units received in a damaged condition.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">In-Transit Units</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Number of units that have been shipped but not received. These are the units that have been posted to the in-transit inventory status.</p>
+                                <p>This column in only displayed if the PO Receipt is generated from an ASN and if the PO Receipt's <a href="../EDM-Tables/Add-and-edit-vendors.htm#Track_in-transit">Track in-transit</a> is enabled.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Discrepancy Units</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Number of units that have been moved from in-transit to discrepancy. These are the units that have been posted to the discrepancy inventory status.</p>
+                                <p>This column in only displayed if the PO Receipt is generated from an ASN and if the PO Receipt's <a href="../EDM-Tables/Add-and-edit-vendors.htm#Track_in-transit">Track in-transit</a> is enabled.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Total Retail</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Total retail is the retail value (in the location’s currency) of the pseudo style that was received from the vendor. Can be input.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Total Gross Cost</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Total gross cost is the cost value in PO currency applicable to the pseudo style. Also displays the POs currency code. Can be input. This field appears if you have access in  <b>Enterprise Data Management</b> &gt; <b>Employee</b> &gt; <a href="../EDM-Tables/Employee-access.htm">Access</a> to view or enter cost values.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Total Net Final Cost</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Total net final cost is the calculated cost value in the home jurisdiction’s domestic currency of the pseudo style received from the vendor. Derived from the Total Gross Cost. Can’t be modified. Calculated as: Total Gross Cost, converted to domestic currency (total gross cost times PO exchange rate), minus  PO discounts plus cost factors. This field appears if you have access in  <b>Enterprise Data Management</b> &gt; <b>Employee</b> &gt; <a href="../EDM-Tables/Employee-access.htm">Access</a> to view or enter cost values.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor Style</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Vendor’s reference number for the style being received. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Merchandise Group Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Displays the style’s Merchandising Group, the lowest level in the Merchandising hierarchy.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Merchandise Group Label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Text describing the Merchandise Group Code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">UPC</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Universal Product Code is a numeric code that uniquely identifies merchandise down to the style/color/size level.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

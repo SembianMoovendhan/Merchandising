@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>11026 - MA Internal - History Import, Upd Live Style OH Hist<MadCap:concept term="Pipe" /></h1>
+        <p>This segment loads on hand history from the import ID table and inserts it into the week location live on hand history table in the Merchandise Analytics database.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified with Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ActionOnDuplicates</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Action On Duplicates</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>Action to take on history record whose period, merchandise and component type are in MA.</p>
+                                <p>1 = Ignore, 2= Increment, 3 = Replace.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">BatchSizeForLiveHistOhTable</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Batch Size For Live On Hand History Table</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Number of rows to retrieved from  Import ID History table and add to week level Live History table in each batch.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">300</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Path for input text file, log file and error file.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">C:\NSB Interface\MA Internal - History Import, Update Live Style Oh Hist</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">SegmentIdentifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Segment Identifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Level of history to load, in this case Style.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Style</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">WorkflowIdentifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Workflow Identifier</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Whether to load History or On Hand History. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">HistOh</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Run this segment before segment 11036 MA Internal – History Import, Summarize Style Oh Hist and </p>
+                <p>after segment 16026 – Text File to MA – History Import, Update Imp Style Oh Hist.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>MA keeps the posting parameters in the post_parameter table. This segment checks this parameter for the latest week posted by loading beginning inventory (segment 5005).</p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1"><span class="CharGUI">Parameter ID </span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><span class="CharGUI">Parameter label</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1"><span class="CharGUI">Description</span>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">308</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">live merchandising_year_week</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Live week.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">309</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">BInv on_hand has been posted</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Whether Beginning Inventory On Hand has been posted.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment loads on hand history from the Import ID table and inserts it into the Location Week live on hand history table in the Merchandise Analytics database.</p>
+                <p>After this segment successfully loads the on hand history into the live on hand history table on week level and location level, run segment 11036 to summarize the on hand history in the live week location table into other levels, i.e. from week level to period, year and life levels and from location level to chain level.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <h4>Log file</h4>
+                <p style="font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;letter-spacing: 0em;color: #000000;text-decoration: none;">File name: STSMVStyleHistOh.<span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span>.LOG (where <span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span> is a time stamp)</p>
+                <ul>
+                    <li>Shows the progress of loading on hand history from the import ID table into the live week table.</li>
+                </ul>
+                <h4>Error file</h4>
+                <p style="font-family: 'Franklin Gothic Book';font-weight: normal;font-style: normal;letter-spacing: 0em;color: #000000;text-decoration: none;">File name: STSMVStyleHistOh.<span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span>.ERR (where <span class="_Override" style="font-style: italic;">YYYYMMDDHHMMSS</span> is a time stamp)</p>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Reason</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p class="FieldName">History provided for weeks &gt;= … - deleting… </p>
+                                <p class="FieldName">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If Beginning Inventory On Hand has not been posted (specified by posted parameter 309), the client can only provide on hand history for weeks up to and including the week prior to the live week (specified by post parameter 308); if Beginning Inventory On Hand has been posted, the client can only provide on hand history for weeks up to, but not including, the week prior to the live week (specified by post parameter 308). If on hand history of any merchandise year week that is greater than or equal to (&gt;=) the cutoff week is provided, it will be deleted from the import code table and it won’t be loaded into the MA system. The segment will continue after logging this error.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">History has been provided for entity/weeks/location/inventory status/price status that are already on file - deleting… </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Deletes duplicate history in import ID table before adding on hand history from import code table to import ID table.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

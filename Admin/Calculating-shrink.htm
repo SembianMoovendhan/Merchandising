@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Before you run shrink reports, make sure that your stores have updated their sales in Merchandising up to and including the count date." />
+    </head>
+    <body>
+        <h1><a name="top"></a>Calculating preliminary shrink and adjusting counts<MadCap:concept term="Admin" /></h1>
+        <p>Before you run shrink reports, make sure that your stores have updated their sales in Merchandising up to and including the count date. Count import updates physical inventory tables with book quantities and count quantities. This is called <i>freeze</i>. If you modify the book values, for example, by backdating a transaction to the count date or earlier, you manually do a freeze. After you do a freeze, run the Preliminary Shrink Report to see locations where shrinkage has occurred. You can run this report as many times as you need to until the counts are accurate. Complete any transactions that were missed, contact stores to perform recounts, make stock status adjustments, or adjust the count.</p>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>For example,  the <a href="Prepare-for-inventory-count.htm#On_hand_inventory_report">On Hand Inventory Report</a> for a location shows 0 Available units of a style and 5 Unavailable – Window Display units. However, the physical count shows only 4 units of the style at the location.</p>
+            <p>After posting the count, there is a value of –1 Available units at this location because Unavailable – Window Units is user-defined and posting doesn't override user-defined Unavailable statuses.</p>
+            <p>To avoid a negative value for Available units at this location, prior to posting you make a backdated stock status adjustment for 1 unit and then refreeze.</p>
+        </div>
+        <h3>Preliminary Shrink Reports</h3>
+        <p>Preliminary shrink reports provide information about the counted quantities versus the book value at the time of the count (value of the inventory based on the valuation date). Any discrepancies between the two figures are displayed as shrink. This shrinkage figure should be evaluated to determine if in fact this value could be the result of true loss (theft) or due to scanning error. If it is theft, there is really nothing that can be done other than having <MadCap:variable name="AR.Merchandising" /> post this figure as either shrink or opening shrink. If the shrinkage value seems to be due to scanning errors (i.e. having scanned an item twice) or due to errors in completing transactions on <MadCap:variable name="AR.Merchandising" />, such as not entering the receipt of a vendor shipment in <MadCap:variable name="AR.Merchandising" />, but placing the goods on the selling floor for physical inventory, you can  correct the count.</p>
+        <p>You can run these reports as many times as you like until you post the count. For example, you can run a shrinkage report, correct the counted values, and re-run the report. If you make more corrections, run the report again to update it with the corrections. </p>
+        <p>You generate reports from the Reports menu. For a preliminary shrink report, choose Preliminary as a criteria when you run the Query Wizard. For a detailed description of the reports see <MadCap:xref href="../Inventory-Management/Physical-inventory-reports.htm" style="font-weight: normal;">Physical inventory reports</MadCap:xref>.</p>
+        <p style="text-align: left;">
+            <img src="Images/SamplePrelimnaryShrinkReport.png" style="width: 689.5536px;height: 162.9245px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 0.9993896px;margin-bottom: 1.000084px;mc-thumbnail: popup;max-width: 550px;" />
+        </p>
+        <h3>Inventory count details</h3>
+        <p>The Inventory Count details contain count specifics for the styles selected for the physical inventory within each location. Manual corrections to counts are made here. Although an ICD can contain thousands of SKUs, only a small percentage of them may need to be reviewed. Before you view inventory count details for a location, you must set filter criteria for a query to retrieve only those SKUs that you want to investigate. You can retrieve individual SKUs by the amount of shrink (units or percentage) that the count has identified. You can group SKUs by color, size, style code, and/or pack code and retrieve groups based on shrink.</p>
+        <h3>To access inventory count</h3>
+        <ol>
+            <li>In <b>Physical Inventory Worklist</b>, select an inventory control document.</li>
+            <li>Click <b>Inventory Count</b> &gt; <b>OK</b>.</li>
+            <li>Select <b>Table</b> &gt; <b>Query</b>.</li>
+            <li>In the <b>Query</b> dialog box, enter filter criteria for SKUs and click <b>OK</b>.</li>
+            <li>In <b>Location</b>, select a location to view its count for the selected SKUs.<br /><img src="Images/InventoryCount.png" style="width: 528px;height: 262.3987px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.000092px;mc-thumbnail: popup;" /><br /></li>
+        </ol>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="204px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="709px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Field</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Description</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Read only description of ICD, maximum 60 alphanumeric characters</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Location</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Location code and name you want to view inventory count details for. You can view the details for any location on the ICD by selecting it from the list.  </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Batch Totals: Current entry</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Running total of the values in the Current Entry column. When you save the ICD  this value is reset to zero.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Inventory count no.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Read only reference number for the ICD, based on the <a href="../EDM-Parameters/Physical-inventory-parameters.htm">range defined in EDM parameters</a></td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Status</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Read only. Shows current status of physical inventory process.</p>
+                        <p>Preliminary: No counts have been entered for the location</p>
+                        <p>Counted: Counts are imported for the location but  not  posted</p>
+                        <p>Posted: Discrepancy between system on-hand values and counted values for the location has updated shrink using the specified update: beginning inventory, actual shrink, or pending shrink.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Count action</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Read only, set for each employee in EDM, Employee, <a href="../EDM-Tables/User-preferences.htm#Count_Action">User Preferences</a> and can't be changed in Inventory Management.</p>
+                        <p class="TableText">Controls how <MadCap:variable name="AR.Merchandising" /> handles subsequent counts for ICDs:</p>
+                        <p><b>Increment</b>: sum count entries to get a total count value for each affected SKU</p>
+                        <p><b>Replace</b>: replace the original count value for each affected SKU with the new entry.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Pack</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Identifies pack items</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Style / Pack Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Internal reference number for item counted</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Text describing style counted</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Color</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Code for color of style counted</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Color Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Text describing color of the style counted</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Size Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Size descriptions for primary size and if applicable,  secondary size of style, for example, a range of widths for a shoe size</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Count</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Total count entered up to this point for item counted. Its value depends on what is being counted:</p>
+                        <p>Regular styles: total units for the SKU</p>
+                        <p>Packs: total number of packs</p>
+                        <p>Pseudo styles: total number of units. </p>
+                        <p class="TableText">The total value is updated with the Current Entry value for the item as determined by Count action.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">In Transit</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">The quantity for a SKU with inventory status <i>Unavailable – In Transit</i> that is owned by a location. </p>
+                        <p class="TableText">During a physical inventory, a quantity in transit is not considered available on hand in the sending or receiving location. Because the goods are not physically in either location, <MadCap:variable name="AR.Merchandising" /> does not receive counts of such items.</p>
+                        <p>At time of posting shrinkage/overage, quantities in transit remain unaffected.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Current Entry</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Your current modification to the count. Updates Batch totals Current entry and Current Count based on the Count action setting.</p>
+                        <p>Increment: Adjusts values</p>
+                        <p>Replacement: Replaces values.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Cost</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Accessible for regular styles and packs only if Update type is Beginning Inventory. Accessible for pseudo styles in any type of count</p>
+                        <p>When entering values for pseudo styles, it is total cost</p>
+                        <p>When entering values for regular styles or packs, it is cost per SKU</p>
+                        <p>If a value is entered here, beginning inventory is costed out using this number</p>
+                        <p>If blank, current cost is used.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Current Count</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Revised count. If Count Action is Increment, this value is equal to Count + Current Entry. If Count Action is Replace, this is the value of Current Entry.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Retail</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Accessible for pseudo styles in any type of count. Its value is total retail.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Book Quantity</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Value <MadCap:variable name="AR.Merchandising" /> calculates for on hand at the location, not including items with a status of Unavailable – In Transit.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Shrink</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Difference between Book Quantity and Current Count</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">New Style</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">A style's status is New when it is created in Style Maintenance but has not yet been placed on a PO.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Vendor Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Number of vendor supplying the item</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Vendor</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Name of vendor supplying the item</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Vendor Style</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Reference number used by the vendor to identify style being counte</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Merchandise Group Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Merchandising group the style belongs to</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Merchandise Group Label</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Description of merchandising group the style belongs to</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">UPC</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Universal Product Code, a numeric code that uniquely identifies items down to the color and size level</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Modifying inventory counts</h3>
+        <p>If you discover scanning errors after you review the Preliminary Shrink Report, you can modify the quantities that were imported in the Inventory Count details. The only field that can be modified is Current Entry. This field can be modified for an ICD/Location until the ICD/Location is posted. After you save your modifications, the Count, Current Count and Shrink columns are updated.</p>
+        <p>
+            <img src="Images/InventoryCountCurrentEntry.png" style="width: 522.8794px;height: 122.2397px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 0.9993591px;margin-bottom: 1.000092px;mc-thumbnail: popup;" />
+        </p>
+        <h3>To modify inventory counts</h3>
+        <ol>
+            <li>Open the inventory count document (ICD) for the inventory count you want to modify.</li>
+            <li>Select <b>Inventory Count</b> if you want to view count details and make the changes.</li>
+        </ol>
+        <h3>Modifying an incorrect system on hand</h3>
+        <p>If there is a discrepancy between the on hand and the counted values as a result of errors in completing transactions in <MadCap:variable name="AR.Merchandising" />, you can correct them, depending on the type of error. For example, if a store recount affects only two or three styles, you can make a manual adjustment to those lines  rather than recreating the entire import file.</p>
+        <p>If a vendor receipt is not entered in Merchandising, but the goods were placed on the floor and were counted, you can either remove the counted values manually and complete the PO receipt flow, or you can process the PO receipt and backdate the document to a date prior to the count date.  You then refreeze to update the ICD. The changes will be reflected in any subsequent Preliminary Shrinkage Reports you run. How far you can backdate a document depends on the <a href="../Inventory-Management/IM-parameters.htm#Allowable_backdate_days">Allowable backdate days</a>.</p>
+        <p>&#160;</p>
+    </body>
+</html>

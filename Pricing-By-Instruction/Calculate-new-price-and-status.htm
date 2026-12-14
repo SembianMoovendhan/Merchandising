@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>About calculating new price and status<MadCap:concept term="PBI" /></h1>
+        <p>For each instruction you create the new price. Valuation price and status are calculated using the criteria for each instruction:&#160;calculation method, calculation value, base calculation on, and resulting price status. Depending on the type of instructions you create, a new price/price status is calculated for at least one of these pricing levels:</p>
+        <ul>
+            <li>style/jurisdiction, or style/chain if multi-jurisdiction is not enabled</li>
+            <li>style/color/jurisdiction, or style/color/chain if multi-jurisdiction is not enabled</li>
+            <li>SKU/jurisdiction, or SKU/chain if multi-jurisdiction is not enabled</li>
+            <li>style/location</li>
+            <li>style/color/location</li>
+            <li>SKU/location</li>
+        </ul>
+        <p>Where applicable, the new price is rounded to comply with the pricing rule for the price change . For example, you can create a pricing rule that rounds all new prices to end with .99.</p>
+        <p>When a new price and price status are calculated, it is verified there are price redundancies so that they are not posted to IB Price and to any of the Style Retail tables. A price redundancy is the combination of the new price and price status for a specific pricing level that is the same as that of a higher level. For example, there is an instruction for style ABC and another instruction for style ABC/Red. After the new price is calculated for each instruction, they both resulte in the same price of $40, with both price statuses set to regular. The ABC/Red instruction is a price redundancy. In this case, ABC/Red, which is the lower pricing level, is not be created as a price exception in IB price as it is redundant. Instead, the price is inherited from Style ABC.</p>
+        <p>Lower level price exceptions, created prior to this price change, are overridden to inherit the new prices calculated at the higher pricing level. The pricing category selected for the price change, which sets the price change  flag for override price exception, determines whether a higher level new price overrides a lower level price exception. This logic applies when calculating new prices for a permanent or promotional price change and applies when the new price at the higher pricing level is lower than the price exception (if a MD or MUC) or higher than the price exception (if a MU or MDC).</p>
+        <p>If the price change is also a permanent price change and the pricing category is defined to override price exceptions (the lower level price exceptions now inherits the new higher level price) any lower level price exceptions for the items on this price change from subsequent price changes are ended. In this case, the IB Price is not updated with the previous lower level exceptions for that Price Change and it the exceptions are removed from the applicable style retail tables. This means that the existing permanent price exception no longer applies, and the price now inherits the higher level's new permanent price and price status. Only a permanent price change can end lower level price exceptions. A promotional price change cannot be used to end any lower level permanent price exceptions.</p>
+    </body>
+</html>

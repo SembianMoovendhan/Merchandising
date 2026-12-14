@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="When you create a distribution, on the same document you can distribute any number of packs of any configuration, multiple packs containing different configurations of the same item, or packs and loose items." />
+    </head>
+    <body>
+        <h1>About distributing predefined packs<MadCap:concept term="A&amp;R" /></h1>
+        <p>When you create a distribution, on the same document you can distribute:</p>
+        <ul>
+            <li> any number of packs of any configuration</li>
+            <li>multiple packs containing different configurations of the same item</li>
+            <li>packs and loose items.</li>
+        </ul>
+        <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">
+            <p>If a distribution contains a style color and a pack line, and the style color is part of a comparable set, if any of the style colors in that comparable set is also in the pack line, the style color line is be treated as if the style color is not a member of a comparable set. <br />We recommend that if you add loose and pack items to the same distribution document, they have exactly the same SKUs, so that <MadCap:variable name="AR.A&amp;R short" /> can determine how to fill each location’s SKU needs.</p>
+        </div>
+        <p>If you distribute packs using Plans, Actual Selling, Assortment or SKU Min/Max, you create the distribution as if the merchandise is ordered in loose units. The location need for each SKU in the packs is determined first, to assess what pack quantities fit those needs.</p>
+        <p>Tolerance parameters that you define at the system and document levels determine if the pack location quantities can exceed the individual SKU/location needs to meet the pack definitions available. You can override these parameters on a per document basis.</p>
+        <h3>Overview of distributing pre-defined packs</h3>
+        <ol>
+            <li>Create a distribution that includes one or more predefined packs and optionally, loose items. Ideally, the distribution document contains a distribution line for each possible pack containing the same SKUs but defined in different configurations. For example, you can add a pack defined as a 1-2-1-2 and another defined as a 2-1-2-1 for the same SKUs. <MadCap:variable name="AR.A&amp;R short" /> determines which packs fill each location need. </li>
+        </ol>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">All document totals shown on the distribution header screen are in units. If a line in the distribution is for a pack, the distribution grid shows the sizes that belong to the pack and for each size it  the unit quantity available to distribute. Size quantities are extended quantities. </p>
+        <p>If you use Plan, Actual Selling or Assortment as the method of distribution, you work in the Method Details screen in units and choose distribution instructions to determine each location's total need in units. The SQ and DQ displayed on the Method Details screen is the location total need in units. For example, an SQ of 10 represents 10 units and not 10 packs.</p>
+        <p>Analysis data, such as Sales Plan, BOM Inventory Plan, Effective Inventory, Average Sales, Location Need, are displayed on the Method Details screen are in units.</p>
+        <ol MadCap:continue="true">
+            <li>When you are satisfied with the method details, calculate SKU location quantities to determine the individual SKU/location needs. You can use the same size scale options for distributing loose items. You can also use the size ownership options and consider effective inventory by size or apply size substitution rules when calculating the individual SKU/location quantities.</li>
+        </ol>
+        <p>If you use SKU Min/Max as the method of distribution, <MadCap:variable name="AR.A&amp;R short" /> calculates SKU/location needs for all the SKUs in the packs. For details about calculation SKU/location quantities, see <a href="Change-SKU-location-quantities.htm">Calculating SKU/Location Quantities</a>.</p>
+        <p>When SKU/Location quantities are calculated, the pack quantities are calculated to fill each location need. <MadCap:variable name="AR.A&amp;R short" /> tries to fill SKU location needs using the packs on the distribution document while respecting the tolerance rules. If there are loose items for the same SKU being distributed on the distribution document with the packs, and <MadCap:variable name="AR.A&amp;R short" /> cannot fill any or all of the SKU/location needs using the available packs, it tries to fill the remaining location need with loose units.</p>
+        <p>The results are displayed on the Pack/Location Quantities screen that shows both the pack/location quantities and extended SKU/location quantities. See <a href="Pack-Location-Quantities.htm">Calculating Pack/Location Quantities</a> for calculation details.</p>
+    </body>
+</html>

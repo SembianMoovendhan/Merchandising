@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Requirements for data mapping Outlet SKU Cross Reference Refresh files between Enterprise Selling and Merchandising." />
+    </head>
+    <body>
+        <h1>Outlet SKU Cross Reference Refresh file<MadCap:concept term="ES" /></h1>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" colspan="4">Enterprise Selling</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Required</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Retailer_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Company ID</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Sku_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Varchar 24</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">SKU number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">SKU ID</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Outlet_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Varchar 20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Store number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Location Hierarchy Group Code + Location Code</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Threshold</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Quantity threshold for this SKU at this store. Used as a buffer to avoid stock-outs. Defaults to 0. </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Threshold value defined for the style SKU belongs to. </p>
+                        <p class="TableText">If ES is installed and threshold is not set for a style, meaning it is null in the database, Merchandising uses the value defined from its parent hierarchy group. If the parameter is not set for any of the style's parents, 0 is the threshold. </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Qty</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Inventory quantity available for this SKU at this store. Defaults to 0.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">If outlet is a Store, set to Avail OH + Reserve OH </p>
+                        <p class="TableText">If outlet is a WH, set to Avail OH + Reserve OH minus any units that are allocated and not yet shipped.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Sku_price</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Price for this SKU at this store</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">ES gets this information from POS.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Tax_rate</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Numeric (5,3)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Sales Tax rate for this SKU at this store</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Always set to blank. ES gets this information from POS.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Sell_thru</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Numeric (8,3)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Sell thru rate. If the sellThruFactor is to be used in routing orders.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Calculated when job is run. Sell thru % is not saved in Merchandising. Calculation based on the EDM <a href="ES-EDM.htm#Number">Sell Thru % Number of Weeks</a> and <a href="ES-EDM.htm#Inventor">Inventory Status</a>   Enterprise Selling System Parameters.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">inv_status_1</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Must be 0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">0</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">inv_status_2</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Must be 0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">0</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">inv_status_3</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Must be 0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">0</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">inv_status_4</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Must be 0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">0</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">inv_status_5</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Must be 0</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">0</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">rec_update_date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Datetime</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Date YYYY-MM-DD HH:MM:SS</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Today's date and time</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">rec_create_date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Datetime</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Date YYYY-MM-DD HH:MM:SS</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Today's date and time</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">rec_update_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Any Integer value (0)</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">1</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

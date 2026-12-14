@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Balancing rules work with location protection levels to determine how the quantity available to distribute is to be prorated across locations. &#xD;&#xA;" />
+    </head>
+    <body>
+        <h1>About balancing rules<MadCap:concept term="A&amp;R" /></h1>
+        <p>With <MadCap:variable name="AR.A&amp;R short" /> you can define balancing rules to apply to a distribution when using the SKU Min/Max distribution method and there is insufficient inventory to meet the needs for all locations. You can set balancing rules at any merchandise group level in the main merchandise hierarchy or at the style level. They work with <a href="Location-protection.htm">location protection</a> levels to determine how the quantity available to distribute is to be prorated across locations. </p>
+        <h3>How available quantity is calculated</h3>
+        <ul style="list-style-type: circle;">
+            <li>If distributing against a PO Receipt (document source =PO Receipt), then the SKU Quantity Available to distribute = PO Receipt quantities</li>
+            <li>If distributing against a ASN (document source = ASN), then the SKU Quantity Available to distribute = ASN quantities </li>
+            <li>If distributing against a PO, then the SKU Quantity Available to distribute = PO order quantities if total ordered quantity is known before distribution method is selected.</li>
+            <li>If distributing against warehouse on-hand (user or system initiated WH Pick), then use warehouse’s SKU Quantity Available</li>
+            <li>If distributing against wholesale on-hand (user or system initiated wholesale orders), then SKU Quantity Available comes from the wholesale system</li>
+            <li>If a SKU belongs to a comparable set, then warehouse’s quantity available to distribute for that SKU is for the comparable set/size.</li>
+            <li>
+                <p>If a SKU has a distribution multiple &gt; 1, Merchandising  determines the available units in distribution multiple. Any left over units are retained in reserve. </p>
+            </li>
+            <li>
+                <p>If no rule is defined for a SKU/location or for any of its parent levels, the default is Prorate proportionally. </p>
+            </li>
+        </ul>
+        <p>When distributing using SKU Min/Max, Merchandising verifies the total requirement for all locations against the SKU’s quantity available for distribution. If the total location requirements for a SKU exceed the SKU’s available quantity, Merchandising attempts to meet the location requirements by protection level, filling locations with the highest level first, and moving down the list. If Merchandising  encounters a protection level for which it cannot fulfill the requirements, it prorates the remaining quantity across the locations in the protection level based on your balancing rules.</p>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;"><span style="font-family: Roboto; font-size: 14pt;"></span>
+            <br />Total requirement = 60 units<br />Quantity available = 35 units<br />Distribution multiple = 1<br /><br />Locations 100 and 200 have the highest protection level and their needs have been met.<br /><br />Locations 300 and 400 have the next highest protection level. Tsogether they require a total of 20 units. Only 15 units remain after Merchandising  meets the requirements for location 100 and 200. Merchandising  applies balancing rules to prorate 15 units to locations 300 and 400.<br /><br />Locations 500 and 600 have the lowest rank. They are short-shipped of entire need because there is no available inventory remaining.</div>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="72px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                        <p class="TableHeading">Loc</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Protection Level</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">Loc’n Need</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">
+                        <p class="TableHeading">SQ</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                        <p class="TableHeading">Short-shipped Qty</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">100</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">0</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">200</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">1</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">0</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">300</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">8</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">2</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">400</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">3</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">500</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                        <p class="TableText">0</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">10</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">600</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">10</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p class="TableText">0</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">10</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">Total</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">&#160;</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">60</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p class="TableText">35</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">25</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

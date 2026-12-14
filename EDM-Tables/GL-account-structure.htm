@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h2>Defining the GL account structure<MadCap:concept term="EDM" /></h2>
+        <p>Define the GL accounts, structure and components for all Stock Ledger components that interface to the GL system. The account structure can be any combination of constant, merchandise group, location group, location, GL location number, GL department number, or GL company number. This must correspond to the account structure in the GL system that is being interfaced. Each section of the account has a defined length and any level can be included. The value is based on the structure of the account. Debit and credit accounts can have different structures.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Create the GL account structure</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Navigation Bar</b> select <b>General</b> &gt; <b>GL Account Structure Worklist</b>.</li>
+                    <li>Select <b>Document</b> &gt; <b>New</b>.</li>
+                    <li>In the GL account structure header enter a <b>GL Account Structure Label</b>.</li>
+                    <li>Enter a code in the <b>Import code</b> field.<br /><img src="Images/GLAccountStructure_Header.png" style="width: 462.7191px;height: 110.7187px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.000084px;mc-thumbnail: hover;" /></li>
+                    <li>If this structure has no financial impact, but is used as an indicator in <b>Export to GL</b>, select <b>Statistical Flag</b>.</li>
+                </ol>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="151px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="405px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">GL Account Structure Label </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Label that defines the specific GL account. Max. 60 alphanumeric characters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Import code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required, 30 character alphanumeric code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Statistical Flag</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Memo field. Used only in the Export to GL as an indicator.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Add details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/GlComoany_Details.png" style="width: 435.8391px;height: 80.64px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000092px;margin-bottom: 0.9993629px;mc-thumbnail: hover;" />
+                </p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="102px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="450px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">No. of Char.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">A value between 1 and 30.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Constant</p>
+                                <p>GL Company No.</p>
+                                <p>GL Location No.</p>
+                                <p>Location Group</p>
+                                <p>Merchandise Group.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Level</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Hierarchy level associated with the GL Account. Required if <i>Type</i> is <i>Merchandise Group</i> or <i>Location Group</i>. For Merchandise Group, the list has levels from the main merchandise hierarchy. For Location Group, the list has levels from the location hierarchy.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Constant </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>Max. 60 alphanumeric characters. </p>
+                                <p>Required only if <i>Type</i> is <i>Constant</i>.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>You can enter any alphanumeric text when defining the GL accounts that belong to each GL account structure. </p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">There is no link between your GL accounting system and Merchandising. Enterprise Data Management cannot provide any lookup features that let merchants select accounts in the General Ledger.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Add GL account information </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/GLCompany_GLAccounts.png" style="width: 434.5594px;height: 162.5597px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 0.9993286px;margin-bottom: 1.000084px;" />
+                </p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="150px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="402px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">GL Account Number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Unique identification number for the GL account. Max. 8 alphanumeric characters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Short description of the GL account, max.  50 alphanumeric characters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Active</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Select to make the GL account active and able to be interfaced to the GL system. Default: Active.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>4. Add cost factor information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/GLCompany_CostFactorAccounts.png" style="width: 435.1987px;height: 53.76px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.00008px;" />
+                </p>
+                <p>Linking cost factors defined in Enterprise Data Management to the GL account structure enables you to define how Invoice Matching will allocate (prorate) costs, as shown on the vendor's invoice, when it posts to the GL.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="151px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="405px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Cost Factor Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Cost factor code defined in the cost factor table.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Description of the cost factor.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Allocation Method</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p>How Invoice Matching allocates costs incurred on the invoice. </p>
+                                <ul>
+                                    <li>None: IMAT does not prorate the cost factor. You do not maintain separate GL accounts for this factor by merchandise group or location. </li>
+                                    <li>Cost: IMAT prorates the cost factor among the items invoiced, based on the cost of each item. </li>
+                                    <li>Units: IMAT prorates the cost factor among the items invoiced, based on the number of units purchased. </li>
+                                    <li>Weight: IMAT prorates the cost factor among the items invoiced, based on the weight of each item purchased.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

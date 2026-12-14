@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>A&amp;R pack allocations<MadCap:concept term="EDM" /></h1>
+        <p>Set how pack/location quantities are calculated to fill individual SKU/location needs.</p>
+        <p>
+            <img src="Images/AR_Pak_Allocation.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="127px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="426px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">Pack Thresholds</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Limit maximum pack definitions per location</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Set the maximum number of different pack configurations that can be distributed to a location. If not selected, there is no maximum.</p>
+                        <p class="TableText">Default: not selected. If selected, default: 1. </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Allow location total need to exceed by</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Select to specify the percentage by which a location can exceed the style/color DQ for the location to fit the best available pack definition. When applied, the system cannot suggest pack quantities that cause that location to exceed its style/color DQ by X%. If you do not want to overallocate for any SKU/location, set this value to 0%. Clearing the check box and not entering a parameter blank lets you overallocate as long as other tolerance parameters are adhered to. Default: not selected. If selected, default: 0%. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Allow SKU location need to exceed by</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Select to specify either the number of units or the percentage by which a SKU/location is allowed to exceed the SKU DQ in order for that location to fit the best available pack definition. When applied, the system cannot suggest pack quantities that will cause that location to exceed its SKU DQ by X% or by N units. If you do not want to overallocate for any SKU/location, set this value to 0% or 0 units. If you clear the check box and do not enter a parameter blank you can overallocate as long as other tolerance parameters are adhered to. If Allow location total need to exceed by is selected and its value is set to 0%, this parameter is set to 0 and is not modifiable. Default: not selected. If selected, default: 0. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Apply pack size threshold</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">When this check box is selected you specify the percentage of a pack that the unfilled need of a SKU location must represent before a pack will be allocated to the SKU/Location. Set this parameter to 0%, if you always want to allocate packs to fill SKU/location remaining need. Set it to 100% if the remaining need must fill 100% of a pack. </p>
+                        <p class="TableText">This value is applied against all size multiples in a pack. For example, your pack is defined as 10s and 5m; you have set the pack size threshold to 50%. When this parameter is applied, remaining need for sm must be 5 units, and for m, 3 units before the pack will be allocated.</p>
+                        <p class="TableText">Default: 0%.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-DarkRows"><span class="Highlight">Minimum Pack</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Minimum 1 pack per location</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If selected, forces the system to allocate 1 pack to every location regardless of the SKU need. Can be overridden at the document level. Default: <span class="CharGUI">Cleared</span>.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-DarkRows"><span class="Highlight"><a name="Scheduled_Vendor_Orders"></a>Scheduled Vendor Orders</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">If packs exist for a SKU, create distributions with</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                        <p class="TableText">Choose whether the scheduled Vendor Order process generates vendor orders for packs. This applies to SKUs linked to active packs as those not linked will always be ordered as loose.</p>
+                        <p>Style/Color only: The Vendor Order process will order the SKUs in loose units only, ignoring packs that the SKU may belong to.</p>
+                        <p>Style/Color and packs: After the individual SKU/location quantities have been determined, the system will try to fill the location needs using the available pack definitions. The system will fill any remaining need with loose units.</p>
+                        <p>Packs only: SKUs in packs can be ordered</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

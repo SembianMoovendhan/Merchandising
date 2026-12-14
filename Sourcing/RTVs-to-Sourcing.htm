@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Sending RTVs to Sourcing<MadCap:concept term="Sref" /></h1>
+        <p>You can send RTVs to Sourcing so that they can be invoiced in Sourcing. This is controlled by the <i>Send RTV to Sourcing</i> parameter, which is set in the back end. The Install system flag for Sourcing must be set to True and the status of the RTV be Returned. Because Sourcing requires only a total for the entire RTV to be sent and Merchandising keeps RTV details at the SKU level, <MadCap:variable name="AR.Merchandising" /> calculates a total when the RTV is sent:</p>
+        <ul>
+            <li>SKU returned cost = SKU unit cost * SKU units returned</li>
+            <li>Total returned cost SUM(SKU returned cost) for all SKUs added to RTV</li>
+            <li>Total units returned= SUM(units returned) for all SKs added to RTV</li>
+        </ul>
+        <p>When the RTV is sent to Sourcing, the cost amounts are sent in both home and vendor currency. Home costs are converted to vendor costs as follows:</p>
+        <ul>
+            <li>vendor cost = home cost / domestic equivalent rate for the vendor’s currency<p>where domestic equivalent rate of type Purchasing for the effective from/to date for the RTVs returned date</p></li>
+        </ul>
+        <p>When the RTV is sent to Sourcing, Merchandising sets the RTV’s match status to Fully Matched.</p>
+        <h4>RTVs from Merchandising to Sourcing</h4>
+        <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" style="width: 300px;" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 130px;" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Required</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">RTV document number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Free form</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Vendor code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Vendor that items are being returned to</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Returned date</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Date the status of the RTV document was changed to Returned. This is also the date that IB Inventory is affected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Total cost returned - vendor currency</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Total cost returned - home currency</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Total cost for all items being returned on this RTV document, sent in the vendor currency</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Total units returned</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Total number of units for all items being returned on RTV</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PO number</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">PO number from which the items being returned originated, if there is one. Optional because an RT can be created for any item that exists in inventory. Does not have to be from a PO.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Insurance - vendor currency</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Amount of insurance the vendor is paying, in vendor's currency </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Insurance - home currency</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Amount of insurance the vendor is paying, in your home currency </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Freight out - vendor currency</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Amount of freight the vendor is paying for shipping goods back to the vendor, in vendor's currency</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Freight out - home currency</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Amount of freight the vendor is paying for shipping goods back to the vendor, in your home currency</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Freight in - vendor currency</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Amount of freight the vendor is paying for the original shipment of goods to the merchant, in vendor's currency</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Freight in - home currency</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Amount of freight the vendor is paying for the original shipment of goods back to the merchant, in your home currency</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Miscellaneous - vendor currency</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Any other amounts the vendor will be paying, in vendor's currency</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Miscellaneous - home currency</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Any other amounts the vendor will be paying, in your home currency</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

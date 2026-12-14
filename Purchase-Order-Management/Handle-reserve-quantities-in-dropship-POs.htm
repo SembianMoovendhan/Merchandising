@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" /><title>Handling reserve quantities in dropship PO distributions</title>
+    </head>
+    <body>
+        <h1>Handling reserve quantities in dropship PO distributions<MadCap:concept term="POM" /></h1>
+        <p>When you create a Dropship PO you can set the style/color/size total quantities. They are used as the Available Quantity when you create a distribution document to break down the locations.</p>
+        <p>One of the POM business rules is that the Distributed Quantity must equal the Available Quantity between a distribution document and a dropship PO. Because it can be time-consuming to adjust the Distributed Quantity to equal the Available Quantity, you can disable this rule.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>If this rule isn't enabled</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>When a distribution is created for a dropship PO to determine the location breakdown on the PO, if the distributed quantity on the distribution document is not the same as the Available Quantity provided by the PO, <MadCap:variable name="AR.Merchandising" /> uses the quantity calculated on the distribution document to update the PO and to set the order quantity on the PO. The Reserve Quantity on the distribution document is disregarded.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>If this rule is enabled</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>When a distribution is created for a dropship PO to determine the location breakdown on the PO, if the distributed quantity on the distribution document is not the same as the Available Quantity provided by the PO, <MadCap:variable name="AR.Merchandising" /> requires that the distributed quantity must equal the Available Quantity between the dropship PO and the distribution. There will be no Reserve Quantity on the distribution document.</p>
+                <h4>Example</h4>
+                <p>In POM, you create a Release Dropship PO with total quantities of 100 units.</p>
+                <p>In A&amp;R, you create a distribution for the Release PO with an Available Quantity of 100 (the same as the PO quantities).</p>
+                <p><MadCap:variable name="AR.Merchandising" /> calculates the distributed quantity to be 80 units. </p>
+                <p>On the distribution, the Distributed Quantity is set to 80. Because the Available Quantity is 100, the Reserve Quantity is set to the remaining 20 units.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <table class="TableStyle-PatternedRows" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');width: 660px;" cellspacing="0">
+            <col width="277px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="277px" class="TableStyle-PatternedRows-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Enabled</td>
+                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Disabled</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The distribution cannot be saved until you adjust it so that the Distributed Quantity is 100 units and Reserve Quantity is zero, to make the Distributed Quantity equal the Available Quantity.</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">The distribution can be saved without making any adjustments and the Reserve Quantity will be disregarded.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">The release dropship PO Total Quantity will still be 100 and the Order Quantity on the PO will also be 100 units.</td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">The release dropship PO Total Quantity will be adjusted to 80 units and the Order Quantity will also be updated to 80.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

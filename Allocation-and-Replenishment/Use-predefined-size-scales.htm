@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="If you use predefined size scales, A&amp;R determines the scale to be used for each location." />
+    </head>
+    <body>
+        <h1>Using predefined size scales<MadCap:concept term="A&amp;R" /></h1>
+        <p>If you use predefined size scales, A&amp;R determines the scale to be used for each location. For Plans and Actual Selling distributions, the suggested distribution quantities are first broken down to color and then size. For Assortments, the distribution quantity is already by style/color; therefore, the suggested distribution quantities are broken down to size.</p>
+        <p>If you distribute using Plans or Actual Selling and the style/colors on the distribution are the same style, A&amp;R checks whether there is a color/size scale for the style. If there is, the scale is used to break units from style to SKU. A&amp;R checks first for the scale at the location level and then at the chain level. If not, all style/colors in the color/size scale are being distributed, and A&amp;R reapportions the scale to 100% based only on the style/colors being distributed. </p>
+        <p>If you distribute using Plans or Actual Selling, and there are no color/size scales or not all style/colors are for the same style, A&amp;R breaks the suggested distribution quantity to style/color quantity using a color scale. The default color scale is the proportion available for each style/color, but you can manually override this color scale. Each style/color is then broken down to SKU using the lowest level size scale defined for the style/color.</p>
+        <p>If you distribute Assortments or as the second step in Plans and Actual Selling after breaking the distribution quantities to style/color, A&amp;R determines the scale to be used to break down style/color quantities to SKU quantities. A&amp;R determines the lowest level size scale for each style/color by checking whether there is a location scale in any of these merchandise levels, in this order: </p>
+        <ul>
+            <li>color/size scale defined for the style</li>
+            <li>size scale defined for the style</li>
+            <li>size scale inherited from merchandise group. </li>
+        </ul>
+        <p>If no location scale exists in any of these merchandise levels, A&amp;R checks if a chain scale exists, in the same order. </p>
+        <p>If you are using a color/size scale to break units from a style/color level to a SKU level, A&amp;R takes the SKU scale for style/color and reapportion it to 100% to come up with a size scale.</p>
+        <p>If no scale exists for the style or any of its parents, a scale of equal proportion among all sizes is assumed.</p>
+        <p>If the distribution document includes a style/color that belongs to a comparable set, the lowest level size scale defined for the primary style/color is applied at all times, whether or not that style/color is the primary or secondary style/color.</p>
+        <p>If the document source = <i>WH Pick – User Initiated</i> or <i>Wholesale Order – User Initiated</i> and the document is for comparable set items, a scale is required only for the primary style/color, because method details and location instructions calculate a distribution quantity based on the combined need and/or effective inventory of the comparable set.</p>
+        <p>The size scale is first applied to the location’s SQ to come up with each location’s size distribution need, as a total for the comparable set. When this is completed, A&amp;R prorates SKU/location distribution quantities among all SKUs of the comparable set by applying the <a href="Picking-priority.htm">picking priority</a>.</p>
+    </body>
+</html>

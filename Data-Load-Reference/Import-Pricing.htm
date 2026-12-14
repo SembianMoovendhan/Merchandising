@@ -1,0 +1,655 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing price changes with Pricing by Instruction enabled<MadCap:concept term="DL" /></h1>
+        <p>For information about running Pipeline segments, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>.</p>
+        <p>This price change layout is applicable when Pricing by Instruction is enabled.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PriceChangeHeader</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The same import file can contain multiple price change headers. </p>
+                <p>A document break is recognized when a new header record type is encountered. </p>
+                <p>If multiple price change header records are included in the same import file, the associated records (messages, attributes, locations, details) for the same price change header must be sequenced to follow the price change header record.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="73px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="109px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="433px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tag Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">action</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">“add”</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">If not provided, the system assumes add.<br />The action values are case sensitive and must be enclosed in quotes</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EntityAction</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">"Preliminary"</p>
+                                <p class="TableText">"Submit"</p>
+                                <p class="TableText">"Issue"</p>
+                                <p class="TableText">"Effective"</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Identifies whether the document will be created and then submitted, issued or made effective as part of the import.</p>
+                                <p class="TableText">If the price change needs only to be created, then set this value to 'preliminary'.   </p>
+                                <p class="TableText">Entity Actions are NOT case sensitive but must be enclosed in quotes.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CompanyId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Integer</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The document is loaded into this company number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Duration</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Permanent Promotional</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Indicates if permanent or promotional price change is created.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CategoryCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Indicates category code that the price change will be created for. </p>
+                                <p class="TableText">Must be an active category code predefined in Pricing &gt; Table Maintenance &gt; Categories.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">User can optionally enter a description to describe the reason for the price change.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PositionCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Employee position code to which the price change document is assigned.</p>
+                                <p class="TableText">Must be an active position code predefined in EDM &gt; Employee &gt; Positions.</p>
+                                <p class="TableText">Note, if price change approval is enabled, the import will auto-approve all documents regardless if the employee position is self-approved. To avoid confusion, it is recommended that the employee position code assigned to this price change document is also the approver. </p>
+                                <p class="TableText">If the system parameter for 'valid employee role' has been defined for PCM, then must provide a position code assigned to a valid PCM role (as defined by this parameter).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">EffectiveFromDate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Datetime</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">yyyy-mm-dd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Date on which Price Change takes effect. Must be greater than or equal to the current system date and greater than or equal to the issue date.</p>
+                                <p class="TableText">For a promotional price change, must be less than or equal to the effective to date.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">EffectiveToDate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Datetime</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">yyyy-mm-dd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Date on which a Promotional Price Change ends. Applicable only if importing a promotional price change. Must be greater than or equal to: the effective from date, current system date, and the issue date.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">IssueDate</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Datetime</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">yyyy-mm-dd</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Date in which the price change will be downloaded to POS. Must be the same as or earlier than the effective from date.</p>
+                                <p class="TableText">If not provided, the system will set this field in the price change document to X days prior to the effective from date where X is defined by pricing parameter for 'days prior to effective date' (same logic as the GUI default).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ResultingPriceStatusCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">Predefined price status code </p>
+                                <p class="TableText">OR</p>
+                                <p class="TableText">"Current Price Status"</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Identifies the price status code that will be assigned to all details for this price change.</p>
+                                <p class="TableText">Can set this to any active price status code OR if you do not want to change the price status, then set this to "NoChange'</p>
+                                <p class="TableText">If not provided, the system will set this field in the price change document to the resulting price status code linked to the category code (same logic as the GUI default).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PricingRuleCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Indicates rounding rule to be applied to the price change details when a % Change calculation method is applied.</p>
+                                <p class="TableText">Must be an active pricing rule code pre-defined in EDM &gt; General &gt; Price Management &gt; Pricing rule worklist.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">SendPCtoWebIM</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes<br />No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Indicates whether price change should update Web IM To Do List.</p>
+                                <p class="TableText">If not provided and Web IM is installed, the system sets this field in the price change document to True.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">UpdatePromoEventAR</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes<br />No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Indicates whether a promotional price change for a markdown (MD) or markup cancellation (MUC) should update A&amp;R promotional events used by Forecasting. If not provided, it will be set to False.</p>
+                                <p class="TableText">Not applicable for a permanent price change, promo MU, promo MDC or if A&amp;R is not installed. The system will set this field in the price change document to False.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">JurisdictionCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Indicates the jurisdiction code for which the price change is being.</p>
+                                <p class="TableText">Applicable only (and required) if the system parameter for multiple sales jurisdiction organization is True AND the pricing parameter for Allow Multiple Jurisdiction Price Change is False. </p>
+                                <p class="TableText">Jurisdiction status must be Available AND type is either 'Sales' or 'Sales and Sourcing'.</p>
+                                <p class="TableText">Not applicable and ignored if system parameter for multiple sales jurisdiction organization is False or pricing parameter for Allow Multiple Jurisdiction Price Change is True. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">GenerateTickets</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Yes<br />No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">Not applicable and ignored if PC duration is promotional. In this case, field is always set to No on the PC document.</p>
+                                <p class="TableText">&#160;</p>
+                                <p class="TableText">Not applicable and ignored if ticket printing parameter for allow override is No. In this case, field is always set to value defined for ticket printing parameter 'generate tickets upon price change approval'.</p>
+                                <p class="TableText">&#160;</p>
+                                <p class="TableText">Applicable only when PC duration is permanent AND ticket printing parameter for allow override is Yes.</p>
+                                <p class="TableText">&#160;</p>
+                                <p class="TableText">If this field is set to Yes, then tickets will be generated for this PC once that PC is approved (or submitted if price change approval is not being used).</p>
+                                <p class="TableText">&#160;</p>
+                                <p class="TableText">If value for this field is not provided for a perm PC, then this field will be set to value defined for ticket printing parameter 'generate tickets upon price change approval'.</p>
+                                <p class="TableText">&#160;</p>
+                                <p class="TableText">If Ticket Printing is not installed, then this field will be set to  No on the PC document.</p>
+                                <p class="TableText">&#160;</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PriceChangeInstruction</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Multiple pricing instructions for the same price change can be provided.</p>
+                <p>At least one instruction must be provided for the price change to be created.</p>
+                <p>The system will verify if the import file has conflicting instructions. A conflict is when an instruction includes same item/locations as that of another instruction for the same instruction type. If conflicts have been encountered, the system will replace the previous instruction row with the last instruction row that it finds in the import file. An entry to the error description file will be added to indicate the duplicate row that was not posted.</p>
+                <p>If importing a style, style/color or SKU instruction, you can either provide the style code or vendor/vendor style code combination. If both are provided, then the style code will take precedence over the vendor/vendor style code (in the event when they do not link to the same style)</p>
+                <p>If importing a SKU instruction, then you can either provide the UPC code, combination of style/color/size codes or combination of vendor/vendor style/color/size codes. If all are provided, then the UPC code take precedence. If UPC code is not provided, then style/color/size codes takes precedence over vendor/vendor style/color/size code (in the event when they do not link to the same style)</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="73px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="109px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="433px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tag Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">action</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">“add”</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">This will add an instruction to a price change document.</p>
+                                <p class="TableText">Actions are case sensitive and must be enclosed in quotes.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">InstructionName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Optional name that will describe the instruction you are creating.</p>
+                                <p class="TableText">The same instruction name can be given to multiple instructions.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">MerchandiseInstructionType</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">Enterprise,</p>
+                                <p class="TableText">Merchandise Group,</p>
+                                <p class="TableText">Style,</p>
+                                <p class="TableText">Style/Color</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Indicates whether this instruction applies to all SKUs in the enterprise, all SKUS in a merchandise group, all SKUS for a style, all SKUS for a style/color or specific SKUs. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">LocationInstructionType</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText"> Chain</p>
+                                <p class="TableText">Jurisdiction</p>
+                                <p class="TableText">Location</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Indicates whether this instruction applies to all locations in the chain, specific jurisdictions or specific locations.</p>
+                                <p class="TableText">If system parameter for multiple sales jurisdiction organization = False, then valid options are: Chain, Location.</p>
+                                <p class="TableText">If system parameter for 'multiple sales jurisdiction organization' = True AND pricing parameter for 'allow multiple jurisdiction pricing changes' = False, then valid options are: Chain, Location.</p>
+                                <p class="TableText">If system parameter for 'multiple sales jurisdiction organization' = True AND pricing parameter for 'allow multiple jurisdiction pricing changes' = True, then valid options are: Chain, Jurisdiction, Location.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CalculationMethod</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">Percent change</p>
+                                <p class="TableText">Amount change</p>
+                                <p class="TableText">New price</p>
+                                <p class="TableText">No change</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Indicates how the new price is to be calculated. </p>
+                                <p class="TableText">If merchandise instruction is Style, Style/Color or Style/Color/Size, then valid values are:  </p>
+                                <p class="TableText">Percent change</p>
+                                <p class="TableText">Amount change</p>
+                                <p class="TableText">New price</p>
+                                <p class="TableText">No change</p>
+                                <p class="TableText">If merchandise instruction is Enterprise or Merchandise Group, then valid values are:</p>
+                                <p class="TableText">Percent change</p>
+                                <p class="TableText">Amount change</p>
+                                <p class="TableText">No change</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CalculationValue</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Numeric</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">Must be &gt;=0.00</p>
+                                <p class="TableText">Must be numeric</p>
+                                <p class="TableText">Up to two decimals can be entered i.e. 10, 10.9, 10.99 are all acceptable</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Required if Percent Change, Amount Change or New Price has been set as the calculation method</p>
+                                <p class="TableText">Not applicable and ignored if No Change is the calculation method.</p>
+                                <p class="TableText">If the calculation method is New Price and PC type is MU or MDC, then value must be &gt;= current retail for the item the instruction is being created for.</p>
+                                <p class="TableText">If the calculation method is New Price and PC type is MD or MUC, then value entered must be &lt;=current retail for the item the instruction is being created for.</p>
+                                <p class="TableText">If New Price is the calculation method, then value must be in the jurisdiction or location currency.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">BaseCalculationValue</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">Current retail, </p>
+                                <p class="TableText">Original retail, Compare at retail</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Indicates the retail price the calculation value is applied  to. </p>
+                                <p class="TableText">Applicable only (and required) if Percent Change or Amount Change is the calculation method.</p>
+                                <p class="TableText">Not applicable and ignored if New Price or No Change is the calculation method.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ResultingPriceStatusCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">Predefined price status code </p>
+                                <p class="TableText">OR</p>
+                                <p class="TableText">"Current Price Status"</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">This allows you to override the price status defined for the header for your instruction.</p>
+                                <p class="TableText">If <a href="../Price-Management/Create-price-changes.htm#Allow_price_status_override">Allow Price Status Override</a> is enabled you can set this to any active price status code OR if you do not want this instruction to change the price status, then set this to "NoChange"</p>
+                                <p class="TableText">If not provided, then the system will set the resulting price status for the instruction to the resulting price status from the price change header record.</p>
+                                <p class="TableText"><a href="../Price-Management/Create-price-changes.htm#Allow_price_status_override">Allow Price Status Override</a> is not enabled this field is not be provided (it will be ignored if it is provided). In this case, the system will set the resulting price status for the instruction to the resulting price status from the price change header record.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">MerchandiseGroupCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Required and only applicable if merchandise instruction type = Merchandise Group</p>
+                                <p class="TableText">Not applicable and ignored for all other instruction types.</p>
+                                <p class="TableText">Must be a merchandise group code from the main merchandise hierarchy.</p>
+                                <p class="TableText">Merchandise group code must be active</p>
+                                <p class="TableText">If the system parameter 'restrict activity by employee position' is set to 'true' then must be a merchandise group linked to the employee position from the price change header. </p>
+                                <p class="TableText">If the system parameter 'Restrict activity by employee position' is set to 'false' then any active merchandise groups can be selected.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">StyleCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable only if the merchandise instruction type = style, style/color or SKU.</p>
+                                <p class="TableText">If merchandise instruction type = style or  style/color, then required if vendor style code is not provided.</p>
+                                <p class="TableText">If merchandise instruction type = SKU, then required if vendor style code or UPC is not provided.</p>
+                                <p class="TableText">Not applicable and ignored if merchandise instruction type = Enterprise or Merchandise Group.</p>
+                                <p class="TableText">Style must be active.</p>
+                                <p class="TableText">Style status must be &gt;= ordered.</p>
+                                <p class="TableText">Style must be of regular type (pseudo style not supported).</p>
+                                <p class="TableText">If the system parameter 'restrict activity by employee position' is set to 'true', then style must belong to one of the merchandise groups linked to the employee position from the price header. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">VendorCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Applicable only if the merchandise instruction type = style, style/color or SKU.</p>
+                                <p class="TableText">Required if vendor style instead of style or upc is provided.</p>
+                                <p class="TableText">Ignored if vendor style is not provided.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">VendorStyleCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable only if the merchandise instruction type = style, style/color or SKU.</p>
+                                <p class="TableText">If merchandise instruction type = style or  style/color, then required if style code is not provided.</p>
+                                <p class="TableText">If merchandise instruction type = SKU, then required if style code or UPC is not provided.</p>
+                                <p class="TableText">Not applicable and ignored if merchandise instruction type = Enterprise or Merchandise Group.</p>
+                                <p class="TableText">Not applicable and ignored if merchandise instruction type = Enterprise or Merchandise Group.</p>
+                                <p class="TableText">Vendor style must be active.</p>
+                                <p class="TableText">Vendor style status must be &gt;= ordered</p>
+                                <p class="TableText">Vendor style must be of regular type (pseudo style not supported).</p>
+                                <p class="TableText">If the system parameter 'restrict activity by employee position' is set to 'true', then style must belong to one of the merchandise groups linked to the employee position from the price header. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Color Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Applicable only if the merchandise instruction type = style/color or SKU.</p>
+                                <p class="TableText">Required if merchandise instruction type = style/color.</p>
+                                <p class="TableText">Required if merchandise instruction type = SKU and UPC is not provided.</p>
+                                <p class="TableText">Not applicable and ignored if merchandise instruction type = Enterprise, Merchandise Group, Style.</p>
+                                <p class="TableText">Must be a color code assigned to a valid style. Refer to style field comments for rules.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">SizeCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Applicable only if the merchandise instruction type = SKU.</p>
+                                <p class="TableText">Required if merchandise instruction type = SKU and UPC is not provided.</p>
+                                <p class="TableText">Not applicable and ignored if merchandise instruction type = enterprise, merchandise group, style, style/color</p>
+                                <p class="TableText">Must be a size code assigned to a valid style. Refer to style field comments for rules.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">UPCNumber</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Indicates the UPC the instruction criteria will apply to.</p>
+                                <p class="TableText">Applicable only if the merchandise instruction type = SKU.</p>
+                                <p class="TableText">Required if merchandise instruction type = SKU and (style + color + size or vendor style + color + size is not provided).</p>
+                                <p class="TableText">Not applicable and ignored if merchandise instruction type = enterprise, merchandise group, style, style/color</p>
+                                <p class="TableText">Must be a UPC code assigned to a valid style. Refer to style field comments for rules.</p>
+                                <p class="TableText">This UPC can either be a In-house UPC or Vendor UPC</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">JurisdictionCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Indicates the jurisdiction code the instruction will apply to.</p>
+                                <p class="TableText">Required and only applicable if the location instruction type = jurisdiction.</p>
+                                <p class="TableText">Not applicable and ignored if location instruction type = chain or location. </p>
+                                <p class="TableText">Jurisdiction's status must be Available AND type is either 'Sales' or 'Sales and Sourcing' </p>
+                                <p class="TableText">If the pricing parameter for 'allow multiple jurisdiction price change' is set to False, then you can only set the Jurisdiction as part of the header information. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">LocationCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Indicates the location code the instruction will apply to.</p>
+                                <p class="TableText">Required and only applicable if the location instruction type = location</p>
+                                <p class="TableText">Not applicable and ignored if location instruction type = chain or jurisdiction.</p>
+                                <p class="TableText">Must be an active location.</p>
+                                <p class="TableText">If the pricing parameter for 'allow multiple jurisdiction price change' is set to True, then locations from different jurisdictions can each be added as an instruction.</p>
+                                <p class="TableText">If the pricing parameter for 'allow multiple jurisdiction price change' is set to False, then only locations from the jurisdiction defined in the price change header can be added to an instruction.  </p>
+                                <p class="TableText">Location must belong to a valid jurisdiction. Refer to jurisdiction field for validity rules.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PriceChangeAttributes</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Attributes are optional.</p>
+                <p>Multiple attribute  records for the same price change are permitted so long as the rules of exclusivity with respect to any associated attribute sets are respected.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="73px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="109px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="433px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tag Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">action</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">“add”</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">If not provided, the system assumes add.</p>
+                                <p class="TableText">Actions are case sensitive and must be enclosed in quotes.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">AttributeCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Must be an active attribute code of type Price Changes as defined in EDM &gt; General &gt; Attributes</p>
+                                <p class="TableText">If the attribute is defined as exclusive, then it must be unique within the Price Change document  (i.e. the same attribute can only be added once to the same price change document).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">AttributeSetCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Must be an active attribute set code that belongs to AttributeCode.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PriceChangeMessages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Messages are optional.</p>
+                <p>Multiple messages for the same price change are permitted.</p>
+                <p>Note, a message can be provided using a predefined message code (MessageCode) or a free-form message text (MessageDescription). If both have been provided, then the system will update the price change with the free-form text (i.e. MessageDescription).</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="73px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="66px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="109px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="53px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="433px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tag Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tag Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Valid Values</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">action</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">“add”</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">This will add a message to a price change document.</p>
+                                <p class="TableText">Actions are case sensitive and must be enclosed in quotes.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">MessageType</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Must be an active message type created for a Price Management transaction type as defined in EDM &gt; General &gt; Messages. </p>
+                                <p class="TableText">If the message type is exclusive, then it must be unique within the Price Change document  (i.e. the same message type can only be added once to the same price change document).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">MessageCode</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Required if MessageDescription was not provided.</p>
+                                <p class="TableText">Only provide this field if a predefined message code (as defined in EDM &gt; General &gt; Messages) is to be added to the price change.</p>
+                                <p class="TableText">If provided, it must be an active message code that belongs to your MessageType.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">MessageDescription</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Element</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">Required if MessageCode was not provided.</p>
+                                <p class="TableText">Only provide this field if a free-form message is to be added to the price change.</p>
+                                <p class="TableText">The message must adhere to the maximum length restriction of the message type that was selected  (as defined in EDM &gt; General &gt; Messages)</p>
+                                <p class="TableText">Note, a message can be provided using a predefined message code for the message type or you can provide a free-form message text. If both have been provided, then the system will update the price change with the free-form text (i.e. MessageDescription).</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

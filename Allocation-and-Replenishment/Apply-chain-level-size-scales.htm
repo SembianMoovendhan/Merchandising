@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="Because quantities are allocated by grade rather than by location, you cannot apply a predefined scale at the location level. You apply it at the chain level." />
+    </head>
+    <body>
+        <h1>Applying chain level size scales<MadCap:concept term="A&amp;R" /></h1>
+        <p>Because quantities are allocated by grade rather than by location, you cannot apply a predefined scale at the location level. You apply it at the chain level. <MadCap:variable name="AR.A&amp;R short" /> determines the lowest level chain size scale type for each style/color. It first checks at the color/size level, then at style level, and finally at merchandise group level.</p>
+        <p>If merchandise group is the lowest level size scale defined, then it must be the merchandise group size linked to the same size category that the style/color is assigned to. If a chain level scale does not exist  for the style/color or any of its parents, a scale of equal proportion is applied to all sizes. If the distribution document includes a style/color that belongs to a comparable set, the lowest-level size scale defined for the primary style/color is applied, regardless of whether the style/color on the distribution is a primary or a secondary style/color.</p>
+        <h4>How A&amp;R applies pre-defined chain level scales</h4>
+        <p>If color/size is the lowest level chain scale, <MadCap:variable name="AR.A&amp;R short" /> determines the size scale for the style/color by reapportioning its SKU scale to 100%.</p>
+        <p>For example, style ABC comes in white and black but only white is being distributed. The color/size ratio for White/SM, White/Med, and White/Large cannot be directly applied. Collectively these 3 color/sizes account for a total ratio of Y. <MadCap:variable name="AR.A&amp;R short" /> applies each of the 3 color/size's share of the Y total instead of all colors assigned to that style.</p>
+        <p>If applying a group level scale and the style/color is not available in all sizes defined for the size category, <MadCap:variable name="AR.A&amp;R short" /> uses only the scale ratio for the SKUs that are applicable. Before being applied, the size scale is re-apportioned to 100%.</p>
+        <p>For example, Style ABC-Wht is only available in 3 of the sizes defined for size category X, so the group ratio percentage for each scale cannot be directly applied. Collectively the 3 sizes account for a total ratio of Y. The system will then apply each of the 3 size's share of the Y total instead of using the ratio based on all sizes for entire size category.</p>
+        <p>If at distribution time, the SKU quantity available is not known, which means that A&amp;R generates the order quantities for POM, and a SKU is not re-orderable:</p>
+        <ol>
+            <li><MadCap:variable name="AR.A&amp;R short" /> sets the SKU's scale and SQ to 0 and the corresponding SKU status to <i>Not Re-orderable</i>.</li>
+            <li>The size scale is re-apportioned to 100 % based on orderable SKUs and <MadCap:variable name="AR.A&amp;R short" /> applies the scale element based on total share of the orderable SKUs instead of using the total ratio for all SKUs.</li>
+            <li>For each SKU/Grade, calculate SKU/grade SQ as <i>SKU/Grade SQ = SKU scale * SQ per Location</i> for the style/color/grade</li>
+            <li>Each SKU/Grade SQ is rounded to whole units using standard rounding.</li>
+        </ol>
+    </body>
+</html>

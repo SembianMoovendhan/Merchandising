@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>11013 - MA Internal - Purge History<MadCap:concept term="Pipe" /></h1>
+        <p>This segment cleans up MA history tables for a certain period based on the MA post parameter settings.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified with Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">FoundConnectString</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Foundation Database Connection String</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p>The OLE DB Connection String used to connect to the Foundation database. </p>
+                                <p><span class="note">Note</span>: The value of this parameter must match the string value of the registry key FoundationConnectStr at [HKEY_LOCAL_MACHINE\SOFTWARE\STS Systems\Pipeline\PipelineRepository] on the Pipeline Application server.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A synchronization locking mechanism is applied on the segment, so that this segment only runs if the A&amp;R service that posts Loss and Extra sales to MA is not in progress.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>These parameters in the MA post parameter tables are used:</p>
+                <ul>
+                    <li>Post parameter 23 “max week from Infobase”: specifies the current merchandising week.</li>
+                    <li>Post parameter 97 – 100: the number of days to be cleaned up in the flash sales history tables.</li>
+                    <li>Post parameter 101 – 124: the number of weeks, periods or years to be cleaned up in the history, on hand history, component history and on order allocation history tables.</li>
+                    <li>Post parameter 81 – 88: specifies the number of styles or merchandise groups to be deleted from different levels of history tables within a batch.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The segment does not require any Pipeline dlls to be installed.</p>
+                <p>This segment cleans up the history, on hand history, component history and on order allocation history tables at these  levels:</p>
+                <ul>
+                    <li>Merchandise level (4)</li>
+                    <li>SKU</li>
+                    <li>Style</li>
+                    <li>Style color</li>
+                    <li>Merchandise group</li>
+                    <li>Summary period level (3)</li>
+                    <li>Week</li>
+                    <li>Period</li>
+                    <li>Year</li>
+                    <li>Summary location level (2)</li>
+                    <li>Location</li>
+                    <li>Chain</li>
+                </ul>
+                <p>This segment cleans up the flash sales history tables at these levels:</p>
+                <p>Merchandise level (2):</p>
+                <ul>
+                    <li>Style</li>
+                    <li>Merchandise group</li>
+                </ul>
+                <p>Summary period level (1):</p>
+                <ul>
+                    <li>Day</li>
+                </ul>
+                <p>Summary location level (2):</p>
+                <ul>
+                    <li>Location</li>
+                    <li>Chain</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None available.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Post parameter 90 “Log File Path to Purging History”: specifies the path and file name for the log file generated by this segment.</MadCap:conditionalText>
+                </p>
+                <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">If the segment  fails, search the Manager log in the Pipeline folder on the Pipeline server for error messages.</MadCap:conditionalText>
+                </p>
+                <p MadCap:conditions="JobManagement.Client">No troubleshooting information is currently available for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

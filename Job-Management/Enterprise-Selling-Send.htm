@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Enterprise Selling.Send Inventory Movements<MadCap:concept term="Pipe" /></h1>
+        <p>This job calls an Enterprise Selling web service to send the inventory movements to Enterprise Selling. After it is initiated, this job publishes the net effect of the inventory movements for each SKU and location since the last time if was generated.</p>
+        <p>You schedule the frequency at which the inventory movements are sent to Enterprise Selling, for example every 5 minutes. Make sure that this job doesn't run when Nsb.EnterpriseSelling.GenerateRefreshFiles.exe is running.</p>
+        <MadCap:snippetBlock src="../Resources/Snippets/NewSnippet1.flsnp" />
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="178px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="375px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.EnterpriseSelling.SendInventoryMovements.exe</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Nsb.EnterpriseSelling.SendInventoryMovements.exe.config</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <h3>Parameters in the parameter_system table of the Merchandising database used by this job</h3>
+                <ul>
+                    <li>installed_es_flag: indicates whether Merchandising interfaces with Enterprise Selling. If set to False, this job can’t be run.</li>
+                    <li>last_ib_inventory_id: indicates the maximum ib_inventory_id at the time this job was last run. This parameter is updated to the current maximum ib_inventory_id when this job is successfully completed.</li>
+                    <li>last_ib_allocation_id: indicates the maximum ib_allocation_id at the time this job was last run. This parameter is updated to the current maximum ib_allocation_id when this job is successfully completed.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Configuration file parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>These configuration file keys can be used for troubleshooting if you have difficulty connecting to the ES server:</p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Function</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Possible values</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">GenerateTextFile</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Whether to generate a log file with inventory movements sent to Enterprise Selling by the Web service. The log file is called InventoryMovements.txt and will be in the location specified by TextFilePath.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>1 = Generate log file</p>
+                                <p>0 = Do not generate log file </p>
+                                <p>Defaults to 0.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">TextFilePath</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Path for InventoryMovements.txt log file will when GenerateTextFile is set to 1. The directory must be created prior to running this job.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Defaults to C:\NSB Interface\ES Interface\In Progress. Should be changed before use.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">WorkingOffline</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                                <p MadCap:conditions="JobManagement.Hidden">Indicates whether this job will call the Enterprise Selling web service for inventory movements.</p>
+                                <p>Must always be set to 0, for internal use only.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p MadCap:conditions="JobManagement.Hidden">1 = Job will not call the web service</p>
+                                <p MadCap:conditions="JobManagement.Hidden">0 = Job will call the web service</p>
+                                <p>Default is 0.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Configuration file key</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can set this configuration file key for performance reasons.</p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Function</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Possible Values</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">BatchSize</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Number of records to read from Merchandising and send to Enterprise Selling for each transaction</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Default: 1000000. Can be changed based on performance requirements.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting switch</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Switch</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Purpose of Switch </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Comments</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">ESMethods</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">If enabled, an entry is added to the trace output file each time an internal method begins and ends.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Setting the switch to ON (1) can help pinpoint the method that caused the error, which will be the last method that started.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>The Client configuration elements of Enterprise Selling service are stored in the system.serviceModel section of the config file, this is an example of the system.serviceModel section that is configured for the web service that is available on server es_machine_name and port number 8090:</p>
+                <div class="code">&lt;system.serviceModel&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">	&lt;bindings&gt;</div>
+                <div class="code" style="text-indent: 1in;">		&lt;basicHttpBinding&gt;</div>
+                <div class="code" style="text-indent: 1.5in;">		&lt;binding name="InventoryManagerSoapBinding" closeTimeout="00:01:00"</div>
+                <div class="code" style="text-indent: 2in;">			openTimeout="00:01:00" receiveTimeout="00:10:00"</div>
+                <div class="code" style="text-indent: 2in;">			sendTimeout="00:01:00" allowCookies="false" </div>
+                <div class="code" style="text-indent: 2in;">			bypassProxyOnLocal="false" hostNameComparisonMode="StrongWildcard"</div>
+                <div class="code" style="text-indent: 2in;">			maxBufferSize="65536" maxBufferPoolSize="524288"</div>
+                <div class="code" style="text-indent: 2in;">			maxReceivedMessageSize="65536" messageEncoding="Text"</div>
+                <div class="code" style="text-indent: 2in;">			textEncoding="utf-8" transferMode="Buffered"</div>
+                <div class="code" style="text-indent: 2in;">			useDefaultWebProxy="true"&gt;</div>
+                <div class="code" style="text-indent: 1.5in;">		&lt;readerQuotas maxDepth="32" maxStringContentLength="8192" </div>
+                <div class="code" style="text-indent: 2in;">			maxArrayLength="16384" maxBytesPerRead="4096"</div>
+                <div class="code" style="text-indent: 2in;">			maxNameTableCharCount="16384" /&gt;</div>
+                <div class="code" style="text-indent: 1.5in;">		&lt;security mode="None"&gt;</div>
+                <div class="code" style="text-indent: 2in;">		&#160;&#160;&lt;transport clientCredentialType="None" proxyCredentialType="None" 			realm="" /&gt;</div>
+                <div class="code" style="text-indent: 2in;">		&#160;&#160;&lt;message clientCredentialType="UserName" algorithmSuite="Default" /&gt;</div>
+                <div class="code" style="text-indent: 1.5in;">		&lt;/security&gt;</div>
+                <div class="code" style="text-indent: 1.5in;">		&lt;/binding&gt;</div>
+                <div class="code" style="text-indent: 1in;">		&lt;/basicHttpBinding&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">	&lt;/bindings&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">	&lt;client&gt;</div>
+                <div class="code" style="text-indent: 1in;">	&lt;endpoint address="http://es_machine_name:8090/axis/services/</div>
+                <div class="code" style="text-indent: 1.5in;">		InventoryManager" binding="basicHttpBinding"</div>
+                <div class="code" style="text-indent: 1.5in;">		bindingConfiguration="InventoryManagerSoapBinding"</div>
+                <div class="code" style="text-indent: 1.5in;">		contract="InventoryManagerProxy" name="InventoryManager" /&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">	&lt;/client&gt;</div>
+                <div class="code">&lt;/system.serviceModel&gt;</div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Error messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cause</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Solution</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Parameter 'installed_es_flag' is set to false, cannot post inventory movement to Enterprise Selling.</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Column installed_es_flag in table parameter_system in the Merchandising database is set to 0.</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Do not enable this job if Merchandising does not interface with Enterprise Selling. If Merchandising interfaces with Enterprise Selling and this job needs to be run, set installed_es_flag in parameter_system to 1 in the Merchandising database.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

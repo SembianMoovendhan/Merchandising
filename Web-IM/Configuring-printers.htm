@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:conditions="Default.extract-webim-to-pdf">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" /><title>Configuring printers for mobile devices</title>
+        <meta name="description" content="Describes how to configure Web IM for ticket printing for both Zebra and Monarch printers for mobile devices." />
+    </head>
+    <body>
+        <h1>Configuring printers for mobile devices<MadCap:concept term="WIM" /></h1>
+        <h3>Printers supported</h3>
+        <p>Configure any printer that can be configured as a printer on a Windows machine, as long as:</p>
+        <ul>
+            <li>connection is either through serial, parallel, USB, or network, using the "Generic / Text Only" printer driver,</li>
+            <li>the printer must support ZPL (Zebra printer language) or MPCL (Monarch printer language).</li>
+        </ul>
+        <h2><a name="Installi"></a>Installing Retail Print Service</h2>
+        <p>For Zebra and Monarch printers, Aptos' proprietary <b>Retail Print Service</b> needs to be available.  There are two options for its use.  Currently these options are mutually exclusive.</p>
+        <p>In each case, the service uses port 9099 (by default) to listen for print requests.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Option 1: Local PC</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The <b>Retail Print Service</b> will be installed on a PC where one or more printers are already configured, either as local or a network printers.  In this configuration, this service instance will used when printing tickets from the local machine.</p>
+                <h3>To install Retail Print Service:</h3>
+                <ol>
+                    <li>Ensure .Net Framework version 4.6.1 or later is installed on the machine.</li>
+                    <li>Copy RetailPrintService.zip file from the Merchandising server (from &lt;installation_folder&gt;\Retail\Tools\Merchandising\) and paste it locally (such as in the C:\ drive) on a PC where a Zebra or Monarch printer is configured and unzip it.</li>
+                    <li>Open the command prompt (cmd.exe) as an Administrator and change the directory to the folder you just unzipped in the previous step.</li>
+                    <li>Run InstallRetailPrintService.bat, which will delete the existing RetailPrintService Windows Service (if it was already installed) and then re-install it.</li>
+                    <li>Configure the printers according to the steps in <b><MadCap:xref href="#Configur">Configuring Printers</MadCap:xref></b>, below.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Option 2: Central print service</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The <b>Retail Print Service</b> is installed on the Merchandising Application server, and can be used as a central print service for all stores and mobile devices.  This service is installed with the application service and should be running by default. If using this option, all ticket printers need to be added as printers to the server, and the configuration needs to be completed according to the steps in <b><a href="#Configur">Configuring Printers</a></b>, below.</p>
+                <p>The Web IM web.config file should be edited to add a config setting indicating where the Retail Print Service is installed:</p>
+                <p>WebIM web.config change</p>
+                <p class="code">&lt;add key="TicketPrintServerUrl" value="http://appsvr1-dv-mtl:9099/" /&gt;</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h2><a name="Configur"></a>Configuring Printers</h2>
+        <p>There are two options for configuring the printers revealed by an instance of the service:</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Option 1: TicketPrinterConfiguration.csv</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Printers can be defined in this CSV file.  Any text editor can be used to edit it.The service will read this file any time it is changed.</p>
+                <p class="warning" MadCap:autonum="&lt;b&gt;Warning: &lt;/b&gt;"> If Excel is used, be aware that it may strip leading zeros from the strings in the file. </p>
+                <p>The printers can be configured to have defaults by enterprise, location, ticket format, and location+ticket format.</p>
+                <table style="width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');margin-left: 0;margin-right: auto;caption-side: top;" class="TableStyle-PatternedRows" cellspacing="0">
+                    <caption style="text-align: left;font-weight: bold;">Sample configuration</caption>
+                    <col class="TableStyle-PatternedRows-Column-Regular" style="width: 172px;" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" style="width: 190px;" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" style="width: 147px;" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <th class="TableStyle-PatternedRows-HeadE-Regular-Header1">Printer name</th>
+                            <th class="TableStyle-PatternedRows-HeadE-Regular-Header1">Ticket format code</th>
+                            <th class="TableStyle-PatternedRows-HeadE-Regular-Header1">Location code</th>
+                            <th class="TableStyle-PatternedRows-HeadD-Regular-Header1">Note</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">ZD410</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Default for all locations and ticket formats where not overridden</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">ZD410-AB</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">AB</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Default for ticket format AB for all locations</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">ZD410-0000</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">1000</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Default for location 0000 for any format where not overridden</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">ZD410-AB-0000</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">AB</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">1000</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Specific printer for format AB at location 0000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Option 2: RetailPrintService.exe.config</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This is a simpler mechanism for defining printers, and is no longer recommended.</p>
+                <p>If different printers are used for different ticket formats, additional config entries can be added to the same file with a key/value pair for each Ticket Format Code:</p>
+                <p class="code">&lt;add key="CODE_PrinterName" value="printer"/&gt;</p>
+                <p>&#160;</p>
+                <h3>Example configuration with different printer for ticket format 65</h3>
+                <p class="code">&lt;add key="PrinterName" value="ZD410" /&gt;</p>
+                <p class="code">&lt;add key="65_PrinterName" value="ZD420" /&gt;</p>
+                <p>&#160;</p>
+                <p class="tip" MadCap:autonum="&lt;b&gt;Tip: &lt;/b&gt;">Changes to this file requires the service to be restarted to take effect.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h2>Printing from PCs</h2>
+        <p>To print from a PC (Internet Explorer), you must install <b>Retail Print Service</b> (following the steps in <MadCap:xref href="#Installi">Installing Retail Print Service</MadCap:xref> above), on every PC that will be used to print tickets. In other words, you cannot print from one PC using a service running on another PC.</p>
+        <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Retail Print Service must be installed on every PC that needs ticket printing functionality.</div>
+        <h2>Printing from iOS Devices</h2>
+        <p>To configure printing on Monarch printers from iOS devices (iPod, iPad, and iPhone):</p>
+        <ol>
+            <li>Follow the steps in <a href="#Installi">Installing Retail Print Service</a> section to install <b>Retail Print Service</b>.</li>
+            <li>Ensure port 9099 is open in firewall settings.</li>
+            <li>Install the native Web IM app (version 5.2.0 or higher) from Apple Store. Version 5.2.0 requires iOS 9.2 or higher.</li>
+            <li>In Web IM's Settings page, enter the IP address and port number of a PC running <b>Retail Print Service</b>.</li>
+        </ol>
+        <p>Now you are ready to print tickets from the native Web IM app.</p>
+        <div class="warning" MadCap:autonum="&lt;b&gt;Warning: &lt;/b&gt;">On iOS devices, it is not possible to print from Safari or any other browser because these apps do not have a mechanism to specify the IP address and port number of a Zebra printer; printing is only available through Web IM app.</div>
+        <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Zebra printers normally listen on port 9100 for print requests, unless the printer's default configuration is changed.</div>
+        <div class="tip" MadCap:autonum="&lt;b&gt;Tip: &lt;/b&gt;">Configuring the IOS application in this way connects the device to a single printer only. If you need different printers for different ticket formats, the setup should be done for the <b>Retail Print Service</b>.</div>
+        <h2>About Internet Explorer Options</h2>
+        <p>When printing from Internet Explorer (whether using Zebra or Retail Print Service), you must ensure that the 'Access data sources across domains' option is not disabled. To do that:</p>
+        <ol>
+            <li>In IE, open 'Internet Options' dialog.</li>
+            <li>Go to 'Security' tab and select the appropriate zone for your implementation. For example, if Web IM is on your intranet, select 'Local intranet' zone.</li>
+            <li>Click on 'Custom level...' button to open Security Settings for that zone.</li>
+            <li>
+                <p>Scroll down to 'Miscellaneous' category and ensure that 'Access data sources across domains' underneath it is set to either 'Enable' or ' Prompt'. Here's a screenshot of this setting.</p>
+                <p>
+                    <img src="Images/IE-options-for-printing.png" style="mc-thumbnail: popup;mc-thumbnail-max-width: 330px;" />
+                </p>
+                <p class="tip" MadCap:autonum="&lt;b&gt;Tip: &lt;/b&gt;">If you select 'Prompt', then when you print in IE, you'll get a pop up from the browser similar to the one shown below; click <b>Yes</b> to proceed (clicking 'No' will interrupt the print process).</p>
+                <p>
+                    <img src="Images/IE-print-option-2.png" />
+                </p>
+            </li>
+            <li>
+                <p>Click <b>OK</b> and in both 'Security Settings' and 'Internet Options' dialogs, then restart IE.</p>
+            </li>
+        </ol>
+        <h2>Installing Printers with Powershell</h2>
+        <p>These powershell commands can be used to define a printer port and printer:</p>
+        <p class="code">add-printerport -Name "ZD410_0000_XD" -PrinterHostAddress "192.168.1.10" -PortNumber 9100</p>
+        <p class="code">&#160;</p>
+        <p class="code">add-printer -Name "ZD410_0000_XD" -PortName "ZD410_0000_XD" -DriverName "Generic / Text Only"</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>This can be included in a script, for example, DefinePrinter.ps1</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p class="code">#sample script for mass-definition of printers</p>
+                <p class="code">AddPrinterWithPort "ZD410-L10" "192.168.1.1" 9099</p>
+                <p class="code">Function AddPrinterWithPort</p>
+                <p class="code">{</p>
+                <p class="code">param</p>
+                <p class="code">(</p>
+                <p class="code">[string]$printerName = $( throw "Missing required parameter printerName"),</p>
+                <p class="code">[string]$printerIp = $( throw "Missing required parameter printerIp"),</p>
+                <p class="code">$printerPort = 9099</p>
+                <p class="code">)</p>
+                <p class="code">Write-Output $printerName $printerIp $printerPort</p>
+                <p class="code">&#160;</p>
+                <p class="code">Add-PrinterPort -Name $printerName -PrinterHostAddress $printerIp -PortNumber $printerPort</p>
+                <p class="code">Add-Printer -DriverName "Generic / Text Only" -Name $printerName -PortName $printerName</p>
+                <p class="code">&#160;</p>
+                <p class="code">}</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p class="tip" MadCap:autonum="&lt;b&gt;Tip: &lt;/b&gt;">You should choose a printer name that indicates its type, location name, and ticket format it is used for if applicable.</p>
+    </body>
+</html>

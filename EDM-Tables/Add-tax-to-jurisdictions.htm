@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Adding taxes to jurisdictions<MadCap:concept term="EDM" /></h1>
+        <p>In many countries, retail prices include tax. You can identify these included taxes so that Merchandising can remove them from retail prices when calculating IMU%. Deleting or modifying the tax rate for a jurisdiction doesn't affect the current price or trigger the repricing of styles. Merchandising applies the new rate when pricing new styles or when a price change is issued for existing styles.</p>
+        <p>For how to set up a jurisdiction's tax structure, including information about tax types, tax rate codes and tax exceptions that make up a tax structure, see <a href="Tax-rates.htm">Taxes</a>.</p>
+        <h3>About surtaxes</h3>
+        <p>A <i>surtax</i> is a jurisdiction/tax type/tax rate code combination that is charged on another jurisdiction/tax type/tax rate code combination. You can exempt goods from one or both tax combinations.</p>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <p>For example, in the jurisdiction of Quebec, PST (provincial sales tax) is applied to GST (goods and services tax). If you buy an item, GST is based upon its price, while PST is based upon its price plus the applicable GST amount. Books are exempt from GST but not PST. Food is exempt from both GST and PST.</p>
+            <p>This table shows how taxes and surtaxes can be defined to handle this case.</p>
+            <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                <col width="76px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                <col width="75px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                <col width="77px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                <col width="71px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                <col width="157px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                <thead>
+                    <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                        <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Tax Type</td>
+                        <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Tax Rate Code</td>
+                        <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Surtax Type and Rate</td>
+                        <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Default</td>
+                        <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Rate %</td>
+                        <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Applies to</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">GST</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">01</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Null</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">7.5</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">All goods except books and food</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PST</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">01</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">GST-01</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">8.25</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">All goods except books and food</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">GST</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">02</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Null</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0.0</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Books and food</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PST</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">02</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">GST-02</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0.0</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Food</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">PST</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">03</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">GST-02</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">No</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">8.25</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Books</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>If you purchase a $100 watch, GST-01 and PST-01 apply. GST is based on $100 and is $7.50. PST is based on $107.50 and is $8.87.</p>
+            <p>If you purchase $100 worth of groceries, GST-02 and PST-02 apply. Both GST and PST come to $0.00.</p>
+            <p>If you purchase a $100 medical textbook, GST-02 and PST-03 apply. GST is $0.00. PST is based on $100 and is $8.25.</p>
+        </div>
+        <h3>About the effective date</h3>
+        <p>When you enter a tax rate you set the date when it becomes active. There must always be a tax rate in effect for the jurisdiction. You can't have a period in your merchandising calendar when no tax rates are in effect for the jurisdiction.</p>
+        <p>You can have more than one tax rate per jurisdiction. Merchandising ensures that only one rate of each type is active at a time by setting the <i>effective to</i> date for each tax rate to the day before the <i>effective from</i> date of the next rate to take effect.</p>
+        <p>If no other tax rate of this type in the table has a later <i>effective from</i> date, the <i>effective to</i> date of the rate remains Null and the rate stays in effect permanently. Only one tax rate of each type can have a Null <i>effective to</i> date.</p>
+        <p>
+            <img src="../EDM-Parameters/Images/Tax_rates.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To add a tax structure to a jurisdiction</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Navigation Bar</b> select <b>General</b> &gt; <b>Taxes</b> &gt;&#160;<b>Tax Rates</b></li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>Select a jurisdiction where you want to add a tax type/tax rate and click <b>Open</b>.</li>
+                    <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                        <col width="108px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="444px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Tax Type</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. Tax type to which the tax rate code applies in the jurisdiction. The same tax type can be selected many times, as long as it is associated with a unique tax rate code each time. Can't be modified.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Tax Rate Code</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p>Required. Can't be modified. The jurisdiction must be defined before this can be assigned.</p>
+                                    <p>Tax rate code applied to the tax type in the jurisdiction. Must be unique in the tax type for this jurisdiction.</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Tax Rate Description</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. Description for the tax rate code.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Surtax Type and Rate</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p>If you are defining a surtax, this identifies the tax type/tax rate code combination that the surtax is charged upon. Must be any other valid tax type/tax rate code for the jurisdiction. Can be modified at any time. </p>
+                                    <p>Default: Null.</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Surtax Description</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Read only. Description for the surtax type and rate.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Tax Inclusive</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required for <a href="About-countries-and-jurisdictions.htm#Sales_jurisdiction">sales</a> or <a href="About-countries-and-jurisdictions.htm#Sales_and_sourcing_jurisdiction">sales and sourcing</a> jurisdiction types. Not applicable to <a href="About-countries-and-jurisdictions.htm#Sourcing_jurisdiction">sourcing</a> jurisdictions. Select to have the tax included in jurisdiction retail prices. Used by POM to verify that tax must be removed before calculating IMU%. Can be modified. Default: not selected.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Default</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. Default tax rate code for the jurisdiction/tax type. Can be modified. Only one tax type/tax rate code combination per jurisdiction can be the default.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Tax rates for tax</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Shows the Tax Type and Tax Rate Code of the tax selected in the Tax grid. All tax rates defined for the selected tax type/rate combination are shown.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Rate</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. The tax rate, expressed as a percentage. Numeric, 0-100%. Can be modified. Jurisdiction/tax type/tax rate code combination must be defined before a rate can be assigned. </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Effective From Date</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p>Required. Date when the tax rate becomes effective. Does not have to be a date from the merchandising calendar. </p>
+                                    <p>If this is the first rate being entered for the tax, the default value  is one year prior to the current date because at least one tax rate must have an effective from date one year prior to the current date. Subsequent rates default to the current date. You can select the actual date.</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Effective To Date</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Date when the tax rate ceases to apply. Default is one day prior to the <i>effective from</i> date of the next tax rate. If a subsequent tax rate isn't entered, the date is Null and the rate remains in effect indefinitely.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <li>In the <b>Taxes</b> tab put your cursor in the first empty row and select a <b>Tax Type</b> and <b>Tax Rate Code</b>.</li>
+                    <li>If you are adding a surtax, select a <b>Surtax Type and Rate</b>.</li>
+                    <li>Enter a <b>Rate</b>, <b>Effective From Date</b> and, if required, an <b>Effective To Date</b> in <b>Tax rates for tax</b>.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To edit a tax structure in a jurisdiction</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Navigation Bar</b> select <b>General</b> &gt; <b>Taxes</b> &gt;&#160;<b>Tax Rates</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>Select a jurisdiction where you want to modify a tax type/tax rate and click <b>Open</b>.</li>
+                    <li>In the <b>Taxes</b> tab, make the changes.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To delete a tax structure from a jurisdiction</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>There are two Remove buttons in the Taxes tab: one for the Tax grid and the other for the Tax Rates for Tax grid. When you delete a tax type or tax rate, make sure you click the correct button. Otherwise, you will delete information from the wrong grid.</p>
+                <ol>
+                    <li>On the <b>Navigation Bar</b> select <b>General</b> &gt; <b>Taxes</b> &gt;&#160;<b>Tax Rates</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>Select a jurisdiction where you want to delete a tax type/tax rate and click <b>Open</b>.</li>
+                    <li>In the <b>Taxes</b> tab select a tax type or tax rate to delete and click <b>Remove</b> &gt; <b>Yes</b>.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

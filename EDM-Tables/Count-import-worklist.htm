@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Count Import worklist<MadCap:concept term="EDM" /></h1>
+        <p>Inventory Management requires that you take a physical inventory of the SKUs at each location on a regular periodic basis, such as one or two times a year, for example. You capture  inventory counts using PDT devices and then import into the Inventory Management module using an ASCII interface file. The Count Import Worklist lets you to define the contents and layout of the ASCII interface file. Only SKUs that have a UPC can be imported into Inventory Management for physical inventory purposes.</p>
+        <p>
+            <img src="Images/CountImportDefinitionFixed1.png" style="width: 372.4791px;height: 184.9603px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 0.9993744px;mc-thumbnail: inherit;" />
+        </p>
+        <p style="margin-top: 3pt;text-indent: 0px;">Count Import definition screen for fixed import type</p>
+        <p>
+            <img src="Images/CountImportDefinitionDelimited.png" style="width: 367.9997px;height: 177.2794px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.000076px;mc-thumbnail: inherit;" />
+        </p>
+        <p>Count Import definition screen for delimited import type</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To add a count import definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can create as many count import definitions as you need. Each count import definition has its own code. You select a count import definition each time you take a physical inventory count in Inventory Management. A count import definition must include at least one type. If a fixed count import definition includes more than one type, the start position and field length of each type must not overlap the start position and length of any other type.</p>
+                <ol>
+                    <li>On the <b>Navigation Bar</b> select <b>General</b> &gt; <b>Inventory</b> &gt; <b>Count Import</b>.</li>
+                    <li>On the <b>File</b> menu, select <b>New</b>.<br /></li>
+                    <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                        <col width="116px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                        <col width="436px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                        <thead>
+                            <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                                <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                                <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Code</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required, unique alphanumeric field, max. 8 characters.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Import Type</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required field that controls how the import field is defined. Select  Delimited or Fixed. If you select Fixed, the start positions and field lengths for each count import definition cannot overlap.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Description</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required, alphanumeric description of the count import definition code, max. 60 characters.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Delimiter</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required and accessible if the Import type is Delimited. Select  Tab, Semi-colon, Comma or  Space.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Active</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Select to use the count import definition in an ASCII interface file. Default: Selected.</td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Type</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                    <p>Required . What the import field (bound by a delimiter or specific start position and length) represents.</p>
+                                    <ul>
+                                        <li>Cost (home currency)</li>
+                                        <li>Cost (local currency) Location</li>
+                                        <li>Retail (home currency)</li>
+                                        <li>Retail (location currency</li>
+                                        <li>UPC</li>
+                                        <li>Units</li>
+                                        <li>Zone</li>
+                                        <li>Pack Code. </li>
+                                    </ul>
+                                    <p>For example, if a field bound by a comma delimiter represents the location code, you select Location. If a field with start position of 3 and length of 4 represents the number of units, you select Units.</p>
+                                </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Start Position</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required and accessible if the Import type is Fixed. Must be an integer equal to or greater than 1. Start position indicates where (at which byte position) the Type (such as Location, UPC, Units or Zone) begins. For example, if the Type is UPC, a start position of 1 means that the UPC number starts at byte position 1 in each record of the import file. </td>
+                            </tr>
+                            <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                                <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Length</td>
+                                <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                    <p>Length of the Type field, required if the Import type is Fixed. Must be an integer equal to or greater than 1. </p>
+                                    <p>For example, if Type is UPC and you use a 12-digit UPC number, the length is 12. </p>
+                                    <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The values in the Start Position and Length fields enable Inventory Management to extract data from each record in the import file. </div>
+                                    <p>If you select Location in the Type field, the value in the Length field must be equal to or greater than the length of the <a href="../EDM-Parameters/General-system-parameters.htm#Location_mask">location mask</a> set in general system parameters.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <li>In <b>Count Import</b> select an <span class="CharGUI">Import type</span> and click <b>OK</b>.</li>
+                    <li>In the count import definition header tType an alphanumeric reference in <b>Code</b>.</li>
+                    <li>Type a <b>Description</b> of the definition.</li>
+                    <li>If Import type is Delimited, select a <b>Delimiter</b>.</li>
+                    <li>Place the cursor in the first empty row in the <b>Type</b> table and select a type.</li>
+                    <li>If Import type is Fixed, enter a <b>Start Position</b> and <b>Length</b> for the type.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To edit a count import definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can edit any of the fields except for Import type.</p>
+                <ol>
+                    <li>On the <b>Navigation Bar</b> select <b>General</b> &gt; <b>Inventory</b> &gt; <b>Count Import</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>Select the definition to modify and click  <b>Open</b>.</li>
+                    <li>Make the changes.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To add types to a count import definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>Open the count import definition.</li>
+                    <li>Place the cursor in the first empty row in the <b>Type</b> table and select a type from the list.</li>
+                    <li>If Import type is Fixed, enter a <b>Start Position</b> and <b>Length</b> for the type.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To delete types from a count import definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>Open the count import definition and select the type to delete.</li>
+                    <li>Select <b>Table</b> &gt; <b>Remove</b> &gt; <b>Yes</b>.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To delete a count import definition</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A count import definition can be deleted at any time.</p>
+                <ol>
+                    <li>On the <b>Navigation Bar</b> select <b>General</b> &gt; <b>Inventory</b> &gt; <b>Count Import</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>Select a definition to delete and click <b>Open</b>.</li>
+                    <li>Clear the <b>Active</b> check box.</li>
+                    <li>
+                        <MadCap:snippetBlock src="../Resources/Snippets/Click Save  OK.flsnp" />
+                    </li>
+                    <li>On the <b>Navigation</b> bar select <b>Count Import</b>.</li>
+                    <li>Select the definition to delete and click <b>Document</b> &gt; <b>Delete</b> &gt; <b>Yes</b>.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

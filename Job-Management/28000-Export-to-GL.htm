@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>28000 - General Ledger Exp Tables to Text File&#160;-&#160;Export Trans<MadCap:concept term="Pipe" /></h1>
+        <p>This segment creates a text file that will be exported to a General Ledger application according to a pre-defined format. For a description of the file layout formats, see <a href="../Data-Load-Reference/Export-GL.htm">Exporting to General Ledger</a> in the Data Load Reference.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">AccountNumberLength</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">The number of characters allocated for the GL Account Number in the generated flat file.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">14</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ApplicationId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">The Merchandising Application ID.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">100</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CompanyId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">The company ID used by the Aptos Foundation Component that defines the database where the GL tables reside.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Company the segment is  installed for</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">GLExportProgId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>Prog ID of the FileFormat component. Possible valid values are:</p>
+                                <p>STSSLProcessing.STSLawsonFormat</p>
+                                <p>STSSLProcessing.STSGLFormatSTS</p>
+                                <p>STSSLProcessing.STSJDEFormat</p>
+                                <p>SLProcessing.StandardFixedLengthFormat</p>
+                                <p>STSSLProcessing.STSGLFormat (default)</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">LogFilePath</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">The folder where the log files will be saved.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">C:\STSInterface\GLLogs</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ModuleName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Module Name for General Ledger. Registry key on Pipeline Server that has CompanyId.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">GL</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">OutputFileName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Name of the output file generated by the segment. </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">GLExport.txt</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">OutputFilePath</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">The folder where the output file will be saved.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">C:\STSInterface\GL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Schedule this segment to run after segment 6001 Stock Ledger to General Ledger Export Tbls – Export Trans.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The input of this segment is the content of the gl_export table.</p>
+                <p>The text file is exported to a General Ledger application according to one of these pre-defined formats:</p>
+                <ul>
+                    <li><i>STSSLProcessing.STSLawsonFormat</i> is the General Ledger interface file created for Lawson (comma delimited except for the columns amount and sign).</li>
+                    <li><i>STSSLProcessing.STSGLFormatSTS</i> is the General Ledger interface file created for Auditworks.</li>
+                    <li><i>SLProcessing.StandardFixedLengthFormat</i> is identical to the STSSLProcessing.STSGLFormatSTS format but supports a larger mask for the Amount fields. Use this format if any of the Amounts will exceed 10 digits. </li>
+                    <li><i>STSSLProcessing.STSJDEFormat</i>  is the General Ledger interface file created for JDE (comma delimited but proprietary).</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The name of the log file produced is <i>SLGLExportToGL.log</i>. It contains information about the tasks performed by the segment, the parameters used to produce the file and the time the task was run, in the format hh-mm-ss. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The most common errors are related to configuration. </p>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">
+                                <p>Error</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">
+                                <p>Reason</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>-2147220504 - Last ID's do not match in post_parameter table in MA</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">&#160;</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>-2147220503 - Segment Parameter is empty or invalid</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">&#160;</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>-2147220502 - CRQ Table has invalid data</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">&#160;</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>-2147220501 - Transaction Failed</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">&#160;</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>Exception occured: Input string was not in a correct format</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">If integrating with Aptos E9, verify the value for the <span class="CharGUI">MerchGLAccountLength</span> parameter in the E9 nsb.merchandising.financials.exe.config file matches that of the <span class="CharGUI">AccountNumberLength</span> parameter for this segment.</p>
+                            </td>
+                        </tr>
+                        <tr MadCap:conditions="JobManagement.Internal" class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">
+                                <p>ERROR: There are no rows in gl_period table that is date_closed is null.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p style="margin-top: 0pt;margin-bottom: 0pt;">&#160;</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

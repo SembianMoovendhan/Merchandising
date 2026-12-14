@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>AR.Forecasting.Calculate Lost and Extra Sales<MadCap:concept term="Pipe" /></h1>
+        <p>This job calculates lost and extra sales. For more information, see <a href="../Allocation-and-Replenishment/Lost-extra-sales-schedules.htm">Lost and extra sale schedules</a> in <MadCap:variable name="AR.A&amp;R long" /></p>
+        <MadCap:snippetBlock src="../Resources/Snippets/NewSnippet1.flsnp" />
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="178px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="489px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.Forecasting.CalculateLostAndExtraSalesScheduledProcess.exe</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Nsb.Forecasting.CalculateLostAndExtraSalesScheduledProcess.exe.config</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Error messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1" style="text-align: left;">Message</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cause</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Solution</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows" style="text-align: left;">A Calculate Lost And Extra Sales Process is already running, can't run more than one at a time.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The system can run only one calculate lost and extra sales job at a time and there is already one running.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Try to run the job later.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows" style="text-align: left;">
+                                <p class="FieldName" style="text-align: left;">Following Exception(s) occurred : </p>
+                                <p class="FieldName" style="text-align: left;">Type of Exception: NsbSystem.TechnicalException </p>
+                                <p class="FieldName" style="text-align: left;">Exception Message: An error occurred during authentication: 'Error validating security data: invalid ApplicationID/CompanyID combination.'.</p>
+                                <p class="FieldName" style="text-align: left;">Exception Source: NsbSystem.Security”</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The user name and password used to create the job failed validation.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">In Server Manager check that the user name and password are in the security table,  match those associated with the job and that the user has access to the company specified in the job.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows" style="text-align: left;">The current week has not been defined in the calendar.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The current week is not defined in the table calendar_week in the Merchandising database.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">In Enterprise Data in Merchandising set up the calendar year weeks.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows" style="text-align: left;">
+                                <p class="FieldName" style="text-align: left;">A week that has not been defined in the calendar can't be reviewed for lost and extra sales. </p>
+                                <p class="FieldName" style="text-align: left;">A week that has not been defined in the calendar can't be used as an observation week for the calculation of lost and extra sales.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">A week that is within the range of Review Last X weeks is not defined in the table calendar_week.</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">In Enterprise Data in Merchandising set up the calendar year weeks.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

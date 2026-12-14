@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Requirements for data mapping Inventory Movement files between Enterprise Selling and Merchandising." />
+    </head>
+    <body>
+        <h1>Inventory movement<MadCap:concept term="ES" /></h1>
+        <p>In this file, each row is for one location and all of its SKUs and quantities are in the same row. Each field is separated by the pipe | delimiter. For example, Outlet ID | # of SKUS | SKU ID 1 | Qty | SKU ID 2 | Qty | SKU ID 3 | Qty</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" colspan="4">Enterprise Selling</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Merchandising</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Required</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Field Description</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Retailer_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Int</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Company ID</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Outlet_id</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Varchar 20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Location that generated the movement</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Location Hierarchy Group Code + Location Code</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Number of Skus</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Varchar 20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Number of SKUs to follow in the item file</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Number of SKUs that generated the inventory movement for the location.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">SKU</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Varchar 20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">The SKU that produced the movement</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">SKU ID</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Movement</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Integer</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Net movement for the SKU. A positive value means an increase in inventory and a negative value means a decrease.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Sum of all applicable inventory transactions since last movement file generation</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

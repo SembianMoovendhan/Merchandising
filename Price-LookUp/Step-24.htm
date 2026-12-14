@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>24. Setting PLU taxability<MadCap:concept term="PLU" /></h1>
+        <p>In PLU, the only setup you do for tax purposes is identify the taxability of items. Taxability is whether items are taxable, rather than the rate of tax, which is set up at the register. Depending on the register type, PLU may also need to provide information about which tax table the register needs to access to get an item’s tax rate.</p>
+        <h2>STORE and Thin Store</h2>
+        <p>These components in Aptos STORE establish the amount of tax to charge for an item.</p>
+        <ul>
+            <li>Tax item group: groups styles with the same pattern of taxability across the enterprise</li>
+            <li>Tax authority: government agencies that levy taxes</li>
+            <li>Tax zone: a geographic region that uniquely taxes</li>
+            <li>Tax rule: the actual tax rates</li>
+            <li>Zone authority: links tax authority to tax zone</li>
+            <li>Store: a standard store</li>
+            <li>Zip code tax zone: zip code that defines a tax zone</li>
+            <li>Tax Rule Assign: links the item group to an authority with a tax zone to a tax rule. Stores and zip codes are linked to tax zone.</li>
+        </ul>
+        <p>In PLU, the tax item group code is linked first to merchandise groups by profile linking. You can override this on a style-by-style basis. See <MadCap:xref href="Override-style-info.htm">Overriding PLU information by style</MadCap:xref> for information about overriding inherited PLU profiles at the style level.</p>
+        <p>To determine the tax item group code, known as <i>Tax Group Code</i> in Price Lookup, you need information on how the merchandise groups are taxed across the chain. Merchandise groups that have the same pattern of taxation across the enterprise share a tax group code.</p>
+        <h2>Tax example </h2>
+        <p>This example shows the code used to group styles based on how they are taxed across the chain. In this example items A and C share the same tax group code because the stores have the same pattern of tax.</p>
+        <p>The tax group code does not have to be a specific number, as long as PLU and POS are in synch. POS typically uses 1-20 for non-merchandise setup at stores, so tax group codes in PLU usually start at 21.</p>
+        <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+            <col width="48px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="140px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="136px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="133px" class="TableStyle-PatternedRows-Column-Regular" />
+            <col width="95px" class="TableStyle-PatternedRows-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRows-Head-Header1">
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Item</td>
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Tax Rate At Store 1</td>
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Tax Rate At Store 2</td>
+                    <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Tax Rate at Store 3</td>
+                    <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Tax Group</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">A</td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">7.5</td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">8</td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">No tax</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">1</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">B</td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">6</td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">9</td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">6</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">2</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-LightRows">
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">C</td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">7.5</td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">8</td>
+                    <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">No tax</td>
+                    <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">1</td>
+                </tr>
+                <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">D</td>
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">7.5</td>
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">8</td>
+                    <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">5</td>
+                    <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">3</td>
+                </tr>
+            </tbody>
+        </table>
+        <h2>Triversity</h2>
+        <p>Triversity uses tax tables to establish the tax rate of an item. For example, a register can have three tax tables:</p>
+        <ul>
+            <li>Tax table 1: 8% (Federal/GST)</li>
+            <li>Tax table 2: 7% (State/Provincial tax)</li>
+            <li>Tax table 3: 6% (other tax)</li>
+        </ul>
+        <p>PLU then sends a link between the item and the tax table, so that when the item is rung up, the register selects the correct table to obtain the correct rate.</p>
+        <p>To select tax table 1 in a profile, select the GST check box.</p>
+        <ul>
+            <li>To select tax table 2 in a profile, select the PST/State check box.</li>
+            <li>To select tax table 3 in a profile, select the Threshold 1 check box.</li>
+            <li>To select tax table 4 in a profile, select the Threshold 2 check box.</li>
+            <li>To select tax table 5 in a profile, select the VAT check box.</li>
+            <li>To select tax table 6 in a profile, select the Tax Table 6 check box.</li>
+            <li>To select tax table 7 in a profile, select the Tax Table 7 check box.</li>
+            <li>To select tax table 8 in a profile, select the Tax Table 8 check box.</li>
+            <li>To select tax table 9 in a profile, select the Tax Table 9 check box.</li>
+            <li>To select tax table 10 in a profile, select the Tax Table 10 check box.</li>
+            <li>To select tax table 11 in a profile, select the Tax Table 11 check box.</li>
+            <li>To select tax table 12 in a profile, select the Tax Table 12vcheck box.</li>
+            <li>To select tax table 13 in a profile, select the Tax Table 13 check box.</li>
+            <li>To select tax table 14 in a profile, select the Tax Table 14 check box.</li>
+            <li>To select tax table 15 in a profile, select the Tax Table 15 check box.</li>
+            <li>To select tax table 16 in a profile, select the Tax Table 16 check box.</li>
+        </ul>
+        <h2>PC Register</h2>
+        <ul>
+            <li>If there is one tax, select the PST/State tax check box</li>
+            <li>If there are two taxes, select the GST tax check box and one of:<ul><li>PST/store for tax table 1 at the register</li><li>Threshold 1 for tax table 2 at the register</li><li>Threshold 2 for tax table 3 at the register</li><li>VAT for tax table 4 at the register</li><li>tax table 6 for tax table 5 at the resister</li><li>Tax table 7 for table 6 at the register</li></ul></li>
+            <li>If there is no tax, don’t select any of the tax check boxes.</li>
+        </ul>
+        <p> </p>
+    </body>
+</html>

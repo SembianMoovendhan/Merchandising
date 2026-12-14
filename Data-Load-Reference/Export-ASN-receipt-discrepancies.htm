@@ -1,0 +1,242 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Exporting ASN receipt discrepancies<MadCap:concept term="DL" /></h1>
+        <p>Run the <a href="../Job-Management/Inventory-Send-Receipt-Dis.htm">Inventory.SendReceiptDiscrepanciesToWholesale</a> Services Administration job. A tab-delimited text file that conforms to the <a href="#File_layout">file layout</a> is created.</p>
+        <p>Import the exported file into the wholesale system. For information about running jobs, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>. </p>
+        <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">
+            <p>For data to be exported, the vendor’s <a href="../EDM-Tables/Add-and-edit-vendors.htm#Track_in-transit">Track in-transit</a> must be enabled and an ASN receipt must have posted a discrepancy to the sending location based on the Post in-transit inventory to discrepancy system parameter.</p>
+            <p>The Vendor UPC is included in the text file for a regular style. If there is no Vendor UPC, the In-house UPC is included. </p>
+            <p>Pack code and Pack UPC are not included in the text file.</p>
+            <p>The Wholesale system uses the data in the text file to find the net result of the discrepancy units if there are multiple ASN/PO Receipts for the same PO/SKU/Location. For example:</p>
+            <p>2 ASNs are generated from a PO.</p>
+            <p>Each ASN has 1 PO Receipt generated from the ASN.</p>
+            <p>The PO Receipts are in Received status and discrepancies have been posted.</p>
+        </div>
+        <p>&#160;</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="164px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="59px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="98px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="52px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="52px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="96px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="173px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Documents</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Loc</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">style</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">color</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">size</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Units</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Discrepancy Units</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PO 188001</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0098</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">100000886</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">010</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Small</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Ordered 90</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">1<span class="_Override" style="font-size: 80%;vertical-align: super;">st</span> ASN 000123</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0098</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">100000886</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">010</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Small</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Shipped 20</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">1<span class="_Override" style="font-size: 80%;vertical-align: super;">st</span> PO Receipt 212101</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0098</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">100000886</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">010</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Small</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Received 9</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">20-9=11</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">2<span class="_Override" style="font-size: 80%;vertical-align: super;">nd</span> ASN 000124</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0098</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">100000886</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">010</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Small</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Shipped 70</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">1<span class="_Override" style="font-size: 80%;vertical-align: super;">st</span> PO Receipt 212102</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">0098</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">100000886</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">010</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Small</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Received 68</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">70-68=2</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>The total discrepancy quantity is 13 (11 + 2) for PO 188001, style 100000886, color 010, size Small, location 0098. The text file that created to send receipt discrepancies to wholesale will includes this information. Note that the shipment reference number, vendor code and vendor style columns are not displayed.</p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+            <col width="77px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="104px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="70px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="99px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="73px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="55px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="124px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="83px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="137px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">ASN</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">PO Receipt</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">PO</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Style</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Color</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Size</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">UPC</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Location</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Discrepancy qty</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">000123</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">212101</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">188001</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">100000886</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">010</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Small</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">400000010234</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0098</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">11</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">000124</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">212102</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">188001</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">100000886</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">010</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Small</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">400000010234</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">0098</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">2</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>In this scenario the wholesale system calculates the sum of the discrepancy quantity from the multiple ASN/PO Receipts for the same PO/SKU/Location.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><a name="File_layout"></a>File layout</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                    <col width="67px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="191px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="67px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="191px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1"><span class="_Override" style="font-weight: bold; color: #ffffff;">Field #</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><span class="_Override" style="font-weight: bold;">Name</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1"><span class="_Override" style="font-weight: bold;">Field #</span>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1"><span class="_Override" style="font-weight: bold;">Name</span>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Vendor code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Color code</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Shipment reference number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Size code</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">ASN number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Vendor Style</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">PO Receipt number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">UPC</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">PO number</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Location code</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Style code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">12</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Discrepancy quantity</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>File layout example</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="width: 889px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="889px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p class="Code11" style="margin-top: 2pt;margin-bottom: 2pt;font-family: 'Courier New';font-weight: normal;font-style: normal;letter-spacing: 0em;color: #000000;text-decoration: none;font-size: 7pt;">100003  ShipRef003355  000778  212102  105501  100000578  010  Small  VS-TR-057811  400000835679  0099  2</p>
+                                <p class="Code11" style="margin-top: 2pt;margin-bottom: 2pt;font-family: 'Courier New';font-weight: normal;font-style: normal;letter-spacing: 0em;color: #000000;text-decoration: none;font-size: 7pt;">100003&#160;&#160;ShipRef003355  000778  212102  105501  100000578  010  Med  VS-TR-057811  400000835686  0099  1</p>
+                                <p class="Code11" style="margin-top: 2pt;margin-bottom: 2pt;font-family: 'Courier New';font-weight: normal;font-style: normal;letter-spacing: 0em;color: #000000;text-decoration: none;font-size: 7pt;">100003  ShipRef003355  000778  212102  105501  100000578  010  Lrg  VS-TR-057811  400000835693  0099  5</p>
+                                <p class="Code11" style="margin-top: 2pt;margin-bottom: 2pt;font-family: 'Courier New';font-weight: normal;font-style: normal;letter-spacing: 0em;color: #000000;text-decoration: none;font-size: 7pt;">500500  K100-819  000792  213091  105509  100000053  003  XS  JC-310-210-1  400000071138  1000  1</p>
+                                <p class="Code11" style="margin-top: 2pt;margin-bottom: 2pt;font-family: 'Courier New';font-weight: normal;font-style: normal;letter-spacing: 0em;color: #000000;text-decoration: none;font-size: 7pt;">500500  K100-819  000792  213091  105509  100000053  003  S  JC-310-210-1  400000071145  1000  3    	</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

@@ -1,0 +1,853 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Importing data from POS<MadCap:concept term="Inventory Management" /></h1>
+        <h3>Outbound documents</h3>
+        <p>An outbound document is a document received from POS that indicates that goods were moved out of a store.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Store acts on an IMRD of type Transfer</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>POS ships goods to another store or a warehouse</p>
+                <p>IM verifies the POS Request Document against current business rules in creating an Outbound Transfer from an IMRD and creates the Outbound Transfer document with a status of Sent. If the document does not pass all rules,  it is rejected with a reason.</p>
+                <table class="TableStyle-PatternedRows" style="width: 555px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="169px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="386px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">If</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">An Outbound Transfer exists with the POS Request Document number: It already exists for that transfer number.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Revalidate the transaction in Sales Audit using a new document number. <span class="note">Note</span> Document numbers are tracked manually from <MadCap:variable name="AR.Merchandising" />. Notify the receiving store to enter the items they receive against the new transfer, and not the one referenced on the documentation that is in the box with the items.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The referenced IMRD (for the transfer) does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Modify the document in Sales Audit, removing or correcting the IMRD reference.</p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Referenced IMRD has a status of <span class="CharGUI">Canceled</span></td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Reinstate the IMRD and set its status to Submitted in IM. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit or if you allow transactions that do not reference IMRDs (set in  Enterprise Data &gt; Employee &gt; User Preferences for creating transfers from an IMRD), modify the document by going to the transaction detail. Open the header attachment, remove the reference to the IMRD and save the transaction. Modifying the rejected transaction causes it to be revalidated in Sales Audit. </p><span class="note">Note</span> After the status of the IMRD is set to Submitted a download of this document is triggered. Notify the sending stores to disregard and not act on this document.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">A style, style color, or style size is not on the referenced IMRD</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Add style to IMRD in IM. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit; or</p>
+                                <p>If the system is set up to allow transactions that do not reference IMRDs (in Enterprise Data&gt; Employee &gt; User Preferences for creating transfers from an IMRD), modify the document by going to the transaction detail. Open up the header attachment, remove the reference to the IMRD and save the transaction. Modifying the rejected transaction will cause it to be revalidated in Sales Audit. </p>
+                                <p><span class="note">Note</span> After the status of the IMRD is set to Submitted a download of this document is triggered. Notify the sending stores to disregard and not act on this document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">A style/color/size quantity does not match allowed quantity on the referenced IMRD</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Modify the allowed quantity on the referenced IMRD. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit; or </p>
+                                <p>If the system is set up to allow transactions that do not reference IMRDs  for creating transfers from an IMRD), modify the document by going to the transaction detail. Open the header attachment, remove the reference to the IMRD and save the transaction. Modifying the rejected transaction will cause it to be revalidated in Sales Audit. </p>
+                                <p><span class="note">Note</span> After the status of the IMRD is set to Submitted a download of this document is triggered. Notify the sending stores to disregard and not act on this document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The receiving location number is equal to the sending location number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Correct the transaction (location number) in Sales Audit and revalidate.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">POS Request Document number falls within the system-assigned IM transfer number range: Invalid transfer number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Change the range of numbers at the store.</p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit using a new document number. <span class="_Override" style="font-weight: bold;">Note:</span> Document numbers are tracked manually from the system. </p>
+                                <p><span class="note">Note</span> After the status of the IMRD is set to Submitted a download of this document is triggered. Notify the sending stores to disregard and not act on this document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Item does not exist, Location does not exist, Container type does not exist, Missing “to” location.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit, or the data in Merchandising. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Ship past allowable backdate days Merchandising parameter: Ship Date must be between the current date and the current date less Allowable Backdate Days.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit.</p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Send Date past allowable End send date specified: Send Date must be before End send date specified in the document</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>INS only: store acts on a transfer with a status of Ready to Send</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>POS ships goods to another store or a warehouse. IM verifies the POS Request Document against current business rules in updating an Outbound Transfer and updates the Outbound Transfer document with a status of  Sent.</p>
+                <p>If the document does not pass all rules, the document is rejected with a reason.</p>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="163px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="389px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">If</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Referenced Transfer does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correcting the transfer number in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Referenced transfer is not of status Ready to send: The status of the transfer is Canceled, Sent or Received</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>If the transfer was canceled in IM: </p>
+                                <p class="ListTableAlphaFirst">Reinstate the transfer (setting the status of the transfer to “Ready to Send”). </p>
+                                <p class="ListTableAlphaFirst">Revalidate the transaction in Sales Audit. If the transfer status is “Sent” or “Received”: Investigate the situation (the store cannot do subsequent transfer sends for the same document).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">A style, style color, or style size is not on the referenced IMRD</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Add style to IMRD in IM. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit; or </p>
+                                <p>If the system is set up to allow transactions that do not reference IMRDs (via <span class="CharGUI">Enterprise Data &gt; Employee &gt; User Preferences</span> for creating transfers from an IMRD), modify the document by going to the transaction detail. Open the header attachment, remove the reference to the IMRD and save the transaction. Modifying the rejected transaction will cause it to be revalidated in Sales Audit. </p>
+                                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">When the status of the IMRD is set to Submitted, a download of this document is triggered. Tell sending stores  to disregard and not act on this document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">A style/color/size quantity does not match allowed quantity on the referenced IMRD</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Modify the allowed quantity on the referenced IMRD. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit; or </p>
+                                <p>If the system is set up to allow transactions that do not reference IMRDs (via <span class="CharGUI">Enterprise Data &gt; Employee &gt; User Preferences</span> for creating transfers from an IMRD), modify the document by going to the transaction detail. Open up the header attachment, remove the reference to the IMRD and save the transaction. Modifying the rejected transaction will cause it to be revalidated in Sales Audit. </p>
+                                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">When the status of the IMRD is set to Submitted, a download of this document is triggered. Tell sending stores  to disregard and not act on this document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Item does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit or Merchandising. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows" style="text-align: left;">Ship past allowable backdate days Merchandising parameter: Ship Date must be between the current date and the current date less Allowable Backdate Days</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows" style="text-align: left;">Send Date past allowable End send date specified: Send Date must be before End send date specified in the document</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>IC only: store acts on an IMRD of type RTV</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>POS returns goods to a vendor. OM verifies the POS Request Document against current business rules in creating an RTV from an IMRD with a status of  Returned. If the document does not pass all rules, it is rejected with a reason.</p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="150px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="403px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">If</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">An RTV already exists with the POS Request Document number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Revalidate the transaction in Sales Audit using a new document number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The referenced IMRD (for the RTV) does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Modify the document in Sales Audit (removing or correcting the IMRD reference). </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Referenced IMRD-RTV has a status of <span class="CharGUI">Canceled</span></td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Reinstate the IMRD and set the status to “Submitted” in IM. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit; or</p>
+                                <p>If the User Preference for creating RTVs from an IMRD is set to “Optional”, modify the document to be a store-created RTV and revalidate the transaction in Sales Audit using a new document number. </p>
+                                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">When the status of the IMRD is set to Submitted, a download of this document is triggered. Tell sending stores  to disregard and not act on this document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">A style, style color, or style size, is not on the referenced IMRD</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Add style to IMRD in IM. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit; or </p>
+                                <p>If the User preference for creating RTVs from an IMRD is set to “Optional”, modify the document to be a store-created RTV and revalidate the transaction in Sales Audit using a new document number.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid RTV number; POS Request Document number falls within the system-assigned IM RTV number range</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Change the range of numbers at the store.</p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit using a new document number. <span class="_Override" style="font-weight: bold;">Note:</span> Document numbers are tracked manually off the system.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Item does not exist; Location does not exist; Container type does not exist; Invalid vendor code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit, or correct the data in Merchandising. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit. <span class="_Override" style="font-weight: bold;">Note:</span> Document numbers are tracked manually off the system.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Vendor requires Return Authorization number, number missing</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Investigate the transaction at POS. </p>
+                                <p class="ListTableAlpha">Correct the transaction in Sales Audit. C) Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Return date past allowable backdate days. Merchandising parameter: Return Date must be between the current date and the current date less Allowable Backdate Days</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Multiple details exist on the POS document for the same SKU/carton but with different status codes</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Transfer (Outbound) created at POS</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>POS ships goods to another store or a warehouse. IM verifies the POS Request Document against current business rules in creating a Transfer (Outbound portion) and creates the transfer with a status of Sent. If the receiving store is an offline inventory management (INS/IC) store, the transfer is sent to the receiving location. If the document does not pass all rules, the  document is rejected with a reason.</p>
+                <table class="TableStyle-PatternedRows" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="149px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="405px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">If</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">An Outbound Transfer already exists with the POS Request Document number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Revalidate the transaction in Sales Audit using a new document number. <span class="_Override" style="font-weight: bold;">Note:</span> Document numbers are tracked manually off the system. <p>When the status of the transfer is set to “Submitted”, a download of this document will be triggered. All sending stores will have to be instructed to disregard and not act on this document.</p></td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The receiving location number is the same as the sending location number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Invalid transfer number. POS Request Document number falls within the system-assigned IM transfer number range</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Change the range of numbers at the store.</p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit using a new document number. <span class="_Override" style="font-weight: bold;">Note:</span> Document numbers are tracked manually off the system. </p>
+                                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">When the status of the IMRD is set to Submitted, a download of this document is triggered. Tell sending stores  to disregard and not act on this document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Item does not exist; Location does not exist; Missing “To” location; Container type does not exist.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit, or in Merchandising. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Ship past allowable backdate days. Merchandising parameter: Ship Date must be between the current date and the current date less Allowable Backdate Days</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit.</p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>RTV created at the POS</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>POS returns goods to a vendor. IM verifies the POS Request Document against current business rules in creating an RTV, and creates an RTV Document with a status of  Returned. If the document does not pass all rules, it is rejected with a reason. </p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="149px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="404px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">If</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">An RTV already exists with the POS Request Document number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Revalidate the transaction in Sales Audit using a new document number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Invalid RTV number. POS Request Document number falls within the system-assigned IM RTV number range</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Change the range of numbers at the store. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit using a new document number. <span class="_Override" style="font-weight: bold;">Note:</span> Document numbers are tracked manually off the system.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">RTV from a store. RTVs are allowed only from a warehouse (Merchandising parameter)</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>If stores are not allowed to create RTVs: </p>
+                                <p class="ListTableAlphaFirst">Remove the option to create RTVs from POS. </p>
+                                <p class="ListTableAlpha">To allow this transaction to go through, temporarily change the Merchandising parameter to allow RTVs from a store. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit. </p>
+                                <p class="ListTableAlpha">Change the Merchandising parameter back to its original setting. </p>
+                                <p>If the Merchandising parameter is set incorrectly and stores are allowed to create RTVs: </p>
+                                <p class="ListTableAlphaFirst">Change the Merchandising parameter to allow RTVs from a store. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor RTVs not allowed</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>If stores are not allowed to create RTVs: </p>
+                                <p class="ListTableAlphaFirst">Remove the option to create RTVs from POS. </p>
+                                <p class="ListTableAlpha">To allow this transaction to go through, temporarily change the Merchandising parameter to allow RTVs from a store.</p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit. </p>
+                                <p class="ListTableAlpha">Change the Merchandising parameter back to its original setting. </p>
+                                <p>If the Merchandising parameter is set incorrectly and stores are allowed to create RTVs: </p>
+                                <p class="ListTableAlphaFirst">Change the Merchandising parameter to allow RTVs from a store. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Item does not exist; Location does not exist; Vendor does not exist; Invalid vendor code; Container type does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit or Merchandising. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor requires Return Authorization number, number missing</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Investigate the transaction at POS. </p>
+                                <p class="ListTableAlpha">Correct the transaction in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Return date past allowable backdate days. Merchandising parameter: Return Date must be between the current date and the current date less Allowable Backdate Days</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Multiple details exist on the POS document for the same SKU/carton but with different status codes</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3>Inbound Documents</h3>
+        <p>An inbound document is a document received from POS that indicates goods were received into the store.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Inbound transfer</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>POS receives goods from another store. IM verifies the POS Request Document against current business rules in updating a transfer, and updates the transfer with a status of Received.</p>
+                <p>These parameters exist in Enterprise Data (<span class="CharGUI">Parameters &gt; Inventory &gt; Offline IM</span>) for transfer receipts:</p>
+                <p>If units on a subsequent transfer receipt document (that is, receipts for a transfer document that already has a Received status) should be added to or replace units already received, or if the subsequent transfer receipt document should be rejected. If this option is set to increment or replace units, an adjustment or correction to received units will be made. Infobase will be updated with this adjustment or correction.</p>
+                <p>If a detail should be added to a transfer receipt for units received for a SKU or SKU/carton that is not included in the transfer details (that is, there was no transfer detail line for this SKU when sent quantities were updated). If the <span class="CharGUI">Autoforce substitutions for import of Transfer receipts</span> option is selected and a detail that did not exist with sent units is received, then the SKU or SKU/carton will be added to the transfer with sent units equal to zero and received units equal to the received units indicated from the import.<br />If this option is not selected, the entire transaction will be rejected to Sales Audit as an I/F reject and the transfer document will not be updated. The user will be able to force the substitution by using the Override. See <MadCap:xref href="Override-rejects.htm">Overriding an I/F Reject</MadCap:xref> for details.</p>
+                <p>If the document does not pass all rules, the document is rejected with a reason.</p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="169px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="384px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">If</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Referenced Transfer does not exist or has been deleted from the system</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Investigate which outbound transfer should have been referenced. </p>
+                                <p class="ListTableAlpha">Modify the document in Sales Audit (referencing the transfer document). </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Referenced transfer has a status of Canceled</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Reinstate the transfer and set the status to “Sent” in IM. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">When the status of the IMRD is set to Submitted, a download of this document is triggered. Tell sending stores  to disregard and not act on this document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style, style color, or style size, not on original document/transfer (zero units on the outbound portion of the transfer), or SKU/carton does not exist on the original document</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">If the SKU or SKU/carton should be added to the document, use Override to force through the document. The Force option will be set and an item will be added with sent units equal to zero.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Item does not exist/Location does not exist/Container type does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit, or correct the data in Merchandising. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Receive past allowable backdate days. Merchandising parameter: Received Date must be between the current date and the current date less Allowable Backdate Days</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit (change Received date). </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Date received must be the same as or later than the Date shipped</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Example</h3>
+                <p>A transfer document in IM has this information:</p>
+                <p>10 x SKU 1 in Carton 1</p>
+                <p>10 x SKU 1 in Carton 2</p>
+                <p>10 x SKU 1 in Carton 3</p>
+                <p>10 x SKU 1 in no carton (“null” carton number)</p>
+                <p>The POS Request Document referencing this transfer contains:</p>
+                <table class="TableStyle-PatternedRows" style="width: 672px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="84px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="208px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="380px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">&#160;</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">POS Request Document Detail:</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Result:</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">1</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">40 x SKU 1 in Carton 4</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>If the Autoforce substitutions for import of Transfer receipts parameter in Enterprise Data is not selected to force through the document or the option to use the Override button is not set when correcting the transaction: </p>
+                                <p>Reject the transaction to Sales Audit. The document does not have a carton 4. </p>
+                                <p>If the Autoforce substitutions for import of Transfer receipts parameter in Enterprise Data is selected to force through the document or the option to use the <span class="CharGUI">Override</span> button is not set when correcting the transaction,  the detail is added to the document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">2</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">50 x SKU 1 in Carton 3</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Apply 50 units to Carton 3 (go over).</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">3</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">
+                                <p>10 x SKU 1 in Carton 1</p>
+                                <p>20 x SKU 1 in Carton 2</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Apply 10 units to Carton 1. </p>
+                                <p>Apply 20 units to Carton 2 (go over).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">4</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">60 x SKU 1, no carton information</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Apply 10 units to Carton 1. </p>
+                                <p>Apply 10 units to Carton 2. </p>
+                                <p>Apply 10 units to Carton 3. </p>
+                                <p>Apply 30 units to no carton (go over).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">5</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">10 x SKU 2, no carton information</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p>If the Autoforce substitutions for import of Transfer receipts parameter in Enterprise Data is not selected to force through the document or the option to use the Override button is not set when correcting the transaction: </p>
+                                <p>Reject the transaction to Sales Audit. The SKU does not exist on the document. </p>
+                                <p>If the Autoforce substitutions for import of Transfer receipts parameter in Enterprise Data is selected to force through the document or the option to use the Override button is not set when correcting the transaction, the detail is added to the document.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>WMS initiated store shipment</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>POS receives goods from a warehouse, verifies the POS Request Document against current business rules in updating a store shipment, and updates the store shipment.</p>
+                <p>These parameters exist in Enterprise Data (<span class="CharGUI">Parameters &gt; Inventory &gt; Offline IM</span>) for store shipment receipts:</p>
+                <p>If units on a subsequent store shipment receipt document (that is, receipts for a store shipment document that already has a Received status) should be added to or replace units already received, or if the subsequent store shipment receipt document should be rejected. If this option is set to increment or replace units, an adjustment or correction to received units will be made. Infobase will be updated with this adjustment or correction. </p>
+                <p>If a detail should be added to a store shipment receipt for units received for a SKU or SKU/carton that is not included in the store shipment details (that is, there was no store shipment detail line for this SKU when sent quantities were updated). If the <span class="CharGUI">Autoforce substitutions for import of Store shipment receipts</span> EDM parameter is set, a detail containing the SKU, carton number (if provided), distribution number (set to NA) sent units equal to zero and received units equal to the received units indicated from the import will be added to the store shipment. <br />If this EDM parameter is not set, the entire transaction will be rejected and the store shipment document will not be updated.</p>
+                <p>If the document does not pass all rules, the document is rejected with a reason.</p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="157px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="396px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">If</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Referenced store shipment does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Investigate which store shipment should have been referenced. </p>
+                                <p class="ListTableAlpha">Modify the document in Sales Audit (referencing the store shipment document). </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style, style color, or style size not on original document (zero units on the outbound portion of the transfer)</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">If the SKU or SKU/carton should be added to the document, use Override to force through the document. The Force option will be set and an item will be added with zero (0) units shipped</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Item does not exist; Container type does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Example</h3>
+                <p>A Store Shipment document in IM has this information:</p>
+                <p>10 x SKU 1 in Carton 1, Distribution 1</p>
+                <p>10 x SKU 1 in Carton 2, Distribution 2</p>
+                <p>10 x SKU 1 in Carton 3, Distribution 3</p>
+                <p>10 x SKU 1 in no carton, Distribution 4</p>
+                <p>The POS Request Document referencing this Store Shipment contains:</p>
+                <table class="TableStyle-PatternedRows" style="width: 674px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="216px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="340px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">&#160;</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">POS Request Document Detail:</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Result:</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">1</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">50 x SKU 1 in Carton 2</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>If the Autoforce substitutions for import of Store Shipment receipts parameter in Enterprise Data is not selected to force through the document or the option to use the Override button is not set when correcting the transaction: </p>
+                                <p>Reject the transaction to Sales Audit. The document does not have 50 x SKU 1 in carton 2. </p>
+                                <p>If the Autoforce substitutions for import of Store Shipment receipts parameter in Enterprise Data is not selected to force through the document or the option to use the Override button is not set  when correcting the transaction, the detail is added to the document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">2</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">50 x SKU 1 in Carton 1</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Apply: </p>
+                                <p>10 x SKU 1 in Carton 1, </p>
+                                <p>Distribution 1. 10 x SKU 1 in Carton 1</p>
+                                <p>Distribution 2. 30 x SKU 1 in Carton 1 </p>
+                                <p>Distribution 3 (go over)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">3</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">50 x SKU 1, no carton information</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p>Apply: 10 x SKU 1 in Carton 1</p>
+                                <p>Distribution 1. 10 x SKU 1 in Carton 1</p>
+                                <p>Distribution 2. 10 x SKU 1 in Carton 1</p>
+                                <p>Distribution 3. 20 x SKU 1 in no carton (go over)</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Example</h3>
+                <p>A Store Shipment in IM has this information:</p>
+                <p>10 x SKU 1 in Carton 1, Distribution 1</p>
+                <p>10 x SKU 1 in Carton 2, Distribution 1</p>
+                <p>The POS Request Document referencing this Store Shipment contains:</p>
+                <table class="TableStyle-PatternedRows" style="width: 674px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="216px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="340px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">&#160;</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">POS Request Document Detail</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Result</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">1</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">30 x SKU 1 in Carton 3</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>If the Autoforce substitutions for import of Store Shipment receipts parameter in Enterprise Data is not selected to force through the document or the option to use the Override button is not set  when correcting the transaction: </p>
+                                <p>Reject the transaction to Sales Audit. The document does not have a carton 3. </p>
+                                <p>If the Autoforce substitutions for import of Store Shipment receipts parameter in Enterprise Data is not selected to force through the document or the option to use the Override button is not set  when correcting the transaction, the detail is added to the document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">2</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">30 x SKU 1 in Carton 1</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Apply: </p>
+                                <p>30 x SKU 1 in Carton 1</p>
+                                <p>Distribution 1 (go over). </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">3</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">30 x SKU 1, no carton information</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p>Apply: </p>
+                                <p>10 x SKU 1 in Carton 1</p>
+                                <p>Distribution 1. 20 x SKU 1 in Carton 2</p>
+                                <p>Distribution 1 (go over)</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">4</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">30 X SKU 2, no carton information</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p>If the Autoforce substitutions for import of Store Shipment receipts parameter in Enterprise Data is not selected to force through the document or the option to use the Override button is not set  when correcting the transaction: </p>
+                                <p>Reject the transaction to Sales Audit. The SKU does not exist on the document. </p>
+                                <p>If the Autoforce substitutions for import of Store Shipment receipts parameter in Enterprise Data is not selected to force through the document or the option to use the Override button is not set  when correcting the transaction, the detail is added to the document.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>PO receipt</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>POS receives goods from a vendor. IM verifies the POS Request Document against current business rules in creating a PO Receipt and creates a PO Receipt document using the POS request document number with a status of  Received.</p>
+                <p>If the document does not pass all rules, the document is rejected with a reason.</p>
+                <table class="TableStyle-PatternedRows" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="156px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="398px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">If</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">A PO Receipt already exists with the POS Request Document number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Revalidate the transaction in Sales Audit using a new document number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The Referenced PO for the PO Receipt does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Modify the document in Sales Audit (correcting the PO). </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Referenced PO status is not approved</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Approve the PO. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Referenced PO has a status of Canceled</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Reinstate the PO and set the status to “Open” in the Purchasing module. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit. </p>
+                                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">When the status of the IMRD is set to Submitted, a download of this document is triggered. Tell sending stores  to disregard and not act on this document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">A style, style color, or style size is not on the referenced PO</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Add style to PO in the Purchasing module. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Invalid PO Receipt number. POS Request Document number falls within the system-assigned IM PO Receipt number range</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Change the range of numbers at the store. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit using a new document number. <span class="note">Note</span>: document numbers are tracked manually off the system.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Item does not exist; Location does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit or Merchandising. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Referenced ASN does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Physical inventory counts from POS</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Store personnel perform a cycle count based on an Inventory Count Document. IM verifies the POS Request Document against current business rules in creating a cycle count and updates the Inventory Count document with the counts entered at POS or WinPDT (WinPDT only for INS). If the document does not pass all rules, it is rejected with a reason.</p>
+                <table class="TableStyle-PatternedRows" style="width: 554px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="157px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="397px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">If</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Referenced Inventory Count document does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Modify the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Referenced Inventory Count document has an update type of <span class="CharGUI">Beginning Inventory</span></td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Modify the Inventory Count document and/or the document number in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The count for a SKU is less than 0: Units less than 0 for a SKU</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Modify the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit, or adjust the count via IM Physical Inventory.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Invalid SKU: SKU is part of the count</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Modify the document in Sales Audit. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Item does not exist; Location does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit or in Merchandising. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>User-defined adjustments</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Store personnel perform a user-defined adjustment (regular styles only). IM verifies the POS Request Document against current business rules in creating a user-defined adjustment and sets the document number based on the document number from the import (POS). This number must be outside the system-defined range used when a UDA is created in Inventory Management and creates a units-only type of user-defined adjustment with a status of Submitted. If the document does not pass all rules it is rejected with a reason.</p>
+                <table class="TableStyle-PatternedRows" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="157px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="395px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">If</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Do this</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">A UDA document already exists with the POS request document number</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Revalidate the transaction in Sales Audit using a new document number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Invalid UDA number. POS Request Document number falls within the system-assigned IM UDA number range.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p class="ListTableAlphaFirst">Change the range of numbers at the store. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit using a new document number. <span class="note">Note</span> Document numbers are tracked manually off the system.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Item does not exist; location does not exist</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">
+                                <p class="ListTableAlphaFirst">Correct the document in Sales Audit or Merchandising. </p>
+                                <p class="ListTableAlpha">Revalidate the transaction in Sales Audit.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Invalid reason code</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">
+                                <p>Reason code must be set to one that is of reason type code 7 – Adjust Units Only. </p>Correct the reason code and revalidate the transaction in Sales Audit.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

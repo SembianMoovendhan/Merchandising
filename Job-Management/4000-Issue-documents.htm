@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>4000 - PM Internal - Issue Documents<MadCap:concept term="Pipe" /></h1>
+        <p>This segment is a scheduled task that is part of the Price Change overnight process. It retrieves price change documents and changes their status to “Issue”. This action notifies Infobase that a new price change document is coming and initiates the process of publishing this information to other modules like PLU. </p>
+        <p>The price change documents that are candidates for this action have these settings:</p>
+        <ul>
+            <li>Approval_status Not approved OR approved </li>
+            <li>price_change_status = Submitted</li>
+            <li>price_change_duration = Permanent OR price_change_duration = Promotional</li>
+            <li>issue_date &lt;= system date</li>
+        </ul>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 249px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ApplicationID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Application ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Merchandising application ID.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CompanyID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Company ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Value used by the segment for connectivity purposes. Controls the company the segment can access.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Company the segment is installed for</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">TaskProgID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Task Prog ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Prog ID of the PM component called by the scheduled task controller.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">STSPCMScheduledTask.STSPCMAcceptedIssuedNoCom</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>These segments can be part of the Price Change overnight process and should be scheduled according to client needs:</p>
+                <ul>
+                    <li>Segment 4000 – PM Internal - Issue Documents</li>
+                    <li>Segment 4002 – PM Internal - Make Promotional PCs Effective</li>
+                    <li>Segment 4003 – PM Internal - Make Permanent PCs Effective</li>
+                    <li>Segment 4004 – PM Internal - Complete Promotional PCs</li>
+                    <li>Segment 4005 – PM Internal - System Cancel Unapproved Documents</li>
+                    <li>Segment 4006 – PM Internal - System Delete Cancelled &amp; Completed Docs</li>
+                    <li>Segment 4007 – PM Internal - Remove Mix and Match Codes</li>
+                    <li>Segment 4008 – PM Internal - Issue Deal Document</li>
+                    <li>Segment 4009 – PM Internal - Complete Deal Document</li>
+                    <li>Segment 4010 – PM Internal - Delete Completed &amp; Cancelled Deal Documents</li>
+                    <li>Segment 4011 – PM Internal - Update PC Totals</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The Merchandising database, <span class="CharGUI">parameter_pipeline</span> table, <span class="CharGUI">Sequencing PC Docs By Loc Group</span> parameter controls the sequencing of multiple price change documents, in scenarios where a combination of a chain document, pricing group document and/or location exception document has been created for the same style and same effective dates. </p>
+                <p>When Pipeline segment 4000 is run, if this parameter is set to:</p>
+                <p><span class="CharGUI">0</span>: (Default), price changes are issued in document order number (i.e. the order that the price changes were created and first saved in). This can cause the chain price to take precedence over the exception price if that chain price was created after the exception price.</p>
+                <p><span class="CharGUI">1</span>: Price changes are issued in this order: Chain first, Pricing Group next, and location last. This enables the correct lowest level price to be retrieved for the applicable location. </p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">This option does not address sequencing issues with other exception pricing documents, such as color exceptions.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can issue a document manually through the Price Change module of Merchandising or automatically by running this segment.</p>
+                <p>After creating a new Pricing document, the user may want to issue it immediately, without waiting for the overnight process. The Pricing document must be approved in this case.</p>
+                <p>An approved pricing document becomes issued prior to the effective date. Price history is updated in Infobase. This allows PLU and subsequently the store registers to be notified of the upcoming price changes. Store personnel are notified of upcoming PCs by printing out the Pricing documents when they have been issued. The Approval Status required is: Approved or None.</p>
+                <p>This segment calls the DTS package called “Scheduled Task”. There is only one task in this package and a script that calls STSScheduledTaskController.dll. This controller then calls the component specified in the Pipeline parameter (TaskProgId).</p>
+                <p>SQL used to retrieve the price change documents that will become issued automatically:</p>
+                <div class="code">SELECT price_change_ID, price_change_no</div>
+                <div class="code">FROM price_change</div>
+                <div class="code">WHERE (approval_status = 0 OR approval_status = 2 ) //CNotApproved &amp; CApproved</div>
+                <div class="code">AND price_change_status = 2 	      //Submitted</div>
+                <div class="code">AND (price_change_duration = 0        //Permanent </div>
+                <div class="code">		                 OR price_change_duration = 1) //Promotional</div>
+                <div class="code">AND issue_date &lt;= // system date</div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping Document<MadCap:keyword term="Segment 4000 - PM Internal - Issue Documents:mapping document" /></MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None presently available.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting<MadCap:keyword term="Segment 4000 - PM Internal - Issue Documents:troubleshooting" /></MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">If the segment fails, search the Manager log in the Pipeline folder on the Pipeline server for error messages. </MadCap:conditionalText>
+                </p>
+                <p>For each error, a block of information is added to a log file. The log file, PCMTaskError.log, is stored in the directory specified in this registry key of the Pipeline server:</p>
+                <ul>
+                    <li>32-bit: HKEY_LOCAL_MACHINE\SOFTWARE\STS Systems\STSExceptionsLog </li>
+                    <li>64-bit: HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432node\STS Systems\STSExceptionsLog</li>
+                </ul>
+                <p>The log file writes this information:</p>
+                <ul>
+                    <li> Segment: &lt;segment name&gt; </li>
+                    <li>Document: &lt;price change document number&gt;</li>
+                </ul>
+                <p>This is followed by the details related to all the errors that occurred when the system tried to issue the document.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

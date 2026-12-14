@@ -1,0 +1,324 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>5006 - Infobase to Stock Ledger - Post Transactions<MadCap:concept term="Pipe" /></h1>
+        <p>This segment updates Stock Ledger. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" style="width: 376px;" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ApplicationId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Application ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Merchandising application ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CompanyId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Company ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Company ID used by Aptos Foundation component that defines the database where the SL tables reside.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Company the segment is installed for</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">CumValStartupOnly</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Cum_Val_History Rebuild</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>1: only Cum_val_history is rebuilt. Used only when upgrading from 4.3.001 to 4.3.002.</p>
+                                <p>0: SL all history tables are regularly rebuilt from IB tables when this segment is run.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">0</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">LogFilePath</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Log File Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Folder where log files are saved</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">C:\STSInterface\SLLogs</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ModuleName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Module Name for Stock Ledger</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Registry key on the Pipeline Server from for Company ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">SL</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">preSegmentsCheck</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Mutually Exclusive Segments</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">To ensure data integrity, segments listed cannot be running at the same time as segment 5006. List of segments must be comma separated.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">1030 + (1000000 * (@company - 1))</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment should be scheduled to run daily and cannot run at the same time as Segment 1030.</p>
+                <p>The segment should start after the sales have been posted from Sales Audit for the day.</p>
+                <p>This segment has 2 processes running concurrently with 4 working threads each and is CPU and database-intensive. </p>
+                <h4>Recommendations for scheduling this segment</h4>
+                <p>Number of CPUs of the Pipeline Server and the database server.</p>
+                <p>Volume of transactions and data to be processed.</p>
+                <p>Server capacity, amount of memory</p>
+                <p>It should not be run at the same time as other CPU-intensive segments such as:</p>
+                <ul>
+                    <li>MA daily Posting </li>
+                    <li>MA to Planning – Send History</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Configure these through Stock Ledger prior to running this segment: </p>
+                <ul>
+                    <li>SL Components</li>
+                    <li>Cumulative Value Maps</li>
+                    <li>Initial Value Maps</li>
+                    <li>Accumulation Periods</li>
+                    <li>GL Periods</li>
+                    <li>GL Account Defaults</li>
+                </ul>
+                <p>Any needs specific to the client and the method used for the retail inventory calculation are defined in these tables:</p>
+                <ul>
+                    <li>sl_component</li>
+                    <li>sl_component_ib_map</li>
+                    <li>sl_component_rim_map </li>
+                    <li>sl_ib_posting_list</li>
+                </ul>
+                <p>Examples of some of the SL components defined:</p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="134px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="94px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="192px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="132px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">component_label      </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">oh_flag </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">transaction_type_code </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">operator </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Adjustment Cost                 </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">910</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Adjustment Retail               </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">910</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Net Sales                              </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Net Sales                               </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">610</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">-1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ReceiptsRetail                     </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">TransferConfirm                  </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">405</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">TransferRecRetail               </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">401</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">TransferSendRetail             </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">400</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">receiptcost                          </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">receiptcost                           </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">290</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">sl_onhand_cost                  </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">sl_onhand_cost                 </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">400</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">-1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">sl_onhand_cost                </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">401</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">sl_onhand_cost                 </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">-1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">sl_onhand_cost                  </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">910</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">sl_onhand_retail                 </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">200</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">sl_onhand_retail                 </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">400</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">-1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">sl_onhand_retail                </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">401</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">sl_onhand_retail                </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">-1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">sl_onhand_retail                 </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">910</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">sl_sales_cost                      </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">sl_sales_cost                      </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">610</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">-1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">sl_sales_retail                   </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">600</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">1</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">sl_sales_retail         </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">0</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">610</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">-1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">SmartLook is used for queries on the results of the segments. </p>
+                <p>Stock Ledger calculates the costs of goods removed and the cost of on hand. In the retail industry there are two methods for calculating cost of goods sold and removing value from inventory. These are the Retail Inventory Method (RIM) and the Cost Inventory Method (CIM). </p>
+                <p>Stock Ledger provides a reporting tool that gives clients information down to the store/merchandise level about the sales, receipts, transfers, returns and other pieces of required information on a period basis. </p>
+                <p>The client can choose a different method of costing by merchandise level. </p>
+                <p>The client can create mapping rules that determine how Core components are posted to Stock Ledger components. </p>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Balancing inventory between Stock Ledger and Infobase. Since Stock Ledger cannot post transactions for a period that is closed (in order to be consistent with the information sent to the General Ledger application), transactions that are associated with a closed period will go to the first open period that follows the date of the transaction.</p>
+                <p>Segment logs to an audit trail that lists all changes made to parameters and any other values.</p>
+                <p>Log files are created in the folder defined in segment parameter LogFilePath. </p>
+                <p>SLProcessingLog.log file contains information concerning the tasks that were performed during the execution of the segment. The file is overlaid each time a new run starts.</p>
+                <p>SPProcessingHistory.log appends a block of information each time the segment runs. The file will grow until it is manually dropped or backed up. The file will be created if it doesn’t exist.</p>
+                <h4> Information that is written to the log</h4>
+                <p>Date: 9-19-2003</p>
+                <p>Processing started at: 11:48:21 AM</p>
+                <p>Processing ended at: 11:48:38 AM</p>
+                <p>Started right after History Period Date : 9-15-2003</p>
+                <p>Ended with History Period Date: 10-12-2003</p>
+                <p>Started right after IB Inventory ID : 0</p>
+                <p>Ended with IB Inventory ID : 935</p>
+                <p>Started right after IB Cost Factor ID : 231</p>
+                <p>Ended with IB Cost Factor ID : 287</p>
+                <p>SLHist.log reports information concerning database transactions.</p>
+                <p>RIMPostThreadX.log and CumValLowLvt.log retain information concerning their respective tasks and are useful when troubleshooting.</p>
+                <p>RIMPost.log is created but nothing is logged to this file at this time.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping Document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None presently available.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+                    <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">If the segment <span class="_Override" style="font-family: 'Times New Roman';">i</span>tself fails, search the Manager log in the Pipeline folder on the Pipeline server for error messages. Errors are reported in the log created at the location specified in the LogFilePath parameter.</MadCap:conditionalText>
+                </p>
+                <p MadCap:conditions="JobManagement.Client">No troubleshooting information is currently available for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

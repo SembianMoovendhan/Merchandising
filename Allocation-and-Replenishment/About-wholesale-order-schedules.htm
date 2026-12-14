@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="You can create, edit and delete wholesale order schedules. Set the vendor and merchandise you want to create the schedule for." />
+    </head>
+    <body>
+        <h1>About wholesale order schedules<MadCap:concept term="A&amp;R" /></h1>
+        <p>You can create, edit and delete wholesale order schedules. You specify the vendor and merchandise you want to  create the schedule for and <MadCap:variable name="AR.A&amp;R short" /> shows the cross sections of the selection criteria, their current schedule information and where the schedule information is inherited from. For each schedule, you set whether the scheduling interval is based on number of days or weeks. This lets you generate vendor orders every X days or every X weeks. If the cycle period is weekly, set which days of a week to generate wholesale orders on. This helps you balance your processing load so that not all items that need to be ordered weekly are processed on the same day. <MadCap:variable name="AR.A&amp;R short" /> maintains run dates to show when the review process was last run and when it will be run next.</p>
+        <h3>Rules for generating distribution documents</h3>
+        <p>If you create lower level exceptions, ensure that all vendors are redefined at that lower exception level. For example, if you want to review Department 1 for vendors 1, 2, 3, 4 and 5 every Wednesday but for Sub-Class 1A (a child of Department 1) you want to review vendors 3, 4 and 5 on Tuesday and vendors 1 and 2 on Wednesday, you create schedule exceptions. In this example, you create three schedules:</p>
+        <p><span class="_Override" style="font-weight: bold;">Tuesday</span>: Department 1 for Vendors 1, 2, 3, 4 and 5</p>
+        <p><span class="_Override" style="font-weight: bold;">Tuesday</span>: Sub-Class 1A for Vendors 3, 4 and 5</p>
+        <p><span class="_Override" style="font-weight: bold;">Wednesday</span>: Sub-Class 1A for Vendors 1 and 2.</p>
+        <h3>Rules for generating purchase orders</h3>
+        <p>Only locations where at least 1 quantity across all style/colors and/or style/packs was ordered are added to the PO. Ordered quantity from the distribution is the DQ and not the SQ.</p>
+        <p>If there are multiple distributions for the same vendor, the details from the multiple distribution are merged into one PO document if these schedule parameters are identical:</p>
+        <ul>
+            <li>PO Attributes</li>
+            <li>PO Messages</li>
+            <li>PO Processing codes</li>
+            <li>Employee position</li>
+            <li>Effective inventory Time Frame (as defined in the header schedule).</li>
+        </ul>
+        <p><MadCap:variable name="AR.A&amp;R short" /> sets the PO number to the next PO number in the system-assigned PO number, the PO type to Standalone, the PO predistribution type to Pack by Store Dropship and the PO status:</p>
+        <ul>
+            <li>Open if the PO parameter for <i>Use PO approval</i> = False.</li>
+            <li>Open if the PO parameters for <i>Use PO approval</i> = True and <i>Approve Standalone</i> = False.</li>
+            <li>Open if the PO parameters for <i>Use PO approval</i> = True and <i>Approve Standalone</i> = True and the employee position is self-approved.</li>
+            <li>Submitted if the PO parameters for <i>Use PO approval</i> = True and <i>Approve Standalone</i> = True and the employee position is not self-approved.</li>
+        </ul>
+    </body>
+</html>

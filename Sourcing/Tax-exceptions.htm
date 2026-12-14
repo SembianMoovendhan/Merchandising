@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Interfacing tax exceptions<MadCap:concept term="Sref" /></h1>
+        <p>In Merchandising you can create tax exceptions for jurisdictions. Tax laws for jurisdictions can require merchants or vendors to charge a tax type at different tax rates for different types of merchandise. For example, a U.K. vendor charges VAT @ 10% tax on all purchases except children's clothing. </p>
+        <p>A jurisdiction can have tax exceptions at multiple levels, by merchandise group, style and/or style/size. These are  exceptions to the default tax type or tax rate defined for the jurisdiction.</p>
+        <p>In the hierarchy for a tax type or tax rate for a jurisdiction the lowest level has the highest priority.</p>
+        <ul>
+            <li>	Jurisdiction</li>
+            <li>	Merchandising group</li>
+            <li>	Style</li>
+            <li>	Style/Size.</li>
+        </ul>
+        <p>Style or style/size exceptions created in Merchandising are not interfaced to Sourcing. </p>
+        <p>Enter identical jurisdiction codes and their default tax types/tax rates in both systems. There is no interface between Sourcing and Merchandising for this data.</p>
+        <p>	Tax exceptions can be added, modified and deleted at any time. </p>
+        <p>	In Merchandising, a tax rate percentage is associated with a tax rate code that allows you to define multiple tax rate percentages for a tax type in a jurisdiction. Because only the tax rate percentage is interfaced instead of the tax rate code:</p>
+        <p>	When group level tax exceptions are interfaced from Merchandising to Sourcing, the merchandising system retrieves the tax rate percentage associated with the tax rate code to send to Sourcing. Tax rate codes are not maintained in Sourcing.</p>
+        <p>	When tax exceptions are interfaced from Sourcing to Merchandising, the merchandising system determines the tax rate code associated with the tax rate percentage that is being sent from Sourcing. Therefore the tax codes must already have been defined and assigned to the jurisdiction in Merchandising. If Merchandising cannot find the associated tax code, the tax exception will fail in the interface. In this case, add the tax code to the applicable jurisdiction and reprocess the tax exception that failed.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>How <MadCap:variable name="AR.Merchandising" /> determines the tax for SKUs</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>What jurisdiction's tax rates should be used? For example, when calculating a tax exclusive IMU% on a PO, <MadCap:variable name="AR.Merchandising" /> uses the tax rates from the jurisdiction to PO's receiving location belongs to.</li>
+                    <li>Are any style/size tax rate exceptions for the SKU in the jurisdiction? If there are, this tax rate applies.</li>
+                    <li>	If there are no style/size tax rate exceptions, are any style tax rate exceptions for the SKU in the jurisdiction? if so, this is the tax rate to apply.</li>
+                    <li>	If there are no style tax rate code exceptions, are there any merchandising group tax rate code exceptions for the SKU in the jurisdiction, starting with the lowest level merchandise group and then verifying its parent group? If so, this is the tax rate to apply.</li>
+                    <li>	If there are no tax exceptions for against any merchandise group in a jurisdiction, the default tax rate for the jurisdiction is used.</li>
+                </ol>
+                <p>However, in a Sourcing environment, tax exceptions are handled a little differently to enable Sourcing to maintain tax exceptions for the purpose of determining a tax exclusive IMU% in the Sourcing application.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Merchandise information interfaced to Sourcing</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Because merchandising groups are created in Merchandising, group level tax exceptions are created in Merchandising and this information is interfaced to Sourcing: </p>
+                <ul>
+                    <li><b>Jurisdiction code</b>: the jurisdiction code for which the tax exception is being created</li>
+                    <li><b>Tax type code</b>: the tax type of the jurisdiction and for which a tax exception is being created. Possible values are: VAT, GST, PST, HST. </li>
+                    <li><b>Hierarchy group code</b>: the merchandise group with the tax exception that will override the jurisdiction default tax rate. This can be any group from the main merchandise hierarchy and from any level.</li>
+                    <li><b>Tax Rate Percentage</b>: tax rate exception expressed as a percentage.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Sourcing information interfaced to Merchandising</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Because styles are created in Sourcing, style and/or style/size level tax exceptions are created in Sourcing and this information is interfaced to Merchandising:</p>
+                <ul>
+                    <li><b>Jurisdiction code</b>: jurisdiction code for which the style or style/size tax exception is being created. </li>
+                    <li><b>Tax type code</b>: tax type of the jurisdiction and for which a tax exception is being created. Possible values are: VAT, GST, PST, HST. </li>
+                    <li><b>Style code</b>: 	required if creating a tax exception at the style or style/size level. </li>
+                    <li><b>Size code</b>: 	required if creating a tax exception at the style/size level. 	Not applicable if creating a tax exception at style level.</li>
+                    <li><b>Tax Rate Percentage</b>: 	tax rate exception expressed as a percentage for the style or style/size</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Pipeline segments used to interface tax exception information</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Segment 1015 EDM &amp; PROD to Sourcing handles EDM &amp; PROD entities from Merchandising to Sourcing. Merchandise Group tax exceptions will be sent to Sourcing from Merchandising via this pipeline segment.</p>
+                <p>Segment 17000 EDM, PROD,POM Import Tables to EDM, PROD, POM handles reading EDM/PROD/POM entities from import tables updated by Sourcing and posting those entities to Merchandising. Style and/or Style/Size tax exceptions as interfaced from Sourcing post to Merchandising via this segment. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Tax Exceptions from Merchandising to Sourcing</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Required</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Jurisdiction Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Required</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be a valid jurisdiction code already created in Sourcing and Merchandising.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Tax type code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">5 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Required</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be a valid tax type assigned to above Jurisdiction. Possible values are VAT, GST, HTS, PST.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Merchandise hierarchy group code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Required</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be an active merchandise group from the main merchandise hierarchy</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Tax Rate Percentage</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">0.00 - 99.99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Optional</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Expressed as a percentage<br />Required if adding or modifying a tax exception<br />Not required if deleting a tax exception.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Tax Exceptions from Sourcing to Merchandising</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 100%;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Data Type/Length</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Required</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Jurisdiction Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Required</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be a valid jurisdiction code already created in Sourcing and Merchandising.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Tax type code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">5 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Required</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be a valid tax type assigned to above Jurisdiction. Possible values are VAT, GST, HTS, PST.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Style code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Required</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be an active styleRequired if sending a style and/or style/size tax exception.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Size Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">17 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Optional</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Required if sending a style/size tax exception<br />Not applicable if sending a style level tax exception<br />Must be a size code assigned to above style.<br />This is not an UPC but the actual size code assigned to a style. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Tax Rate Percentage</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">0.00 - 99.99</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Optional</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Expressed as a percentage<br />Required if adding or modifying a tax exception<br />Not required if deleting a tax exception.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

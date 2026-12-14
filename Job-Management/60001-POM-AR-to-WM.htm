@@ -1,0 +1,280 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>60001 - POM &amp; AR to WM<MadCap:concept term="Pipe" /></h1>
+        <p>The segment tells Warehouse Management about relevant purchase order and distribution transactions that occur in Purchase Order Management and <MadCap:variable name="AR.A&amp;R long" />.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default Value</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">4Wall_Company</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">WMS Company</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">&#160;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Should be run regularly throughout the day as this is an online interface.</p>
+                <p>Replication queue entries processed by segments “POM &amp; AR to WM” and “IM to WM” may be rejected to the Pipeline error queue if they reference enterprise or product data not yet interfaced to WM via segment “EDM &amp; PROD to WM”. For example, a PO may be rejected with a message indicating that it references invalid SKUs. These rejections will eventually be reprocessed successfully once segment “EDM &amp; PROD to WM” runs. Scheduling segments “EDM &amp; PROD to WM”, “POM &amp; AR to WM” and “IM to WM” to run consecutively in a single job may reduce the number of such timing-related rejections, but will not completely eliminate them, as users in Merchandising may save POM, AR, and IM documents that reference new enterprise and product entities at the same time that the job is running, that is, while segment “EDM &amp; PROD to WM” is finishing but before segments “POM &amp; AR to WM” and “IM to WM” begin.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>None.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p MadCap:conditions="JobManagement.Internal">The segment requires these Pipeline dlls to be installed:</p>
+                <ul>
+                    <li MadCap:conditions="JobManagement.Internal">STSPLPOMARToWM.dll</li>
+                    <li MadCap:conditions="JobManagement.Internal">STSPLBase.dll</li>
+                </ul>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">The follow entities and actions are published to the Merchandising replication queue, and not the POM replication queue as was the case in earlier releases of Merchandising. These entries are only published when WM is installed on the system and only when the POM or AR transaction is deemed relevant to WM. </p>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <th class="TableStyle-PatternedRowsBold-HeadD-Column1-Header1" colspan="3">Entities and actions WM subscribes to through this segment</th>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Entity</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Action</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PO (100)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Open (WO)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WM Open is published to the Merchandising replication queue when a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM becomes Open.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">WM Update (WU)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>WM Update is published to the Merchandising replication queue when any of these occur and the number of items modified on the PO is equal to or greater than 3: </p>
+                                <p style="margin-top: 1pt;margin-bottom: 1pt;font-weight: normal;font-style: normal;letter-spacing: 0em;color: #000000;text-decoration: none;font-family: Arial;font-size: 11pt;">A Release or Standalone Bulk or Crossdock PO, whose Receive into Location uses WM, is modified. </p>
+                                <p>The header of a Release or Standalone Bulk or Crossdock PO, whose Receive into Location uses WM, is modified. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Update (WU) (cont’d)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>A message of type WM is added to a Release or Standalone Bulk or Crossdock PO with a status of Open, whose Receive into Location uses WM. </p>
+                                <p>A message of type WM is modified on a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. </p>
+                                <p>A message of type WM is deleted from a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. </p>
+                                <p>A header level processing code is added to a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. </p>
+                                <p>A header level processing code is modified on a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. </p>
+                                <p>A header level processing code is deleted from a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. </p>
+                                <p>A line is added to a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. </p>
+                                <p>A line is modified on a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. </p>
+                                <p>A line is deleted from a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">WM Need Re-approval (WN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">WM Need Re-approval is published to the Merchandising replication queue when PO Approval is used, and a Release or Standalone Bulk or Crossdock PO with a status of Open whose Receive into Location uses WM, is modified such that it requires re-approval. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Re-approved (WA)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WM Re-approved is published to the Merchandising replication queue when PO Approval is used, and a Release or Standalone Bulk or Crossdock PO with a status of Open whose Receive into Location uses WM, is re-approved. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">WM Cancel (WC)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">WM Cancel is published to the Merchandising replication queue when a Release or Standalone Bulk or Crossdock PO with a status of Open, whose Received into Location uses WM, is canceled.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Reinstate (WR)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WM Reinstate is published to the Merchandising replication queue when a Release or Standalone Bulk or Crossdock PO with a status of Canceled whose Received into Location uses WM, is re-instated.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PO Header (110)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">WM Update (WU)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">WM Update is published to the Merchandising replication queue when the header of a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM, is modified. (This only applies if the number of items modified on the PO is less than 3.)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">PO Line (120)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Insert (WI)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WM Insert is published to the Merchandising replication queue when a line is added to a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. (This only applies if the number of items modified on the PO is less than 3.)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">WM Update (WU)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">WM Update is published to the Merchandising replication queue when a line is modified on a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. (This only applies if the number of items modified on the PO is less than 3.)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Delete (WD)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WM Delete is published to the Merchandising replication queue when a line is deleted from a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. (This only applies if the number of items modified on the PO is less than 3.)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PO Message (112)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">WM Insert (WI)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">WM Insert is published to the Merchandising replication queue when a message of type WM is added to a Release or Standalone Bulk or Crossdock PO with a status of Open, whose Receive into Location uses WM. (This only applies if the number of items modified on the PO is less than 3.)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p>WM Update (WU)</p>
+                                <p>&#160;</p>
+                            </td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WM Update is published to the Merchandising replication queue when a message of type WM is modified on a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. (This only applies if the number of items modified on the PO is less than 3.)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows" />
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Delete (WD)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WM Delete is published to the Merchandising replication queue when a message of type WM is deleted from a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. (This only applies if the number of items modified on the PO is less than 3.)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">PO Processing Code (117)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">WM Insert (WI)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">WM Insert is published to the Merchandising replication queue when a header level processing code is added to a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. (This only applies if the number of items modified on the PO is less than 3.)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Update (WU)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WM Update is published to the Merchandising replication queue when a header level processing code is modified on a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. (This only applies if the number of items modified on the PO is less than 3.)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">WM Delete (WD)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">WM Delete is published to the Merchandising replication queue when a header level processing code is deleted from a Release or Standalone Bulk or Crossdock PO whose Receive into Location uses WM. (This only applies if the number of items modified on the PO is less than 3.)</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Distribution (300)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Release (WL)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">A Distribution whose Shipped From Location uses WM becomes Released. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p>WM Update (WU)</p>
+                                <p>&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>WM Update is published to the Merchandising replication queue when any of these occur and the number of items modified on the Distribution is equal to or greater than the value specified by the parameter* that indicates the items that need to be modified on a Distribution as part of a transaction for it to be preferable for a full Distribution overlay to be sent to WM: </p>
+                                <p>A message of type WM is added to a Distribution with a status of Released whose Shipped From Location uses WM. </p>
+                                <p>A message of type WM is modified on a Distribution with a status of Released whose Shipped From Location uses WM. </p>
+                                <p>A message of type WM is deleted from a Distribution with a status of Released whose Shipped From Location uses WM. </p>
+                                <p>A Distribution SKU corresponding to a distribution line of state None is modified on a distribution with a status of Released whose Shipped From Location uses WM. </p>
+                                <p>A Distribution line of state None is added to a Distribution with a status of Released whose Shipped From Location uses WM. </p>
+                                <p>A Distribution line of state None is modified on a Distribution with a status of Released whose Shipped From Location uses WM. </p>
+                                <p>A Distribution line of state None is deleted from a distribution with a status of Released whose Shipped From Location uses WM. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Cancel (WC)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WM Cancel is published to the Merchandising replication queue when a Distribution with a status of Released, whose Shipped From Location uses WM, is Canceled. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">WM Reinstate (WR)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">WM Reinstate is published to the Merchandising replication queue when a Distribution with a status of Canceled whose Shipped From Location uses WM is reinstated to a status of Released.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Distribution Line (320)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Insert (WI)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WM Insert is published to the Merchandising replication queue when a Distribution line of state None is added to a Distribution with a status of Released whose Shipped From Location uses WM.**</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">WM Update (WU)</td>
+                            <td rowspan="2" class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>WM Update is published to the Merchandising replication queue when any of these occur: **</p>
+                                <p>A Distribution line of state None is modified on a Distribution with a status of Released whose Shipped From Location uses WM. </p>
+                                <p>A Distribution SKU corresponding to a distribution line of state None is modified on a distribution with a status of Released whose Shipped From Location uses WM. </p>
+                                <p>A Distribution line of state None is added to a Distribution with a status of Released whose Shipped From Location uses WM. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows" />
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">WM Delete (WD)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">WM Delete is published to the Merchandising replication queue when a Distribution line of state None is deleted from a distribution with a status of Released whose Shipped From Location uses WM.**</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Distribution Message (310)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">WM Insert (WI)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">WM Insert is published to the Merchandising replication queue when a message of type WM is added to a Distribution with a status of Released whose Shipped From Location uses WM.**</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">WM Update (WU)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">WM Update is published to the Merchandising replication queue when a message of type WM is modified on a Distribution with a status of Released whose Shipped From Location uses WM.**</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">WM Delete (WD)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">WM Delete is published to the Merchandising replication queue when a message of type WM is deleted from a Distribution with a status of Released whose Shipped From Location uses WM.**</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h4>*This value is set to 2 by default, but a different value can be specified in these files: </h4>
+                <ul>
+                    <li>ARMainService.config </li>
+                    <li>Nsb.AllocationReplenishment.Review.SystemProcessDistributionProcess.config</li>
+                    <li>Nsb.AllocationReplenishment.Review.VendorReviewProcess.config</li>
+                    <li>Nsb.AllocationReplenishment.Review.PickReviewProcess.config</li>
+                </ul>
+                <p>The value is specified by adding this tag to the &lt;configuration&gt;&lt;appSettings&gt; section of the files, where the value specified is the number of items that need to be modified on a Distribution as part of a transaction for it to be preferable to send a full Distribution overlay to WM:</p>
+                <div class="code">&lt;configuration&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">&lt;appSettings&gt;</div>
+                <div class="code" style="text-indent: 1in;">&lt;add key="ARMaxItemsPublishedToMerchReplicationQueueIndividual" value="10" /&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">&lt;/appSettings&gt;</div>
+                <p>**<span class="_Override" style="font-size: 10pt;line-height: 12pt;">Applies only if the number of items modified on the distribution is less than the value specified by the </span>ARMaxItemsPublishedToMerchReplicationQueueIndividual key.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>No troubleshooting information is available for this segment.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

@@ -1,0 +1,261 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>General A&amp;R parameters<MadCap:concept term="EDM" /></h1>
+        <p>The values you select control</p>
+        <ul>
+            <li>automatic generation of distribution numbers</li>
+            <li>how many weeks elapse before cleaning up distribution requests</li>
+            <li>planning level used for the automatic allocation and replenishment of merchandise. </li>
+        </ul>
+        <p>
+            <img src="Images/EDM_AR_General.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="148px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="407px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">Distribution</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Mask</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified. Required. </p>
+                        <p class="TableText">Mask for system-generated distribution numbers. Numeric mask character is 9 and alphabetic mask character is C. </p>
+                        <p class="TableText">Up to 20 alphanumeric characters. </p>
+                        <p class="TableText">Default: 999999.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Begin range</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Can be modified. Required. </p>
+                        <p class="TableText">First number to auto-assigned. Must be less than the end range. If modified, must match mask.  </p>
+                        <p class="TableText">Default: 000001.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">End range</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified. Required. </p>
+                        <p class="TableText">Last number to auto-assigned. Must be greater than the begin range. If modified, must match mask.  </p>
+                        <p class="TableText">Default: 999999.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Last generated</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Last number generated. Read only.</p>
+                        <p class="TableText">Is reset to Null if the distribution number mask is changed.  </p>
+                        <p class="TableText">Default: Null.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Days_prior_to_receipt_date_to_release_to_WMS"></a>Days prior to receipt date to release to WMS</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified. </p>
+                        <p class="TableText">Used only for bulk POs and ASNs. </p>
+                        <p class="TableText">The release date on the distribution document will default to the receipt date less the number of days specified in this field. </p>
+                        <p class="TableText">Numeric, 0 – 999. Default: Null.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><a name="Size_scale_type"></a>Size scale type</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Can be edited. Default size scale used  to determine how method detail quantities are to be broken down to SKU. Applies to methods Plans, Actual Selling, Assortment and Store Pack. Possible values are:</p>
+                        <p>Predefined scales</p>
+                        <p>Proportion available: If selected, the distribution document sets its document scale type to Proportion available if the quantities available to distribute are known by size. If they are not known, the document’s scale type is set to pre-defined scales. </p>
+                        <p>Manual entry: Not a default. Requires that you enter the scale.</p>
+                        <p class="TableText">Default: Pre-defined scales.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Include_SKU/location_with_zero_suggested_quantities"></a>Include SKU/location with zero suggested quantities</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified. Required. </p>
+                        <p class="TableText">If selected, it SKU/locations with suggested quantities of zero are to be added to the distribution during system (pick/vendor/wholesale) reviews. </p>
+                        <p class="TableText">Default: not selected.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><a name="Consider_effective_inventory_by_size"></a>Consider effective inventory by size</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Used when available quantities on a distribution are defined by SKU. If is selected, the location's current effective inventory by size is considered when breaking down a distribution to SKU/location level using proportion available, predefined or manually-entered size scales. The resulting distribution tends to maintain the size scale breakdown in the store's resulting effective inventory. </p>
+                        <p class="TableText">Default: not selected.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Allow_size_substitution"></a>Allow size substitution</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Used when available quantities on a distribution are defined by SKU and Consider effective inventory by size is selected.</p>
+                        <p class="TableText">If selected, and the total available by SKU is out of balance with the total distributed by SKU, the difference is spread proportionally back to the stores through size substitution. Default: not selected.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Using approval</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Can be modified. </p>
+                        <p class="TableText">If selected, allocation and replenishment distribution documents require approval. <br />Default: not selected.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Apply_Protected_Stock_to_User_Allocations"></a>Apply Protected stock to Warehouse distributions</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Whether manual warehouse picks will consider protected stock, so that protected inventory can be kept in the warehouse. Default: not selected.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight"><a name="Warehouse_Distribution_Schedules"></a>Warehouse Distribution Schedules</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Minimum_constraint_level"></a>Minimum constraint level</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">A minimum constraint is a lowest distributed quantity required before a distribution can be created by a scheduled warehouse review. It is applied after all other need and balancing calculations are complete. </p>
+                        <p class="TableText">This value identifies the level at which the system applies the minimum constraint. </p>
+                        <p>Document: The total suggested distribution quantity on the document (summed over all SKU/location combinations) must be equal to or greater than the minimum.</p>
+                        <p>SKU: The total suggested distribution quantity of each SKU (summed over all locations) must be equal to or greater than the minimum.</p>
+                        <p>Location: The total suggested distribution quantity for each location (summed over all SKUs) must be equal to or greater than the minimum.</p>
+                        <p class="TableText">Default: Document.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><a name="Apply_Protected_Stock_to_Warehouse_Replenishment"></a>Apply Protected Stock to Warehouse Replenishment</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Controls the warehouse replenishment job so that protected inventory can be kept in the warehouse. </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-DarkRows"><span class="Highlight">Distribution from PO, ASN or PO Receipt</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Reserve</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Can be modified. </p>
+                        <p class="TableText">Specify to % of the available quantity that is designated for reserve. The number of units available for distribution will be reduced by this percentage. Must be a whole percentage from 0% - 99%. <br />Default: 0%.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Enforce_reserve_%_when_adjusting_distribution"></a>Enforce reserve % when adjusting distribution</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified. </p>
+                        <p class="TableText">If selected, the reserve % parameter is ignored when the SKU/Location or Pack/Location quantities are manually adjusted. Default: Selected.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight">Wholesale Integration</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows"><a name="Decrement_wholesale_inventory_based_on"></a>Decrement wholesale inventory based on</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Determines whether wholesale orders generated since the last time the wholesale inventory OH table in Merchandising was completely replaced by a full refresh wholesale inventory import file (and for those that have not yet been sent to Wholesale), will be decremented from the wholesale available on-hand calculations (when generating the next wholesale distribution/drop-ship PO).</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>None: The wholesale OH calculation is not decremented by any previously created wholesale orders. Default.</p>
+                        <p>Recommended if the wholesale inventory is retrieved directly from the wholesale system and the turn-around time of generating a wholesale order out of Merchandising and sending it to the Wholesale system is minimal </p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must selected if wholesale inventory is imported into Merchandising using update files, instead of or in addition to refresh files.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Wholesale distribution created: When a wholesale distribution is created, the inventory reserved for these distributions will be decremented from the wholesale available on-hand calculation.</p>
+                        <p>Recommended for clients who will only export the wholesale distribution to the Wholesale system instead of the POs. This option must not be selected if Wholesale POs will be generated from the wholesale distribution.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Wholesale PO created: When a drop-ship PO (in any status) is generated from a wholesale distribution, the inventory reserved for these wholesale orders will be decremented from the wholesale available on-hand calculation.</p>
+                        <p>Recommended for clients who export wholesale POs to the Wholesale system but use PO approval and require the wholesale inventory to be decremented for wholesale PO waiting for approval. If PO approval is not being used then this option is the same as below.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Wholesale PO becomes Open: When a drop-ship PO (in any status) is generated from a wholesale distribution, only the ordered quantities from the Open wholesale POs will be decremented from the wholesale available OH calculation.</p>
+                        <p>Recommended for clients who export wholesale POs to the Wholesale system.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-DarkRows"><span class="Highlight">Purchase Order Quantities</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><a name="Update_order_quantities_from_total_distributed"></a>Update order quantities from total distributed</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Can be modified. </p>
+                        <p class="TableText">Whether the system default to update PO quantities from distribution documents will be based on distributed quantities or distributed plus reserve quantities. </p>
+                        <p class="TableText">Default: <span class="CharGUI">Cleared</span>.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-DarkRows"><span class="Highlight"><a name="Distribution_Cleanup_Weeks"></a>Distribution Cleanup Weeks</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Cancel</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Can be modified. Required. </p>
+                        <p class="TableText">Number of weeks after a distribution's status date before a canceled distribution is automatically deleted from the A&amp;R database. A value of 0 means to not delete canceled documents, so they must be deleted manually. </p>
+                        <p class="TableText">Numeric, 0 – 999. Default: 5.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Preliminary</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified. Required. </p>
+                        <p class="TableText">Number of weeks after a distribution's status date before a preliminary distribution is automatically deleted from the A&amp;R database. A value of 0 means not to delete preliminary documents, so they must be deleted manually. </p>
+                        <p class="TableText">Numeric, 0 – 999. Default: 5.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Completed</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p class="TableText">Can be modified. Required. </p>
+                        <p class="TableText">Number of weeks after a distribution's status date before a completed distribution is automatically deleted from the A&amp;R database. A value of 0 indicates that the system will not delete completed documents, so they must be deleted manually. </p>
+                        <p class="TableText">Numeric, <span class="CharGUI">0 – 999</span>. Default: <span class="CharGUI">5</span>.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Approval rejected</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p class="TableText">Can be modified. Required. </p>
+                        <p class="TableText">Number of weeks after a distribution's status date before an approval rejected distribution is automatically deleted from the A&amp;R database. <br />A value of 0 means approval rejected documents are not automatically deleted, and must be deleted manually. </p>
+                        <p class="TableText">Numeric, 0 – 999. Default: 5.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td colspan="2" class="TableStyle-PatternedRowsBold-BodyD-Column1-LightRows"><span class="Highlight"><a name="Profile_to_Update_from_Distribution"></a>Profile to Update from Distribution</span>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Profile to update from distribution</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                        <p class="TableText">Min/max profile to be updated with SKU/location distributed quantities from a user-selected distribution document. </p>
+                        <p class="TableText">The distribution must include SKU/location distributed quantities: </p>
+                        <p>Presentation: Updates the presentation stock quantity. You specify the percentage by which the profile should be updated. </p>
+                        <p>Minimum: Updates the user-defined minimum quantity. You specify the percentage by which the profile should be updated. </p>
+                        <p>Maximum: Updates the user-defined maximum quantity. You specify the percentage by which the profile should be updated. </p>
+                        <p>Capacity: Updates the capacity maximum quantity. You specify the percentage by which the profile should be updated. </p>
+                        <p>Default: Maximum.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>&#160;</p>
+    </body>
+</html>

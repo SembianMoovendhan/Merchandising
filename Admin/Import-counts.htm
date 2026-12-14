@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Identify the count files to import, how Merchandising handles rejected data, and the import file format to use." />
+    </head>
+    <body>
+        <h1>Importing counts<MadCap:concept term="Admin" /></h1>
+        <p>Identify the count files to import, how Merchandising handles rejected data, and the import file format to use.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If your Merchandising system is integrated with Warehouse Management, do <span class="_Override" style="font-style: italic;">not</span> import counts for WM locations. This eliminates the risk of double booking counts. Instead, see <MadCap:xref href="Inventory-counts-in-WM.htm#sysadmin_phyinventorycoord_3722260566_1003054" style="font-weight: normal;">Physical Inventory Interface from Warehouse Management</MadCap:xref>.</p>
+        <h3>To import a count</h3>
+        <ol>
+            <li>In <b>Inventory Management</b> on the <b>Navigation</b> bar select <b>Physical Inventory</b>.</li>
+            <li>Select <b>Table</b> &gt; <b>Retrieve All</b> to view the worklist of all inventory counts defined on your system.</li>
+            <li>Highlight a preliminary inventory count.</li>
+            <li>On the <b>Navigation</b> bar, select <b>Import Counts</b> &gt; <b>OK</b>.<br /></li>
+            <table class="TableStyle-PatternedRowsBold" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');width: 100%;" cellspacing="0">
+                <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                <col width="436px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                <thead>
+                    <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                        <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">
+                            <p class="TableHeading">Field</p>
+                        </td>
+                        <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">
+                            <p class="TableHeading">Description</p>
+                        </td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Inventory count no.</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Read only. System-assigned reference number for ICD</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Merchandise level</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                            <p class="TableText">Read only. Merchandise hierarchy level to take inventory at:</p>
+                            <ul>
+                                <li>class</li>
+                                <li>department</li>
+                                <li>division</li>
+                                <li>enterprise</li>
+                                <li>sub-class</li>
+                                <li>sub-division</li>
+                                <li>style.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Grouping label</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Read only. Maximum 20 characters, used to link documents that have something in common for queries and reports</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Update type</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                            <p class="TableText">Read only. What to updated when the ICD/location is posted:</p>
+                            <ul>
+                                <li>beginning inventory</li>
+                                <li>actual shrink</li>
+                                <li>pending shrink.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Description</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Read only maximum 60 alphanumeric characters</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Log to file</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Where to log rejection information. Browse to the file location or create a new file by specifying the path and name.</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Status</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                            <p class="TableText">Read only, status of ICD the count is imported for:</p>
+                            <ul>
+                                <li>preliminary</li>
+                                <li>counted</li>
+                                <li>partially posted</li>
+                                <li>posted</li>
+                                <li>canceled.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Date created</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Read only. Date when ICD is created</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Last activity date</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Read only. Date when ICD was last accessed</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Count date</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Read only. Date used to determine book quantity</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">File Name</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Click Browse to find the  inventory count file</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Import Action</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                            <p class="TableText">What to do with count file information.</p>
+                            <ul>
+                                <li>Increment: Add the imported values to current inventory values</li>
+                                <li>Replace: Replace current inventory values with the imported values.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Count Import Def. Code</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Select the code that identifies the file format definition for the counts that you are importing</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Count Import Def. Desc.</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Automatically displays a description that corresponds to the chosen count import code</td>
+                    </tr>
+                    <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                        <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Last Importing Error</td>
+                        <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Displays a description of any errors that occur during the most recent import</td>
+                    </tr>
+                </tbody>
+            </table>
+            <li>Select how to handle rejections.</li>
+            <li>Enter the path or location of the import file on your system or click <b>Browse</b> to locate it.</li>
+            <li>Select an <b>Import Action</b>.</li>
+            <li>Type a <b>Count Import</b> definition code or select one from the Lookup list.</li>
+            <li>Click <b>Yes</b> to view the log file.</li>
+        </ol>
+        <h3>Handling importing rejections</h3>
+        <p>If any rejection information is logged,  investigate the rejections and correct them. If <i>Import Action</i> is set to <i>Increment</i>, you can re-import corrections to the count. Otherwise, you manually enter corrections to the inventory count details.</p>
+    </body>
+</html>

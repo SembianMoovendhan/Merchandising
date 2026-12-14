@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>API Overview</h1>
+        <p>Merchandising REST API supports all classic documents that are currently supported for XML/CSV import, as well as PO, Price Change, and Distributions. </p>
+        <p>Access the most recent development version of the documentation https://server:port/api/swagger. </p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">When you access the above url for the first time accept the certificate.</p>
+        <h2>&#160;</h2>
+        <h2>Requirements</h2>
+        <p>Application servers need the following dependencies installed:</p>
+        <ul>
+            <li>
+                <p><a href="https://dotnet.microsoft.com/download/dotnet-framework/net472">.Net Framework 4.7.2</a>
+                </p>
+            </li>
+            <li>
+                <p><a href="https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/?view=aspnetcore-2.2#install-the-net-core-hosting-bundle">.Net Core IIS Hosting bundle</a> for ASP.NET Core 2.2 (<a href="https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-2.2.8-windows-hosting-bundle-installer">https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-2.2.8-windows-hosting-bundle-installer</a>)</p>
+                <p>&#160;</p>
+            </li>
+        </ul>
+        <h2>HTTPS secure certificate</h2>
+        <p>After initial installation, binding the url to a secure certificate must be done manually on the application server.</p>
+        <p>The EpicorRetail.msi will create a new Web Site called "MerchWebAPI".  Use IIS Manager to edit the bindings of this website to bind HTTPS to port 25021 with your certificate.  The binding for HTTP can be removed after HTTPS is bound.</p>
+        <p>&#160;</p>
+        <h2>Swagger Documentation</h2>
+        <p>To access the  generated swagger documentation for the API, use the following url:</p>
+        <p><a href="https://server:port/api/swagger" target="_blank">https://server:port/api/swagger</a>
+        </p>
+        <p>&#160;</p>
+        <h2>Authentication</h2>
+        <p>Authentication is done via Javascript Web Token (JWT).</p>
+        <ul>
+            <li>
+                <p>Retrieve a token through a POST request to https://server:port/api/v1/users/authenticate by sending a json struture like:</p>
+            </li>
+        </ul>
+        <p class="code"> { "Username": "user", "Password": "pass", "CompanyNo": 1, "DefaultLCID": 1033 }</p>
+        <div class="code">&#160;</div>
+        <ul class="new" style="list-style-type: circle;">
+            <li>
+                <p>If the Password is left empty, Windows authentication will be attempted, otherwise the authentication is done with foundation credentials.</p>
+            </li>
+        </ul>
+        <ul style="list-style-type: circle;">
+            <li>
+                <p>If successful, this will return an object containing the user information, including JWT (bearer token) that needs to be included in each request which needs to be authenticated.  Tokens are currently valid for 4 Hours.</p>
+            </li>
+        </ul>
+        <ul>
+            <li>
+                <p>There is also a refresh token that can be used for up to 24 hours through a POST request to</p>
+                <p>https://server:port/api/v1/users/refresh by sending a json struture like:</p>
+            </li>
+        </ul>
+        <p class="code"> { "Token": "xxxx", "RefreshToken":"yyyy" }</p>
+        <p style="text-indent: 0.5in;">where xxxx is the current JWT and yyyy is the current refresh token.</p>
+        <ul style="list-style-type: circle;">
+            <li>
+                <p>If successful, this will return a an object containing a new JWT and refresh token, and their expiry times.</p>
+            </li>
+        </ul>
+        <ul style="list-style-type: circle;">
+            <li>
+                <p>The token should be included in following requests as a bearer token in the Authorization header.</p>
+            </li>
+        </ul>
+        <p>&#160;</p>
+        <p>
+            <img src="postman.png" />
+        </p>
+        <p>&#160;</p>
+        <h2>General Concepts</h2>
+        <p>The following HTTP verbs are supported by the API: </p>
+        <ul>
+            <li>
+                <p>GET</p>
+            </li>
+            <li>
+                <p>PATCH</p>
+            </li>
+            <li>
+                <p>POST</p>
+            </li>
+            <li>
+                <p>DELETE</p>
+                <p>&#160;</p>
+            </li>
+        </ul>
+        <h3>GET</h3>
+        <p>Get is used to retrieve data.  Two forms are accepted at this point:</p>
+        <ul>
+            <li>
+                <p>Retrieve a single entity by code.  This retrieves the entire entity, including all child containers and foreign keys.</p>
+            </li>
+        </ul>
+        <p>Example:</p>
+        <p class="code">https://server:port/api/v1/locations/0033</p>
+        <ul>
+            <li>
+                <p>Query for entities. This retrieves a sub-set of the header fields of the entities matching the filter provided.  Fields are case-sensitive.  The supported fields to query on vary by entity.</p>
+            </li>
+        </ul>
+        <p>Example:</p>
+        <p class="code">https://server:port/api/v1/locations?ActiveFlag=[$eq]true</p>
+        <p>&#160;</p>
+        <ul style="list-style-type: circle;">
+            <li>
+                <p>Comparison operators are to be enclosed in square braces at the start of the value.  If these are omitted, an equality is assumed.</p>
+            </li>
+            <li>
+                <p>Booleans are to be specified as true|false or True|False. </p>
+            </li>
+            <li>
+                <p>Dates should be provided in YYYY-MM-DD format.  </p>
+            </li>
+            <li>
+                <p>Decimals should not have thousands separators, and must use period as the decimal separator.</p>
+            </li>
+            <li>
+                <p>Strings should not be enclosed in quotation marks.</p>
+            </li>
+        </ul>
+        <p>Current API accept following operations:</p>
+        <ul style="list-style-type: circle;">
+            <li>
+                <p>$gt: Greater than (&gt;).</p>
+            </li>
+            <li>
+                <p>$gte : Greater than equal (&gt;=).</p>
+            </li>
+            <li>
+                <p>$lt : Less than (&lt;).</p>
+            </li>
+            <li>
+                <p>$lte : Less than equal (&lt;=).</p>
+            </li>
+            <li>
+                <p>$eq: Equal (=) if operation is not specified the default is equal e.g. "Type":1</p>
+            </li>
+            <li>
+                <p>$ne: Not equal (!=)</p>
+            </li>
+            <li>
+                <p>$like: Performs a sub-string search.  Value should use % like SQL Server syntax.</p>
+            </li>
+            <li>
+                <p>$between : Find where the value is between two given values.  Values should be separated by comma, example:</p>
+                <p class="code">OpenDate=[$between]2006-01-01,2007-06-01</p>
+            </li>
+        </ul>
+        <p>This query also supports paging of request responses.</p>
+        <ul style="list-style-type: circle;">
+            <li>
+                <p>OrderBy: Provides results sequenced by the field(s).  A field name can be followed by "desc" to indicate reverse order.</p>
+            </li>
+            <li>
+                <p>Offset: Start of window function. (must also include OrderBy)</p>
+            </li>
+            <li>
+                <p>Fetch: Number of results to return after the offset. (Must also include Offset.)</p>
+                <p>Example:</p>
+                <p class="code">https://server:port/api/v1/locations?Orderby=OpenDate desc,Type&amp;Offset=0&amp;Fetch=10</p>
+            </li>
+        </ul>
+        <p>In the above example, a list of items are retrieved based on the filter applied in body request .First results are ordered based on Opendate in descending, then if results have the same OpenDate they will be ordered based on Type in Ascending, the start point is 0 and max of next 10 entities are returned.</p>
+        <p>The Orderby is optional, However if it is not set the Offset and Fetch will be ignored.</p>
+        <p>Orderby=&lt;attribute1&gt;&lt;space&gt;&lt;desc&gt;,&lt;attribute2&gt;&lt;space&gt;&lt;desc&gt;,... &lt;attribute ..N&gt;&lt;space&gt;&lt;desc&gt; orders result in descending (default is ascending and in that case only the attribute name is required). Results are ordered based on Attribute1 desc/asc,  Attribute2 desc/asc,... Attribute(N)  desc/asc.</p>
+        <p>Offset=&lt;int&gt; : starting result index. Offset is optional however if not set the Fetch will be ignored.</p>
+        <p>Fetch=&lt;int&gt; : maximum results to be returned. Fetch is optional.  If not specified, a maximum of 5000 items is returned.</p>
+        <p>&#160;</p>
+        <h2>PATCH</h2>
+        <p>Used to update data.  Expects a .json object in the body which matches the expected data structure.  Only the keys, and fields to be modified need to be supplied.</p>
+        <p>https://server:port/api/v1/locations/123</p>
+        <p>&#160;</p>
+        <h3>IM Document Actions</h3>
+        <p>IM Documents support actions such as "Send" and "Receive" which perform more than just modifications to the properties of the entity.  To execute these actions for a document that supports them through the REST API, a PATCH request with no body must be performed using a URL. For example:</p>
+        <p class="code">https://server:port/api/v1/poreceipts/{documentNo}/{Action}</p>
+        <p>The actions available for each entity are documented with the Swagger API documentation.  These are case sensitive.</p>
+        <p>&#160;</p>
+        <h2>POST</h2>
+        <p>Used to create new data.  Expects a .json object in the body which matches the expected data structure.</p>
+        <p class="code">https://server:port/api/v1/style</p>
+        <p>On success, the URI of the created item is returned in the "Location" header of the response.  This URI can be used in a GET to retrieve the created item.</p>
+        <p>Example from creation of a style:</p>
+        <p>
+            <img src="postrequest.png" />
+        </p>
+        <p>&#160;</p>
+        <h2>DELETE</h2>
+        <p>Used to delete data.</p>
+        <p class="code">https://server:port/api/v1/locations/123</p>
+        <p>&#160;</p>
+        <p>&#160;</p>
+    </body>
+</html>

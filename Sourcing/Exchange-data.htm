@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>Exchanging data<MadCap:concept term="Sref" /></h1>
+        <p>Set up <MadCap:variable name="AR.Merchandising" />  to run jobs to import data from Sourcing and export data to Sourcing automatically so that the two systems remain synchronized.</p>
+        <h3>Importing data from Sourcing to Merchandising</h3>
+        <p>In Sourcing, this job is run to populate the Merchandising import tables:</p>
+        <ul>
+            <li>Job 811: Momentis Export to Merch: exports cost factor, style, custom property, vendor and PO from Sourcing and populates the EDM, PROD and POM import tables (the imp_ tables in the Foundation database).</li>
+            <li><a href="../Job-Management/17000-Import-master-entities.htm">Pipeline Segment 17000: EDM, PROD &amp; POM Import tables to EDM, PROD &amp; POM</a>: populates the master entities in the live tables from the import tables.</li>
+        </ul>
+        <h3>Exporting data from Merchandising to Sourcing</h3>
+        <p>These Pipeline segments are run to export data to Sourcing:</p>
+        <ul>
+            <li><a href="../Job-Management/1015-EDM-PROD-to-sourcing.htm">Segment 1015 - EDM &amp; PROD to Sourcing</a>: This segment sends master entities from EDM &amp; PROD to Sourcing.</li>
+            <li><a href="../Job-Management/3009-IM-to-Sourcing.htm">Segment 3009 - IM to Sourcing</a>: This segment sends PO Receipt Details from IM to Sourcing.</li>
+        </ul>
+        <p>When information is exported from <MadCap:variable name="AR.Merchandising" /> to Sourcing, Pipeline populates the import_ and mew_ tables in the Foundation database. Sourcing runs these jobs to pick up this information:</p>
+        <ul>
+            <li>Job 801: imports calendar, season, hierarchy, size and dimension</li>
+            <li>Job 806: imports style, customer property (section), attribute, color</li>
+            <li>Job 808: imports PO information</li>
+            <li>Job 820: imports PO Receipt information.</li>
+        </ul>
+        <p>&#160;</p>
+    </body>
+</html>

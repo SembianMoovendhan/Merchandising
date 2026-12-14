@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <meta name="description" content="Outliers are abnormal spikes or dips in sales. When you define your model, you decide whether the effect of outliers is to be removed." />
+    </head>
+    <body>
+        <h1>Outliers<MadCap:concept term="A&amp;R" /></h1>
+        <p>Outliers are abnormal spikes or dips in sales. For example, a power outage that extends over several days can result in increased sales of generators. Since this was an isolated incident, you probably don't want the spike to affect future forecasts. When you define your model, you decide whether the effect of outliers is to be removed. In the <b>Forecast Model</b> window select <b>Remove Outliers</b> if you want to remove the effect of outliers from the forecast.</p>
+        <p>The outliers calculation is based on average sales before and after the observation point (the week or period during which the spike or dip occurred) for a specified number of weeks/periods. You set the number of observations  in <b>Enterprise Data</b> &gt; <b>Parameters</b> &gt; <b>Allocation Replenishment</b> &gt; <b>Forecast</b> tab &gt; <a href="../EDM-Parameters/AR-forecasting.htm">Outlier Rules</a>. If there are fewer weeks/periods after the observation point than are required by the parameter, the after trend is not calculated and the outlier adjustment are based solely on the <i>before</i> trend. If there are not enough <i>before</i> observations, <MadCap:variable name="AR.A&amp;R short" /> uses as many as are available and adds an entry to the Process Error log.</p>
+        <h2>Outlier adjustment calculations</h2>
+        <h3>Top and bottom trend ranges</h3>
+        <h4>Calculate the average sales before the observation point</h4>
+        <p>
+            <img src="Images/11_37.png" />
+        </p>
+        <h4> Calculate the average sales after the observation point</h4>
+        <p>
+            <img src="Images/11_38.png" />
+        </p>
+        <h4>Calculate the average MAD (Mean Absolute Deviation)</h4>
+        <p>
+            <img src="Images/11_39.png" />
+        </p>
+        <h4>Calculate the top trend range before the observation point</h4>
+        <p>
+            <img src="Images/11_40.png" />
+        </p>
+        <h4>Calculate the bottom trend range before the observation point</h4>
+        <p>
+            <img src="Images/11_41.png" />
+        </p>
+        <h4>Calculate the top trend range after the observation point</h4>
+        <p>
+            <img src="Images/11_42.png" />
+        </p>
+        <h4>Calculate the bottom trend range after the observation point</h4>
+        <p>
+            <img src="Images/11_43.png" />
+        </p>
+        <p>Where:</p>
+        <ul>
+            <li><span class="_Override" style="font-style: italic;">X</span> is <img src="Images/11_44.png" style="mc-thumbnail: none;" /></li>
+            <li><span class="_Override" style="font-style: italic;">t</span> is the observation point.</li>
+            <li><span class="_Override" style="font-style: italic;">N</span> is the number of observations to average prior to the observation point.</li>
+            <li><span class="_Override" style="font-style: italic;">O</span> is the number of observations to average after the observation point.</li>
+        </ul>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">History or calendar adjustment factors can also be part of the calculation of X as described in <a href="Raw-unit-sales.htm">Raw unit sales calculation with adjustments</a>. Seasonal index is also handled in the same manner as for the raw units calculations.</p>
+        <p>If both the before and after trending ranges are calculated, set the outlier adjustment as:</p>
+        <p>If <span class="_Override" style="font-style: italic;">X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t</span> (sales for the observation point) are within either trending range, the outlier adjustment is 0.</p>
+        <p>If <span class="_Override" style="font-style: italic;">X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t</span> is greater than both the before and after top ranges, the outlier adjustment is <span class="_Override" style="font-style: italic;">C - X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t</span><span class="_Override" style="font-size: 80%;vertical-align: sub;"> </span>(high outlier is a negative adjustment).</p>
+        <p>If <span class="_Override" style="font-style: italic;">X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t</span> is less than both the before and after bottom ranges, the outlier adjustment is <span class="_Override" style="font-style: italic;">D - X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t</span><span class="_Override" style="font-size: 80%;vertical-align: sub;"> </span>(low outlier is a positive adjustment).</p>
+        <p>If only the before trending range is calculated, set the outlier adjustment as:</p>
+        <p>If <span class="_Override" style="font-style: italic;">X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t</span><span class="_Override" style="font-size: 80%;vertical-align: sub;"> </span>is within the before trending ranges, the outlier adjustment is 0.</p>
+        <p>If <span class="_Override" style="font-style: italic;">X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t</span><span class="_Override" style="font-style: italic;"> </span>is greater than the before top range, the outlier adjustment is <span class="_Override" style="font-style: italic;">C - X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t</span><span class="_Override" style="font-size: 80%;vertical-align: sub;"> </span>(high outlier is a negative adjustment).</p>
+        <p>If <span class="_Override" style="font-style: italic;">X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t</span> is less than the before bottom range, the outlier adjustment is <span class="_Override" style="font-style: italic;">D - X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t</span><span class="_Override" style="font-size: 80%;vertical-align: sub;"> </span>(low outlier is a positive adjustment).</p>
+        <h3>Outlier adjustment example</h3>
+        <p>The number of observations to look back and forward is 3. The observation point is week 5.</p>
+        <table class="TableStyle-PatternedRowsBold" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+            <col width="161px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col width="56px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1" style="text-align: center;">
+                        <p class="TableHeading">Week</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">2</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">3</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">4</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">5</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">6</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">7</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1" style="text-align: center;">
+                        <p class="TableHeading">8</p>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">
+                        <p class="FieldName">Deseasonalized sales</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">458</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">458</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">500</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">523</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">444</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">444</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">500</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">
+                        <p class="FieldName">Outlier </p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">
+                        <p class="TableText">-13</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows" style="text-align: center;">&#160;</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows" style="text-align: center;">&#160;</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">
+                        <p class="FieldName">Deseasonalized normalized sales</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">458</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">458</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">500</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">510</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">444</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">444</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows" style="text-align: center;">
+                        <p class="TableText">500</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <ol>
+            <li>Calculate the before and after average<ol><li><span class="_Override" style="font-style: italic;">B</span> = (458 + 458 + 500) <span class="_Override" style="font-family: Symbol;">¸</span>3 = 472</li><li><span class="_Override" style="font-style: italic;">A</span> = (444 + 444 + 500) <span class="_Override" style="font-family: Symbol;">¸</span>3 = 462.66 </li></ol></li>
+            <li>Calculate the average MAD<ol><li>Week 2 MAD = | 458 – 472 | = 14</li><li>Week 3 MAD = | 458 – 472 | = 14</li><li>Week 4 MAD = | 500 – 472 | = 28</li><li>MAD = (14 + 14 + 28) <span class="_Override" style="font-family: Symbol;">¸ </span>3 = 18.66 (rounded to 19)</li></ol></li>
+            <li>Calculate the before trend (<span class="_Override" style="font-style: italic;">C </span>and <span class="_Override" style="font-style: italic;">D</span>)<ol><li>Before top range = 472 + 19 + 19 = 510</li><li>Before bottom range = 472 – 19 –19 = 434</li></ol></li>
+            <li>Calculate the after trend (<span class="_Override" style="font-style: italic;">E </span>and<span class="_Override" style="font-style: italic;"> F</span>)</li>
+            <li>After top range = 463 + 19 + 19 = 501</li>
+            <li>After bottom range = 463 – 19 –19 = 425</li>
+            <li>Compare week 5 sales to the top and bottom trend range<ol><li>If 523 &gt; 510 and 501 then week 5 is adjusted to before top range</li><li>If 523 &lt; 434 and &lt; 425 then week 5 is adjusted to before bottom range</li></ol></li>
+        </ol>
+        <p>Since the first condition is met (week 5's sales are above the top of the ranges) the adjustment calculation (C-<span class="_Override" style="font-style: italic;">X</span><span class="_Override" style="font-style: italic;font-size: 80%;vertical-align: sub;">t</span><span class="_Override" style="font-size: 80%;vertical-align: sub;"> </span>) is applied and an adjustment of -13 is created.</p>
+        <p>&#160;</p>
+    </body>
+</html>

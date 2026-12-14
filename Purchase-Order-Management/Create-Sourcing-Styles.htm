@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>Creating and modifying styles<MadCap:concept term="POM" /></h1>
+        <p>Although you can create and modify styles in Style Maintenance in Product Management when you use Sourcing, in most cases you won’t want to because the information on styles created or modified in Product Management doesn’t flow from Sourcing back to Product Management.</p>
+        <p>Sourcing sends approved POs and modifications to approved POs to Merchandising.</p>
+        <p>Merchandising sends PO Cancel and PO reinstate to Sourcing.</p>
+        <p>Merchandising sends PO receipt information to Sourcing.</p>
+        <h3>Styles created in Sourcing</h3>
+        <p>A style is created in Sourcing and sent to Merchandising when a style is on a PO and the PO is sent to Merchandising. Any modifications made to a style in Sourcing are sent to Merchandising.</p>
+        <h3>Style changes made in Merchandising that are sent to Sourcing (for styles created in Sourcing)</h3>
+        <p>If a style’s status is less than Received, price changes are done in Sourcing and sent to Merchandising. After the style’s status is Received, modifications to retail are done in Merchandising using Price Change and interfaced to Sourcing. To ensure data integrity, do not make price changes in Sourcing after the style’s status is Received. If you make a price change in Sourcing, it is sent to Merchandising and is processed. Do not change retails  in Merchandising for styles whose status is not yet Received. </p>
+        <p>Sourcing notifies Merchandising if any of these retails is modified in Sourcing for a style that has been sent to Merchandising:</p>
+        <ul>
+            <li>style’s current retail (Merchandising - style’s current valuation retail - chain, home jurisdiction)</li>
+            <li>style’s original retail (Merchandising - style’s original valuation retail - chain, home jurisdiction)</li>
+            <li>a price change document is created if the style’s status is Ordered or Received.</li>
+        </ul>
+        <p>Any changes made to these retails because of a permanent price change at the chain level for the home jurisdiction are sent to Sourcing:</p>
+        <ul>
+            <li>style’s current valuation retail</li>
+            <li>style/color’s current valuation retail</li>
+            <li>style’s original valuation retail</li>
+            <li>style/color’s original valuation retail</li>
+            <li>style’s Merchandise Group.</li>
+        </ul>
+        <p>If a style’s lowest level merchandise group in the main merchandise hierarchy is modified by style reclassification in Product Management, Sourcing updates the style’s merchandise group.</p>
+        <h3>Sourcing and Enterprise Selling</h3>
+        <p>If Enterprise Selling is installed, for styles that are created in Sourcing, Merchandising sets:</p>
+        <ul>
+            <li>Allow customer order to selected</li>
+            <li>Threshold to the style’s parent hierarchy group setting, if Allow customer order is selected for the style.</li>
+        </ul>
+        <p>If Enterprise Selling is not installed, for styles that are created in Sourcing, Merchandising sets:</p>
+        <ul>
+            <li> Allow customer order to cleared</li>
+            <li>Threshold to NULL.</li>
+        </ul>
+        <h3>View impact of unconfirmed orders on OTB</h3>
+        <p>In Sourcing you can create unconfirmed orders and review the impact on OTB before sending approved POs or styles to Merchandising. After you complete the review, you can create the styles and generate approved POs. This limits the amount of resources flowing to and from Merchandising in the Sourcing interface.</p>
+        <h3>Data mapping</h3>
+        <p>Because PO information flows between Sourcing to Merchandising, and because both use different names for some fields, it is necessary to have a mapping standard in place so that both applications can share the same information in the same way.</p>
+        <p>This is important for reports, because when POM retrieves information about a PO, this translation of field names is necessary so that information is identified and appears correctly in the report.</p>
+        <p>For example, the Merchandising field <span class="italics">Estimated Receipt Date</span> can be called <span class="italics">Estimated Time of Arrival</span> in Sourcing. If these two fields aren't mapped so that POM knows they represent the same information, a report containing the <span class="italics">Estimated Receipt Date</span> does not retrieve information about that field because the field cannot be found in Sourcing.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Information that appears in only one application and not the other can't be mapped.</p>
+        <p>A document describing all mapped fields is available on demand from Aptos.</p>
+        <p>&#160;</p>
+    </body>
+</html>

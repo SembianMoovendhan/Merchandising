@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="An expression is made up of variables, functions and operators, which can also reference the results of previous expressions." />
+    </head>
+    <body>
+        <h1>About SKU calculations<MadCap:concept term="A&amp;R" /></h1>
+        <p>For SKU calculations, <MadCap:variable name="AR.A&amp;R short" /> breaks the quantities calculated by the distribution method to SKU/location using the formulas defined in the SKU calculation. </p>
+        <h3>Requirements for SKU&#160;calculations</h3>
+        <ul>
+            <li>All final distribution quantities (SQ and DQ) must round to whole integers. You must define the rounding rules in the calculation.</li>
+            <li>The logic for balancing SKUs, size substitution, consider effective inventory by size, comparable set logic, picking priority logic, location protection, distribution or order multiples are performed according to system defined business rules. You must add this logic to your calculation.</li>
+            <li style="font-weight: normal;font-style: normal;letter-spacing: 0em;text-decoration: none;font-family: Arial;">The calculation must prompt the allocator for any parameter values, such as distribution scale parameters, required by the calculation to execute successfully. </li>
+            <li>Calculations must not over-allocate a SKU. If the calculation does not handle this case, then the allocator must manually adjust the distribution quantities (after the calculation has executed) to ensure it adheres to all business rules.</li>
+            <li>Calculations must respects any order and distribution multiples if their styles have been defined with one. If the calculation does not handle this case, then the allocator must manually adjust their SKU/location quantities after the calculation has executed to ensure it adheres to all business rules.</li>
+            <li>The size scales used to break the quantities down to SKU must be defined.</li>
+        </ul>
+    </body>
+</html>

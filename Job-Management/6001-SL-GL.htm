@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>6001 - Stock Ledger to General Ledger Exp Tbls&#160;-&#160;Export Trans<MadCap:concept term="Pipe" /></h1>
+        <p>This segment makes Stock Ledger data available to the General Ledger application. </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Segment parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <p>These parameters can't be modified in Pipeline Administration.</p>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Parameter Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Parameter Display Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">ApplicationId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Application ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Merchandising application ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">100</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CompanyId</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Company ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Value used by segment for connectivity purposes to control the company the segment can access</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Company the segment is  installed for</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">LogFilePath</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Log File Path</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Folder to save log files to</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">C:\STSInterface\SLLogs</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">ModuleName</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Module Name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Registry key on Pipeline Server that has the Company ID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">SL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Scheduling requirements</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This segment is the first step in the process that exports data from Stock Ledger to General Ledger. The second step is performed by Pipeline Segment 28000, which reads this data from a table in SL (gl_export), formats it and produces a text file. This segment should run before Segment 28000 General Ledger Exp Tables to Text File – Export Trans.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Database parameters</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>General Ledger is a flexible application that must be configured to fit the financial requirement of a particular client. The default configuration is in these tables: </p>
+                <ul>
+                    <li>gl_export_default </li>
+                    <li>gl_acc_struct_defaults </li>
+                </ul>
+                <p>If the default configuration is not used, this information in these tables must be validated prior to running this segment for the first time:</p>
+                <ul>
+                    <li>gl_component</li>
+                    <li>gl_component_map</li>
+                    <li>gl_account</li>
+                    <li>gl_account_structure</li>
+                    <li>gl_account_structure_def</li>
+                </ul>
+                <p>The output of this segment populates the gl_export table for a specific period.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Non-queue segment description</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>General Ledger defines the subset of transactions that must be captured from the existing Stock Ledger components (contained in sl_component). Usually Stock Ledger accumulates transactions for a certain level of the Merchandise hierarchy by location/period. General Ledger is typically interested in the transactions summed at a higher level (by department/chain). The segment is the "summing" part of the Stock Ledger components at the level required by General Ledger. This data is stored in the sl_export table.</p>
+                <p>Before running the segment, the period to be exported must be selected. It need not be closed and it can be any period (since you may want to send data to GL on an ongoing basis, e.g., month to date). This also allows you to see what is in General Ledger before you close the period so you can make corrections if necessary. After making corrections another export must be sent.</p>
+                <p>GL transactions are defined and parameters for the export are set in Enterprise Data Management.</p>
+                <p>The content of sl_export becomes the input to produce a text file that will be exported to a General Ledger application. </p>
+                <p>The log file produced is called SLGLPosting.log. It contains information concerning the tasks performed by the segment and the SQL used to populate the export table. The file is overlaid each time the segment runs.</p>
+                <p>The most common errors found are related to the configuration. Once the configuration is set up properly, the segment runs smoothly.</p>
+                <p>Example of the SQL used to cumulate data:</p>
+                <div class="code">	INSERT into gl_export </div>
+                <div class="code"><span class="_Override" style="font-size: 10pt;line-height: 12pt;">(gl_company_no, gl_period_code, gl_date,  gl_account_no, value, </span>
+                </div>
+                <div class="code">	statistical_flag, account_type, gl_source) </div>
+                <div class="code">	SELECT glcomp.gl_company_no, glper.gl_period_code, glper.end_date, </div>
+                <div class="code">	{fn CONCAT({fn CONCAT({fn CONCAT('AC059' ,',1,')}, </div>
+                <div class="code">	{fn CONCAT({fn CONCAT({fn RTRIM({fn SUBSTRING( 	hg2000002.hierarchy_group_label, 1, 4)})},</div>
+                <div class="code">	{fn REPEAT('0',4 - {fn LENGTH({fn SUBSTRING( hg2000002.hierarchy_group_label, 1, 4)})})})},</div>
+                <div class="code">	',3,')})} , {fn CONCAT('2902' ,',1')})} , (1) * sum(sl_history.history_value * (1-abs(sign({fn ifnull(sl_history.sl_component_ID,0)} - 2.000000 )))) val, </div>
+                <div class="code">	0, 0, 1  </div>
+                <div class="code">	FROM history_period histper, sl_history, gl_company glcomp,  location loc, </div>
+                <div class="code">	gl_period glper,sl_component slcomp  , hierarchy_group hg2000002, </div>
+                <div class="code">	location_parent lp2000002, hierarchy h2000002 </div>
+                <div class="code">	WHERE histper.history_period_ID = sl_history.history_period_ID </div>
+                <div class="code">	AND  loc.location_ID = sl_history.location_ID </div>
+                <div class="code">	AND loc.gl_company_ID = glcomp.gl_company_ID </div>
+                <div class="code">	AND glper.gl_period_ID = 1000403.000000 </div>
+                <div class="code">	AND slcomp.sl_component_ID = sl_history.sl_component_ID  </div>
+                <div class="code">	AND (</div>
+                <div class="code">	(glper.gl_period_ID = histper.gl_period_ID and slcomp.on_hand_flag 	= 0) </div>
+                <div class="code">	OR</div>
+                <div class="code">	(histper.start_date = (select max(h.start_date) from history_period h  </div>
+                <div class="code">	where h.gl_period_ID =glper.gl_period_ID) </div>
+                <div class="code">	and slcomp.on_hand_flag = 1)</div>
+                <div class="code">    ) </div>
+                <div class="code">AND sl_history.location_ID = lp2000002.location_ID </div>
+                <div class="code">AND lp2000002.hierarchy_level_ID = 2.000000 </div>
+                <div class="code">AND lp2000002.parent_hierarchy_group_ID = hg2000002.hierarchy_group_ID  </div>
+                <div class="code">AND hg2000002.hierarchy_ID = h2000002.hierarchy_ID </div>
+                <div class="code">AND h2000002.hierarchy_type = 2 </div>
+                <div class="code">AND h2000002.alternate_flag = 0 </div>
+                <div class="code">GROUP BY glcomp.gl_company_no,  glper.gl_period_code, glper.end_date  , </div>
+                <div class="code">		hg2000002.hierarchy_group_label </div>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Gross Amount, Net amount and Non Terms Net Amount are exported in home currency, vendor currency and GL company currency. These fields are included in the Export Invoice File. GL Company currency is the jurisdiction currency defined for the GL company with which the subledger entry is associated.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3 MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">Mapping Document</MadCap:conditionalText>
+        </h3>
+        <p MadCap:conditions="JobManagement.Internal,JobManagement.BT">
+            <MadCap:conditionalText MadCap:conditions="JobManagement.BT,JobManagement.Internal">None currently available.</MadCap:conditionalText>
+        </p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Troubleshooting</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If the segment fails, search the Manager log in the Pipeline folder on the Pipeline server for error messages.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

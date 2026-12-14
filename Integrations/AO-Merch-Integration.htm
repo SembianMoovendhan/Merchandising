@@ -1,0 +1,401 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Aptos ONE - Merch. Integration</h1>
+        <p>You can setup Aptos ONE parameters within Merchandising, for the extraction of Merchandising data.</p>
+        <p>You can have different instances of Aptos ONE to distinguish locations in different countries / jurisdictions or pricing differences. </p>
+        <p>These parameters define how the data is separated for the different file types for Retail Price  / Locations / Location Groups and Promotions and Deals. </p>
+        <p>If all Locations have the same price then you only need one line in the parameters with the relevant locations attached.</p>
+        <ul>
+            <li>
+                <p>A new SUSM Job will run: <b>Retail.AptosOneIntegration.Update.exe</b></p>
+            </li>
+        </ul>
+        <ul>
+            <li>
+                <p><b>Implementation</b>- Relies on existing Merch. CRQ entries and re-use some of the existing PLU scripts.</p>
+            </li>
+        </ul>
+        <ul>
+            <li>
+                <p><b>Configuration</b> - Need to be done for the service to work correctly.  These can be set in the Application Settings UI, in the context "Aptos ONE":</p>
+            </li>
+        </ul>
+        <h3>Aptos ONE Parameters</h3>
+        <p>To access, navigate to Enterprise Data &gt; Parameters &gt; Aptos One.</p>
+        <p>
+            <img src="../Allocation-and-Replenishment/Images/AO_Params.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <p>Aptos ONE Instances table, used to manage different Aptos ONE instance(s).</p>
+        <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Description</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Description of the job e.g. From App Settings.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">AWS Access Key</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Amazon Web Services Secret Access Key.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">AWS S3 Bucket Name</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Amazon Web Services S3 Bucket name for data maintenance import service.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">AWS Secret Access Key</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Amazon Web Services S3 Secret Access Key.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Client ID</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Authentication Client ID for Aptos ONE services.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Client Secret</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>Authentication Client Secret for Aptos ONE services.</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Domain</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Domain name of Aptos ONE services. Eg:  dev.ao-merch.aptos-labs.io</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Realm</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Authentication realm for Aptos ONE services. Eg: ao-merch_default</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Export Path</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                        <p>Leave Blank</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Active Flag</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Tick ON</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Keep Backup of Files</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Tick ON</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Max Objects Per File</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Leave Blank</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Locations Table, indicates the locations that should be attached to each line of the Aptos ONE Instance.</p>
+        <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');border-top-left-radius: 0px;border-top-right-radius: 0px;border-bottom-right-radius: 0px;border-bottom-left-radius: 0px;border-left-style: solid;border-left-width: 1px;border-left-color: #808080;border-right-style: solid;border-right-width: 1px;border-right-color: #808080;border-top-style: solid;border-top-width: 1px;border-top-color: #808080;border-bottom-style: solid;border-bottom-width: 1px;border-bottom-color: #808080;" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Location Code</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Code for the location.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Location Name</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Name of the location.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Aptos ONE Active Location</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">If selected, indicates that the location is Active on Aptos ONE. Default, selected.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3><a name="Applicat"></a>Application Settings</h3>
+        <p>To access, navigate to Enterprise Data &gt; Parameters &gt; Application Settings &gt; Aptos ONE</p>
+        <p>
+            <img src="../Allocation-and-Replenishment/Images/AO_Params_App_Set.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+        </p>
+        <table style="mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" class="TableStyle-PatternedRowsBold" cellspacing="0">
+            <col class="TableStyle-PatternedRowsBold-Column-Column1" style="width: 272px;" />
+            <col style="width: 627px;" class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+            <thead>
+                <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                    <th class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Setting</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Description</th>
+                    <th class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Default</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">GenerateFilesOnly</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Generates files, but will not send to Aptos ONE.</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">False.</td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">ItemFileSendInactiveStyles</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                        <p>Specify whether or not to include inactive styles on the product file export to.</p>
+                        <p>True = any styles that have the status “Inactive” will be included on the item file export to Aptos ONE.</p>
+                        <p>False = any styles that have the status “Inactive” will NOT be included on the item file export to Aptos ONE.</p>
+                        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">This parameter will only apply for full product file sends, when the LastCoreQueID is set to 0. This is the LastCoreQueueID in the database, TA would need to go into the backend to make this update.</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                        <p>True.</p>
+                        <p>Blank value = Default (True)</p>
+                    </td>
+                </tr>
+                <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                    <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">LongDescriptionAsPreferred</td>
+                    <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">
+                        <p>Specifies whether the Color Long Description is sent in
+the Color file and in the Item file preferred name
+(namePreferred).
+</p>
+                        <ul>
+                            <li>
+                                <p>True = the Color Long Description is sent in both the
+name and description fields of the Color file. Style-level
+Color Long Description overrides continue to be sent in
+namePreferred on the Item file.
+</p>
+                            </li>
+                        </ul>
+                        <ul>
+                            <li>
+                                <p>False = the Color Short Description is sent in the name
+field of the Color file and is used for namePreferred on
+the Item file.
+</p>
+                            </li>
+                        </ul>
+                        <p>For more information, refer to the <a href="#Applicat2">Application setting:
+<b>LongDescriptionAsPreferred</b></a> section.</p>
+                    </td>
+                    <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">False.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Merch. to Aptos One Price Look Up</h3>
+        <p>In the PLU integration with Store 6, a pipeline job (Segment 1007: EDM &amp; PROD to Price Look-Up Store) generates the DCN PLU files containing the item and pricing information. Once the PLU DCN files are generated, they are sent down to POS via Polling.&#160;</p>
+        <p><strong style="font-weight: normal;">A set of PLU files is generated for each location that has been set up for PLU.</strong> The PLU file(s) are generated based on the core replication queue (CRQ). The CRQ is updated when a create/modify/delete action is performed in either EDM, Product or Pricing. </p>
+        <p>Refer to the following documents&#160;for complete list of merchandising actions that triggers PLU updates:</p>
+        <ul>
+            <li><a href="../Price-LookUp/About-Price-Lookup.htm">PLU.ME5.0</a>
+            </li>
+            <li><a href="../Job-Management/1007-EDM-PROD-to-PLU-Store.htm">PLU Download to STORE(segment 1007).ME5.0</a>
+            </li>
+        </ul>
+        <p>AO now picks up the DCN files from Store 6 and re-formats the files into the AO JSON file format.</p>
+        <p>Merch. will provide PLU data to Aptos ONE in the AO JSON file format. Merch. will generate the JSON files using the same mapping that was done by AO when converting the DCN files to AO. This includes:</p>
+        <ul>
+            <li>
+                <p>Locations</p>
+            </li>
+        </ul>
+        <ul>
+            <li>
+                <p>Item</p>
+            </li>
+        </ul>
+        <ul>
+            <li>
+                <p>Pricing</p>
+            </li>
+        </ul>
+        <p>For Aptos ONE, Merch. will generate,</p>
+        <ul>
+            <li>
+                <p>One file for locations (containing all the locations).</p>
+            </li>
+            <li>
+                <p>One file for item (containing all SKUs).</p>
+            </li>
+            <li>
+                <p>One file for pricing (containing the jurisdiction prices and location exceptions and promotions).&#160;</p>
+            </li>
+        </ul>
+        <p>This implementation will rely on existing Merch. CRQ entries and re-use some of the existing PLU scripts. </p>
+        <p>A new SUSM Job:&#160;<strong>Retail.AptosOneIntegration.Update.exe<span> </span></strong>must be configured and scheduled to run on a regular basis to generate the AO files.&#160;</p>
+        <p>AO will import and process these files for the appropriate stores.<br /></p>
+        <h3>Locations</h3>
+        <p>Merch. needs to generate the same Aptos ONE files that are being created through the Store DCN-AONE conversion process and use the same field mapping as was done by this conversion process. This will ensure backward compatibility for existing customers using AONE.</p>
+        <ul>
+            <li>There are two different DCNs for locations - facility and store. Merch. has different types of locations: store, distribution center, warehouse, head office. Merch. currently sends 'store' type as part of the Store DCN and the other types as part of the Facility DCN.&#160;</li>
+            <li>There is no 'type' as part of the location JSON file.</li>
+            <li>Merch. will send 'store' type locations. It will also send 'distribution center' and 'warehouse' type locations that have the selling location flag set to yes.</li>
+        </ul>
+        <h5>Jurisdictions (Location Groups)</h5>
+        <p>Merch. will send location/jurisdiction combinations to Aptos ONE as Retail Location Groups. In AO, the retail location group defines a group of retail locations that can be used to apply data to all of the retail locations.</p>
+        <ul>
+            <li>Jurisdictions sent are only jurisdictions that have applicable location types assigned.<ul style="margin: 0px; list-style-type: circle;"><li>Locations included for the jurisdiction&#160;are:<ul style="margin: 0px; list-style-type: square;"><li>type 'store'.</li><li>types 'distribution center' or 'warehouse' that have the selling location flag set to yes.</li><li>Merch. only sends the 'main' address type since this is what is sent in the DCN and AO only supports one address at this time.</li><li>Merch. will send the 'main' number for each contact type.</li><li>AO does not have a 'system' language. The primary language is the language of the particular location.&#160;Merchandising has the location name and location description in the one language (usually entered in the system's main language).</li><li>If the Longitude and Latitude of the location is defined, these will be sent in the Aptos ONE JSON file.</li><li>These are other fields that Merch. is setting as part of the store DCN and are not available in the location JSON file:<ul style="margin: 0px; list-style-type: disc;"><li>Area size</li><li>Sell area size</li><li>Country</li></ul></li></ul></li></ul></li>
+        </ul>
+        <h5>Department Groups and Department</h5>
+        <p>Merch. currently sends only two levels of the hierarchy (based on parameter settings) to POS as part of Department Group DCN and Dept DCN. Only these two levels of the hierarchy will be sent to Aptos ONE.</p>
+        <p>The system does not download the merchandising hierarchy code (as the data types in the merchandising system and POS may not be the same).&#160;</p>
+        <p>The user specifies the code that will be downloaded to POS.&#160;&#160;</p>
+        <h5>Style/Colors/Sizes/Seasons (Product Attributes)</h5>
+        <p>Merch. sends the master data for Styles, Colors, Sizes and Seasons as Product Attributes to AO.</p>
+        <p><strong>Product Attributes: Type = Style</strong>
+        </p>
+        <p>The Product Attribute file contains:</p>
+        <ul>
+            <li style="list-style-type: none;">
+                <ul style="margin: 0px; list-style-type: circle;">
+                    <li>All style types (regular, pseudo)</li>
+                    <li>Styles with status of ordered or received</li>
+                    <li>Active/inactive styles</li>
+                </ul>
+            </li>
+        </ul>
+        <p><strong>Product Attributes: Type = Color</strong> - Contains all colors from the master color table. The Color Long Description is sent in the name field of the Color file when the <b>LongDescriptionAsPreferred</b> application setting is True. Refer to the <a href="#Applicat2">Application setting: <b>LongDescriptionAsPreferred</b></a> section for more information.</p>
+        <p><strong>Product Attributes: Type = Size</strong> - Contains all categories and all its sizes.</p>
+        <p><strong>Product Attributes: Type = Season</strong> - Contains all seasons.</p>
+        <p><strong>Product Attributes: Type = Vendor Style</strong>
+        </p>
+        <ul>
+            <li>
+                <p>Vendor Style codes will be sent to Aptos ONE as attributes and attached to each Item.</p>
+            </li>
+            <li>
+                <p>An additional "VendorStyle" file will be generated by the job which contains the definition of the vendor style attributes.&#160;The existing "Item" file will be modified to include the vendor style attributes for each item.</p>
+            </li>
+            <li>
+                <p>Each VendorStyle attribute will have its Code set to the vendor style code from Merchandising, and its Subcode set to the Vendor code.&#160;This is to compensate for the fact that vendor styles may be repeated for different vendors.</p>
+            </li>
+        </ul>
+        <p>Merch. currently populates the <b>primarySortOrder</b> and <b>secondarySortOrder</b> properties when the Size Product Attribute export is generated.</p>
+        <p>When the Aptos ONE SUSM job runs, it generates a sizes JSON file that includes all sizes, without requiring manual updates to each individual size.</p>
+        <ul>
+            <li>
+                <p>For single-dimension sizes, only <b>primarySortOrder</b> is populated.</p>
+            </li>
+        </ul>
+        <ul>
+            <li>
+                <p>For two-dimension sizes, both <b>primarySortOrder</b> and <b>secondarySortOrder</b> are populated.</p>
+            </li>
+        </ul>
+        <h4>Application setting: SizeFileSendSizeSequence</h4>
+        <ul>
+            <li>
+                <p>The SizeFileSendSizeSequence parameter is available under: Enterprise Data &gt; Parameters &gt; Application Settings for the Aptos ONE Active Context.</p>
+            </li>
+            <li>
+                <p>Set to True to include the primary and secondary sort sequences in the Size attribute file. Default is True.</p>
+            </li>
+        </ul>
+        <p>Parameter behavior</p>
+        <ul>
+            <li>
+                <p>When set to False: The exported JSON file does not contain the primarySortOrder or secondarySortOrder fields. (This reflects the pre-existing behavior.)</p>
+            </li>
+        </ul>
+        <ul>
+            <li>
+                <p>When set to True: The exported JSON file does contain the primarySortOrder and secondarySortOrder fields.</p>
+            </li>
+        </ul>
+        <h4><a name="Applicat2"></a>Application setting: LongDescriptionAsPreferred</h4>
+        <ul>
+            <li>
+                <p>The LongDescriptionAsPreferred parameter determines whether the Aptos ONE SUSM job (Retail.AptosOneIntegration.Update.exe) sends the Color Long Description or the Color Short Description in the Color and Item export files.</p>
+            </li>
+            <li>
+                <p>The parameter controls the Color Long Description in the Color file (name and description fields) and the preferred name (namePreferred) in the Item file. Previously, the parameter affected only namePreferred in the Item file.</p>
+            </li>
+            <li>
+                <p>The parameter is available under: Enterprise Data &gt; Parameters &gt; Application Settings &gt; Aptos ONE.</p>
+            </li>
+            <li>
+                <p>Type: Boolean (True/False). Default: False.</p>
+            </li>
+        </ul>
+        <p>Parameter behavior</p>
+        <ul>
+            <li>
+                <p>When set to False (default): The Color Short Description is sent in name.text on the Color file. The Color Long Description is sent in description.text on the Color file. namePreferred.text on the Item file contains the Style Color Short Description, only when it differs from the Color Short Description.</p>
+            </li>
+            <li>
+                <p>When set to True: The Color Long Description is sent in both name.text and description.text on the Color file. namePreferred.text on the Item file contains the Style Color Long Description, only when it differs from the Color Long Description.</p>
+            </li>
+            <li>
+                <p>Note: When set to False, a color without a style-level override is displayed in Aptos ONE using its Color Short Description (for example, “Blk”). Set the parameter to True to display the Color Long Description (for example, “Black”) consistently.</p>
+            </li>
+        </ul>
+        <p>namePreferred population rules</p>
+        <ul>
+            <li>
+                <p>The namePreferred object on the Item file is populated only when the color description has been overridden at the style level (Style &gt; Colors tab).</p>
+            </li>
+            <li>
+                <p>If the Style Color description is identical to the description in the Color table (Product &gt; Colors), namePreferred is not populated.</p>
+            </li>
+            <li>
+                <p>The comparison between the Color description and the style-level override is case-sensitive, regardless of the database collation setting. For example, if the Color Short Description is “Black” and the override is “BLACK”, the values are treated as different and namePreferred is populated with “BLACK”.</p>
+            </li>
+        </ul>
+        <h3>Item</h3>
+        <p>The item file is at the SKU level (style/color/size).</p>
+        <ul>
+            <li>All style types (regular, pseudo) will be sent.</li>
+            <li>Styles with status 'ordered' or 'received' will be sent.</li>
+            <li><span>Active styles will be sent, but you can choose to send inactive styles or not. This may be controlled through the Application Setting in Merchandising. Refer </span><a href="#Applicat">Application Settings</a><span> section above for more information.</span> </li>
+            <li>The preferred name (namePreferred) is populated for a SKU color only when the style-level color description differs from the Color table description. Refer to the <a href="#Applicat2">Application setting <b>LongDescriptionAsPreferred</b></a> section for more information.</li>
+        </ul>
+        <h3>Pricing</h3>
+        <p>Merch. will send the following information to Aptos ONE:</p>
+        <ul>
+            <li>Permanent retails</li>
+            <li>Promotions and Deals</li>
+        </ul>
+        <p><strong>Permanent Retails</strong>
+        </p>
+        <p>Merchandising supports pricing at Style-Color Jurisdiction and Location levels, but since AO does not support this Merch. will expand these down to SKU prices for the purpose of informing AO of prices.&#160;</p>
+        <p>In AO, each “item” is a SKU.&#160;AO has no representation of a “style”, it has a Style attribute that links Items together.</p>
+        <p>Merch. will send the permanent retails as:</p>
+        <ul>
+            <li style="list-style-type: none;">
+                <ul style="margin: 0px; list-style-type: circle;">
+                    <li style="list-style-type: none;">
+                        <ul style="margin: 0px; list-style-type: square;">
+                            <li>SKU jurisdiction retails&#160;→ this will map to AO Retail Location Group Item<ul><li>The price that most locations in the jurisdiction will be sent as a jurisdiction (location group) price.</li></ul></li>
+                            <li>SKU location retail exceptions&#160;→ this will map to AO Retail Location Item<ul><li>Any location exception to the SKU jurisdiction retail will be sent as a SKU location exception</li></ul></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+        <p><strong>Promotions and Deals</strong> </p>
+        <p><b>Promotions</b> (in Merchandising) - For price changes that have a start date and an end date. </p>
+        <p><b>Deals</b> (in Merchandising) - Where a group of products known as qualifiers are purchased then the customer receives a reward (either on the products in the group or on a different group of product – e.g. BOGO.</p>
+        <p>Within both Store and Aptos ONE, both Promotions &amp; Deals are known as Promotions.</p>
+        <p><b>Exclusive Promotions</b> - These promotions are defined as exclusive, which cannot be combined with another promotion (Non-stackable).</p>
+        <p><b>Simple Promotions</b> - At POS, simple promotions can be stacked on top of other promotions. For example, if there is a BOGO (buy 1 get 1 free) discount at the register, then an additional 10% off can be applied on top of the BOGO (Stackable).</p>
+        <p>Merchandising system generates all discounts as 'Exclusive'(non-stackable) except for promotional price changes of type: 'Simple' (non-exclusive: stackable).&#160;</p>
+        <p>Promotions from Merchandising are generated as:</p>
+        <ul>
+            <li style="list-style-type: none;">
+                <ul style="margin: 0px; list-style-type: circle;">
+                    <li>Tier Price Promotion - Non-stackable(exclusive) promotions at POS.</li>
+                    <li>Simple Promotion - Stackable(non-exclusive) promotions at POS.</li>
+                </ul>
+            </li>
+        </ul>
+    </body>
+</html>

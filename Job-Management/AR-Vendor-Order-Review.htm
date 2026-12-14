@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>AR.Vendor Order Review<MadCap:concept term="Pipe" /></h1>
+        <p>This job reviews each location’s inventory for SKUs that are drop-shipped or cross-docked to a store or for SKUs that are ordered specifically for the warehouse reserve. The job reviews each SKU/location’s inventory and compares it to SKU min/max profiles. If a SKU/location does not meet its ideal inventory requirements, the process generates a distribution suggesting the number of SKU units or packs order from the vendor for that location.</p>
+        <p>For information on how to schedule and set the job parameters, see <a href="../Allocation-and-Replenishment/Create-vendor-order-schedule.htm">Creating vendor order schedules</a> in <MadCap:variable name="AR.A&amp;R long" />.</p>
+        <MadCap:snippetBlock src="../Resources/Snippets/NewSnippet1.flsnp" />
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 525px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="183px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="420px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.AllocationReplenishment.VendorReview.Process.exe </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Nsb.AllocationReplenishment.VendorReview.Process.exe.config</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Error messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error Message</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cause</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Solution</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">A Vendor Review Process is already running, can't run more than one Vendor Review at the same time.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The system can run only one vendor review job at a time and there is already one running. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Try to run the job later.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Nothing due, ending Vendor Review process...</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">
+                                <p>The parameter defining the next time/date for the Vendor Review job does not match the server date/time and/or server name where the job is running</p>
+                                <p>or </p>
+                                <p>the criteria for some business rule has not been satisfied.</p>
+                            </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Check that the values of <span class="CharGUI">Next Run Date</span> and <span class="CharGUI">Application Server Name </span>in <span class="CharGUI">A&amp;R/Schedules/Size Scale</span> are correct. </p>
+                                <p>Verify the business rule criteria:</p>
+                                <p>The style must be active and replenishable, and the vendor must be the primary vendor for the style.</p>
+                                <p>If <span class="CharGUI">Location type</span> = <span class="CharGUI">store</span>, then the merchandise <span class="CharGUI">ResultingPOPredistribType</span> must be one of <span class="CharGUI">Dropship</span>, <span class="CharGUI">Crossdock</span> or <span class="CharGUI">BulkPreAllocated</span> </p>
+                                <p>If <span class="CharGUI">Location</span><span class="CharGUI">type</span> = <span class="CharGUI">Warehouse</span> or <span class="CharGUI">DistributionCenter</span>, the merchandise <span class="CharGUI">ResultingPOPredistribType</span> must be <span class="CharGUI">Bulk</span>.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Could not find Parameter</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">The Vendor Review parameter for this style ID can't be found. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Requires development attention.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style XXX ResultingPOPredistribType is undefined.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The <span class="CharGUI">ResultingPOPredistribType </span>type defined for the style in the Vendor Order parameter <span class="CharGUI">(Style Maintenance/General tab)</span> is incorrect . </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">In Merchandising, retrieve the style from <span class="CharGUI">Product</span> and make the necessary correction. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">...Error creating PO and saving document: ...</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">This error indicates that a possible database exception has occurred when saving the document and updating the To Do List; it could also indicate that a deadlock has been encountered.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Retry the transaction. If the error recurs, bring to the attention of development.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Error saving document</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">This error results from either one of the conditions described in <span class="_Override" style="font-style: italic;">Troubleshooting Scheduled Jobs</span> in this manual or the violation of a business rule. </td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">If the information in <span class="_Override" style="font-style: italic;">Troubleshooting Scheduled Jobs</span> or the trace file is insufficient to help resolve the problem, bring to the attention of development.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Style with id XXX and location with id XXX are not linked to any warehouse.</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">&#160;</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">In Merchandising, set up the Distribution parameters <span class="CharGUI">(Allocation Replenish/Table Maintenance/Lead Times/Warehouse)</span><span class="_Override" style="color: #ff0000;">.</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

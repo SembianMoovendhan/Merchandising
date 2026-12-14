@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+    </head>
+    <body>
+        <h1>About PO and predistribution types<MadCap:concept term="POM" /></h1>
+        <h3>PO types</h3>
+        <p>The purchase order type states the merchandise a vendor must ship, and where and when to ship it. In POM you can create these PO types:</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Standalone</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul style="list-style-type: circle;">
+                    <li>tells the vendor what and how much merchandise to ship, where to ship it and when</li>
+                    <li>unlike blanket and release POs, is an autonomous document.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Blanket</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul style="list-style-type: circle;">
+                    <li>reserves inventory with the vendor</li>
+                    <li>vendor ships the merchandise when a corresponding Release PO is drawn against the blanket PO.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Release</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul style="list-style-type: circle;">
+                    <li>draws against a blanket PO by providing the vendor with specific shipment instructions for merchandise</li>
+                    <li>refers to an open blanket PO.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h3>Predistribution types</h3>
+        <p>The predistribution type tells the vendor how to pack the goods and where to ship them. Predistribution determines when and where on&#8209;order and allocated quantities are updated. For example, you can create a standalone PO for a warehouse so that the vendor ships merchandise to the central location. Or you can create a standalone PO for a store or group of stores so that the vendor packs the ordered items by the store breakdown on the PO and ships the merchandise directly to the stores. </p>
+        <p>With POM&#160;you can use these predistribution types:</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Bulk</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>A Bulk PO contains bulk quantities for one receiving location only. The vendor is responsible for shipping an order quantity per SKU to the receiving location in the PO Header.</p>
+                <p>At the same time the system sends the PO to the vendor, it updates on&#8209;order and allocated quantities in EDM for the receiving location.</p>
+                <p>When a Bulk PO is shipped, the allocation is usually done after the merchandise is received. When the merchandise is received, an allocation system releases information to the warehousing system to update allocated quantities for each store.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Pack by store crossdock</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>POM sends the PO quantities to A&amp;R and updates on-order quantities for the receiving location in Enterprise Data Management. The allocation system updates allocated quantities for each store. Both the bulk PO and the allocation listing are sent to the vendor.</p>
+                <p>The vendor is responsible for packing the ordered SKUs by store location (specified in the allocations listing) and shipping the merchandise to the receiving location (specified in the PO Header). The receiving location receives the merchandise and ships it to the stores.</p>
+                <p>Pack by Store Crossdock POs are sent from POM to A&amp;R to preallocate after which A&amp;R updates the allocated quantities in <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup>. When a Pack by Store Crossdock PO becomes Open and the distribution also becomes Open, the Allocation Completed check box on the PO header has a check mark to show that allocations for all the PO lines are updated in Infobase. You can then print the PO or send it to the vendor.</p>
+                <p>With the interface to the A&amp;R System, allocated quantities for Bulk and Pack by Store Crossdock POs can be viewed in the A&amp;R system from the distribution document.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Pack by store dropship</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>With this predistribution type a purchase order is written by style/store. The vendor packs the ordered SKUs by location and ships the merchandise directly to the locations. POM updates on&#8209;order and allocated quantities for each receiving location in Enterprise Data Management.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>&#160;</p>
+    </body>
+</html>

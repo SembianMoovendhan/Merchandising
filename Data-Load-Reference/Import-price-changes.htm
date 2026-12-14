@@ -1,0 +1,1426 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h2>Importing price changes<MadCap:concept term="DL" /></h2>
+        <ol>
+            <li>Create a tab-delimited text file that conforms to the <a href="#File_layout">file layout</a>.</li>
+            <li>Run Pipeline segment 16060 - Text File to PM Import - Import Price Changes. <br />This updates the PC import tables with the style retail modification sent from Sourcing, or other third-party source. </li>
+            <li>Run Pipeline segment 34000 - PM Import To PM. <br />This reads from the PC import tables and creates the resulting price change documents.</li>
+        </ol>
+        <p>For information on running Pipeline segments, see the <a href="../Job-Management/About-Pipeline.htm">Job Management Reference</a>.</p>
+        <h3><a name="File_layout"></a>File layout</h3>
+        <p>This price change layout is applicable when Pricing by Instruction is not enabled.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Header</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The same import file can contain multiple price change headers. </p>
+                <p>A document break is recognized when a new header record type is encountered. </p>
+                <p>If multiple price change header records are included in the same import file, the associated records (messages, attributes, locations, details) for the same price change header must be sequenced to follow the price change header record.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="64px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="488px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field#</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">1 AN</p>
+                                <p class="TableText">H </p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Price Change Header Record.</p>
+                                <p class="TableText">One price change header record per price change document.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">A</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">‘A’dd.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Price Change Duration </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Identifies the Price Change type:</p>
+                                <p class="TableText">0 = Permanent</p>
+                                <p class="TableText">1 = Promotional.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Location Grouping</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Specifies whether this pricing document is applicable to the entire chain (if multi-jurisdiction is not used), a jurisdiction (if multi-jurisdiction is used), a list of pricing groups or a list of locations:</p>
+                                <p class="TableText">0 = Chain (if multi-jurisdiction is not enabled) or Jurisdiction (if multi jurisdiction is enabled)</p>
+                                <p class="TableText">1 = Location List</p>
+                                <p class="TableText">2 = Pricing Group List.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Category Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Must be set to a pricing category code already defined in Merch. Pricing category codes are user-defined in PCM maintenance. </p>
+                                <p class="TableText">The pricing category code must be linked to a price change type (MD, MDC, MU, MUC) and to an actual resulting price status code. Price categories linked to “current price status” are not supported by the import.</p>
+                                <p class="TableText">The PC header price status will be set to the price status linked to the category code. The PC header type will be set to the PC type (MD, MDC, MU, MUC) linked to the pricing category code.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">&#160;</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">60 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Price Change Description.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Employee Position Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Employee position code the price change document is assigned to.</p>
+                                <p class="TableText">Note, the import will auto-approve all documents regardless if the employee position is self-approved or not. </p>
+                                <p class="TableText">To avoid confusion, it is recommended that the employee position code assigned to this price change document is also the approver. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Effective from Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Date on which Price Change takes effect.</p>
+                                <p class="TableText">Date format: mm/dd/yyyy. </p>
+                                <p class="TableText">Must be <span class="_Override" style="font-family: Symbol;">=&gt;</span> the Current date.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Effective to Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">10 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Date on which Price Change expires.</p>
+                                <p class="TableText">Date format: mm/dd/yyyy.</p>
+                                <p class="TableText">Only applies to promotional price changes.</p>
+                                <p class="TableText">Must be <span class="_Override" style="font-family: Symbol;">=&gt;</span> the Current date.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Issue Date</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Date the price history is updated in Infobase. </p>
+                                <p class="TableText">Date format: mm/dd/yyyy.</p>
+                                <p class="TableText">If not provided, defaults to a certain number of days before the effective date. (the number is specified in the system parameter “assign default to be issued date”).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Calculation Method</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Defines the calculation method to be used. </p>
+                                <p class="TableText">0 = Percent Change</p>
+                                <p class="TableText">1 = Amount Change</p>
+                                <p class="TableText">2 = New Price.</p>
+                                <p class="TableText">Used as the default value to PC detail lines.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">12</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Calculation Value</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">% = 99.99</p>
+                                <p class="TableText">Amount = 999.99</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines the calculation value to be used.</p>
+                                <p class="TableText">If calculation method is %: mask = 99.99.</p>
+                                <p class="TableText">If calculation method is amount: mask = 999.99.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                                <p class="TableText">Used as the default value to PC detail lines.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">13</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Base Calculation On</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Defines on what the calculation value is applied:</p>
+                                <p class="TableText">0 = Original Retail</p>
+                                <p class="TableText">1 = Current Retail</p>
+                                <p class="TableText">2 = Compare at Retail</p>
+                                <p class="TableText">3 = Last Net PO Cost (only valid if the Merchandising system doesn’t use multi-jurisdiction</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                                <p class="TableText">Used as the default value for the PC detail lines.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">14</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pricing Rule Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Rounding rule to be applied at the detail line when a % Change calculation method is applied.</p>
+                                <p class="TableText">If not provided, defaults to the pricing rule defined on the user preference whose jurisdiction matches the jurisdiction of this price change.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">15</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Generate Tickets</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1 N</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Flag used to determine and control the generation of tickets:</p>
+                                <p class="TableText">0 = Required</p>
+                                <p class="TableText">2 = Not Required.</p>
+                                <p class="TableText">Note, If Ticket Printing is not setup for Merch, then this field should be = 2. Refer to Assumptions list for full details.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">16</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Printed by Locations</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">1 A</p>
+                                <p class="TableText">Y/N</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">A flag to determine whether the Pricing document is to be printed by the Locations. </p>
+                                <p class="TableText">If type = Promotional then it will default to the value of the system parameter ‘Print Promotional Price Change Documents at the Location’. Otherwise it will default to true. It can be overridden up until the point that the document is complete.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">17</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Jurisdiction Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 AN</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Defaults to the home jurisdiction if not provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">18</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Promotional Event</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">
+                                <p class="TableText">1 A</p>
+                                <p class="TableText">Y/N</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">Applicable and only used to update Promotional Events in A&amp;R for forecasting purpose. </p>
+                                <p class="TableText">If the price change duration is Permanent, this flag will always be set to false.</p>
+                                <p class="TableText">If the price change duration is Promotional, and if the price change type is Mark Down Cancellation or Mark Up, this flag will always be set to false.</p>
+                                <p class="TableText">If the price change duration is Promotional, and if the price change type is Mark Down or Mark Up Cancellation, this flag will be set to the value provided by this file; if this file does not provide a value for this field in this case, it will default to True.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Pricing Group List</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This record is required and applicable only if the location grouping in the header record = Pricing Group List. </p>
+                <p>Multiple pricing group records are permitted for the same price change. The price change applies to the locations assigned to the pricing groups. This record type maps to what you would enter in the Price Change Header Locations tab when creating a pricing group list price change in the UI.</p>
+                <p>
+                    <img src="Images/PriceChangeHeader1.png" style="width: 655.103px;height: 247.295px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.000076px;" />
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Pricing Groups (header level)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="64px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="488px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">‘P’ 1 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Pricing Group Record</p>
+                                <p class="TableText">Must only be provided if location grouping = Pricing Group List (field #4 in the header record).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd 1(A)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Pricing Group Code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">10 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Unique identifier for the pricing group this price change affects.</p>
+                                <p class="TableText">Must be a valid pricing group code.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Location list</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This record is required and applicable only if the location grouping in the header record = Location List. Multiple location records are permitted for the same price change. This record type maps to what you enter in the Price Change Header Location tab when creating a location list price change in the UI.</p>
+                <p>
+                    <img src="Images/PriceChangeHeader2.png" style="width: 655.103px;height: 222.719px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 1.000092px;" />
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Locations (header level)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="64px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="488px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">‘L’ <br />1 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Location Record </p>
+                                <p class="TableText">Must only be provided if Location Grouping = Location List (field #4 in the header record).</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd 1(A)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Location Code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Unique Location number this price change affects.</p>
+                                <p class="TableText">Must be a valid location code.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Attributes</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Attribute records are optional. Multiple header attribute type records are permitted so long as the rules of exclusivity for any associated attribute sets are respected. </p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="64px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="488px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">‘A’ 1(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Header Attributes Record (optional)</p>
+                                <p class="TableText">Attributes are used to link common characteristics for querying or report purposes. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd 1(A)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Attribute Code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">6(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Alphanumeric reference defining the attribute code to attach to a price change document. Must be a valid Attribute Code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Attribute Set Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-DarkRows">6(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p class="TableText">Alphanumeric reference defining the attribute set label to be attached to a price change document.</p>
+                                <p class="TableText">Must be a valid Attribute Set Code.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Messages </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Message records are optional. Messages are supported at either the price change header level and at the style detail level, one record cannot be applied as both a header and a style detail message, a message record for each level must be provided separately.</p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="64px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="488px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">‘M’ 1 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Message Record</p>
+                                <p class="TableText">Optional</p>
+                                <p class="TableText">A message can either be attached to the document header record or to a style detail record.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd 1(A)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Only provided when Message is attached to a style detail. If provided, must be a valid Style Code.</p>
+                                <p class="TableText">Do not provide any value if Message is attached to the document header.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Message Type Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Unique Message Type indicating Category of price change message.</p>
+                                <p class="TableText">Must be a valid message type description.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Message</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">255 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Free-form message.</p>
+                                <p class="TableText"> Message length must respect the maximum length defined for the Message Type that it is associated with.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style detail record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>There must be at least one style detail record for each header record. Must include a style record for each style being added to the price change. This record type maps to what you enter in the Price Change Details grid when adding styles to a price change created in the UI. </p>
+                <p>
+                    <img src="Images/PriceChangeHeader3.png" style="width: 565.2461px;height: 165.888px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 0.9993591px;" />
+                </p>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="64px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="488px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">‘D’ 1(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Price Change Detail Style Record</p>
+                                <p class="TableText">Required regardless of subsequent applicable lower level (higher priority) detail records.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd 1(A)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be a valid Style code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Color Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">3(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Not applicable. Must not be provided. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Not applicable. Must not be provided. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pricing Group Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Not applicable. Must not be provided. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">New Price</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">N (999999999999.99)</p>
+                                <p class="TableText">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Only applicable when Calculation Method = New Price.</p>
+                                <p class="TableText">Must be between 0 and 999,999,999,999.99 </p>
+                                <p class="TableText">If the price change type is MD or MUC, then the New Price must be &lt;= the Current Retail (for the style/jurisdiction).</p>
+                                <p class="TableText">If the price change type is MU or MDC, then the New Price must be &gt;= the Current Retail (for the style/jurisdiction).</p>
+                                <p class="TableText">Leave it blank if Chain level price remains unchanged. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Base Calculation On</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1(N)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines on what the calculation value is applied:</p>
+                                <p class="TableText">0 = Original Retail</p>
+                                <p class="TableText">1 = Current Retail</p>
+                                <p class="TableText">2 = Compare at Retail</p>
+                                <p class="TableText">3 = Last Net PO Cost (only valid if the Merchandising system doesn’t use multi-jurisdiction</p>
+                                <p class="TableText">Leave it blank if defaulting to header base calculation value.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Calculation Method</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1(N)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Defines the calculation method to be used:</p>
+                                <p class="TableText">0 = Percent Change</p>
+                                <p class="TableText">1 = Amount Change</p>
+                                <p class="TableText">2 = New Price</p>
+                                <p class="TableText">Leave it blank if defaulting to header calculation method.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Calculation Value</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">% = 99.99</p>
+                                <p class="TableText">Amount = 999.99</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines the calculation value to be used.</p>
+                                <p class="TableText">If calculation value is %: Mask = 99.99</p>
+                                <p class="TableText">If calculation value is Amount: Mask = 999.99</p>
+                                <p class="TableText">Leave it blank if defaulting to the header calculation value.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Resulting Price Status</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">3(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Allowed if <a href="../Price-Management/Create-price-changes.htm#Allow_price_status_override">Allow Price Status Override</a> is enabled in the Pricing Categories menu for the Pricing Category code selected in the header.</p>
+                                <p class="TableText">Leave it blank if defaulting to the header resulting price status based on pricing category selected.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style pricing group detail record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If the <span class="_Override" style="font-weight: bold;">Location Grouping</span> in the header is set to <span class="_Override" style="font-weight: bold;">Pricing Group List</span>, this record is required and must be provided with the style detail record. The record maps to the style pricing group grid in the Price Change Details screen.</p>
+                <p>
+                    <img src="Images/PriceChangeHeader4.png" style="width: 691.2px;height: 201.9831px;margin-left: 18px;margin-top: 1.00008px;margin-right: 47.74969px;margin-bottom: 1.000061px;" />
+                </p>
+                <p style="margin-top: 4pt;">If the <span class="_Override" style="font-weight: bold;">Location Grouping</span> is either <span class="_Override" style="font-weight: bold;">Chain or Jurisdiction</span>, then use this record to import lower level pricing group exceptions against the chain/jurisdiction, if applicable. This maps to what you enter in the Pricing Group Exception tab of the Price Change Details screen.</p>
+                <p>
+                    <img src="Images/PriceChangeHeader5.png" style="width: 688.895px;height: 329.471px;margin-left: 18px;margin-top: 1.00008px;margin-right: 102.5007px;margin-bottom: 1.000092px;" />
+                </p>
+                <p style="margin-top: 4pt;">Provide a corresponding style detail record for each style/location detail record.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style pricing group detail </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="64px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="488px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">‘D’ 1(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Price Change Detail Style Pricing Group Record</p>
+                                <p class="TableText">Required if Location Grouping in the PC header = Pricing Group List.</p>
+                                <p class="TableText">If Location Grouping = Chain/Jurisdiction, then this is optional and only applicable if creating pricing group exceptions against the chain/jurisdiction.</p>
+                                <p class="TableText">Must not be provided if Location grouping = Location List.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd 1(A)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be a valid style code</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Color Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">3(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">This field should be empty</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">This field should be empty</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pricing Group Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be a valid pricing group code</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">New Price</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">N (999999999999.99)</p>
+                                <p class="TableText">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Only applicable when Calculation Method = New Price.</p>
+                                <p class="TableText">Must be between 0 and 999,999,999,999.99 </p>
+                                <p class="TableText">If the price change type is MD or MUC, then the New Price must be &lt;= the Current Retail (for the style/jurisdiction).</p>
+                                <p class="TableText">If the price change type is MU or MDC, then the New Price must be &gt;= the Current Retail (for the style/jurisdiction).</p>
+                                <p class="TableText">Leave it blank if Chain level price remains unchanged. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Base Calculation On</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1(N)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines on what the calculation value is applied:</p>
+                                <p class="TableText">0 = Original Retail</p>
+                                <p class="TableText">1 = Current Retail</p>
+                                <p class="TableText">2 = Compare at Retail</p>
+                                <p class="TableText">3 = Last New Final PO Cost</p>
+                                <p class="TableText">Leave it blank if defaulting to header base calculation value.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Calculation Method</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1(N)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Defines the calculation method to be used:</p>
+                                <p class="TableText">0 = Percent Change</p>
+                                <p class="TableText">1 = Amount Change</p>
+                                <p class="TableText">2 = New Price</p>
+                                <p class="TableText">Leave it blank if defaulting to header calculation method.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Calculation Value</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">% = 99.99</p>
+                                <p class="TableText">Amount = 999.99</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines the calculation value to be used.</p>
+                                <p class="TableText">If calculation value is %: Mask = 99.99</p>
+                                <p class="TableText">If calculation value is Amount: Mask = 999.99</p>
+                                <p class="TableText">Leave it blank if defaulting to the header calculation value.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Resulting Price Status</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">3(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Allowed if <a href="../Price-Management/Create-price-changes.htm#Allow_price_status_override">Allow Price Status Override</a> is enabled in the Pricing Categories menu for the Pricing Category code selected in the header.</p>
+                                <p class="TableText">Leave it blank if defaulting to the header resulting price status based on pricing category selected.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style Location Detail Record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>If the <span class="_Override" style="font-weight: bold;">Location Grouping</span> in the header was set to <span class="_Override" style="font-weight: bold;">Location List</span>, then this record is required and must be provided along with the style detail record. The record maps to the style location grid in the Price Change Details screen.</p>
+                <p>
+                    <img src="Images/Image3.png" style="width: 480px;height: 122.88px;margin-left: 18px;margin-top: 1.00008px;margin-right: 116.0165px;margin-bottom: 1.015923px;" />
+                </p>
+                <p style="margin-top: 4pt;">If the <span class="_Override" style="font-weight: bold;">Location Grouping</span> is either <span class="_Override" style="font-weight: bold;">Chain/Jurisdiction or Pricing Group List</span>, use this record to import lower level location price exceptions against the chain, jurisdiction or pricing group, if applicable. This maps to data in the Locations Exception tab of the Price Change Details screen.</p>
+                <p>
+                    <img src="Images/Image2.png" style="width: 482.3031px;height: 228.095px;margin-left: 18px;margin-top: 1.00008px;margin-right: 67.25015px;margin-bottom: 1.000092px;" />
+                </p>
+                <p style="margin-top: 4pt;">Provide a corresponding style detail record for each style/location detail record.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style location detail record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="64px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="488px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">‘D’ 1(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Price Change Detail Style Location Record</p>
+                                <p class="TableText">Required if the <span class="_Override" style="font-weight: bold;">Location Grouping</span> in the PC header was set to <span class="_Override" style="font-weight: bold;">Location List</span>.</p>
+                                <p class="TableText">If the <span class="_Override" style="font-weight: bold;">Location Grouping</span> is either <span class="_Override" style="font-weight: bold;">Chain/Jurisdiction or Pricing Group List</span>, then this is optional and only applicable if creating location price exceptions against the chain, jurisdiction or pricing group. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd 1(A)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be a valid Style code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Color Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">3(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Not applicable. Must not be provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be a valid Location code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pricing Group Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Not applicable. Must not be provided.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">New Price</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">N (999999999999.99)</p>
+                                <p class="TableText">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Only applicable when Calculation Method = New Price.</p>
+                                <p class="TableText">Must be between 0 and 999,999,999,999.99 </p>
+                                <p class="TableText">If the price change type is MD or MUC, then the New Price must be &lt;= the Current Retail (for the style/jurisdiction).</p>
+                                <p class="TableText">If the price change type is MU or MDC, then the New Price must be &gt;= the Current Retail (for the style/jurisdiction).</p>
+                                <p class="TableText">Leave it blank if Chain level price remains unchanged. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Base Calculation On</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1(N)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines on what the calculation value is applied:</p>
+                                <p class="TableText">0 = Original Retail</p>
+                                <p class="TableText">1 = Current Retail</p>
+                                <p class="TableText">2 = Compare at Retail</p>
+                                <p class="TableText">3 = Last New Final PO Cost</p>
+                                <p class="TableText">Leave it blank if defaulting to header base calculation value.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Calculation Method</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1(N)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Defines the calculation method to be used:</p>
+                                <p class="TableText">0 = Percent Change</p>
+                                <p class="TableText">1 = Amount Change</p>
+                                <p class="TableText">2 = New Price</p>
+                                <p class="TableText">Leave it blank if defaulting to header calculation method.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Calculation Value</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">% = 99.99</p>
+                                <p class="TableText">Amount = 999.99</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines the calculation value to be used.</p>
+                                <p class="TableText">If calculation value is %: Mask = 99.99</p>
+                                <p class="TableText">If calculation value is Amount: Mask = 999.99</p>
+                                <p class="TableText">Leave it blank if defaulting to the header calculation value.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Resulting Price Status</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">3(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Allowed if <a href="../Price-Management/Create-price-changes.htm#Allow_price_status_override">Allow Price Status Override</a> is enabled in the Pricing Categories menu for the Pricing Category code selected in the header.</p>
+                                <p class="TableText">Leave it blank if defaulting to the header resulting price status based on pricing category selected.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style color exception detail record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Provide a corresponding style detail record with the style/color detail record. Applicable only if Location grouping = Chain/Jurisdiction and price exceptions at the color level are to be created. This maps to data in the Colors Exception tab of the Price Change Details screen.</p>
+                <p>
+                    <img src="Images/Image4.png" style="width: 480px;height: 182.016px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 0.9993591px;" />
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style color exception detail record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="64px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="488px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">‘D’ 1(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Price Change Detail Style/Color Record</p>
+                                <p class="TableText">Must only be provided if Location grouping = chain/jurisdiction AND price exceptions at the color level are to be created</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd 1(A)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be valid style code</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Color Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">3(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be valid color code</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">This field should be empty</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pricing Group Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">This field should be empty</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">New Price</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">N (999999999999.99)</p>
+                                <p class="TableText">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Only applicable when Calculation Method = New Price.</p>
+                                <p class="TableText">Must be between 0 and 999,999,999,999.99 </p>
+                                <p class="TableText">If the price change type is MD or MUC, then the New Price must be &lt;= the Current Retail (for the style/jurisdiction).</p>
+                                <p class="TableText">If the price change type is MU or MDC, then the New Price must be &gt;= the Current Retail (for the style/jurisdiction).</p>
+                                <p class="TableText">Leave it blank if Chain level price remains unchanged. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Base Calculation On</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1(N)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines on what the calculation value is applied:</p>
+                                <p class="TableText">0 = Original Retail</p>
+                                <p class="TableText">1 = Current Retail</p>
+                                <p class="TableText">2 = Compare at Retail</p>
+                                <p class="TableText">3 = Last New Final PO Cost</p>
+                                <p class="TableText">Leave it blank if defaulting to header base calculation value.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Calculation Method</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1(N)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Defines the calculation method to be used:</p>
+                                <p class="TableText">0 = Percent Change</p>
+                                <p class="TableText">1 = Amount Change</p>
+                                <p class="TableText">2 = New Price</p>
+                                <p class="TableText">Leave it blank if defaulting to header calculation method.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Calculation Value</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">% = 99.99</p>
+                                <p class="TableText">Amount = 999.99</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines the calculation value to be used.</p>
+                                <p class="TableText">If calculation value is %: Mask = 99.99</p>
+                                <p class="TableText">If calculation value is Amount: Mask = 999.99</p>
+                                <p class="TableText">Leave it blank if defaulting to the header calculation value.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Resulting Price Status</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">3(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Allowed if <a href="../Price-Management/Create-price-changes.htm#Allow_price_status_override">Allow Price Status Override</a> is enabled in the Pricing Categories menu for the Pricing Category code selected in the header.</p>
+                                <p class="TableText">Leave it blank if defaulting to the header resulting price status based on pricing category selected.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style location color exception detail record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Provide a corresponding style detail record with the style/location/color detail record. Applicable only if creating color location price exceptions for location grouping “chain”/”jurisdiction”, “pricing group list” or “location list”. This maps to data in the Location Colors Exception tab of the Price Change Details screen.</p>
+                <p>
+                    <img src="Images/Image5.png" style="width: 480px;height: 188.927px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 0.9993591px;" />
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style location color exception detail record </MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="64px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="488px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">‘D’ 1(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Price Change Detail Style Color Location Record.</p>
+                                <p class="TableText">Must only be provided if creating color location price exceptions for location grouping “chain”/”jurisdiction”, “pricing group list” or “location list”</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd 1(A)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be valid style code</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Color Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">3(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be valid color code</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be a valid location code</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pricing Group Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">This field should be empty</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">New Price</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">N (999999999999.99)</p>
+                                <p class="TableText">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Only applicable when Calculation Method = New Price.</p>
+                                <p class="TableText">Must be between 0 and 999,999,999,999.99 </p>
+                                <p class="TableText">If the price change type is MD or MUC, then the New Price must be &lt;= the Current Retail (for the style/jurisdiction).</p>
+                                <p class="TableText">If the price change type is MU or MDC, then the New Price must be &gt;= the Current Retail (for the style/jurisdiction).</p>
+                                <p class="TableText">Leave it blank if Chain level price remains unchanged. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Base Calculation On</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1(N)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines on what the calculation value is applied:</p>
+                                <p class="TableText">0 = Original Retail</p>
+                                <p class="TableText">1 = Current Retail</p>
+                                <p class="TableText">2 = Compare at Retail</p>
+                                <p class="TableText">3 = Last New Final PO Cost</p>
+                                <p class="TableText">Leave it blank if defaulting to header base calculation value.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Calculation Method</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1(N)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Defines the calculation method to be used:</p>
+                                <p class="TableText">0 = Percent Change</p>
+                                <p class="TableText">1 = Amount Change</p>
+                                <p class="TableText">2 = New Price</p>
+                                <p class="TableText">Leave it blank if defaulting to header calculation method.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Calculation Value</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">% = 99.99</p>
+                                <p class="TableText">Amount = 999.99</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines the calculation value to be used.</p>
+                                <p class="TableText">If calculation value is %: Mask = 99.99</p>
+                                <p class="TableText">If calculation value is Amount: Mask = 999.99</p>
+                                <p class="TableText">Leave it blank if defaulting to the header calculation value.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Resulting Price Status</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">3(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Allowed if <a href="../Price-Management/Create-price-changes.htm#Allow_price_status_override">Allow Price Status Override</a> is enabled in the Pricing Categories menu for the Pricing Category code selected in the header.</p>
+                                <p class="TableText">Leave it blank if defaulting to the header resulting price status based on pricing category selected.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style pricing group color exception detail record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Provide a corresponding style detail record with the style/pricing group/color exception record. Applicable only if creating color pricing group price exceptions for location grouping “chain”/”jurisdiction” or “pricing group list”. This maps to data in the Pricing Group Colors Exception tab of the Price Change Details screen.</p>
+                <p>
+                    <img src="Images/Image6.png" style="width: 480px;height: 215.807px;margin-left: 1.00008px;margin-top: 1.00008px;margin-right: 1.000061px;margin-bottom: 0.9993744px;" />
+                </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Style pricing group color exception detail record</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="64px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="120px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="61px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="156px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col width="488px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field #</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Name</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Mand</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Value</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Notes</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">01</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Record type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">‘D’ 1(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Price change detail style pricing group colors record </p>
+                                <p class="TableText">Must only be provided if creating color pricing group price exceptions for location grouping “chain”/”jurisdiction” or “pricing group list”.</p>
+                                <p class="TableText">Must not be provided if location grouping = Location List.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">02</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Action type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">‘A’dd 1(A)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">&#160;</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">03</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Style Code </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Must be a valid Style code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">04</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Color Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">3 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be valid color code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">05</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Location Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">No</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">20 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">This field should be empty</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">06</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Pricing Group Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Yes</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">10 (AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Must be a valid pricing group code.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">07</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">New Price</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">
+                                <p class="TableText">N (999999999999.99)</p>
+                                <p class="TableText">&#160;</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Only applicable when Calculation Method = New Price.</p>
+                                <p class="TableText">Must be between 0 and 999,999,999,999.99 </p>
+                                <p class="TableText">If the price change type is MD or MUC, then the New Price must be &lt;= the Current Retail (for the style/jurisdiction).</p>
+                                <p class="TableText">If the price change type is MU or MDC, then the New Price must be &gt;= the Current Retail (for the style/jurisdiction).</p>
+                                <p class="TableText">Leave it blank if Chain level price remains unchanged. </p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">08</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Base Calculation On</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">1(N)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines on what the calculation value is applied:</p>
+                                <p class="TableText">0 = Original Retail</p>
+                                <p class="TableText">1 = Current Retail</p>
+                                <p class="TableText">2 = Compare at Retail</p>
+                                <p class="TableText">3 = Last New Final PO Cost</p>
+                                <p class="TableText">Leave it blank if defaulting to header base calculation value.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">09</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">Calculation Method</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-LightRows">1(N)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p class="TableText">Defines the calculation method to be used:</p>
+                                <p class="TableText">0 = Percent Change</p>
+                                <p class="TableText">1 = Amount Change</p>
+                                <p class="TableText">2 = New Price</p>
+                                <p class="TableText">Leave it blank if defaulting to header calculation method.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">10</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">Calculation Value</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyF-Regular-DarkRows">
+                                <p class="TableText">% = 99.99</p>
+                                <p class="TableText">Amount = 999.99</p>
+                            </td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p class="TableText">Defines the calculation value to be used.</p>
+                                <p class="TableText">If calculation value is %: Mask = 99.99</p>
+                                <p class="TableText">If calculation value is Amount: Mask = 999.99</p>
+                                <p class="TableText">Leave it blank if defaulting to the header calculation value.</p>
+                                <p class="TableText">Not applicable if calculation method is: New Price.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">11</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">Resulting Price Status</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">*</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">3(AN)</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p class="TableText">Allowed if <a href="../Price-Management/Create-price-changes.htm#Allow_price_status_override">Allow Price Status Override</a> is enabled in the Pricing Categories menu for the Pricing Category code selected in the header.</p>
+                                <p class="TableText">Leave it blank if defaulting to the header resulting price status based on pricing category selected.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+    </body>
+</html>

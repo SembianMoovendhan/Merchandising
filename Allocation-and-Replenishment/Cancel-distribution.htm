@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" MadCap:lastBlockDepth="4" MadCap:lastHeight="1102" MadCap:lastWidth="1004">
+    <head>
+        
+        <meta name="description" content="You cancel a dstribution document to signal that the balance of merchandise that has not already been distributed is cancelled. If none of the merchandise has been shipped, the entire distribution is cancelled." />
+    </head>
+    <body>
+        <h1>Canceling distributions<MadCap:concept term="A&amp;R" /></h1>
+        <p>You cancel a dstribution document to signal that the balance of merchandise that has not already been distributed is cancelled. If none of the merchandise has been shipped, the entire distribution is cancelled. </p>
+        <p>You can cancel A distribution document with a status of <i>Open</i> or <i>Released</i> in A&amp;R or POM any time before Warehouse Management staff begin to work on at least one of the document's detail lines. At that time, the status of the line being worked on is set to <i>Frozen</i>. When a line has a status of Frozen, the document can be canceled only by WMS and a notification is sent to A&amp;R.</p>
+        <p>If you cancel a distribution document its status is set to <i>Canceled</i>, the status date is set to the current system date and outstanding allocated units are canceled in <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup>. Distribution documents with a status of Canceled cannot be modified.</p>
+        <p>Distribution documents that are linked to crossdock or dropship POs can’t be canceled by A&amp;R. They must be canceled in POM. When a PO is cancelled in POM, all distribution documents linked to that PO that are not frozen, cancelled or completed, are automatically cancelled. This includes distributions whose source is Bulk PO or Crossdock PO and have <i>Retain for distribution</i> selected. If a PO receipt exists for the PO line and therefore for the distribution that is linked to the PO, you can cancel the PO but the distribution is not cancelled to accommodate reworks based on PO Receipts quantities.</p>
+        <p>WMS is notified of released distribution documents that are canceled before it sends a freeze notification.</p>
+        <p>A third party WMS can send a cancel notification to signal that the distribution is complete, as opposed to sending a complete notification. As with a complete notification, A&amp;R checks whether all units are shipped as distributed. If they are, this is a <i>Complete</i> notification and <MadCap:variable name="AR.A&amp;R short" />sets the document header status to <i>Completed</i>. If not all units have been shipped, <MadCap:variable name="AR.A&amp;R short" /> cancels the balance of the distribution, which cleans up any outstanding entries in <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup>. </p>
+        <p>Unapproved or preliminary distribution documents can’t be canceled but they can be deleted because they haven’t updated Infobase.</p>
+        <h1>To cancel a distribution</h1>
+        <p>You can cancel a distribution from the document of the Distribution Worklist.</p>
+        <ul>
+            <li>Highlight the distribution and click <b>Table</b> &gt; <b>Cancel</b>. To cancel multiple distributions, highlight the distribution lines while pressing the <b>Shift</b> key.</li>
+        </ul>
+    </body>
+</html>

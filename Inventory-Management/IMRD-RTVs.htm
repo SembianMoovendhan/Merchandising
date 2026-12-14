@@ -1,0 +1,321 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Creating IMRD RTVs<MadCap:concept term="Inventory Management" /></h1>
+        <p> An IMRD RTV tells stores to create a Return to Vendor document and includes the styles and quantities by size and color. The store then uses the IMRD RTV to create an RTV.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>1. Create the IMRD RTV header</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The IMRD RTV header shows general information relevant to the request from head office such as the return authorization number, which locations are to return the merchandise, reason codes and PO information.</p>
+                <p>
+                    <img src="Images/IMRD_RTV_Header.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="126px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="427px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">IMRD no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number of the IMRD to create the RTV from. Generated automatically when the document is saved.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">An optional free-form field that can be used to perform queries. It can be used to identify the purpose of the IMRD. Maximum 60 characters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Grouping label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Maximum 20 characters. Memo field used to link documents that have something in common for queries. For example, you can enter the department number so that you can query on documents by department.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Date created</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date the IMRD RTV document is first saved.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Document type</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Default is RTV.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Status</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Displays RTV status. RTV statuses are set by Merchandising. </p>
+                                <p><b>Preliminary</b>: new document or work in progress not yet submitted. </p>
+                                <p><b>Submitted</b>: document is ready to be processed by the locations. Only documents with a status of Submitted can be acted on. </p>
+                                <p><b>Canceled</b>: document cannot be processed by location. This status cancels the RTV request.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Date submitted</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Date document’s status was changed from Preliminary to Submitted.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Last activity date</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Date the RTV was last accessed. Either date it was created or date  last modified.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Source</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Shows where the document was created. Default is Merchandising unless document is interfaced from another system. In this case, name of source is <i>Other</i>.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">External System</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Name of external system that generated the RTV if Source = External System.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">External document no.</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Number of IMRD RTV on external system where the document originated.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>2. Add general details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/IMRD_RTV_Header_Gen.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="126px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="427px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Return auth. no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Return authorization number from the vendor if  required. Can be entered on the RTV document to identify the return to the vendor when the merchandise is received. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Required. Vendor the return is being requested to be sent to. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">PO no.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">PO number, if the return request is associated with a PO. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Reason</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Required. Reason why merchandise is requested to be returned. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">From locations</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Locations to return the styles to.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Documents for location</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Dependent documents.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>3. Add messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/IMRD_RTV_Header_Mes.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <p>The Messages tab contains messages assigned to an IMRD RTV to communicate information to the stores/warehouses. For example, there may be special processing instructions such as the type of transportation to be used for the RTV or specific packing instructions.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>4. Add attributes</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <img src="Images/IMRD_RTV_Header_Att.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 690px;" />
+                </p>
+                <p style="margin-top: 6pt;">Inventory Management documents can be grouped together based on common characteristics defined as attributes. For example, you can create <i>Department</i> as an attribute and create an attribute set for each department number. This provides for a linking of documents by department. Attributes and attribute sets are set up in advance in Enterprise Data.</p>
+                <table class="TableStyle-PatternedRows" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col width="123px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="430px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Attribute Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Alphanumeric reference defining the attribute code to attach to an IMRD RTV.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Attribute Label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Name of the attribute code displays automatically after the attribute code is selected.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Attribute Set Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Alphanumeric reference to the attribute set label. It must be unique within the attribute set labels.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-DarkRows">Attribute Set Label</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-DarkRows">Name of the attribute set code automatically displays after the attribute set code is selected.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>5. Add IMRD RTV details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The IMRD details screen displays the items and quantities by size and color that you want returned to the specified vendor or to a common location such as a warehouse.</p>
+                <div class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">When a user creates a RTV from an IMRD, the IMRD instruction now appears in the detail grid of the RTV being created. This field is read-only and is displayed only when the RTV is initiated from an IMRD.</div>
+                <table class="TableStyle-PatternedRows" style="caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');width: 606px;" cellspacing="0">
+                    <col width="157px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <col width="398px" class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Field</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Units Requested</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Number of units by style/color/size to  return. Works with the Compare field. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Compare</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">
+                                <p>Works with the Units requested field.</p>
+                                <p><b>&lt;=</b>: units returned by the location must be less than or equal to the units requested. </p>
+                                <p><b>&gt;=</b>: units returned by the location must be greater than or equal to the units requested. </p>
+                                <p><b>=</b>: units returned by the location must be exactly the same as the units requested. </p>
+                                <p><b>ALL</b>: if selected, units requested is not available. This means that the location is to return all units in stock.</p>
+                                <p><b>All Except</b>: Sends all units of this item except the units specified.</p>
+                                <p class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;"> <br />All Except = 2<br />Units On Hand = 5 <br />Expected transfer / return quantity = 3 <br />[Units On Hand - All Except].</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Style Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Unique internal code identifying the style. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Style Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Description of the style on the document. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Color</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Three digit alphanumeric code identifying color for the style. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Color Description</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Description of the color for the style.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Size Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Size descriptions for the primary size and if applicable, the secondary size of the style, for example, range of widths for a shoe size. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Vendor Style</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Usually supplied by the vendor and must be unique to the vendor. Alphanumeric reference for  style. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Merchandise Group Code</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Code assigned to group in merchandise hierarchy the style is assigned to.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Merchandise Group Label</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Label assigned to group in merchandise hierarchy the style is assigned to. </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">UPC</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Universal Product Code is a numeric code to uniquely identify merchandise to the color and size level. </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>To enter IMRD RTV details</h3>
+                <p>Enter the items and quantities being requested to be returned IMRD RTV Details screen. There are two ways to enter IMRD RTV details:</p>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Enter IMRD RTV units by UPC</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>If you are scanning the tickets of the items for which you are requesting to be returned, use Enter Units by UPC.</p>
+                        <ol>
+                            <li>On the <b>Main</b> menu, select <b>Outbound</b> &gt; <b>IMRD</b>. </li>
+                            <li>Click <b>New</b> and select <b>RTV</b> &gt; <b>OK</b>.</li>
+                            <li>Enter the header information for the IMRD RTV.</li>
+                            <li>On the <b>General</b> tab, enter the authorization number from the vendor for <b>Return auth. no</b>.</li>
+                            <li>The <b>Vendor</b> code </li>
+                            <li>The <b>PO number</b> for the RTV if applicable.  </li>
+                            <li> Reason for the return.</li>
+                            <li>The locations that are to return merchandise in <b>From locations</b>.</li>
+                            <li>If required, on the <b>Messages</b> tab select a message type from the  list or enter a message code and enter the message details.</li>
+                            <li>Click <b>IMRD Detail</b> and select <b>Enter Units by UPC</b>. </li>
+                            <li>In <b>Enter Units by UPC</b> scan or enter the UPC of the item to returned. The defaults is 1. If there are multiple items of the same SKU (style, color, size), enter the number of the items to  return.</li>
+                            <li>For  <b>Comparison operator</b>  select the operator for to the number of units the stores are to return and click <b>Apply</b>.</li>
+                            <li>Review the changes and click <b>Save</b> &gt; <b>OK</b>.</li>
+                        </ol>
+                        <h5>Enhanced List of Comparison Operators:</h5>
+                        <p>The <b>All Except</b> comparison operator lets you specify the quantity to retain at a location when creating or updating an Inventory Movement Request Document (IMRD) for a Transfer or Return to Vendor (RTV). For example, All Except 2 with 5 units on hand requests the movement of 3 units. Enter a nonblank, nonzero value in Units Requested.</p>
+                        <p>
+                            <img src="Images/IMRD_AllExcept.png" style="mc-thumbnail: hover;mc-thumbnail-max-width: 400px;" />
+                        </p>
+                        <p>The option is available in the Merchandising user interface and store-facing workflows, and it is supported by the IMRD REST API and CSV/XML import and export processes. In API and import data, use ComparisonOperator value 5. When an IMRD using this option is added to a Transfer or RTV, the instruction and retention quantity are displayed; however, the system does not validate that the actual movement quantity matches the calculated amount.</p>
+                        <p> </p>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+                <MadCap:dropDown>
+                    <MadCap:dropDownHead>
+                        <MadCap:dropDownHotspot>Enter RTV units by size grid</MadCap:dropDownHotspot>
+                    </MadCap:dropDownHead>
+                    <MadCap:dropDownBody>
+                        <p>If you are entering the quantities being requested using the style code, use Enter Units by Size Grid. </p>
+                        <ol>
+                            <li>On the <b>Main</b> menu select <b>Outbound</b> &gt; <b>IMRD</b>. </li>
+                            <li>Click <b>New</b>and select <b>RTV</b> &gt; <b>OK</b>.</li>
+                            <li>Enter the header information for the IMRD RTV.</li>
+                            <li>On the <b>General</b> tab enter the authorization number from the vendor for <b>Return auth. no</b>.</li>
+                            <li>The <b>Vendor</b> code. </li>
+                            <li>The <b>PO number</b> for this RTV if applicable. </li>
+                            <li><b>Reason</b> for the return.</li>
+                            <li>The locations that are to return merchandise in <b>From locations</b>.</li>
+                            <li>If required, on the <b>Messages</b> tab select a message type from the  list or enter a message code and the message details.</li>
+                            <li>Click <b>IMRD Detail</b> and select <b>Enter Units by Size Grid</b>.</li>
+                            <li>In the <b>Enter Units by Size Grid</b> dialog box enter a style code, color code and size code.</li>
+                            <li>Select the comparison operator for the quantity to be returned. See <MadCap:xref href="#Enhanced">Enhanced List of Comparison Operators:</MadCap:xref></li>
+                            <li>Enter the units requested.</li>
+                            <li>Click <b>Apply</b> &gt; <b>OK</b>.</li>
+                        </ol>
+                    </MadCap:dropDownBody>
+                </MadCap:dropDown>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>6. Submit the IMRD RTV</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>After you save an IMRD RTV its status is Preliminary. It cannot be acted upon until it is submitted. After you submit the IMRD RTV, its status changes to Submitted and it is available for stores and warehouses to act on.</p>
+                <h3>To submit an IMRD RTV</h3>
+                <ol>
+                    <li>Retrieve the RTV you want to submit.</li>
+                    <li>Select <b>Document</b> &gt; <b>Submit</b> &gt; <b>OK</b>.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head><title>Creating Zebra labels</title>
+        <meta name="description" content="How to create custom labels for Zebra printers in ticket design software, and enter the details in Enterprise Data Management to create labels to use in Web IM" />
+    </head>
+    <body>
+        <h1>Creating Zebra labels<MadCap:concept term="EDM" /></h1>
+        <p>To design labels for Zebra printers, download Zebra Designer design software from <a href="https://www.zebra.com/us/en.html">https://www.zebra.com/us/en.html</a>.</p>
+        <ol>
+            <li>Launch Zebra Designer and follow the screens in the wizard to create a new label format by choosing the printer you want to use for printing labels, and the dimensions and layout of the labels.</li>
+            <li>
+                <p>In Zebra Designer configure the fields you want to add to the label and where you want them to appear. See the <a href="Label-layout-example.htm">label layout example</a> for an example of how to design a label. Be sure to make the fields the correct length for the information they'll contain. For example, if your UPCs are 15 characters long, make the field that length, otherwise the information will be truncated. For a list of the supported fields see <a href="Ticket-field-data.htm">ticket field data</a>.<br /></p>
+            </li>
+            <li>
+                <p>In Zebra Designer print the label as a Print file (.prn). Open the .prn file in a text file application such as Notepad.</p>
+            </li>
+            <li>To see what the printed label will look like use an online ZPL viewer such as Labelary at <a href="http://labelary.com/viewer.html">http://labelary.com/viewer.html</a>. This is how the <a href="Label-layout-example.htm">label layout example</a> looks.<br /><img src="Images/mr-ticket-viewer.jpg" style="mc-thumbnail: popup;min-width: 350px;max-height: auto;max-width: 500px;" /> </li>
+        </ol>
+        <ol MadCap:continue="true">
+            <li>When you're satisfied with how the label design looks, enter it in Enterprise Data Management. In <b>Enterprise Data</b> click <b>General</b> &gt;&#160;<b>Ticket Formats</b>.</li>
+            <li>On the <b>Table</b> menu click <b>Add</b> and in the new row in the <b>Ticket Format Code</b> table type a code and description and click <b>Save</b>.</li>
+            <li>In the <b>Ticket Header</b>, <b>Ticket Footer</b> and <b>Ticket Delimiter</b> areas add the ZPL information from the .prn file.</li>
+            <li>In the <b>Name</b> area right-click, choose <b>Add</b> and from the <b>Name</b> list choose the type of field you're adding, for example, size ticket label.</li>
+            <li>You can leave the First Position and Last Position fields empty if you want to print the entire size description. If you want to limit how many characters are printed, enter values. For example, to limit the printed description to the first 10 characters, enter 0 in the First Position field and 10 in the Last Position field.</li>
+            <li>In the <b>Source Data</b> field copy the ZPL prefix, for example ^FT385, 180^A0I,28,28^FH\^FD.</li>
+            <li>Continue to add rows and the data for them until you've added all of the data you want printed. This example shows how to add the information in the <a href="Label-layout-example.htm">label layout example</a>.<br /><img src="Images/mr-ticket-edm.jpg" style="mc-thumbnail: popup;max-width: 500px;" /></li>
+        </ol>
+        <p>The label is now ready to be used for any style that you assign it to. To assign the label see <a href="../Product-Management/Style-settings.htm#Ticket_format">ticket format</a> in Product Management.</p>
+    </body>
+</html>

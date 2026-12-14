@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRows.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Enterprise Selling Remoting Host<MadCap:concept term="Pipe" /></h1>
+        <p>The Enterprise Selling Remoting Host web service notifies Merchandising that a merchandise item is reserved for a new customer order, is un-reserved due to a cancelled customer order at a fulfillment location, or when a customer order needs to be created/sent or received. The service can be called from Enterprise Selling or a third application on a remote machine for a location in <MadCap:popup><MadCap:popupHead>Infobase</MadCap:popupHead><MadCap:popupBody>Infobase, the Aptos transactional database, is a collection of tables that stores the results of merchandising transactions.</MadCap:popupBody></MadCap:popup>.</p>
+        <MadCap:snippetBlock src="../Resources/Snippets/NewSnippet1.flsnp" />
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="178px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="375px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Nsb.EnterpriseSelling.RemotingHost.exe</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">Nsb.EnterpriseSelling.RemotingHost.exe.config</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Configuration file switches</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <col class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Switch</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadF-Regular-Header1">Purpose of Switch </td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Comments</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">ESMethods</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyC-Regular-LightRows">If this switch is enabled, an entry is added to the trace output file each time an internal method begins and ends.</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">Setting the switch to ON (1) can help pinpoint the method that caused the error, which will be the last method that started.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>The configuration information used to host this web service is found in the system.serviceModel section of the config file. This is an example of the system.serviceModel section that is configured for the web service that is available on server me_machine_name and port number 8000:</p>
+                <div class="code">&lt;system.serviceModel&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">	&lt;services&gt;</div>
+                <div class="code" style="text-indent: 1in;">		&lt;service name="Nsb.EnterpriseSelling.Server.ReserveService"</div>
+                <div class="code" style="text-indent: 1.5in;">			behaviorConfiguration="ReserveServiceBehavior"&gt;</div>
+                <div class="code" style="text-indent: 1in;">		&lt;host&gt;</div>
+                <div class="code" style="text-indent: 1.5in;">			&lt;baseAddresses&gt;</div>
+                <div class="code" style="text-indent: 2in;">				&lt;add baseAddress="http://me_machine_name:8000</div>
+                <div class="code" style="text-indent: 2.5in;">					/NSBEnterpriseSellingRemotingHost"/&gt;</div>
+                <div class="code" style="text-indent: 1.5in;">			&lt;/baseAddresses&gt;</div>
+                <div class="code" style="text-indent: 1in;">		&lt;/host&gt;</div>
+                <div class="code">&lt;!-- this endpoint is exposed at the base address provided by host:</div>
+                <div class="code">http://me_machine_name:8000/NSBEnterpriseSellingRemotingHost  --&gt;</div>
+                <div class="code" style="text-indent: 1in;">		&lt;endpoint address="ReserveService"</div>
+                <div class="code" style="text-indent: 1.5in;">			binding="basicHttpBinding"</div>
+                <div class="code" style="text-indent: 1.5in;">			bindingConfiguration="ReserveServiceBinding"</div>
+                <div class="code" style="text-indent: 1.5in;">			contract="Nsb.EnterpriseSelling.Server.IReserveService" /&gt;</div>
+                <div class="code">&lt;!--endpoint address="ReserveService"</div>
+                <div class="code" style="text-indent: 1.5in;">			binding="wsHttpBinding"</div>
+                <div class="code" style="text-indent: 1.5in;">			contract="Nsb.EnterpriseSelling.Server.IReserveService" /--&gt;</div>
+                <div class="code">&lt;!-- the mex endpoint is explosed at http://me_machine_name:8000/NSBEnterpriseSellingRemotingHost/mex --&gt;</div>
+                <div class="code" style="text-indent: 1in;">		&lt;endpoint address="mex"</div>
+                <div class="code" style="text-indent: 1.5in;">			binding="mexHttpBinding"</div>
+                <div class="code" style="text-indent: 1.5in;">			contract="IMetadataExchange" /&gt;</div>
+                <div class="code" style="text-indent: 1in;">		&lt;/service&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">	&lt;/services&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">	&lt;bindings&gt;</div>
+                <div class="code" style="text-indent: 1in;">		&lt;basicHttpBinding&gt;</div>
+                <div class="code" style="text-indent: 1.5in;">			&lt;binding name="ReserveServiceBinding"&gt;</div>
+                <div class="code" style="text-indent: 2in;">			&lt;security mode="TransportCredentialOnly"&gt;</div>
+                <div class="code" style="text-indent: 2.5in;">			&lt;transport clientCredentialType="Basic"/&gt;</div>
+                <div class="code" style="text-indent: 2in;">			&lt;/security&gt;</div>
+                <div class="code" style="text-indent: 1.5in;">			&lt;/binding&gt;</div>
+                <div class="code" style="text-indent: 1in;">		&lt;/basicHttpBinding&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">	&lt;/bindings&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">	&lt;behaviors&gt;</div>
+                <div class="code" style="text-indent: 1in;">		&lt;serviceBehaviors&gt;</div>
+                <div class="code" style="text-indent: 1.5in;">			&lt;behavior name="ReserveServiceBehavior"&gt;</div>
+                <div class="code" style="text-indent: 2in;">			&lt;serviceMetadata httpGetEnabled="true"/&gt;</div>
+                <div class="code" style="text-indent: 2in;">			&lt;serviceDebug includeExceptionDetailInFaults="true"/&gt;</div>
+                <div class="code" style="text-indent: 1.5in;">			&lt;/behavior&gt;</div>
+                <div class="code" style="text-indent: 1in;">		&lt;/serviceBehaviors&gt;</div>
+                <div class="code" style="text-indent: 0.5in;">	&lt;/behaviors&gt;</div>
+                <div class="code">&lt;/system.serviceModel&gt;</div>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Error messages</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRows" style="margin-left: 0;margin-right: auto;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRows.css');" cellspacing="0">
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <col class="TableStyle-PatternedRows-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRows-Head-Header1">
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Error</td>
+                            <td class="TableStyle-PatternedRows-HeadE-Regular-Header1">Cause</td>
+                            <td class="TableStyle-PatternedRows-HeadD-Regular-Header1">Solution</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">Failed to authenticate user … for company …, cannot post Enterprise Selling Reserves to Merchandising.</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-LightRows">User calling this web service does not have access right to the merchandising database that she/he wants to update.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-LightRows">Ensure the user has access right to the Merchandising company that she/he needs to update.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-DarkRows">
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">The following invalid location codes have been provided: …</td>
+                            <td class="TableStyle-PatternedRows-BodyE-Regular-DarkRows">Invalid Merchandising location code was provided when calling this web service.</td>
+                            <td class="TableStyle-PatternedRows-BodyD-Regular-DarkRows">Ensure valid location codes are provided when calling this web service</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRows-Body-LightRows">
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">The following invalid sku ids have been provided: …</td>
+                            <td class="TableStyle-PatternedRows-BodyB-Regular-LightRows">Invalid Merchandising SKU&#160;IDs were provided when calling this web service.</td>
+                            <td class="TableStyle-PatternedRows-BodyA-Regular-LightRows">Ensure valid SKU IDs are provided when calling this web service</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

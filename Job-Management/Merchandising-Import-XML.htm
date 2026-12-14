@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Merchandising.Import XML Documents<MadCap:concept term="Pipe" /></h1>
+        <p>This job processes an XML file to import information on these entities into the Merchandising database: ASNs, break packs, distributions, PO receipts, stock status adjustments, store shipments, to do entries, transfers, price changes and unsolicited receipts.</p>
+        <p>For details about the import file layouts, see the <a href="../Data-Load-Reference/About-Data-Load-Reference.htm">Data Load Reference</a>.</p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Note: Only price changes created by Pricing by Instruction are imported by this import job.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Job details</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 553px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="170px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="383px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Executable name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Epicor.Merchandising.ImportXMLDocuments.exe</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Configuration file name</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Epicor.Merchandising.ImportXMLDocuments.exe.config</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Input file name format</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">&lt;<span class="_Override" style="font-style: italic;">anything</span>&gt;.xml</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-DarkRows">Output Files</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-DarkRows">
+                                <p>If there are no errors, the input file are renamed to &lt;<span class="_Override" style="font-style: italic;">originalFilename</span>&gt;.&lt;<span class="_Override" style="font-style: italic;">DateTime</span>&gt;.succeeded<br />For example, if the input file was named ASNImport.xml, then the file will be renamed to ASNImport.20120327T124741.succeeded</p>
+                                <p>If there are errors, the input file will be renamed to<br /> &lt;<span class="_Override" style="font-style: italic;">originalFilename</span>&gt;.&lt;<span class="_Override" style="font-style: italic;">DateTime</span>&gt;.failed<br />and an error file containing detailed information will be generated and called: <br />&lt;<span class="_Override" style="font-style: italic;">originalFilename</span>&gt;.&lt;<span class="_Override" style="font-style: italic;">DateTime</span>&gt;.errordesc</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Configuration file key</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="148px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="404px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Key</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">InputFolder</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The root folder where the input files are copied for processing. For example, <i>C:\Interface\Imports</i>. See the Import Folder section, below.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CleanupDays</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>The number of days after which .succeeded files will be deleted. A value of 0 indicates that files will have to be deleted manually -- they will not be deleted by the import job. <br />The value applies to all import document types but does not apply to .failed or . errordesc files.</p>
+                                <p>Can be set to any integer value &gt;=0.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">SchemaFilepath</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p>The folder path where Aptos XML schema definitions (XSDs) are located. The folder path is modifiable. Default is: <i>C:\Program Files\Epicor\ Retail\WebFx\schemas\import</i>.</p>
+                                <p>Used with the schema validation option, described below.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Import folder</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The import folder structure for this job must be segregated by company number and document type:</p>
+                <p><span class="_Override" style="font-style: italic;">InputFolder</span>\<span class="_Override" style="font-style: italic;">CompanyID</span>\<span class="_Override" style="font-style: italic;">DocumentType</span>. </p>
+                <table class="TableStyle-PatternedRowsBold" style="width: 552px;caption-side: top;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="148px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="404px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Detail</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">InputFolder</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">The value specified in the job configuration file for the <i>InputFolder</i> key.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">CompanyID</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">The company number.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">DocumentType</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">
+                                <p>The document import type, one of: ASN; BreakPack; Distribution; POReceipt; StockStatusAdj; StoreShipment; ToDoEntry; Transfer.</p>
+                                <p>For example, to process ASN files for company 1, put them in: <span class="_Override" style="font-style: italic;">InputFolder</span>\Company1\ASN.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>If any folders are missing when the import job is run, they are created and the import process doesn't pick up any files to process. In this case the user must rerun the import job after making sure the input files are placed in the applicable company/document type subfolder.</p>
+                <p>The input files must be created in the order they will be processed; The import job will sort and process the files within a folder based on the file creation date. Using the creation date allows the import job to control the sequencing and avoid timing errors, such as a modify file being processed before a create file for the same document number. </p>
+                <p>if an error occurs, correct the failed file, rename the file with an XML extension and rerun the import job.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Schema validation</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The import job can validate the structure of the import file against the XML schema definition. By default this option is set to 0 (False) per import document type in the JobDefinition section of the job configuration file.</p>
+                <p>If useSchema is set to 0, then the import job will bypass the schema validation and attempt to import the input file into the database (this is the default). For example:</p>
+                <p>&lt;JobDefinition name="ASN" …… useSchema="0"/&gt;</p>
+                <p>If useSchema is set to 1, then the import job will first validate the input file against the XML schema definition. If the input's file structure is incorrect, the import process will not attempt to post the file to the database. For example:</p>
+                <p>&lt;JobDefinition name="ASN" …… useSchema="1"/&gt;</p>
+                <p>In the event of a failure, both these processes will generate the .failed and .errordesc files as described above.</p>
+                <p>If the schema is to be validated, the XSD corresponding to the input document type must exist in the folder specified in the job configuration <span class="CharGUI">SchemaFilePath</span> parameter. </p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>

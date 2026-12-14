@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <meta name="description" content="When you distribute using plans,  uses the store sales plans in Merchandising Analytics to grade locations based on the planned sales volume for a period of time." />
+    </head>
+    <body>
+        <h1>About distributing using plans<MadCap:concept term="A&amp;R" /></h1>
+        <p>When you distribute using plans, <MadCap:variable name="AR.A&amp;R long" /> uses the store sales plans in Merchandising Analytics to grade locations based on the planned sales volume for a period of time. The sales volume that is used for analysis can be for any merchandise level for a period.</p>
+        <p>Both packs and loose items can be distributed. You do all your work in the distribution document in units, regardless of whether you are distributing packs. <MadCap:variable name="AR.A&amp;R short" /> determines pack quantities based on the individual SKU/location need. </p>
+        <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If a distribution contains a style color and a pack line, and the style color is part of a comparable set, if any of the style colors in that comparable set is in the pack line, the style color line is excluded for calculations that include comparable sets. </p>
+        <h3>About determining volume grade</h3>
+        <p>Based on the price point, the grading basis and the merchandise group you define, <MadCap:variable name="AR.A&amp;R short" /> retrieves planned sales from the database and determines what volume grade each location belongs to.</p>
+        <ul>
+            <li><b>Grade basis</b>: how to apply the planned sales data, by Index, Units or Value. </li>
+            <li><b>Break point</b>: whether to use Total, Regular or Markdown planned sales in the calculation. </li>
+            <li><b>Compare locations to average of</b>: used when the <i>Grade Basis</i> is <i>Index</i>. Controls whether average planned sales are calculated by Chain, Document (default) or a Set of locations.</li>
+        </ul>
+        <p>Volume grading uses only the eligible or partially eligible locations if <i>Apply Eligibility</i> is selected in the header of the distribution document. If it is not selected, all locations are included in the volume grading calculation. For examples of volume grade calculations, see <MadCap:xref href="Volume-grade-groups.htm#top" style="font-weight: normal;">About volume grade groups</MadCap:xref>.</p>
+        <h3>About calculating planned sales</h3>
+        <p>The <a href="../EDM-Parameters/AR-plan.htm#Plan_grading_option">plan grading option parameter</a> in Enterprise Data Management controls what planned sales to retrieve as a basis for grading. Possible values are:</p>
+        <ul>
+            <li>Planned remaining sales units + Planned BOM on-hand units for the shipping period</li>
+            <li>Planned BOM on-hand units for the shipping period</li>
+            <li>Planned remaining sales units + Planned sales units for the shipping period</li>
+            <li>Planned sales units for the shipping period</li>
+        </ul>
+        <div class="example" MadCap:autonum="&lt;b&gt;Example: &lt;/b&gt;">
+            <h4>Planned units for March (4 weeks)</h4>
+            <ul>
+                <li>Plan BOM on-hand = 120 units</li>
+                <li>Plan Sales units = 100 units, broken down as: Wk 1: 25 units; Wk 2: 25 units; Wk 3: 25 units; Wk 4: 25 units.</li>
+            </ul>
+            <h4>Planned sales units for April</h4>
+            <ul>
+                <li>Plan BOM on-hand = 120 units</li>
+                <li>Plan Sales units = 100 units, broken down as: Wk 1: 25 units; Wk 2: 25 units; Wk 3: 25 units; Wk 4: 25 units.</li>
+            </ul>
+            <p>We are currently in week 3 of March and shipping to April. These units represent the four options in the example.</p>
+            <ul>
+                <li>Remaining sales of March of 50 units + April BOM on-hand of 120 units = 170 units.</li>
+                <li>April BOM on-hand units = 120 units.</li>
+                <li>Remaining sales of March of 50 units + April sales units of 100 units = 150 units.</li>
+                <li>April sales units = 100 units.</li>
+            </ul>
+        </div>
+        <p>&#160;</p>
+    </body>
+</html>
