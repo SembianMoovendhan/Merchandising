@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <head>
+        <link href="../Resources/TableStylesheets/PatternedRowsBold.css" rel="stylesheet" MadCap:stylesheetType="table" />
+    </head>
+    <body>
+        <h1>Creating pricing categories<MadCap:concept term="Price Management;video" /><MadCap:concept term="video" /></h1>
+        <!-- <p>
+            <object src="https://vimeo.com/231755682/" style="width: 560px;height: 315px;">
+            </object>
+        </p> -->
+        <p>You create <a href="Price-categories-item-groups.htm">pricing categories</a> to provide default values for price changes. This simplifies entering price changes because you can choose from a list of different types of categories. You can attach only one category to a price change document.</p>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To create a pricing category</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ol>
+                    <li>On the <b>Main Menu</b> click <b>Pricing</b>, and on the <b>Navigation Bar</b> select <b>Table Maintenance</b> &gt; <b>Categories</b>.</li>
+                </ol>
+                <table class="TableStyle-PatternedRowsBold" style="caption-side: top;width: 100%;mc-table-style: url('../Resources/TableStylesheets/PatternedRowsBold.css');" cellspacing="0">
+                    <col width="118px" class="TableStyle-PatternedRowsBold-Column-Column1" />
+                    <col width="434px" class="TableStyle-PatternedRowsBold-Column-Regular" />
+                    <thead>
+                        <tr class="TableStyle-PatternedRowsBold-Head-Header1">
+                            <td class="TableStyle-PatternedRowsBold-HeadE-Column1-Header1">Field</td>
+                            <td class="TableStyle-PatternedRowsBold-HeadD-Regular-Header1">Description</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Code</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Required. Add a code for the price change category. Maximum 20 alphanumeric characters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Description</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">Brief description of price change category. Maximum 60 alphanumeric characters.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows">Type</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">
+                                <p>Required.  Choose a price change type.</p>
+                                <p>Markdown (MD) price decrease</p>
+                                <p>Markup (MU) price increase</p>
+                                <p>Markdown Cancellation (MDC) price increase</p>
+                                <p>Markup Cancellation (MUC) price decrease.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Resulting Price Status</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Resulting price status for styles on the price change document. You use price status to track sales and inventory statistics for analysis. You can analyze styles by price status.</p>
+                                <p>Some examples of price statuses are regular, markdown, promotional and clearance. They are defined by your company in <a href="../EDM-Tables/Price-status.htm">Price Status</a> in Enterprise Data Management.</p>
+                                <p>A style can only have one price status per level at a time. You can define price statuses at the style, style/color, style/location, pricing group, pricing group/color or style/location/color level.</p>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-LightRows"><a name="Allow_Price_Status_Override"></a>Allow Price Status Override</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-LightRows">Controls whether the resulting price status of a price change document based on this category can be changed when entering a price change at the Details level: style, style/color, style/location, pricing group, pricing group/color or style/location/color. If selected, prices can be overridden for each detail line entered.</td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-DarkRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyE-Column1-DarkRows">Override Price Exceptions</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyD-Regular-DarkRows">
+                                <p>Controls  whether to end lower level (that is, higher priority) price exceptions (style/color, style/location, pricing group, pricing group/color or style/location/color) to revert prices of  styles to  chain/jurisdiction pricing if this price change becomes effective.</p>
+                                <p>For example, a style's price is changed from $10.00 to $5.00 at the chain level. Store number 12 has an exception and is selling the style at $8.00. Should the $5.00 price override the $8.00 price? If Override Price Exceptions is selected, the price change overrides previously set price exceptions when the price change document becomes effective. This is true as long as:</p>
+                                <ul>
+                                    <li>The new price of $5.00 is lower than the exception price of $8.00 for an MD  or MUC type price change.</li>
+                                    <li>The new price is higher than the exception price for an MDC or MU type price change.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr class="TableStyle-PatternedRowsBold-Body-LightRows">
+                            <td class="TableStyle-PatternedRowsBold-BodyB-Column1-LightRows">Active</td>
+                            <td class="TableStyle-PatternedRowsBold-BodyA-Regular-LightRows">A price change category can be used for price changes if Active is selected. Typically  selected by default.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">Whenever you save, wait for the <span class="CharGUI" style="font-style: italic;">Save was successful</span> message before continuing.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To edit a pricing category</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>At any time, you can modify the fields in a category, except for Code. Any changes you make apply only to documents created <span class="_Override" style="font-style: italic;">after</span> you modify a category.</p>
+                <ol>
+                    <li>On the <b>Main Menu</b> click <b>Pricing</b> and on the <b>Navigation Bar</b> select <b>Table Maintenance</b> &gt; <b>Categories</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>Select the pricing category you want to modify.</li>
+                    <li>Make your changes and save your work.</li>
+                </ol>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>To delete a pricing category</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You can delete a category as long as it is not referenced on a price change document.</p>
+                <ol>
+                    <li>On the <b>Main Menu</b> click <b>Pricing</b> and on the <b>Navigation Bar</b> select <b>Table Maintenance</b> &gt; <b>Categories</b>.</li>
+                    <li>Select <b>Table</b> &gt; <b>Retrieve All</b>.</li>
+                    <li>From the list of categories select the one you want to delete.</li>
+                    <li>Select <b>Table</b> &gt; <b>Remove</b>.</li>
+                    <li>At the prompt select <b>Yes</b> &gt; <b>Save</b>.</li>
+                </ol>
+                <p class="note" MadCap:autonum="&lt;b&gt;Note: &lt;/b&gt;">If you change your mind after adding or deleting information, exit the window without saving you work and the record will be unchanged.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p> </p>
+    </body>
+</html>
